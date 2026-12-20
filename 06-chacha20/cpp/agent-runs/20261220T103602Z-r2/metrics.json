@@ -19,7 +19,7 @@
  "wall_s": 56.2,
  "turns": 9,
  "tool_calls": 8,
- "check_runs": 2,
+ "check_runs": 1,
  "denied_tool_calls": 2,
  "bash_attempted": [
   "cat PROMPT.md && ls -la",

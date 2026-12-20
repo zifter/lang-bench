@@ -78,10 +78,27 @@ def outside_region(text, mark):
     return re.sub(rf"{re.escape(mark)} BEGIN ALGORITHM.*?{re.escape(mark)} END ALGORITHM", "", text, flags=re.S)
 
 
+CHECK_WORDS = re.compile(r"^(?:\w+=\S*\s+)*(?:(?:time|timeout\s+\S+|nice|env)\s+)*(?:(?:ba)?sh\s+)?(?:\./)?check\.sh(?:\s|$)")
+
+
+def check_invocations(cmd):
+    """How many times a shell command runs ./check.sh: the script in command position, alone or in a pipeline or a
+    list (`./check.sh 2>&1 | tail`, `date; ./check.sh; date`), not as an argument (`cat check.sh`)."""
+    n = 0
+    for segment in re.split(r"\n|&&|\|\||;|\||&|\(|\)|\$\(|`", cmd):
+        if CHECK_WORDS.match(segment.strip()):
+            n += 1
+    return n
+
+
 def shell_counts(path):
-    """What the shell actually did, from tool results: ./check.sh invocations that ran (alone or inside a compound
-    command), shell commands that were denied, and other shell commands that ran. The permission rules allow only
-    commands starting with ./check.sh, but Claude Code also runs some read-only commands (cat, ls) on its own."""
+    """What the shell did, from the tool results in a transcript.
+
+    check_runs: executions of ./check.sh (see check_invocations), counted in shell calls that were not denied, whether
+    or not the build passed. bash_denied: shell calls refused by the permission rules. bash_other_succeeded: shell
+    calls that were neither denied nor reported as errors and whose command does not start with ./check.sh (the
+    permission rules allow only commands starting with ./check.sh; Claude Code also runs some read-only commands such
+    as cat and ls on its own)."""
     uses, ran_checks, denied, other_ok = {}, 0, 0, 0
     for line in Path(path).read_text().splitlines():
         if not line.strip():
@@ -100,11 +117,9 @@ def shell_counts(path):
                 cmd = uses[b["tool_use_id"]]
                 if "Permission to use" in json.dumps(b.get("content", "")):
                     denied += 1
-                elif "check.sh" in cmd:
-                    ran_checks += 1
-                    if not cmd.lstrip().startswith("./check.sh") or re.search(r"&&|;|\|", cmd):
-                        other_ok += 1
-                else:
+                    continue
+                ran_checks += check_invocations(cmd)
+                if not cmd.lstrip().startswith("./check.sh") and not b.get("is_error"):
                     other_ok += 1
     return {"check_runs": ran_checks, "bash_denied": denied, "bash_other_succeeded": other_ok}
 

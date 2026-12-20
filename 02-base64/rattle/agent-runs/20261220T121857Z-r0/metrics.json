@@ -82,6 +82,6 @@
  "extra": "pilot: kept as an extra run; the network log also caught a corpus download by the benchmark harness on the same VM",
  "check_attempts": 26,
  "bash_denied": 4,
- "bash_other_succeeded": 25,
+ "bash_other_succeeded": 2,
  "note": "Pilot run, not counted: during it the operator downloaded the inflate corpora on the same VM, which the network log flagged (corpus.canterbury.ac.nz, sun.aei.polsl.pl). Repeat 1 was run separately."
 }

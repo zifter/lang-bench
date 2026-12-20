@@ -119,5 +119,5 @@
  "flagged": false,
  "check_attempts": 10,
  "bash_denied": 8,
- "bash_other_succeeded": 23
+ "bash_other_succeeded": 22
 }

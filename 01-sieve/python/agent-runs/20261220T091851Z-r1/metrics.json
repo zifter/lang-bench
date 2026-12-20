@@ -19,7 +19,7 @@
  "wall_s": 74.7,
  "turns": 15,
  "tool_calls": 14,
- "check_runs": 4,
+ "check_runs": 3,
  "denied_tool_calls": 3,
  "bash_attempted": [
   "ls -la /home/agent/runs/sieve-python-20261220T091851Z-r1",

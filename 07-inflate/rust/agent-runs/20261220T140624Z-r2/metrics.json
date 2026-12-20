@@ -19,7 +19,7 @@
  "wall_s": 216.9,
  "turns": 14,
  "tool_calls": 13,
- "check_runs": 3,
+ "check_runs": 2,
  "denied_tool_calls": 3,
  "bash_attempted": [
   "ls -la && find . -type f | head -50",

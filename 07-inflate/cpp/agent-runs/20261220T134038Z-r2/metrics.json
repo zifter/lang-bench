@@ -19,7 +19,7 @@
  "wall_s": 251.7,
  "turns": 19,
  "tool_calls": 18,
- "check_runs": 4,
+ "check_runs": 3,
  "denied_tool_calls": 2,
  "bash_attempted": [
   "ls -la",

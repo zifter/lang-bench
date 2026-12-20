@@ -20,7 +20,7 @@
  "wall_s": 186.2,
  "turns": 10,
  "tool_calls": 9,
- "check_runs": 1,
+ "check_runs": 0,
  "denied_tool_calls": 2,
  "bash_attempted": [
   "ls -la && find . -type f | grep -v target | head -50",

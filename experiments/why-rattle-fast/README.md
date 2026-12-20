@@ -20,10 +20,13 @@ unit, `advancedMachineFeatures.performanceMonitoringUnit: STANDARD`).
 
 Results are in `results/why-rattle-fast/`:
 
-- `c4-standard-16.json` and `attribution-c4-standard-16.json`: an Intel Emerald Rapids VM with its PMU on, the
-  machine that also ran the agent experiment. 10 measured runs per configuration after 2 warm-up runs.
-- `c4d-standard-8.json`: AMD Turin, the first version of `run.py` (no `mimalloc-thp` configuration, no ported
-  hasher with huge pages), timings only: that VM had no hardware counters. A second run with all configurations was
+- `c4-standard-16.json`: the swaps (`run.py`) on an Intel Emerald Rapids VM with its PMU on, the machine that
+  also ran the agent experiment: 10 measured runs per configuration after 2 warm-up runs.
+- `attribution-c4-standard-16.json`: the three-build comparison (`attribute.py`) on the same VM: 7 runs per build,
+  no separate warm-up runs.
+- `c4d-standard-8.json`: AMD Turin, the first version of `run.py`, 10 measured runs after 2 warm-up runs. It has
+  the glibc huge-page requests (`glibc-thp`) but no `mimalloc-thp` configuration and no ported hasher with huge
+  pages, and timings only: that VM had no hardware counters. A second run with all configurations was
   lost when the VM was deleted.
 
 How to read them:

@@ -65,5 +65,5 @@
  "flagged": false,
  "check_attempts": 5,
  "bash_denied": 2,
- "bash_other_succeeded": 1
+ "bash_other_succeeded": 0
 }

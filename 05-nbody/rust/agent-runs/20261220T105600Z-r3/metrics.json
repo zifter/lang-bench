@@ -19,7 +19,7 @@
  "wall_s": 34.6,
  "turns": 7,
  "tool_calls": 6,
- "check_runs": 2,
+ "check_runs": 1,
  "denied_tool_calls": 1,
  "bash_attempted": [
   "cd /home/agent/runs/nbody-rust-20261220T105600Z-r3; cat solution/main.rs; cat check.sh; ls tests | head",

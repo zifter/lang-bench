@@ -42,8 +42,9 @@ Three Google Cloud machine types (c4-standard-8, c4d-standard-8, c3-standard-8),
 
 - **Proved Rattle ran at about the speed of Rust.** Rattle's time relative to Rust's: sieve 0.91–0.97, Base64
   1.02–1.03, n-body 0.93–1.17, ChaCha20 0.98–1.01, inflate 0.87–0.96. On binary trees and k-nucleotide it is
-  0.42–0.58, and the same Rust source compiled by Rattle is just as fast, so the difference comes with Rattle's
-  compiler and library rather than the proofs. Single swaps in Rust move it most of the way: mimalloc closes 81% of
+  0.42–0.58. Most of the gap is already present when Rattle compiles the original Rust source, without contracts;
+  the experiments do not isolate the effect of proofs. Single swaps in Rust move it most of the way: substituting
+  mimalloc, an allocator of similar design to Rattle's, closes 81% of
   the binary-trees gap on Intel and 66% on AMD; a port of Rattle's default hash function (not resistant to hash
   flooding) closes 82% of the k-nucleotide gap on Intel and overtakes Rattle on AMD
   ([experiments/why-rattle-fast](experiments/why-rattle-fast)). What the proofs contribute to speed is not measured.
@@ -152,7 +153,8 @@ the shared harness, the same in spirit in every language.
 | Rattle | commit `3237c1496bb7` of github.com/anthropics/rattle | `rattle_binary(o3 = True)`, proofs checked |
 
 All x86 runs use one common instruction set, x86-64-v3 (AVX2, BMI2, FMA), so the same binary would run on every
-machine type; no `-march=native`.
+machine type; no `-march=native`. One extra series rebuilds C, C++, Go and Rust for x86-64-v4 (AVX-512) for
+07-inflate only (`LANG_BENCH_ISA=v4`); Rattle and Python binaries do not change with it.
 
 ## Run the benchmark
 
@@ -230,16 +232,19 @@ In short; the details are in [Run the benchmark](#run-the-benchmark) and
 - **Fresh processes, shuffled order.** Warm-up rounds, then measured rounds; in each round every job runs once
   in a fresh process, in an order shuffled with a fixed seed, so drift of the machine spreads over all jobs.
 - **One instruction set everywhere.** x86-64-v3 for every compiled language, no `-march=native`, so the same
-  binary runs on every machine type.
+  binary runs on every machine type; the only exception is the labelled x86-64-v4 series for 07-inflate.
 - **The agent gets the same task in every language.** The same stub and prompt template for every language,
   permissions configured for file access inside its task folder and `./check.sh` as the only shell command (Claude
-  Code also ran some read-only commands on its own), no web tools; then a judge reruns the tests with a fresh seed
+  Code also ran some read-only commands on its own), no web tools, outgoing TCP SYN and DNS traffic captured on the
+  VM (flags for unexpected DNS names and network-fetch command patterns; not complete network monitoring); then a judge reruns the tests with a fresh seed
   on a pristine copy and checks that only the algorithm region changed.
 
 ## Reproducibility
 
-- **Pinned toolchains.** [`tools/install-toolchains.sh`](tools/install-toolchains.sh) installs exact versions and
-  checks every download against its SHA-256; the [`Dockerfile`](Dockerfile) wraps it. Rattle is built from a
+- **Pinned toolchains.** [`tools/install-toolchains.sh`](tools/install-toolchains.sh) installs exact versions. It
+  checks the LLVM, Go and uv downloads and the libdeflate, zlib and zlib-ng archives against pinned SHA-256 sums;
+  it fetches rustup without such a check and leaves installing Rust and CPython to rustup and uv. The
+  [`Dockerfile`](Dockerfile) wraps it. Rattle is built from a
   pinned commit by [`tools/install-rattle.sh`](tools/install-rattle.sh), which also fetches Bazelisk and rustup
   without a hash check; set `RATTLE_HOME` (for example `export RATTLE_HOME="$HOME/rattle"`) or the harness skips
   Rattle.
