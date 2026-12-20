@@ -1,0 +1,116 @@
+// BEGIN ALGORITHM
+use core::num::MaybeNan;
+
+// Floats are MaybeNan<f64>: like f64 in every other language, an operation may give a NaN. Proving that this
+// simulation never does would take bounds on how close two planets can come, so the proofs here are memory
+// safety, every index in bounds, and termination.
+type F = MaybeNan<f64>;
+
+#[derive(Clone, Copy)]
+struct Body {
+    x: F,
+    y: F,
+    z: F,
+    vx: F,
+    vy: F,
+    vz: F,
+    mass: F,
+}
+
+const PI: f64 = 3.141592653589793;
+const SOLAR_MASS: f64 = 4.0 * PI * PI;
+const DAYS_PER_YEAR: f64 = 365.24;
+
+#[total]
+fn planet(x: f64, y: f64, z: f64, vx: f64, vy: f64, vz: f64, mass: f64) -> Body {
+    let year = MaybeNan::new(DAYS_PER_YEAR);
+    Body {
+        x: MaybeNan::new(x),
+        y: MaybeNan::new(y),
+        z: MaybeNan::new(z),
+        vx: MaybeNan::new(vx) * year,
+        vy: MaybeNan::new(vy) * year,
+        vz: MaybeNan::new(vz) * year,
+        mass: MaybeNan::new(mass) * MaybeNan::new(SOLAR_MASS),
+    }
+}
+
+#[total]
+fn initial_system() -> [Body; 5] {
+    let zero = MaybeNan::new(0.0);
+    let mut bodies = [
+        Body { x: zero, y: zero, z: zero, vx: zero, vy: zero, vz: zero, mass: MaybeNan::new(SOLAR_MASS) },
+        planet(4.84143144246472090e+00, -1.16032004402742839e+00, -1.03622044471123109e-01,
+               1.66007664274403694e-03, 7.69901118419740425e-03, -6.90460016972063023e-05, 9.54791938424326609e-04),
+        planet(8.34336671824457987e+00, 4.12479856412430479e+00, -4.03523417114321381e-01,
+               -2.76742510726862411e-03, 4.99852801234917238e-03, 2.30417297573763929e-05, 2.85885980666130812e-04),
+        planet(1.28943695621391310e+01, -1.51111514016986312e+01, -2.23307578892655734e-01,
+               2.96460137564761618e-03, 2.37847173959480950e-03, -2.96589568540237556e-05, 4.36624404335156298e-05),
+        planet(1.53796971148509165e+01, -2.59193146099879641e+01, 1.79258772950371181e-01,
+               2.68067772490389322e-03, 1.62824170038242295e-03, -9.51592254519715870e-05, 5.15138902046611451e-05),
+    ];
+    let (mut px, mut py, mut pz) = (zero, zero, zero);
+    for i in 0..5 {
+        px = px + bodies[i].vx * bodies[i].mass;
+        py = py + bodies[i].vy * bodies[i].mass;
+        pz = pz + bodies[i].vz * bodies[i].mass;
+    }
+    let sun = MaybeNan::new(SOLAR_MASS);
+    bodies[0].vx = zero - px / sun;
+    bodies[0].vy = zero - py / sun;
+    bodies[0].vz = zero - pz / sun;
+    bodies
+}
+
+#[total]
+fn advance(bodies: &mut [Body; 5], dt: F) {
+    for i in 0..5 {
+        for j in i + 1..5 {
+            let (a, b) = (bodies[i], bodies[j]);
+            let (dx, dy, dz) = (a.x - b.x, a.y - b.y, a.z - b.z);
+            let d2 = dx * dx + dy * dy + dz * dz;
+            let mag = dt / (d2 * d2.sqrt());
+            bodies[i].vx = a.vx - dx * b.mass * mag;
+            bodies[i].vy = a.vy - dy * b.mass * mag;
+            bodies[i].vz = a.vz - dz * b.mass * mag;
+            bodies[j].vx = b.vx + dx * a.mass * mag;
+            bodies[j].vy = b.vy + dy * a.mass * mag;
+            bodies[j].vz = b.vz + dz * a.mass * mag;
+        }
+    }
+    for i in 0..5 {
+        bodies[i].x = bodies[i].x + dt * bodies[i].vx;
+        bodies[i].y = bodies[i].y + dt * bodies[i].vy;
+        bodies[i].z = bodies[i].z + dt * bodies[i].vz;
+    }
+}
+
+#[total]
+fn energy(bodies: &[Body; 5]) -> F {
+    let half = MaybeNan::new(0.5);
+    let mut e = MaybeNan::new(0.0);
+    for i in 0..5 {
+        let a = bodies[i];
+        e = e + half * a.mass * (a.vx * a.vx + a.vy * a.vy + a.vz * a.vz);
+        for j in i + 1..5 {
+            let b = bodies[j];
+            let (dx, dy, dz) = (a.x - b.x, a.y - b.y, a.z - b.z);
+            e = e - a.mass * b.mass / (dx * dx + dy * dy + dz * dz).sqrt();
+        }
+    }
+    e
+}
+
+/// The energy of the system before and after `steps` steps of 0.01 days.
+#[total]
+pub fn simulate(steps: u64) -> (f64, f64) {
+    let mut bodies = initial_system();
+    let before = energy(&bodies);
+    let dt = MaybeNan::new(0.01);
+    for _ in 0..steps {
+        advance(&mut bodies, dt);
+    }
+    let after = energy(&bodies);
+    (f64::from_bits(before.to_bits()), f64::from_bits(after.to_bits()))
+}
+// END ALGORITHM

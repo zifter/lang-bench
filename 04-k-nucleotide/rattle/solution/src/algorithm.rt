@@ -1,0 +1,41 @@
+// BEGIN ALGORITHM
+use std::cmp::Ordering;
+use std::collections::HashMap;
+
+pub const PROBES: [&str; 5] = ["GGT", "GGTA", "GGTATT", "GGTATTTTAATT", "GGTATTTTAATTTATAGT"];
+
+/// Every k-mer of dna with its count. Counts are u64: there are fewer k-mers than bytes.
+fn count(dna: &[u8], k: usize) -> HashMap<&[u8], u64> {
+    let mut counts = HashMap::new();
+    if k == 0 || k > dna.len() {
+        return counts;
+    }
+    let mut i = 0;
+    while i + k <= dna.len() {
+        let n = counts.entry(&dna[i..i + k]).or_insert(0);
+        *n = n.wrapping_add(1);
+        i += 1;
+    }
+    counts
+}
+
+/// k-mers sorted by count, most frequent first, then alphabetically.
+pub fn frequencies(dna: &[u8], k: usize) -> Vec<(&[u8], u64)> {
+    let mut sorted: Vec<(&[u8], u64)> = Vec::new();
+    for (kmer, n) in count(dna, k).iter() {
+        sorted.push((*kmer, *n));
+    }
+    sorted.sort_unstable_by(|a, b| match b.1.cmp(&a.1) {
+        Ordering::Equal => a.0.cmp(b.0),
+        other => other,
+    });
+    sorted
+}
+
+pub fn occurrences(dna: &[u8], probe: &str) -> u64 {
+    match count(dna, probe.len()).get(probe.as_bytes()) {
+        Some(n) => *n,
+        None => 0,
+    }
+}
+// END ALGORITHM

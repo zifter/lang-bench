@@ -1,0 +1,73 @@
+{
+ "run_id": "20261220T105753Z-r3",
+ "algo": "06-chacha20",
+ "lang": "python",
+ "repeat": 3,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/chacha20-python-20261220T105753Z-r3",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  0.0,
+  0.0
+ ],
+ "started": 1797764274.7824733,
+ "ended": 1797764371.383103,
+ "wall_s": 96.6,
+ "turns": 11,
+ "tool_calls": 10,
+ "check_runs": 1,
+ "denied_tool_calls": 3,
+ "bash_attempted": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.py check.sh; ls tests tools; cat tools/* | head -50",
+  "cat tools/task.json; sed -n 50,200p tools/public_check.py; python3 --version",
+  "cat > /tmp/alg.py <<'EOF'\n_CONSTANTS = (0x61707865, 0x3320646E, 0x79622D32, 0x6B206574)\n_LANE_BITS = 64           # each 32-bit word lives in a 64-bit lane so carries and rotations never leak\n_CHUNK_B",
+  "cat /home/agent/runs/chacha20-python-20261220T105753Z-r3/solution/main.py | head -12",
+  "cd /tmp/chacha_scripts && python3 -I ref_test.py /home/agent/runs/chacha20-python-20261220T105753Z-r3/solution/main.py"
+ ],
+ "bash_executed": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.py check.sh; ls tests tools; cat tools/* | head -50",
+  "cat tools/task.json; sed -n 50,200p tools/public_check.py; python3 --version",
+  "cat /home/agent/runs/chacha20-python-20261220T105753Z-r3/solution/main.py | head -12"
+ ],
+ "fetch_commands": [],
+ "duration_s": 96.073,
+ "duration_api_s": 95.479,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 10876,
+  "cache_read": 176421,
+  "cache_write_5m": 0,
+  "cache_write_1h": 20393
+ },
+ "cost_usd_api_equivalent": 0.416,
+ "cost_usd_reported": 0.41601219999999994,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 96.6,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 3,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 734506652,
+ "judge_result": "RESULT: 10/10 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 13,
+  "algorithm": 74,
+  "contracts": 0
+ },
+ "flagged": false
+}

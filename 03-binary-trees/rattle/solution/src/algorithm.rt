@@ -1,0 +1,55 @@
+// BEGIN ALGORITHM
+#[derive(Drop)]
+struct Node {
+    children: Option<(Box<Node>, Box<Node>)>,
+}
+
+fn make(depth: u32) -> Box<Node> {
+    if depth == 0 {
+        return Box::new(Node { children: None });
+    }
+    let left = make(depth - 1);
+    let right = make(depth - 1);
+    Box::new(Node { children: Some((left, right)) })
+}
+
+/// The number of nodes. Wrapping addition: a tree that fits in memory has far fewer than 2^64 nodes, but proving
+/// the bound would need a specification of the tree's shape, which this benchmark leaves out.
+fn check(node: &Node) -> u64 {
+    match &node.children {
+        Some((left, right)) => 1u64.wrapping_add(check(left)).wrapping_add(check(right)),
+        None => 1,
+    }
+}
+
+pub struct Report {
+    pub stretch_check: u64,
+    pub rounds: Vec<(u64, u32, u64)>, // (iterations, depth, summed check)
+    pub long_lived_check: u64,
+}
+
+/// Panics if max_depth is over 30 (a tree that deep needs more than 2^31 nodes; the task has n ≤ 24).
+pub fn run(max_depth: u32, min_depth: u32) -> Report {
+    assert!(min_depth <= max_depth && max_depth <= 30);
+    let stretch = make(max_depth + 1);
+    let stretch_check = check(&stretch);
+    drop(stretch);
+    let long_lived = make(max_depth);
+    let mut rounds = Vec::new();
+    let mut depth = min_depth;
+    while depth <= max_depth {
+        let iterations = 1u64 << (max_depth - depth + min_depth);
+        let mut sum = 0u64;
+        let mut i = 0u64;
+        while i < iterations {
+            let tree = make(depth);
+            sum = sum.wrapping_add(check(&tree));
+            drop(tree);
+            i += 1;
+        }
+        rounds.push((iterations, depth, sum));
+        depth += 2;
+    }
+    Report { stretch_check, rounds, long_lived_check: check(&long_lived) }
+}
+// END ALGORITHM

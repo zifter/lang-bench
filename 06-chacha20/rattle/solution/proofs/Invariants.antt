@@ -1,0 +1,15 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-xor_stream-given
+from Prim.Native.Nat use ℕ
+from RattleGenerated.Prelude use length, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌
+
+-- The data keeps its length while each block is XORed in.
+abbrev pub algorithm-xor_stream {𝓁} : algorithm-xor_stream-given {𝓁, _}
+algorithm-xor_stream = record {
+  loop-offset = λ now. length now.data.old ≡ length now.args.data.old;
+  loop-offset-measure = λ now. length now.data - now.offset;
+  loop-i = λ now. (length now.data.old ≡ length now.args.data.old) × (now.offset + now.n ≤ length now.data.old) × (now.n ≤ 64);
+  loop-i-measure = λ now. now.i-end - now.i;
+}

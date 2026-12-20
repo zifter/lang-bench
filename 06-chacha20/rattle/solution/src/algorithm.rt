@@ -1,0 +1,77 @@
+// BEGIN ALGORITHM
+/// One ChaCha quarter round on four words of the state (RFC 8439, section 2.1).
+#[total]
+fn quarter_round(s: &mut [u32; 16], a: usize, b: usize, c: usize, d: usize)
+    requires { (a < 16) × (b < 16) × (c < 16) × (d < 16) }
+{
+    s[a] = s[a].wrapping_add(s[b]);
+    s[d] = (s[d] ^ s[a]).rotate_left(16);
+    s[c] = s[c].wrapping_add(s[d]);
+    s[b] = (s[b] ^ s[c]).rotate_left(12);
+    s[a] = s[a].wrapping_add(s[b]);
+    s[d] = (s[d] ^ s[a]).rotate_left(8);
+    s[c] = s[c].wrapping_add(s[d]);
+    s[b] = (s[b] ^ s[c]).rotate_left(7);
+}
+
+/// The little-endian word at bytes[at..at + 4].
+#[total]
+fn load_le(bytes: &[u8], at: usize) -> u32
+    requires { at + 4 ≤ length bytes.now }
+{
+    bytes[at] as u32 | (bytes[at + 1] as u32) << 8 | (bytes[at + 2] as u32) << 16 | (bytes[at + 3] as u32) << 24
+}
+
+/// The 64-byte keystream block for one counter value (RFC 8439, section 2.3).
+#[total]
+fn block(key: &[u8; 32], counter: u32, nonce: &[u8; 12]) -> [u8; 64] {
+    let mut init = [0u32; 16];
+    init[0] = 0x61707865;
+    init[1] = 0x3320646e;
+    init[2] = 0x79622d32;
+    init[3] = 0x6b206574;
+    for i in 0..8 {
+        init[4 + i] = load_le(key, 4 * i);
+    }
+    init[12] = counter;
+    for i in 0..3 {
+        init[13 + i] = load_le(nonce, 4 * i);
+    }
+    let mut s = init;
+    for _ in 0..10 {
+        quarter_round(&mut s, 0, 4, 8, 12);
+        quarter_round(&mut s, 1, 5, 9, 13);
+        quarter_round(&mut s, 2, 6, 10, 14);
+        quarter_round(&mut s, 3, 7, 11, 15);
+        quarter_round(&mut s, 0, 5, 10, 15);
+        quarter_round(&mut s, 1, 6, 11, 12);
+        quarter_round(&mut s, 2, 7, 8, 13);
+        quarter_round(&mut s, 3, 4, 9, 14);
+    }
+    let mut out = [0u8; 64];
+    for i in 0..16 {
+        let word = s[i].wrapping_add(init[i]);
+        out[4 * i] = (word % 256) as u8;
+        out[4 * i + 1] = (word / 256 % 256) as u8;
+        out[4 * i + 2] = (word / 65536 % 256) as u8;
+        out[4 * i + 3] = (word / 16777216) as u8;
+    }
+    out
+}
+
+/// Encrypts (or decrypts) data in place (RFC 8439, section 2.4).
+#[total]
+pub fn xor_stream(key: &[u8; 32], counter: u32, nonce: &[u8; 12], data: &mut [u8]) {
+    let mut counter = counter;
+    let mut offset = 0;
+    while offset < data.len() {
+        let keystream = block(key, counter, nonce);
+        let n = if data.len() - offset < 64 { data.len() - offset } else { 64 };
+        for i in 0..n {
+            data[offset + i] ^= keystream[i];
+        }
+        offset += 64;
+        counter = counter.wrapping_add(1);
+    }
+}
+// END ALGORITHM
