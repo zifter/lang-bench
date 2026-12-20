@@ -28,6 +28,12 @@ sudo tcpdump -i any -nn -l -tttt '(tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags
 tcpdump_pid=$!
 sleep 1
 
+# Tools: read and edit files only inside the task folder, run only ./check.sh. For Rattle also read its checkout
+# (library sources and specs: the documentation of a language the model may not know).
+tools=("Read(./**)" "Edit(./**)" "Write(./**)" Glob Grep "Bash(./check.sh)" "Bash(./check.sh *)")
+[ "$LANG_" = rattle ] && tools+=("Read(${RATTLE_HOME:?}/**)")
+printf -v tools_q "'%s' " "${tools[@]}"
+
 claude_version=$(sudo -u "$AGENT_USER" -H bash -lc 'claude --version' | head -1)
 started=$(date +%s.%N)
 set +e
@@ -36,9 +42,8 @@ sudo -u "$AGENT_USER" -H env -i HOME=/home/$AGENT_USER PATH="$PATH:/home/$AGENT_
   PYTHON_HARNESS="$PYTHON" RATTLE_HOME="${RATTLE_HOME:-}" DISABLE_AUTOUPDATER=1 \
   bash -c "cd '$ws' && timeout ${TIMEOUT_MIN}m claude -p 'Read PROMPT.md and do the task it describes.' \
     --model '$MODEL' --effort '$EFFORT' --output-format stream-json --verbose --no-session-persistence \
-    --setting-sources '' --strict-mcp-config \
-    --allowedTools Read Edit Write Glob Grep 'Bash(./check.sh)' 'Bash(./check.sh:*)' \
-    --disallowedTools WebSearch WebFetch Agent Task" \
+    --setting-sources '' --strict-mcp-config --permission-mode dontAsk \
+    --allowedTools $tools_q --disallowedTools WebSearch WebFetch Agent Task < /dev/null" \
   | "$PYTHON" tools/agent/stamp.py > "$out/transcript.raw.jsonl"
 status=${PIPESTATUS[0]}
 set -e
@@ -48,9 +53,10 @@ sudo kill "$tcpdump_pid" 2>/dev/null || true
 
 cat > "$out/run.json" <<JSON
 {"run_id": "$run_id", "algo": "$algo_dir", "lang": "$LANG_", "repeat": $REP, "model": "$MODEL", "effort": "$EFFORT",
- "claude_code": "$claude_version", "workspace": "$ws", "timeout_min": $TIMEOUT_MIN, "exit_status": $status,
+ "claude_code": "$claude_version", "workspace": "$ws", "allowed_tools": "$(printf '%s ' "${tools[@]}" | sed 's/"/\\"/g')", "timeout_min": $TIMEOUT_MIN, "exit_status": $status,
  "started": $started, "ended": $ended}
 JSON
 sudo cp -r "$ws/solution" "$out/solution"
+sudo rm -rf "$ws"   # no later run can read this one
 sudo chown -R "$(id -u):$(id -g)" "$out"
 "$PYTHON" tools/agent/judge.py "$out"

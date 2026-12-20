@@ -26,7 +26,10 @@ import harness  # noqa: E402
 # API list prices per million tokens (USD), for the API-price equivalent of a subscription run
 PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0}}
 ALLOWED_HOSTS = re.compile(r"(^|\.)(anthropic\.com|claude\.ai|claude\.com|sentry\.io|statsig\.com|statsigapi\.net|"
-                           r"metadata\.google\.internal|google\.internal)\.?$")
+                           r"datadoghq\.com)\.?$")  # Claude Code's API, login and telemetry endpoints
+# A command that could fetch code or documents from the internet
+NETWORK_CMD = re.compile(r"\b(curl|wget|pip3?|uv|cargo|go\s+(get|install|mod)|npm|npx|git\s+(clone|fetch|pull)|apt|http)\b")
+LOCAL_HOST = re.compile(r"\.internal\.?$|^localhost")  # the machine itself and the cloud metadata server: not logged
 
 
 def outside_region(text, mark):
@@ -37,6 +40,7 @@ def outside_region(text, mark):
 def transcript_metrics(path, model):
     events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     tool_calls, checks, denied, other_bash = 0, 0, 0, []
+    ids = {}
     retries, retry_wait = 0, 0.0
     final = None
     for i, ev in enumerate(events):
@@ -51,6 +55,7 @@ def transcript_metrics(path, model):
                             checks += 1
                         else:
                             other_bash.append(cmd[:200])
+                            ids[block["id"]] = cmd
         if e.get("type") == "user":
             for block in e.get("message", {}).get("content", []) if isinstance(e.get("message", {}).get("content"), list) else []:
                 if block.get("type") == "tool_result" and "permission" in json.dumps(block.get("content", "")).lower():
@@ -61,6 +66,9 @@ def transcript_metrics(path, model):
             retry_wait += max(0.0, nxt - ev["t"])
         if e.get("type") == "result":
             final = e
+    denied_ids = {d.get("tool_use_id") for d in (final or {}).get("permission_denials") or []}
+    executed = [cmd[:200] for i, cmd in ids.items() if i not in denied_ids]
+    fetch = [c for c in executed if NETWORK_CMD.search(c)]
     usage = (final or {}).get("usage", {})
     p = PRICES.get(model, PRICES["claude-opus-5-5"])
     cw = usage.get("cache_creation", {})
@@ -72,7 +80,8 @@ def transcript_metrics(path, model):
             + (cw1 or 0) * p["cache_write_1h"]) / 1e6
     return {
         "turns": (final or {}).get("num_turns"), "tool_calls": tool_calls, "check_runs": checks,
-        "denied_tool_calls": denied, "other_bash": other_bash,
+        "denied_tool_calls": len(denied_ids) or denied, "bash_attempted": other_bash, "bash_executed": executed,
+        "fetch_commands": fetch,
         "duration_s": (final or {}).get("duration_ms", 0) / 1e3, "duration_api_s": (final or {}).get("duration_api_ms", 0) / 1e3,
         "rate_limit_events": retries, "rate_limit_wait_s": round(retry_wait, 1),
         "usage": {"input": usage.get("input_tokens", 0), "output": usage.get("output_tokens", 0),
@@ -86,7 +95,7 @@ def network(path):
     hosts, ips = set(), set()
     for line in path.read_text(errors="replace").splitlines() if path.exists() else []:
         m = re.search(r" (?:A|AAAA)\? ([\w.-]+)", line)
-        if m:
+        if m and not LOCAL_HOST.search(m.group(1)):
             hosts.add(m.group(1).rstrip("."))
         m = re.search(r"> ([\d.]+)\.\d+: Flags \[S\]", line)
         if m:
@@ -157,7 +166,7 @@ def main():
         m["agent_timed_out"] = True
     m.update(judge_seed=seed, judge_result=last, status=status if not integrity else "integrity_violation")
     m["loc"] = harness.count_lines(main_file, cfg["comments"]) if main_file.exists() else None
-    m["flagged"] = bool(m["network"]["unexpected_hosts"] or m["other_bash"])
+    m["flagged"] = bool(m["network"]["unexpected_hosts"] or m["fetch_commands"])
     sanitize(run / "transcript.raw.jsonl", run / "transcript.jsonl", meta.get("workspace", ""))
     (run / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
     print(f"{run.name}: {m['status']}, {m['wall_s']:.0f} s, {m['turns']} turns, {m['check_runs']} checks, "
