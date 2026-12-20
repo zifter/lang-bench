@@ -25,10 +25,47 @@ import harness  # noqa: E402
 from agent.strip import strip_event  # noqa: E402
 
 # API list prices per million tokens (USD), for the API-price equivalent of a subscription run
-PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0}}
+PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0},
+          # OpenAI Standard tier (up to 272K input tokens), as published by price aggregators in December 2026
+          "gpt-6.3-astra": {"input": 8.0, "output": 40.0, "cache_read": 0.40, "cache_write_5m": 0.0, "cache_write_1h": 0.0}}
+
+
+def codex_metrics(path, model):
+    """The same metrics from Codex CLI's --json events (items, turn usage)."""
+    events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    tool_calls = checks = 0
+    other, usage = [], {"input": 0, "output": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0}
+    turns = 0
+    for ev in events:
+        e = ev["e"]
+        if e.get("type") == "item.completed":
+            item = e.get("item", {})
+            if item.get("type") in ("command_execution", "file_change", "mcp_tool_call"):
+                tool_calls += 1
+            if item.get("type") == "command_execution":
+                cmd = item.get("command", "")
+                if "check.sh" in cmd:
+                    checks += 1
+                else:
+                    other.append(cmd[:200])
+        if e.get("type") == "turn.completed":
+            turns += 1
+            u = e.get("usage", {})
+            cached = u.get("cached_input_tokens", 0)
+            usage["input"] += u.get("input_tokens", 0) - cached
+            usage["cache_read"] += cached
+            usage["output"] += u.get("output_tokens", 0) + u.get("reasoning_output_tokens", 0)
+    p = PRICES[model]
+    cost = (usage["input"] * p["input"] + usage["output"] * p["output"] + usage["cache_read"] * p["cache_read"]) / 1e6
+    duration = events[-1]["t"] - events[0]["t"] if events else 0
+    fetch = [c for c in other if NETWORK_CMD.search(c)]
+    return {"turns": turns, "tool_calls": tool_calls, "check_runs": checks, "denied_tool_calls": 0,
+            "bash_attempted": other, "bash_executed": other, "fetch_commands": fetch,
+            "duration_s": round(duration, 1), "duration_api_s": None, "rate_limit_events": 0, "rate_limit_wait_s": 0.0,
+            "usage": usage, "cost_usd_api_equivalent": round(cost, 4), "cost_usd_reported": None, "stop": None, "is_error": None}
 ALLOWED_HOSTS = re.compile(r"(^|\.)(anthropic\.com|claude\.ai|claude\.com|sentry\.io|statsig\.com|statsigapi\.net|"
-                           r"datadoghq\.com|bcr\.bazel\.build|mirror\.bazel\.build|agentcommunication\.googleapis\.com)\.?$")
-# Claude Code's API, login and telemetry endpoints, Bazel's module registry (fetched by Rattle's build in check.sh),
+                           r"datadoghq\.com|openai\.com|chatgpt\.com|bcr\.bazel\.build|mirror\.bazel\.build|agentcommunication\.googleapis\.com)\.?$")
+# Claude Code's and Codex CLI's API, login and telemetry endpoints, Bazel's module registry (fetched by Rattle's build in check.sh),
 # and the cloud VM's own guest agent
 # A command that could fetch code or documents from the internet
 NETWORK_CMD = re.compile(r"\b(curl|wget|pip3?|uv|cargo|go\s+(get|install|mod)|npm|npx|git\s+(clone|fetch|pull)|apt|http)\b")
@@ -149,7 +186,10 @@ def main():
     main_file, stub_file = src / algo_file, stub / algo_file
 
     m = {**meta, "wall_s": round(meta["ended"] - meta["started"], 1)}
-    m.update(transcript_metrics(run / "transcript.raw.jsonl", meta["model"]))
+    if meta.get("agent", "claude") == "codex":
+        m.update(codex_metrics(run / "transcript.raw.jsonl", meta["model"]))
+    else:
+        m.update(transcript_metrics(run / "transcript.raw.jsonl", meta["model"]))
     m["wall_s_without_rate_limit"] = round(m["wall_s"] - m["rate_limit_wait_s"], 1)
     m["network"] = network(run / "network.txt")
 

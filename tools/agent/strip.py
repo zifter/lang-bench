@@ -1,4 +1,4 @@
-"""Removes Claude Code service metadata from a published transcript event: session, request and message ids,
+"""Removes Claude Code (and Codex CLI) service metadata from a published transcript event: session, request and message ids,
 UUIDs, rate-limit and subscription-usage details, credential expiry and other account or routing fields.
 Model, tokens, cost and timings stay. tools/agent/test_transcripts.py fails if any of these keys is published."""
 
@@ -7,6 +7,7 @@ FORBIDDEN = {
     "wire_ingest_context", "written_at", "costBasis", "provider", "usageScopes", "memberSpendLimit", "overageStatus",
     "overageDisabledReason", "overageResetsAt", "isUsingOverage", "unifiedWindows", "resetsAt", "utilization",
     "rate_limit_info", "apiKeySource", "account", "organization", "email", "subscription", "plan", "tier",
+    "thread_id",  # Codex CLI's session id
 }
 
 
