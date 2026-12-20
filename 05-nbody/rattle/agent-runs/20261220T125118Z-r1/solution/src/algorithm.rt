@@ -1,0 +1,142 @@
+// BEGIN ALGORITHM
+use std::num::MaybeNan;
+
+// Initial conditions (Benchmarks Game): x, y, z in AU; vx, vy, vz in AU/day (multiply by DAYS_PER_YEAR);
+// mass in solar masses (multiply by SOLAR_MASS). The Sun is at rest at the origin with mass 1.
+const SOLAR_MASS: f64 = 4.0 * 3.141592653589793 * 3.141592653589793;
+const DAYS_PER_YEAR: f64 = 365.24;
+const PLANETS: [[f64; 7]; 4] = [
+    [4.84143144246472090e+00, -1.16032004402742839e+00, -1.03622044471123109e-01, 1.66007664274403694e-03, 7.69901118419740425e-03, -6.90460016972063023e-05, 9.54791938424326609e-04], // Jupiter
+    [8.34336671824457987e+00, 4.12479856412430479e+00, -4.03523417114321381e-01, -2.76742510726862411e-03, 4.99852801234917238e-03, 2.30417297573763929e-05, 2.85885980666130812e-04], // Saturn
+    [1.28943695621391310e+01, -1.51111514016986312e+01, -2.23307578892655734e-01, 2.96460137564761618e-03, 2.37847173959480950e-03, -2.96589568540237556e-05, 4.36624404335156298e-05], // Uranus
+    [1.53796971148509165e+01, -2.59193146099879641e+01, 1.79258772950371181e-01, 2.68067772490389322e-03, 1.62824170038242295e-03, -9.51592254519715870e-05, 5.15138902046611451e-05], // Neptune
+];
+
+const BODIES: usize = 5;
+const DT: f64 = 0.01;
+
+// The arithmetic runs on `MaybeNan<f64>`, whose operators have no NaN goal: the inputs are fixed and
+// well separated, but proving that no step of an arbitrarily long run divides by zero is out of reach.
+type Real = MaybeNan<f64>;
+
+/// The Sun (index 0) and the four planets, as a structure of arrays.
+#[derive(Drop)]
+struct System {
+    x: [Real; BODIES],
+    y: [Real; BODIES],
+    z: [Real; BODIES],
+    vx: [Real; BODIES],
+    vy: [Real; BODIES],
+    vz: [Real; BODIES],
+    mass: [Real; BODIES],
+}
+
+#[total]
+fn real(value: f64) -> Real {
+    MaybeNan::new(value)
+}
+
+/// The Benchmarks Game's initial state, with the Sun's momentum offset so that the total momentum is zero.
+#[total]
+fn initial_system() -> System {
+    let zero = real(0.0);
+    let mut s = System {
+        x: [zero; BODIES],
+        y: [zero; BODIES],
+        z: [zero; BODIES],
+        vx: [zero; BODIES],
+        vy: [zero; BODIES],
+        vz: [zero; BODIES],
+        mass: [zero; BODIES],
+    };
+    s.mass[0] = real(SOLAR_MASS);
+    let days = real(DAYS_PER_YEAR);
+    let solar = real(SOLAR_MASS);
+    for p in 0..4 {
+        let b = p + 1;
+        s.x[b] = real(PLANETS[p][0]);
+        s.y[b] = real(PLANETS[p][1]);
+        s.z[b] = real(PLANETS[p][2]);
+        s.vx[b] = real(PLANETS[p][3]) * days;
+        s.vy[b] = real(PLANETS[p][4]) * days;
+        s.vz[b] = real(PLANETS[p][5]) * days;
+        s.mass[b] = real(PLANETS[p][6]) * solar;
+    }
+    let mut px = zero;
+    let mut py = zero;
+    let mut pz = zero;
+    for i in 0..BODIES {
+        px = px + s.vx[i] * s.mass[i];
+        py = py + s.vy[i] * s.mass[i];
+        pz = pz + s.vz[i] * s.mass[i];
+    }
+    s.vx[0] = -(px / solar);
+    s.vy[0] = -(py / solar);
+    s.vz[0] = -(pz / solar);
+    s
+}
+
+/// Kinetic plus potential energy.
+#[total]
+fn energy(s: &System) -> Real {
+    let half = real(0.5);
+    let mut e = real(0.0);
+    for i in 0..BODIES {
+        let speed2 = s.vx[i] * s.vx[i] + s.vy[i] * s.vy[i] + s.vz[i] * s.vz[i];
+        e = e + half * s.mass[i] * speed2;
+        for j in (i + 1)..BODIES {
+            let dx = s.x[i] - s.x[j];
+            let dy = s.y[i] - s.y[j];
+            let dz = s.z[i] - s.z[j];
+            let distance = (dx * dx + dy * dy + dz * dz).sqrt();
+            e = e - s.mass[i] * s.mass[j] / distance;
+        }
+    }
+    e
+}
+
+/// One step of dt: update every pair's velocities, then move every body.
+#[total]
+fn advance(s: &mut System) {
+    let dt = real(DT);
+    for i in 0..BODIES {
+        for j in (i + 1)..BODIES {
+            let dx = s.x[i] - s.x[j];
+            let dy = s.y[i] - s.y[j];
+            let dz = s.z[i] - s.z[j];
+            let d2 = dx * dx + dy * dy + dz * dz;
+            let magnitude = dt / (d2 * d2.sqrt());
+            let mi = s.mass[i] * magnitude;
+            let mj = s.mass[j] * magnitude;
+            s.vx[i] = s.vx[i] - dx * mj;
+            s.vy[i] = s.vy[i] - dy * mj;
+            s.vz[i] = s.vz[i] - dz * mj;
+            s.vx[j] = s.vx[j] + dx * mi;
+            s.vy[j] = s.vy[j] + dy * mi;
+            s.vz[j] = s.vz[j] + dz * mi;
+        }
+    }
+    for i in 0..BODIES {
+        s.x[i] = s.x[i] + dt * s.vx[i];
+        s.y[i] = s.y[i] + dt * s.vy[i];
+        s.z[i] = s.z[i] + dt * s.vz[i];
+    }
+}
+
+#[total]
+fn to_f64(value: Real) -> f64 {
+    f64::from_bits(value.to_bits())
+}
+
+/// Set up the system, offset the Sun's momentum, and return the energy before and after `steps` steps of dt = 0.01.
+#[total]
+pub fn simulate(steps: u64) -> (f64, f64) {
+    let mut system = initial_system();
+    let before = energy(&system);
+    for _ in 0..steps {
+        advance(&mut system);
+    }
+    let after = energy(&system);
+    (to_f64(before), to_f64(after))
+}
+// END ALGORITHM

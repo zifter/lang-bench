@@ -1,0 +1,24 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use
+    algorithm-probe-given, algorithm-impl-Table-grow-given, algorithm-count_directly-given
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], length, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌≡◌, ◌≤◌
+
+abbrev pub algorithm-probe {𝓁} : algorithm-probe-given {𝓁, _}
+algorithm-probe = record {
+  loop-probes = λ now. (now.i < now.len) × (now.len ≡ length now.slots.now);
+  loop-probes-measure = λ now. now.len - now.probes;
+}
+
+abbrev pub algorithm-impl-Table-grow {𝓁} : algorithm-impl-Table-grow-given {𝓁, _}
+algorithm-impl-Table-grow = record {
+  loop-key = λ now. length now.slots ≡ now.new_mask + 1;
+}
+
+abbrev pub algorithm-count_directly {𝓁} : algorithm-count_directly-given {𝓁, _}
+algorithm-count_directly = record {
+  loop-start = λ now. (now.count ≤ now.start) × (now.n ≡ length now.dna.now) × (now.k ≡ length now.probe.now)
+    × (1 ≤ now.k) × (now.k ≤ now.n);
+}

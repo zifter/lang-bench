@@ -663,6 +663,31 @@ def all_impls_anywhere(algo):
     return out
 
 
+def inflate_summary(args):
+    """results/inflate-throughput.json: decompression throughput of every 07-inflate implementation, per machine type
+    and instruction-set series, with the ratio to libdeflate. For charts outside the page (e.g. a LinkedIn image)."""
+    runs = [json.loads(p.read_text()) for p in sorted((ROOT / "results").glob("*/results.json"))]
+    sp = spec("inflate")
+    out = {"algorithm": "07-inflate", "unit": "MB/s of decompressed output (10^6 bytes per second), median of runs",
+           "inputs": {k: {"file": v, "output_bytes": sp.OUTPUT_BYTES[k]} for k, v in sp.SIZES.items()},
+           "reference": "cpp-libdeflate (libdeflate 1.26)", "series": []}
+    for m in aggregate([r for r in runs if "07-inflate" in r["summary"]]):
+        res = m["results"].get("inflate", {})
+        series = {"machine": m["id"], "cpu": m["cpu"], "cpu_platform": m.get("cpu_platform"), "avx512": m.get("avx512"),
+                  "passes": [p["run_id"] for p in m["passes"]], "implementations": {}}
+        for impl, sizes in sorted(res.items()):
+            row = {}
+            for k, c in sizes.items():
+                mbs = sp.OUTPUT_BYTES[k] / (c["median_ms"] / 1e3) / 1e6
+                base = res.get("cpp-libdeflate", {}).get(k)
+                row[k] = {"median_ms": round(c["median_ms"], 3), "mb_per_s": round(mbs, 1), "n": c["n"],
+                          "vs_libdeflate": round(base["median_ms"] / c["median_ms"], 3) if base else None}
+            series["implementations"][impl] = row
+        out["series"].append(series)
+    (ROOT / "results" / "inflate-throughput.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(f"wrote results/inflate-throughput.json: {len(out['series'])} series")
+
+
 def summary_cmd(args):
     paths = [Path(args.run) / "results.json"] if args.run else sorted((ROOT / "results").glob("*/results.json"))
     for p in paths:
@@ -702,6 +727,7 @@ def main():
     b.add_argument("--resume", metavar="DIR", help="continue an interrupted run from results/<run-id>.partial")
     e = sub.add_parser("export")
     e.add_argument("file")
+    sub.add_parser("inflate-summary")
     s = sub.add_parser("summary")
     s.add_argument("run", nargs="?")
     args = ap.parse_args()
@@ -713,6 +739,8 @@ def main():
         return bench(args)
     if args.cmd == "export":
         return export(args)
+    if args.cmd == "inflate-summary":
+        return inflate_summary(args)
     return summary_cmd(args)
 
 

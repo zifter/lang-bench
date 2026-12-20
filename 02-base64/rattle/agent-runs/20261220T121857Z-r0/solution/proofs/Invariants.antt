@@ -1,0 +1,19 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-decode_quads-given
+from Rattle.main.specs use all_in_alphabet, decoded_bytes
+from RattleGenerated.Prelude use length, ltb, take, ℕ, ◌&&◌, ◌*◌, ◌++◌, ◌+◌, ◌-◌, ◌<◌, ◌≡◌, ◌≤◌
+from native.List use drop
+
+-- After `q` quads: the bytes so far and the OR so far account for `text` up to `4 * q`.
+abbrev pub algorithm-decode_quads {𝓁} : algorithm-decode_quads-given {𝓁, _}
+algorithm-decode_quads = record {
+  loop-q = λ now.
+    (now.q ≤ now.quads)
+    × (length now.text.now ≡ now.quads * 4)
+    × (length now.out.old ≡ now.quads * 3)
+    × ((ltb now.seen 64 && all_in_alphabet (drop (now.q * 4) now.text.now)) ≡ all_in_alphabet now.text.now)
+    × (now.seen < 64 → decoded_bytes now.text.now ≡ take (now.q * 3) now.out.old ++ decoded_bytes (drop (now.q * 4) now.text.now));
+  loop-q-measure = λ now. now.quads - now.q;
+}

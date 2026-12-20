@@ -1,0 +1,29 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+use Rattle.main.crate.given as given
+from Rattle.main.specs use nodes, full
+from RattleGenerated.Prelude use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌≤◌, ◌<◌, ◌≡◌
+
+abbrev pub algorithm-Tree-impl-Drop-drop-size {𝓁} : given.algorithm-Tree-impl-Drop-drop-size-type {𝓁}
+algorithm-Tree-impl-Drop-drop-size = λ t. nodes t
+
+abbrev pub algorithm-bottom_up-size {𝓁} : given.algorithm-bottom_up-size-type {𝓁}
+algorithm-bottom_up-size depth = depth
+
+abbrev pub algorithm-check-size {𝓁} : given.algorithm-check-size-type {𝓁}
+algorithm-check-size tree = nodes tree.now
+
+abbrev pub algorithm-sum_trees {𝓁} : given.algorithm-sum_trees-given {𝓁, _}
+algorithm-sum_trees = record {
+  loop-i = λ now. (now.sum ≡ now.i * full now.depth) × (now.sum ≤ now.i * 67108864) × (now.i ≤ now.iterations)
+    × (now.iterations ≤ 16777216) × (now.depth ≤ 25);
+  loop-i-measure = λ now. now.iterations - now.i;
+}
+
+abbrev pub algorithm-run {𝓁} : given.algorithm-run-given {𝓁, _}
+algorithm-run = record {
+  loop-depth = λ now. (now.max_depth ≤ 24) × (now.min_depth ≤ now.depth) ×(now.stretch_check ≡ full (now.max_depth + 1))
+    × (nodes now.long_lived ≡ full now.max_depth);
+  loop-depth-measure = λ now. now.max_depth + 2 - now.depth;
+}

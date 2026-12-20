@@ -1,0 +1,219 @@
+// BEGIN ALGORITHM
+/// One ChaCha20 quarter round (RFC 8439, section 2.1) on four words.
+#[total]
+#[inline(always)]
+fn quarter(a: u32, b: u32, c: u32, d: u32) -> (u32, u32, u32, u32) {
+    let a = a.wrapping_add(b);
+    let d = (d ^ a).rotate_left(16);
+    let c = c.wrapping_add(d);
+    let b = (b ^ c).rotate_left(12);
+    let a = a.wrapping_add(b);
+    let d = (d ^ a).rotate_left(8);
+    let c = c.wrapping_add(d);
+    let b = (b ^ c).rotate_left(7);
+    (a, b, c, d)
+}
+
+/// The little-endian word made of four bytes.
+#[total]
+#[inline(always)]
+fn le_word(b0: u8, b1: u8, b2: u8, b3: u8) -> u32 {
+    (b0 as u32) | ((b1 as u32) << 8) | ((b2 as u32) << 16) | ((b3 as u32) << 24)
+}
+
+/// The ChaCha20 block function (RFC 8439, section 2.3): the 64 keystream bytes for `state`.
+#[total]
+#[inline(always)]
+fn block(state: &[u32; 16], out: &mut [u8; 64]) {
+    let mut x0 = state[0];
+    let mut x1 = state[1];
+    let mut x2 = state[2];
+    let mut x3 = state[3];
+    let mut x4 = state[4];
+    let mut x5 = state[5];
+    let mut x6 = state[6];
+    let mut x7 = state[7];
+    let mut x8 = state[8];
+    let mut x9 = state[9];
+    let mut x10 = state[10];
+    let mut x11 = state[11];
+    let mut x12 = state[12];
+    let mut x13 = state[13];
+    let mut x14 = state[14];
+    let mut x15 = state[15];
+    for _round in 0..10 {
+        (x0, x4, x8, x12) = quarter(x0, x4, x8, x12);
+        (x1, x5, x9, x13) = quarter(x1, x5, x9, x13);
+        (x2, x6, x10, x14) = quarter(x2, x6, x10, x14);
+        (x3, x7, x11, x15) = quarter(x3, x7, x11, x15);
+        (x0, x5, x10, x15) = quarter(x0, x5, x10, x15);
+        (x1, x6, x11, x12) = quarter(x1, x6, x11, x12);
+        (x2, x7, x8, x13) = quarter(x2, x7, x8, x13);
+        (x3, x4, x9, x14) = quarter(x3, x4, x9, x14);
+    }
+    let words: [u32; 16] = [
+        x0.wrapping_add(state[0]),
+        x1.wrapping_add(state[1]),
+        x2.wrapping_add(state[2]),
+        x3.wrapping_add(state[3]),
+        x4.wrapping_add(state[4]),
+        x5.wrapping_add(state[5]),
+        x6.wrapping_add(state[6]),
+        x7.wrapping_add(state[7]),
+        x8.wrapping_add(state[8]),
+        x9.wrapping_add(state[9]),
+        x10.wrapping_add(state[10]),
+        x11.wrapping_add(state[11]),
+        x12.wrapping_add(state[12]),
+        x13.wrapping_add(state[13]),
+        x14.wrapping_add(state[14]),
+        x15.wrapping_add(state[15]),
+    ];
+    for w in 0..16 {
+        let word = words[w];
+        out[4 * w] = (word % 256) as u8;
+        out[4 * w + 1] = ((word >> 8) % 256) as u8;
+        out[4 * w + 2] = ((word >> 16) % 256) as u8;
+        out[4 * w + 3] = (word >> 24) as u8;
+    }
+}
+
+/// Eight words at once: lane `j` belongs to the `j`th of eight consecutive blocks.
+type Lanes = std::simd::Simd<u32, 8>;
+
+/// A lane-wise left rotation by `k` bits, where `k + back = 32`.
+#[total]
+#[inline(always)]
+fn rotate_lanes(x: Lanes, k: u32, back: u32) -> Lanes {
+    (x << Lanes::splat(k)) | (x >> Lanes::splat(back))
+}
+
+/// The quarter round on eight blocks at once. Lane arithmetic wraps.
+#[total]
+#[inline(always)]
+fn quarter_lanes(a: Lanes, b: Lanes, c: Lanes, d: Lanes) -> (Lanes, Lanes, Lanes, Lanes) {
+    let a = a + b;
+    let d = rotate_lanes(d ^ a, 16, 16);
+    let c = c + d;
+    let b = rotate_lanes(b ^ c, 12, 20);
+    let a = a + b;
+    let d = rotate_lanes(d ^ a, 8, 24);
+    let c = c + d;
+    let b = rotate_lanes(b ^ c, 7, 25);
+    (a, b, c, d)
+}
+
+/// XOR the keystream of the eight blocks with counters `state[12]`, ..., `state[12] + 7` (wrapping) into
+/// `data[pos..pos + 512]`.
+#[total]
+#[inline(never)]
+fn xor_eight_blocks(state: &[u32; 16], data: &mut [u8], pos: usize)
+    requires { pos + 512 ≤ length data.old }
+{
+    let counters = Lanes::splat(state[12]) + Lanes::from_array([0, 1, 2, 3, 4, 5, 6, 7]);
+    let mut x0 = Lanes::splat(state[0]);
+    let mut x1 = Lanes::splat(state[1]);
+    let mut x2 = Lanes::splat(state[2]);
+    let mut x3 = Lanes::splat(state[3]);
+    let mut x4 = Lanes::splat(state[4]);
+    let mut x5 = Lanes::splat(state[5]);
+    let mut x6 = Lanes::splat(state[6]);
+    let mut x7 = Lanes::splat(state[7]);
+    let mut x8 = Lanes::splat(state[8]);
+    let mut x9 = Lanes::splat(state[9]);
+    let mut x10 = Lanes::splat(state[10]);
+    let mut x11 = Lanes::splat(state[11]);
+    let mut x12 = counters;
+    let mut x13 = Lanes::splat(state[13]);
+    let mut x14 = Lanes::splat(state[14]);
+    let mut x15 = Lanes::splat(state[15]);
+    for _round in 0..10usize {
+        (x0, x4, x8, x12) = quarter_lanes(x0, x4, x8, x12);
+        (x1, x5, x9, x13) = quarter_lanes(x1, x5, x9, x13);
+        (x2, x6, x10, x14) = quarter_lanes(x2, x6, x10, x14);
+        (x3, x7, x11, x15) = quarter_lanes(x3, x7, x11, x15);
+        (x0, x5, x10, x15) = quarter_lanes(x0, x5, x10, x15);
+        (x1, x6, x11, x12) = quarter_lanes(x1, x6, x11, x12);
+        (x2, x7, x8, x13) = quarter_lanes(x2, x7, x8, x13);
+        (x3, x4, x9, x14) = quarter_lanes(x3, x4, x9, x14);
+    }
+    let words: [[u32; 8]; 16] = [
+        (x0 + Lanes::splat(state[0])).to_array(),
+        (x1 + Lanes::splat(state[1])).to_array(),
+        (x2 + Lanes::splat(state[2])).to_array(),
+        (x3 + Lanes::splat(state[3])).to_array(),
+        (x4 + Lanes::splat(state[4])).to_array(),
+        (x5 + Lanes::splat(state[5])).to_array(),
+        (x6 + Lanes::splat(state[6])).to_array(),
+        (x7 + Lanes::splat(state[7])).to_array(),
+        (x8 + Lanes::splat(state[8])).to_array(),
+        (x9 + Lanes::splat(state[9])).to_array(),
+        (x10 + Lanes::splat(state[10])).to_array(),
+        (x11 + Lanes::splat(state[11])).to_array(),
+        (x12 + counters).to_array(),
+        (x13 + Lanes::splat(state[13])).to_array(),
+        (x14 + Lanes::splat(state[14])).to_array(),
+        (x15 + Lanes::splat(state[15])).to_array(),
+    ];
+    let mut stream = [0u8; 512];
+    for lane in 0..8 {
+        for w in 0..16 {
+            let word = words[w][lane];
+            let at = 64 * lane + 4 * w;
+            stream[at] = (word % 256) as u8;
+            stream[at + 1] = ((word >> 8) % 256) as u8;
+            stream[at + 2] = ((word >> 16) % 256) as u8;
+            stream[at + 3] = (word >> 24) as u8;
+        }
+    }
+    for k in 0..512 {
+        data[pos + k] ^= stream[k];
+    }
+}
+
+/// Encrypt (or decrypt) data in place with ChaCha20 (RFC 8439, section 2.4): the keystream blocks for
+/// counter, counter + 1, ... XORed into the data.
+#[total]
+pub fn xor_stream(key: &[u8; 32], counter: u32, nonce: &[u8; 12], data: &mut [u8]) {
+    let mut state: [u32; 16] = [
+        0x61707865,
+        0x3320646e,
+        0x79622d32,
+        0x6b206574,
+        le_word(key[0], key[1], key[2], key[3]),
+        le_word(key[4], key[5], key[6], key[7]),
+        le_word(key[8], key[9], key[10], key[11]),
+        le_word(key[12], key[13], key[14], key[15]),
+        le_word(key[16], key[17], key[18], key[19]),
+        le_word(key[20], key[21], key[22], key[23]),
+        le_word(key[24], key[25], key[26], key[27]),
+        le_word(key[28], key[29], key[30], key[31]),
+        counter,
+        le_word(nonce[0], nonce[1], nonce[2], nonce[3]),
+        le_word(nonce[4], nonce[5], nonce[6], nonce[7]),
+        le_word(nonce[8], nonce[9], nonce[10], nonce[11]),
+    ];
+    let len = data.len();
+    let mut pos: usize = 0;
+    'wide: while len - pos >= 512 {
+        xor_eight_blocks(&state, data, pos);
+        state[12] = state[12].wrapping_add(8);
+        pos += 512;
+    }
+    let mut stream = [0u8; 64];
+    'blocks: while len - pos >= 64 {
+        block(&state, &mut stream);
+        for i in 0..64 {
+            data[pos + i] ^= stream[i];
+        }
+        state[12] = state[12].wrapping_add(1);
+        pos += 64;
+    }
+    if pos < len {
+        block(&state, &mut stream);
+        for t in 0..len - pos {
+            data[pos + t] ^= stream[t];
+        }
+    }
+}
+// END ALGORITHM

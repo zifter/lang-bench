@@ -1,0 +1,61 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod Quads
+pub mod Table
+
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.main.crate.needs use
+    algorithm-decode_quads-loop-q-preserved-goal, algorithm-decode_quads-returns-clause-bytes-goal,
+    algorithm-sextet-returns-goal
+from Rattle.main.crate.contracts use algorithm-DECODE-value
+from Rattle.main.crate.proofs.Quads use step-bytes, step-valid
+from Rattle.main.crate.proofs.Table use table-entry
+from native.Bool use eq_of_all_below
+from native.List use drop_of_length-le, get_or, lengths, take_of_length-le
+from Rattle.main.specs use sextet, table_entry
+from std.List use append-nil
+
+pub ruleset default_tactic = (auto)
+
+pub algorithm-sextet-returns {𝓁} : algorithm-sextet-returns-goal {𝓁}
+unfolding sextet
+algorithm-sextet-returns known =
+  table-entry {tbl = algorithm-DECODE-value {𝓁}} known.element-value.is known.ranges.c
+    (eq_of_all_below 256 (λ x. get_or (algorithm-DECODE-value {𝓁}) x 0) table_entry refl)
+
+pub algorithm-decode_quads-loop-q-preserved {𝓁} : algorithm-decode_quads-loop-q-preserved-goal {𝓁}
+algorithm-decode_quads-loop-q-preserved known =
+  let inv = known.loop-q.invariant in
+  ( omega
+  , inv.1
+  , grind (lengths, inv.2)
+  , step-valid known.args.text.now known.loop-q.q known.i.result known.q.result known.loop-q.seen known.seen.result
+      known.element-text.value known.element-text-2.value known.element-text-3.value known.element-text-4.value
+      known.sextet-a.result known.sextet-b.result known.sextet-c.result known.sextet-d.result
+      known.i.is known.q.is
+      known.element-text.is known.element-text-2.is known.element-text-3.is known.element-text-4.is
+      known.sextet-a.ensures.value known.sextet-b.ensures.value known.sextet-c.ensures.value known.sextet-d.ensures.value
+      known.seen.is inv.3
+  , step-bytes known.args.text.now known.loop-q.out known.loop-q.q known.i.result known.j.result known.q.result
+      known.loop-q.seen known.seen.result
+      known.element-text.value known.element-text-2.value known.element-text-3.value known.element-text-4.value
+      known.sextet-a.result known.sextet-b.result known.sextet-c.result known.sextet-d.result
+      known.i.is known.j.is known.q.is (omega)
+      known.element-text.is known.element-text-2.is known.element-text-3.is known.element-text-4.is
+      known.sextet-a.ensures.value known.sextet-b.ensures.value known.sextet-c.ensures.value known.sextet-d.ensures.value
+      known.seen.is inv.4
+  )
+
+pub algorithm-decode_quads-returns-clause-bytes {𝓁} : algorithm-decode_quads-returns-clause-bytes-goal {𝓁}
+algorithm-decode_quads-returns-clause-bytes known = λ small.
+  let inv = known.loop-q.invariant in
+  let done : known.loop-q.q ≡ known.quads.result = omega in
+  grind (inv.4 small, known.end-out, done,
+    take_of_length-le known.loop-q.out {i = known.loop-q.q * 3} (omega),
+    drop_of_length-le known.args.text.now {i = known.loop-q.q * 4} (omega), append-nil)

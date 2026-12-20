@@ -191,7 +191,8 @@ def main():
     # Gave up: never ran ./check.sh and left the algorithm as the stub had it
     untouched = main_file.exists() and stub_file.exists() and main_file.read_text() == stub_file.read_text()
     if status != "pass" and m["check_runs"] == 0 and untouched:
-        status = "no_attempt"
+        # stopped without ever running ./check.sh; after a permission denial that is the tool setup, not the language
+        status = "gave_up_tooling" if m["denied_tool_calls"] else "no_attempt"
     m.update(judge_seed=seed, judge_result=last, status=status if not integrity else "integrity_violation")
     m["loc"] = harness.loc(algo, lang, src) if main_file.exists() else None
     m["flagged"] = bool(m["network"]["unexpected_hosts"] or m["fetch_commands"])

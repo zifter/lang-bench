@@ -1,0 +1,6 @@
+  public n0                       ok
+  public n1                       ok
+  public n10                      ok
+  public n1000                    ok
+  hidden n12345                   ok
+RESULT: 5/5 passed — all tests pass
