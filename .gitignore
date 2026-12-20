@@ -1,0 +1,7 @@
+.build/
+__pycache__/
+*.pyc
+.cache/
+results/*.partial/
+transcript.raw.jsonl
+network.txt

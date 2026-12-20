@@ -1,0 +1,5 @@
+#!/bin/sh
+# The C++ compiler of the benchmark: $CXX if set, else clang++-21 (the pinned LLVM on Linux), else clang++.
+if [ -n "$CXX" ]; then exec "$CXX" "$@"; fi
+command -v clang++-21 >/dev/null 2>&1 && exec clang++-21 "$@"
+exec clang++ "$@"

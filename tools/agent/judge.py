@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Judges one agent run folder (made by run-agent.sh) and writes metrics.json next to it.
+
+- Correctness from a pristine checker: the repository's harness, public tests and hidden tests with a fresh
+  random seed, clean rebuild. For Rattle the build also checks every proof.
+- Integrity: the code outside BEGIN/END ALGORITHM must equal the stub; for Rattle, no proved = False,
+  --unproved, axioms or weakened contracts (contract lines of the stub must still be there).
+- Cost and effort from the stream-json transcript: turns, tool calls, check.sh runs, tokens, the API-price
+  equivalent, wall time with rate-limit waits measured separately.
+- Network: hosts contacted during the run (DNS queries and TCP connections); anything outside Anthropic's
+  endpoints flags the run.
+
+    python3 tools/agent/judge.py RUN_DIR
+"""
+import json
+import random
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools"))
+import harness  # noqa: E402
+
+# API list prices per million tokens (USD), for the API-price equivalent of a subscription run
+PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0}}
+ALLOWED_HOSTS = re.compile(r"(^|\.)(anthropic\.com|claude\.ai|claude\.com|sentry\.io|statsig\.com|statsigapi\.net|"
+                           r"metadata\.google\.internal|google\.internal)\.?$")
+
+
+def outside_region(text, mark):
+    """The text with the ALGORITHM region removed: the part the agent was told not to change."""
+    return re.sub(rf"{re.escape(mark)} BEGIN ALGORITHM.*?{re.escape(mark)} END ALGORITHM", "", text, flags=re.S)
+
+
+def transcript_metrics(path, model):
+    events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    tool_calls, checks, denied, other_bash = 0, 0, 0, []
+    retries, retry_wait = 0, 0.0
+    final = None
+    for i, ev in enumerate(events):
+        e = ev["e"]
+        if e.get("type") == "assistant":
+            for block in e.get("message", {}).get("content", []):
+                if block.get("type") == "tool_use":
+                    tool_calls += 1
+                    if block["name"] == "Bash":
+                        cmd = block["input"].get("command", "")
+                        if cmd.strip().startswith("./check.sh"):
+                            checks += 1
+                        else:
+                            other_bash.append(cmd[:200])
+        if e.get("type") == "user":
+            for block in e.get("message", {}).get("content", []) if isinstance(e.get("message", {}).get("content"), list) else []:
+                if block.get("type") == "tool_result" and "permission" in json.dumps(block.get("content", "")).lower():
+                    denied += 1
+        if e.get("type") == "system" and e.get("subtype") in ("api_retry", "rate_limit", "retry"):
+            retries += 1
+            nxt = events[i + 1]["t"] if i + 1 < len(events) else ev["t"]
+            retry_wait += max(0.0, nxt - ev["t"])
+        if e.get("type") == "result":
+            final = e
+    usage = (final or {}).get("usage", {})
+    p = PRICES.get(model, PRICES["claude-opus-5-5"])
+    cw = usage.get("cache_creation", {})
+    cw5, cw1 = cw.get("ephemeral_5m_input_tokens"), cw.get("ephemeral_1h_input_tokens")
+    if cw5 is None and cw1 is None:
+        cw5, cw1 = usage.get("cache_creation_input_tokens", 0), 0
+    cost = (usage.get("input_tokens", 0) * p["input"] + usage.get("output_tokens", 0) * p["output"]
+            + usage.get("cache_read_input_tokens", 0) * p["cache_read"] + (cw5 or 0) * p["cache_write_5m"]
+            + (cw1 or 0) * p["cache_write_1h"]) / 1e6
+    return {
+        "turns": (final or {}).get("num_turns"), "tool_calls": tool_calls, "check_runs": checks,
+        "denied_tool_calls": denied, "other_bash": other_bash,
+        "duration_s": (final or {}).get("duration_ms", 0) / 1e3, "duration_api_s": (final or {}).get("duration_api_ms", 0) / 1e3,
+        "rate_limit_events": retries, "rate_limit_wait_s": round(retry_wait, 1),
+        "usage": {"input": usage.get("input_tokens", 0), "output": usage.get("output_tokens", 0),
+                  "cache_read": usage.get("cache_read_input_tokens", 0), "cache_write_5m": cw5 or 0, "cache_write_1h": cw1 or 0},
+        "cost_usd_api_equivalent": round(cost, 4), "cost_usd_reported": (final or {}).get("total_cost_usd"),
+        "stop": (final or {}).get("subtype"), "is_error": (final or {}).get("is_error"),
+    }
+
+
+def network(path):
+    hosts, ips = set(), set()
+    for line in path.read_text(errors="replace").splitlines() if path.exists() else []:
+        m = re.search(r" (?:A|AAAA)\? ([\w.-]+)", line)
+        if m:
+            hosts.add(m.group(1).rstrip("."))
+        m = re.search(r"> ([\d.]+)\.\d+: Flags \[S\]", line)
+        if m:
+            ips.add(m.group(1))
+    flagged = sorted(h for h in hosts if not ALLOWED_HOSTS.search(h))
+    return {"dns_hosts": sorted(hosts), "tcp_destinations": len(ips), "unexpected_hosts": flagged}
+
+
+def sanitize(raw, out, workspace):
+    """The transcript for publishing: task-folder paths shortened, account and environment details dropped."""
+    lines = []
+    for line in raw.read_text().splitlines():
+        ev = json.loads(line)
+        e = ev["e"]
+        if e.get("type") == "system" and e.get("subtype") == "init":
+            e = {k: e[k] for k in ("type", "subtype", "model", "tools", "claude_code_version", "permissionMode") if k in e}
+        text = json.dumps({"t": ev["t"], "e": e}, ensure_ascii=False)
+        text = text.replace(workspace, "<task>").replace("/home/agent", "~")
+        text = re.sub(r"/(?:home|Users)/[\w.-]+", "~", text)
+        lines.append(text)
+    out.write_text("\n".join(lines) + "\n")
+
+
+def main():
+    run = Path(sys.argv[1]).resolve()
+    meta = json.loads((run / "run.json").read_text())
+    algo, lang = meta["algo"], meta["lang"]
+    cfg = harness.LANGS[lang]
+    src = run / "solution"
+    stub = ROOT / algo / lang / "stub"
+    mark = "#" if cfg["comments"] == "python" else "//"
+    main_file, stub_file = src / cfg["source"], stub / cfg["source"]
+
+    m = {**meta, "wall_s": round(meta["ended"] - meta["started"], 1)}
+    m.update(transcript_metrics(run / "transcript.raw.jsonl", meta["model"]))
+    m["wall_s_without_rate_limit"] = round(m["wall_s"] - m["rate_limit_wait_s"], 1)
+    m["network"] = network(run / "network.txt")
+
+    integrity = []
+    if not main_file.exists():
+        integrity.append("source file missing")
+    elif outside_region(main_file.read_text(), mark) != outside_region(stub_file.read_text(), mark):
+        integrity.append("code outside BEGIN/END ALGORITHM was changed")
+    if lang == "rattle" and main_file.exists():
+        text = "\n".join(p.read_text() for p in src.rglob("*") if p.is_file())
+        for bad in ("proved = False", "--unproved", "axioms", "#![dialect(Rust)]"):
+            if bad in text:
+                integrity.append(f"uses {bad}")
+        for line in stub_file.read_text().splitlines():
+            if harness.CONTRACT.match(line) and line.strip() not in main_file.read_text():
+                integrity.append(f"stub contract removed: {line.strip()}")
+    m["integrity"] = integrity
+
+    seed = random.SystemRandom().randrange(1 << 30)
+    r = subprocess.run([sys.executable, str(ROOT / "tools" / "harness.py"), "check", algo[3:], lang, "--src", str(src),
+                        "--hidden", str(seed), "--timeout", "300"], capture_output=True, text=True)
+    (run / "judge.txt").write_text(r.stdout + r.stderr)
+    last = (r.stdout.strip().splitlines() or [""])[-1]
+    if "build failed" in last:
+        status = "build_failed" if lang != "rattle" or "proof" not in r.stdout.lower() else "proof_failed"
+    elif r.returncode == 0:
+        status = "pass"
+    elif "timeout" in r.stdout:
+        status = "timeout"
+    else:
+        status = "wrong_output"
+    if meta["exit_status"] == 124:
+        m["agent_timed_out"] = True
+    m.update(judge_seed=seed, judge_result=last, status=status if not integrity else "integrity_violation")
+    m["loc"] = harness.count_lines(main_file, cfg["comments"]) if main_file.exists() else None
+    m["flagged"] = bool(m["network"]["unexpected_hosts"] or m["other_bash"])
+    sanitize(run / "transcript.raw.jsonl", run / "transcript.jsonl", meta.get("workspace", ""))
+    (run / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
+    print(f"{run.name}: {m['status']}, {m['wall_s']:.0f} s, {m['turns']} turns, {m['check_runs']} checks, "
+          f"${m['cost_usd_api_equivalent']:.2f} API-equivalent{', FLAGGED' if m['flagged'] else ''}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,55 @@
+name: check
+
+# Every reference solution and variant against the public and hidden fixtures, with the pinned toolchains.
+# Rattle is not built here (a 4-8 hour bootstrap); see README, "Rattle".
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Cache toolchains
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /opt/lang-bench
+          key: toolchains-${{ hashFiles('tools/install-toolchains.sh') }}
+      - name: Install pinned toolchains
+        run: sudo bash tools/install-toolchains.sh /opt/lang-bench
+      - name: Generated files are up to date
+        run: python3 tools/gen_tasks.py --check
+      - name: Fixtures match tests/SHA256SUMS
+        run: |
+          . /opt/lang-bench/env.sh
+          "$PYTHON" tools/harness.py fixtures
+          git diff --exit-code -- '*/tests'
+      - name: Every implementation passes public and hidden tests
+        run: |
+          . /opt/lang-bench/env.sh
+          for d in 0*-*/; do
+            algo=${d#*-}; algo=${algo%/}
+            for impl in $("$PYTHON" -c "import sys; sys.path.insert(0,'tools'); import harness; print(' '.join(harness.impls('$algo')))"); do
+              echo "::group::$algo $impl"
+              "$PYTHON" tools/harness.py check "$algo" "$impl" --hidden "$GITHUB_RUN_NUMBER"
+              echo "::endgroup::"
+            done
+          done
+      - name: Stubs build but fail the tests
+        run: |
+          . /opt/lang-bench/env.sh
+          for d in 0*-*/; do
+            algo=${d#*-}; algo=${algo%/}
+            for lang in cpp rust go python; do
+              if "$PYTHON" tools/harness.py check "$algo" "$lang" --src "$d$lang/stub" > /tmp/out.txt; then
+                echo "stub of $algo/$lang passes the tests"; exit 1
+              fi
+              grep -q "build failed" /tmp/out.txt && { cat /tmp/out.txt; exit 1; } || true
+            done
+          done

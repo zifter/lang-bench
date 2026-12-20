@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# One agent run: Claude Code writes ALGO in LANG from the stub, in a fresh task folder, then the judge checks it.
+#   ./run-agent.sh ALGO LANG [REPEAT]        e.g. ./run-agent.sh base64 rust 1
+# Runs Claude Code as the unprivileged user $AGENT_USER (default: agent), who must be logged in to Claude Code.
+# Needs sudo for tcpdump (the network log) and to run as $AGENT_USER. Settings: AGENT_MODEL, AGENT_EFFORT, AGENT_TIMEOUT_MIN.
+set -euo pipefail
+cd "$(dirname "$0")"
+ALGO=$1 LANG_=$2 REP=${3:-1}
+MODEL=${AGENT_MODEL:-claude-opus-5-5}
+EFFORT=${AGENT_EFFORT:-medium}
+AGENT_USER=${AGENT_USER:-agent}
+TIMEOUT_MIN=${AGENT_TIMEOUT_MIN:-$([ "$LANG_" = rattle ] && echo 240 || echo 90)}
+ENV_FILE=${LANG_BENCH_ENV:-/opt/lang-bench/env.sh}
+. "$ENV_FILE"
+algo_dir=$(ls -d 0?-"$ALGO")
+run_id=$(date -u +%Y%m%dT%H%M%SZ)-r$REP
+out=$PWD/$algo_dir/$LANG_/agent-runs/$run_id
+ws=/home/$AGENT_USER/runs/$ALGO-$LANG_-$run_id
+mkdir -p "$out"
+
+"$PYTHON" tools/agent/workspace.py "$ALGO" "$LANG_" "/tmp/ws-$run_id"
+sudo mv "/tmp/ws-$run_id" "$ws"
+sudo chown -R "$AGENT_USER:$AGENT_USER" "$ws"
+
+# Every outgoing TCP connection (SYN) and DNS query during the run
+sudo tcpdump -i any -nn -l -tttt '(tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0) or (udp port 53)' \
+  > "$out/network.txt" 2>/dev/null &
+tcpdump_pid=$!
+sleep 1
+
+claude_version=$(sudo -u "$AGENT_USER" -H bash -lc 'claude --version' | head -1)
+started=$(date +%s.%N)
+set +e
+sudo -u "$AGENT_USER" -H env -i HOME=/home/$AGENT_USER PATH="$PATH:/home/$AGENT_USER/.local/bin" TERM=dumb \
+  RUSTUP_HOME="$RUSTUP_HOME" CARGO_HOME="$CARGO_HOME" GOTOOLCHAIN=local CXX="$CXX" PYTHON="$PYTHON" \
+  PYTHON_HARNESS="$PYTHON" RATTLE_HOME="${RATTLE_HOME:-}" DISABLE_AUTOUPDATER=1 \
+  bash -c "cd '$ws' && timeout ${TIMEOUT_MIN}m claude -p 'Read PROMPT.md and do the task it describes.' \
+    --model '$MODEL' --effort '$EFFORT' --output-format stream-json --verbose --no-session-persistence \
+    --setting-sources '' --strict-mcp-config \
+    --allowedTools Read Edit Write Glob Grep 'Bash(./check.sh)' 'Bash(./check.sh:*)' \
+    --disallowedTools WebSearch WebFetch Agent Task" \
+  | "$PYTHON" tools/agent/stamp.py > "$out/transcript.raw.jsonl"
+status=${PIPESTATUS[0]}
+set -e
+ended=$(date +%s.%N)
+sleep 1
+sudo kill "$tcpdump_pid" 2>/dev/null || true
+
+cat > "$out/run.json" <<JSON
+{"run_id": "$run_id", "algo": "$algo_dir", "lang": "$LANG_", "repeat": $REP, "model": "$MODEL", "effort": "$EFFORT",
+ "claude_code": "$claude_version", "workspace": "$ws", "timeout_min": $TIMEOUT_MIN, "exit_status": $status,
+ "started": $started, "ended": $ended}
+JSON
+sudo cp -r "$ws/solution" "$out/solution"
+sudo chown -R "$(id -u):$(id -g)" "$out"
+"$PYTHON" tools/agent/judge.py "$out"
