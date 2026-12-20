@@ -174,6 +174,10 @@ def main():
         status = "wrong_output"
     if meta["exit_status"] == 124:
         m["agent_timed_out"] = True
+    # Gave up: never ran ./check.sh and left the algorithm as the stub had it
+    untouched = main_file.exists() and stub_file.exists() and main_file.read_text() == stub_file.read_text()
+    if status != "pass" and m["check_runs"] == 0 and untouched:
+        status = "no_attempt"
     m.update(judge_seed=seed, judge_result=last, status=status if not integrity else "integrity_violation")
     m["loc"] = harness.loc(algo, lang, src) if main_file.exists() else None
     m["flagged"] = bool(m["network"]["unexpected_hosts"] or m["fetch_commands"])

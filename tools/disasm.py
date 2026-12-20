@@ -77,7 +77,10 @@ def main():
     algo = sys.argv[1]
     args = [a for a in sys.argv[2:] if not a.startswith("--")]
     impls = args or [i for i in harness.impls(algo) if not i.startswith("python")]
-    print(json.dumps([analyse(algo, i, "--listing" in sys.argv) for i in impls], indent=1))
+    machine = harness.machine_info("disasm").get("machine_type") or harness.platform_tag()
+    recs = [{"algo": harness.algo_dir(algo).name[3:], "machine": machine, "isa": harness.ISA_LEVEL,
+             **analyse(algo, i, "--listing" in sys.argv)} for i in impls]
+    print(json.dumps(recs, indent=1))
 
 
 if __name__ == "__main__":
