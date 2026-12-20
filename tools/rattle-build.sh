@@ -20,4 +20,6 @@ rm -rf "$work/crate"
 cp -R "$src" "$work/crate"
 cd "$work"
 bazel build --color=no --curses=no --show_result=0 //crate:main
+rm -f "$out"
 cp -L bazel-bin/crate/main "$out"
+chmod u+w "$out"

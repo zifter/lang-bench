@@ -1,5 +1,3 @@
-#![targets("x86_64-linux")]
-
 // BEGIN ALGORITHM
 /// Counts the primes p <= n and finds the largest one (0 if there is none).
 /// n is a u32, so n + 1 and every index fit in a usize without a precondition.

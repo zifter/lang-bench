@@ -12,6 +12,6 @@ algorithm-sieve = record {
   loop-p-measure = λ now. now.limit + 1 - now.p;
   loop-m = λ now. (length now.composite ≡ now.limit + 1) × (2 ≤ now.p) × (now.p ≤ now.limit) × (now.limit < 2 ^ 32);
   loop-m-measure = λ now. now.limit + 1 - now.m;
-  loop-i = λ now. (length now.composite ≡ now.limit + 1) × (now.count ≤ now.i) × (2 ≤ now.i) × (now.limit < 2 ^ 32);
+  loop-i = λ now. (length now.composite ≡ now.limit + 1) × (now.count + 2 ≤ now.i) × (now.limit < 2 ^ 32);
   loop-i-measure = λ now. now.limit + 1 - now.i;
 }

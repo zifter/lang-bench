@@ -6,4 +6,5 @@ rattle_binary(
     name = "main",
     deps = ["@rattle//library/std"],
     o3 = True,
+    const_eval = True,  # the decoding table is a constant computed by a loop over a slice
 )

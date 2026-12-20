@@ -1,0 +1,14 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-decode-given
+from Prim.Native.Nat use ℕ
+from RattleGenerated.Prelude use length, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌%◌, ◌<◌, ◌≤◌, ◌≡◌, ◌^◌
+
+-- i walks the text four characters at a time and o the output three bytes at a time, in step.
+abbrev pub algorithm-decode {𝓁} : algorithm-decode-given {𝓁, _}
+algorithm-decode = record {
+  loop-i = λ now. (length now.text.now % 4 ≡ 0) × (now.i % 4 ≡ 0) × (now.i ≤ length now.text.now)
+    × (now.o ≡ now.i / 4 * 3) × (length now.out ≡ length now.text.now / 4 * 3);
+  loop-i-measure = λ now. length now.text - now.i;
+}

@@ -1,3 +1,4 @@
+#![targets("x86_64-linux")]
 //! Sieve of Eratosthenes: count the primes up to N and find the largest one.
 mod algorithm;
 
