@@ -1,0 +1,7165 @@
+{
+ "run_id": "20261220T220426Z-c4d-standard-8",
+ "date": "20261220",
+ "machine": {
+  "platform": "linux-x86_64",
+  "label": "c4d-standard-8",
+  "kernel": "7.0.0-1021-gcp",
+  "python_harness": "3.12.3",
+  "cpu": "AMD EPYC 9B45",
+  "vcpus": 8,
+  "memory_gib": 30,
+  "os": "Ubuntu 24.04.5 LTS",
+  "flags_avx512": true,
+  "threads_per_core": "2",
+  "machine_type": "c4d-standard-8",
+  "zone": "europe-west4-a",
+  "cpu_platform": "AMD Turin"
+ },
+ "toolchains": {
+  "cpp": "clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)",
+  "go": "go version go1.27.5 linux/amd64",
+  "python": "Python 3.15.3",
+  "rattle": "rattle 3237c1496bb7",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+ },
+ "commands": {
+  "cpp": {
+   "build": "{root}/tools/cxx -std=c++20 -O3 {isa_c} -o {out} {srcfile}",
+   "run": "{out}"
+  },
+  "go": {
+   "build": "go build -trimpath -o {out} {srcfile}",
+   "run": "{out}"
+  },
+  "python": {
+   "build": "",
+   "run": "{python} {srcfile}"
+  },
+  "rattle": {
+   "build": "{root}/tools/rattle-build.sh {src} {out}",
+   "run": "{out}"
+  },
+  "rust": {
+   "build": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort {isa_rust} -o {out} {srcfile}",
+   "run": "{out}"
+  }
+ },
+ "isa": {
+  "level": "x86-64-v3",
+  "c": [
+   "-march=x86-64-v3"
+  ],
+  "rust": [
+   "-C",
+   "target-cpu=x86-64-v3"
+  ],
+  "env": {
+   "GOAMD64": "v3"
+  }
+ },
+ "config": {
+  "runs": 20,
+  "warmup_rounds": 10,
+  "seed": 20261220,
+  "order": "all jobs shuffled each round",
+  "sizes": {
+   "07-inflate": {
+    "S": "cantrbry/alice29.txt",
+    "M": "silesia/dickens",
+    "L": "silesia/mozilla"
+   }
+  },
+  "timeout_s": 900
+ },
+ "steal_ticks": 0,
+ "builds": {
+  "07-inflate/cpp": {
+   "source_sha256": "7c53d3a46cf30a6a6c83d1f648e05e02c39c41c167a08f2b545a143053d0343d",
+   "build_s": 1.56,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/07-inflate/cpp/main 07-inflate/cpp/solution/main.cpp",
+   "binary_sha256": "7abe36af71e0252c2bbb2fc67255a8825235df7081d0ac5a64a4a554d9c435e9"
+  },
+  "07-inflate/cpp-libdeflate": {
+   "source_sha256": "505f5ae2828a94cd2134cfe1d451e5be4342c7852de6162dc3e764ffb2389dda",
+   "build_s": 0.51,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/07-inflate/cpp-libdeflate/main 07-inflate/cpp/variants/libdeflate/main.cpp -I/opt/lang-bench/libs/v3/libdeflate/include /opt/lang-bench/libs/v3/libdeflate/lib/libdeflate.a",
+   "binary_sha256": "d9e98f5266ddb6780db9ddc341c60e70a4443ddf81ed76c7b23533d0694134a7"
+  },
+  "07-inflate/cpp-zlib": {
+   "source_sha256": "140657fa1a14fbafa77531043ccee6f98e7068f2f6a825cfa425ea043bc58cbb",
+   "build_s": 0.49,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/07-inflate/cpp-zlib/main 07-inflate/cpp/variants/zlib/main.cpp -I/opt/lang-bench/libs/v3/zlib/include /opt/lang-bench/libs/v3/zlib/lib/libz.a",
+   "binary_sha256": "dffc5feb1013dab719f06a17684e49865ff9762de91ceafaa27e33d1842b18c8"
+  },
+  "07-inflate/cpp-zlibng": {
+   "source_sha256": "d16f5054077f064a0ffa96e3355d90b483ad3e5476d4ee2411f0b1b36266d943",
+   "build_s": 0.49,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/07-inflate/cpp-zlibng/main 07-inflate/cpp/variants/zlibng/main.cpp -I/opt/lang-bench/libs/v3/zlib-ng/include /opt/lang-bench/libs/v3/zlib-ng/lib/libz.a",
+   "binary_sha256": "10a7a45fdea5a158164f107b8782c5c5953a24a29e386e5ff7d1e8d6c53e23ce"
+  },
+  "07-inflate/rust": {
+   "source_sha256": "1009261e388aaf742b0c537aa0919390021300b2bd23c2780136f4ecab73fe2d",
+   "build_s": 1.61,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/07-inflate/rust/main 07-inflate/rust/solution/main.rs",
+   "binary_sha256": "ead4b417b6313c21a4c36d50008020f211fbf6fab78fa3b5a105d48491a61840"
+  },
+  "07-inflate/go": {
+   "source_sha256": "4fc085f80882969416b9780faa49a1ae7bcb2bfd0ce5f68ba8af83ffee656256",
+   "build_s": 0.71,
+   "build_cmd": "go build -trimpath -o .cache/build/07-inflate/go/main 07-inflate/go/solution/main.go",
+   "binary_sha256": "ae8fb3da1e580e91c5ff3a092ad0d38d3ddc7d990bf19c22ff9dda45ea9599cb"
+  },
+  "07-inflate/python": {
+   "source_sha256": "dc26de7cb241c48b29eb10b407500801f334eba93b69713a2c1884c4001f349c"
+  },
+  "07-inflate/python-stdlib": {
+   "source_sha256": "13e29e2dc116edc3db33d009c689267f473de2c674a03aa280f41ecd0a62f23c"
+  },
+  "07-inflate/rattle": {
+   "source_sha256": "d68d8b169f2eb99537806f890be5a8390ea65e380aae5b35db3ed9135f4c51b4",
+   "build_s": 46.24,
+   "build_cmd": "tools/rattle-build.sh 07-inflate/rattle/solution .cache/build/07-inflate/rattle/main",
+   "binary_sha256": "858b9bd578fd610a7bbcc63dc93deb6953f8097844f8171c4d977afe57b9fc21"
+  },
+  "07-inflate/rattle-anthropic": {
+   "source_sha256": "b61b6a06f9612454ee1903df0b6eb94cf8f05cc4fffbb67e26b29b67deeb40b4",
+   "build_s": 4.61,
+   "build_cmd": "tools/rattle-build.sh 07-inflate/rattle/variants/anthropic .cache/build/07-inflate/rattle-anthropic/main",
+   "binary_sha256": "d75cad1fe3736dbbd1cf2dc13649a4a5ca6b65080a7aabf8e21a566d38b30c77"
+  },
+  "07-inflate/rattle-dialect": {
+   "source_sha256": "ee89b90c192f47d3622824cc15847d5e83e7ea2652c3372299c4800144de996e",
+   "build_s": 3.97,
+   "build_cmd": "tools/rattle-build.sh 07-inflate/rattle/variants/dialect .cache/build/07-inflate/rattle-dialect/main",
+   "binary_sha256": "b0607a4d6e9bd85fdc6aeee23953175a3596ab2cd7571ee77d3970868b1743a6"
+  }
+ },
+ "fixtures": {
+  "07-inflate": "f067985d352d2da6dfaef4844a66d06c5371ecbd9530a4d195ac599fef8b3427  public/empty-stored.in\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty-stored.out\n9b4fb24edd6d1d8830e272398263cdbf026b97392cc35387b991dc0248a628f9  public/empty-fixed.in\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty-fixed.out\ndcb08ae326d30bbc4ea4009dfbdf38c362e34f4499d23255285ea630d35575f1  public/stored-two-blocks.in\naeb614b22b972d5cba6ead73a87243faa29c4b35d839666d7e05edad1ff4fa46  public/stored-two-blocks.out\n7ce573d21753aedbe7d6d1f5893e3f1265a35b9b51e42a154174a4ce9602ae39  public/fixed-short.in\nba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  public/fixed-short.out\n7904864c6f1cbc0597cd96c8d7862430e85cd527706b30fcdd6961912e67998d  public/fixed-repeats.in\nacb0f435faa777a4390b13137f1468688376a1773c56fcff9809f07eba173c43  public/fixed-repeats.out\n8256ca21647bc54d08bcdfe53ab94b896692b44bbfa5883be0e0a32d5a56fae5  public/dynamic-fields-c-1.in\n85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7  public/dynamic-fields-c-1.out\ne83d5bdc11863d0c96566b25d6f497f49ffe0b88ce59b68c06362844a449b9e4  public/dynamic-fields-c-9.in\n85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7  public/dynamic-fields-c-9.out\nf7742e2f6967537bcad4375036a8376d93aee01bb9494ec4856232b71ec986b8  public/dynamic-grammar-6.in\n1b0805dfc0ae706b35aac2bb4e15f02485efd24dda5dbd29de7b2f84d1a88c15  public/dynamic-grammar-6.out\n5ec51f43be1dbea8749632ce1e518acc52f848e0b7219b650745d4439ff2facb  public/far-distance.in\n524f36a87bc33172a4e52f1435877b1b896957645b02fb22869b5d4249b2a8f0  public/far-distance.out\nc1fb28b89671faa6ade44b8577d684e6c42de19626c476273a512ea6724e6d5c  public/all-bytes-stored.in\ne96760a87768717bcebcfd25ddc7d46b4dbc95a4b0014def080c08539f7d90d0  public/all-bytes-stored.out\neaef22c9f082162959af5362d965ccf22d3eef777b853bcfd6a29f3bbcb6069e  public/trailing-bytes.in\n7e69732a62fb96a4d9444923c82af91b429b097527ed5665b336e700a4de39fd  public/trailing-bytes.out\n0a6361b3a802f55cd5ae06101c88a1e216320fe11cc0cfe1d791eed08a1200fd  public/bad-block-type.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/bad-block-type.out\n14d4f9f75f2473d0690a76efb8bc4fa8e7f80c96d98872ad41ac8fa20448a1bd  public/bad-stored-nlen.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/bad-stored-nlen.out\nedaa3159a25da9ea1a188b559777b3e33b4097f2cbba6f0e58b6d8eafb5fa227  public/truncated.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/truncated.out\n8789e9df327a36ba2f9f58136b66e44b59673ad6714beb7122c1f4ac5fbc1935  public/truncated-stored.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/truncated-stored.out\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty-input.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/empty-input.out\n8520b308dd5bab10a5f03cab9d3f099df4a27ee9b0e927a4abb6fb4ad2ea573e  public/distance-too-far.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/distance-too-far.out\n66ca03f0062f805e1c66bd5ac2a9fce0fa426a1d44b3b0e5e8676b4c47cb4b48  public/oversubscribed.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/oversubscribed.out\n6e015c8533808f6ba6228d6482846169e955b6df03553292c880b3be440aa9d8  bench/S.in  (cantrbry/alice29.txt)\nce60b106445a25c3a21454decd38edcc19a2df3934b024e6c43f86f7848aace9  bench/M.in  (silesia/dickens)\nf43883e86475fc25cf3cd7f9c527c0331e058127650fc1bf96773bcc0ea7a8d5  bench/L.in  (silesia/mozilla)\n"
+ },
+ "summary": {
+  "07-inflate": {
+   "rattle": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.6628499999999999,
+     "q1_ms": 0.6534175,
+     "q3_ms": 0.6689907499999999,
+     "min_ms": 0.649555,
+     "max_ms": 0.683516,
+     "sd_ms": 0.010022054910099666,
+     "wall_median_ms": 1.45016,
+     "cpu_median_ms": 1.3329995000000001,
+     "rss_max_mib": 0.8125
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 163.72865050000001,
+     "q1_ms": 163.4469515,
+     "q3_ms": 164.09211375,
+     "min_ms": 163.15392,
+     "max_ms": 164.206587,
+     "sd_ms": 0.3421955450843402,
+     "wall_median_ms": 177.355283,
+     "cpu_median_ms": 177.185,
+     "rss_max_mib": 67.6875
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 38.645174999999995,
+     "q1_ms": 38.53611475,
+     "q3_ms": 38.7464255,
+     "min_ms": 38.232145,
+     "max_ms": 59.597038,
+     "sd_ms": 4.694799535596044,
+     "wall_median_ms": 41.898925500000004,
+     "cpu_median_ms": 41.744999500000006,
+     "rss_max_mib": 14.0625
+    }
+   },
+   "python-stdlib": {
+    "L": {
+     "n": 20,
+     "median_ms": 135.2135875,
+     "q1_ms": 134.5290595,
+     "q3_ms": 135.94056425,
+     "min_ms": 134.077255,
+     "max_ms": 136.181335,
+     "sd_ms": 0.7469294683510667,
+     "wall_median_ms": 160.56008400000002,
+     "cpu_median_ms": 160.3969995,
+     "rss_max_mib": 78.33203125
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.511958,
+     "q1_ms": 0.5024205,
+     "q3_ms": 0.518125,
+     "min_ms": 0.496215,
+     "max_ms": 0.524797,
+     "sd_ms": 0.00912467930669346,
+     "wall_median_ms": 11.5930055,
+     "cpu_median_ms": 11.464499499999999,
+     "rss_max_mib": 11.33203125
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 29.1984535,
+     "q1_ms": 29.0912065,
+     "q3_ms": 29.31090875,
+     "min_ms": 28.962582,
+     "max_ms": 29.580518,
+     "sd_ms": 0.1558791599257176,
+     "wall_median_ms": 43.079794,
+     "cpu_median_ms": 42.960999,
+     "rss_max_mib": 24.5859375
+    }
+   },
+   "rattle-dialect": {
+    "M": {
+     "n": 20,
+     "median_ms": 44.0722885,
+     "q1_ms": 44.00426125,
+     "q3_ms": 44.2017275,
+     "min_ms": 43.821111,
+     "max_ms": 44.473436,
+     "sd_ms": 0.17351754668987723,
+     "wall_median_ms": 47.330935999999994,
+     "cpu_median_ms": 47.164,
+     "rss_max_mib": 14.06640625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 176.099668,
+     "q1_ms": 175.02653100000003,
+     "q3_ms": 176.27468725,
+     "min_ms": 174.383263,
+     "max_ms": 177.094153,
+     "sd_ms": 0.7862566133845547,
+     "wall_median_ms": 189.4828205,
+     "cpu_median_ms": 189.3245,
+     "rss_max_mib": 67.69140625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.727977,
+     "q1_ms": 0.7236305,
+     "q3_ms": 0.73145275,
+     "min_ms": 0.709485,
+     "max_ms": 0.74132,
+     "sd_ms": 0.008008432198232322,
+     "wall_median_ms": 1.613295,
+     "cpu_median_ms": 1.482,
+     "rss_max_mib": 0.81640625
+    }
+   },
+   "python": {
+    "M": {
+     "n": 20,
+     "median_ms": 1484.3771975,
+     "q1_ms": 1480.0823317499999,
+     "q3_ms": 1504.4370007500002,
+     "min_ms": 1472.402272,
+     "max_ms": 1525.943844,
+     "sd_ms": 17.873346545937665,
+     "wall_median_ms": 1515.3417625,
+     "cpu_median_ms": 1515.131,
+     "rss_max_mib": 42.125
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 6287.7273495,
+     "q1_ms": 6243.340358500001,
+     "q3_ms": 6334.7872615,
+     "min_ms": 6216.845982,
+     "max_ms": 6477.855113,
+     "sd_ms": 72.72688778879947,
+     "wall_median_ms": 6330.459231000001,
+     "cpu_median_ms": 6329.6715,
+     "rss_max_mib": 133.0546875
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 21.440735,
+     "q1_ms": 21.34182475,
+     "q3_ms": 21.53954125,
+     "min_ms": 21.208165,
+     "max_ms": 22.202263,
+     "sd_ms": 0.2673798106465726,
+     "wall_median_ms": 49.209446,
+     "cpu_median_ms": 49.043499499999996,
+     "rss_max_mib": 17.0859375
+    }
+   },
+   "rattle-anthropic": {
+    "M": {
+     "n": 20,
+     "median_ms": 7.3740000000000006,
+     "q1_ms": 7.2899355,
+     "q3_ms": 7.5322955,
+     "min_ms": 7.119867,
+     "max_ms": 7.64002,
+     "sd_ms": 0.1478457225815852,
+     "wall_median_ms": 10.5585675,
+     "cpu_median_ms": 10.434999999999999,
+     "rss_max_mib": 13.69140625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 46.946667,
+     "q1_ms": 46.8630745,
+     "q3_ms": 47.102500500000005,
+     "min_ms": 46.582476,
+     "max_ms": 47.355305,
+     "sd_ms": 0.2061795893183519,
+     "wall_median_ms": 60.494476,
+     "cpu_median_ms": 60.3184995,
+     "rss_max_mib": 67.44140625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.1303055,
+     "q1_ms": 0.12834275,
+     "q3_ms": 0.1320805,
+     "min_ms": 0.124065,
+     "max_ms": 0.139109,
+     "sd_ms": 0.00410977881944234,
+     "wall_median_ms": 0.8763535,
+     "cpu_median_ms": 0.7655000000000001,
+     "rss_max_mib": 0.44140625
+    }
+   },
+   "go": {
+    "L": {
+     "n": 20,
+     "median_ms": 234.5871265,
+     "q1_ms": 234.03130550000003,
+     "q3_ms": 240.3335835,
+     "min_ms": 229.035532,
+     "max_ms": 248.846498,
+     "sd_ms": 4.712778285434392,
+     "wall_median_ms": 252.5438345,
+     "cpu_median_ms": 303.3124995,
+     "rss_max_mib": 245.50390625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 51.397434000000004,
+     "q1_ms": 50.78236425,
+     "q3_ms": 52.09328825,
+     "min_ms": 50.041218,
+     "max_ms": 54.199618,
+     "sd_ms": 1.2228488325456253,
+     "wall_median_ms": 55.897585500000005,
+     "cpu_median_ms": 64.6824995,
+     "rss_max_mib": 36.3203125
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.8070459999999999,
+     "q1_ms": 0.79446525,
+     "q3_ms": 0.8163775,
+     "min_ms": 0.770564,
+     "max_ms": 0.851428,
+     "sd_ms": 0.018444039903106047,
+     "wall_median_ms": 2.2124865,
+     "cpu_median_ms": 2.285,
+     "rss_max_mib": 2.9453125
+    }
+   },
+   "cpp-zlib": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.4633805,
+     "q1_ms": 0.459854,
+     "q3_ms": 0.46816949999999996,
+     "min_ms": 0.455173,
+     "max_ms": 0.473471,
+     "sd_ms": 0.005678464191922614,
+     "wall_median_ms": 1.9165375,
+     "cpu_median_ms": 1.806499,
+     "rss_max_mib": 3.9609375
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 30.001245,
+     "q1_ms": 29.95740575,
+     "q3_ms": 30.02896675,
+     "min_ms": 29.846229,
+     "max_ms": 30.534279,
+     "sd_ms": 0.14152966565720226,
+     "wall_median_ms": 39.1007515,
+     "cpu_median_ms": 38.969,
+     "rss_max_mib": 17.04296875
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 136.46160049999997,
+     "q1_ms": 136.0299,
+     "q3_ms": 137.20701625,
+     "min_ms": 135.572663,
+     "max_ms": 137.822534,
+     "sd_ms": 0.6659962956757653,
+     "wall_median_ms": 180.7028075,
+     "cpu_median_ms": 180.54000000000002,
+     "rss_max_mib": 70.79296875
+    }
+   },
+   "cpp-libdeflate": {
+    "M": {
+     "n": 20,
+     "median_ms": 13.118087,
+     "q1_ms": 12.99510275,
+     "q3_ms": 13.435920999999999,
+     "min_ms": 12.811876,
+     "max_ms": 13.583157,
+     "sd_ms": 0.2361296700745221,
+     "wall_median_ms": 22.4092645,
+     "cpu_median_ms": 22.264000000000003,
+     "rss_max_mib": 17.015625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 67.94559749999999,
+     "q1_ms": 67.79132975,
+     "q3_ms": 68.17242875,
+     "min_ms": 67.400895,
+     "max_ms": 68.673021,
+     "sd_ms": 0.3333181699481409,
+     "wall_median_ms": 112.770542,
+     "cpu_median_ms": 112.6105,
+     "rss_max_mib": 70.765625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.19870300000000002,
+     "q1_ms": 0.195032,
+     "q3_ms": 0.205464,
+     "min_ms": 0.192289,
+     "max_ms": 0.215533,
+     "sd_ms": 0.00723341416275883,
+     "wall_median_ms": 1.618968,
+     "cpu_median_ms": 1.5085,
+     "rss_max_mib": 3.93359375
+    }
+   },
+   "cpp": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.6961795,
+     "q1_ms": 0.68659675,
+     "q3_ms": 0.7002744999999999,
+     "min_ms": 0.680319,
+     "max_ms": 1.442235,
+     "sd_ms": 0.16741343560428945,
+     "wall_median_ms": 2.1230085,
+     "cpu_median_ms": 2.0215,
+     "rss_max_mib": 4.0390625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 197.89668849999998,
+     "q1_ms": 197.65867599999999,
+     "q3_ms": 198.60877449999998,
+     "min_ms": 197.31512,
+     "max_ms": 199.206237,
+     "sd_ms": 0.5522209479214387,
+     "wall_median_ms": 240.6137635,
+     "cpu_median_ms": 240.4405,
+     "rss_max_mib": 85.84765625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 45.413985,
+     "q1_ms": 45.26704925,
+     "q3_ms": 45.44771325000001,
+     "min_ms": 44.973831,
+     "max_ms": 45.72705,
+     "sd_ms": 0.16137385248119063,
+     "wall_median_ms": 54.2957325,
+     "cpu_median_ms": 54.159499499999995,
+     "rss_max_mib": 23.29296875
+    }
+   },
+   "rust": {
+    "M": {
+     "n": 20,
+     "median_ms": 46.718346499999996,
+     "q1_ms": 46.635882499999994,
+     "q3_ms": 47.505147,
+     "min_ms": 46.42276,
+     "max_ms": 47.727033,
+     "sd_ms": 0.46459512712031825,
+     "wall_median_ms": 50.426055000000005,
+     "cpu_median_ms": 50.244,
+     "rss_max_mib": 15.68359375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.7356175,
+     "q1_ms": 0.73252975,
+     "q3_ms": 0.7402362499999999,
+     "min_ms": 0.721401,
+     "max_ms": 0.757126,
+     "sd_ms": 0.008301258147508657,
+     "wall_median_ms": 1.6949429999999999,
+     "cpu_median_ms": 1.5934995,
+     "rss_max_mib": 2.5625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 187.81102850000002,
+     "q1_ms": 186.965441,
+     "q3_ms": 189.25402275,
+     "min_ms": 186.460379,
+     "max_ms": 190.054308,
+     "sd_ms": 1.2707094677962385,
+     "wall_median_ms": 202.2271945,
+     "cpu_median_ms": 202.074999,
+     "rss_max_mib": 69.4375
+    }
+   },
+   "cpp-zlibng": {
+    "M": {
+     "n": 20,
+     "median_ms": 16.454296499999998,
+     "q1_ms": 16.39030675,
+     "q3_ms": 16.507329000000002,
+     "min_ms": 16.139078,
+     "max_ms": 16.614383,
+     "sd_ms": 0.11026274977882089,
+     "wall_median_ms": 25.666193,
+     "cpu_median_ms": 25.552,
+     "rss_max_mib": 17.12890625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 81.5277935,
+     "q1_ms": 81.28364625,
+     "q3_ms": 81.587131,
+     "min_ms": 80.625037,
+     "max_ms": 81.975091,
+     "sd_ms": 0.32682664360358754,
+     "wall_median_ms": 125.60136750000001,
+     "cpu_median_ms": 125.449999,
+     "rss_max_mib": 70.87890625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.2590385,
+     "q1_ms": 0.2568805,
+     "q3_ms": 0.26084075000000007,
+     "min_ms": 0.251437,
+     "max_ms": 0.272908,
+     "sd_ms": 0.005557487986823201,
+     "wall_median_ms": 1.809304,
+     "cpu_median_ms": 1.6874995,
+     "rss_max_mib": 4.10546875
+    }
+   }
+  }
+ },
+ "observations": [
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 0,
+   "time_ns": 673430,
+   "wall_ns": 1652190,
+   "cpu_ns": 1481000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 0,
+   "time_ns": 134465609,
+   "wall_ns": 159684992,
+   "cpu_ns": 159536000,
+   "rss_bytes": 82132992
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 0,
+   "time_ns": 43997746,
+   "wall_ns": 47348676,
+   "cpu_ns": 47170000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 0,
+   "time_ns": 1482091062,
+   "wall_ns": 1513201977,
+   "cpu_ns": 1513005999,
+   "rss_bytes": 43122688
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 0,
+   "time_ns": 524728,
+   "wall_ns": 11604998,
+   "cpu_ns": 11456000,
+   "rss_bytes": 11825152
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 0,
+   "time_ns": 7384703,
+   "wall_ns": 10249033,
+   "cpu_ns": 10155000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 0,
+   "time_ns": 234507993,
+   "wall_ns": 252260559,
+   "cpu_ns": 301925000,
+   "rss_bytes": 203517952
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 0,
+   "time_ns": 46952982,
+   "wall_ns": 61198803,
+   "cpu_ns": 60996999,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 0,
+   "time_ns": 463375,
+   "wall_ns": 2185520,
+   "cpu_ns": 2019000,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 0,
+   "time_ns": 128443,
+   "wall_ns": 827222,
+   "cpu_ns": 732000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 0,
+   "time_ns": 13007784,
+   "wall_ns": 21965048,
+   "cpu_ns": 21876000,
+   "rss_bytes": 17842176
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 0,
+   "time_ns": 686000,
+   "wall_ns": 2009426,
+   "cpu_ns": 1903000,
+   "rss_bytes": 4198400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 0,
+   "time_ns": 6231187438,
+   "wall_ns": 6272937492,
+   "cpu_ns": 6271972000,
+   "rss_bytes": 139325440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 0,
+   "time_ns": 50416660,
+   "wall_ns": 55316906,
+   "cpu_ns": 63015999,
+   "rss_bytes": 32022528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 0,
+   "time_ns": 47673103,
+   "wall_ns": 51515690,
+   "cpu_ns": 51370000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 0,
+   "time_ns": 29358965,
+   "wall_ns": 43385007,
+   "cpu_ns": 43254999,
+   "rss_bytes": 25702400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 0,
+   "time_ns": 68673021,
+   "wall_ns": 113981635,
+   "cpu_ns": 113807999,
+   "rss_bytes": 74166272
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 0,
+   "time_ns": 197657164,
+   "wall_ns": 239993877,
+   "cpu_ns": 239780000,
+   "rss_bytes": 89878528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 0,
+   "time_ns": 21361502,
+   "wall_ns": 49150029,
+   "cpu_ns": 48978000,
+   "rss_bytes": 17858560
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 0,
+   "time_ns": 16283790,
+   "wall_ns": 24924950,
+   "cpu_ns": 24807000,
+   "rss_bytes": 17907712
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 0,
+   "time_ns": 29987959,
+   "wall_ns": 38948538,
+   "cpu_ns": 38834999,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 0,
+   "time_ns": 195143,
+   "wall_ns": 1597638,
+   "cpu_ns": 1491999,
+   "rss_bytes": 4079616
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 0,
+   "time_ns": 176094260,
+   "wall_ns": 189966321,
+   "cpu_ns": 189848000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 0,
+   "time_ns": 136444720,
+   "wall_ns": 180732863,
+   "cpu_ns": 180531000,
+   "rss_bytes": 74186752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 0,
+   "time_ns": 163576773,
+   "wall_ns": 177610075,
+   "cpu_ns": 177406999,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 0,
+   "time_ns": 81260484,
+   "wall_ns": 125156157,
+   "cpu_ns": 124959999,
+   "rss_bytes": 74321920
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 0,
+   "time_ns": 821383,
+   "wall_ns": 2427864,
+   "cpu_ns": 2460000,
+   "rss_bytes": 2793472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 0,
+   "time_ns": 45573501,
+   "wall_ns": 54304626,
+   "cpu_ns": 54195999,
+   "rss_bytes": 24367104
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 0,
+   "time_ns": 731598,
+   "wall_ns": 1782164,
+   "cpu_ns": 1662000,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 0,
+   "time_ns": 718078,
+   "wall_ns": 1339581,
+   "cpu_ns": 1262000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 0,
+   "time_ns": 251437,
+   "wall_ns": 1556095,
+   "cpu_ns": 1481000,
+   "rss_bytes": 4268032
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 0,
+   "time_ns": 38320635,
+   "wall_ns": 40954879,
+   "cpu_ns": 40873999,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 0,
+   "time_ns": 189898459,
+   "wall_ns": 204614116,
+   "cpu_ns": 204488000,
+   "rss_bytes": 72810496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 1,
+   "time_ns": 16482728,
+   "wall_ns": 25681715,
+   "cpu_ns": 25525000,
+   "rss_bytes": 17920000
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 1,
+   "time_ns": 192289,
+   "wall_ns": 1583547,
+   "cpu_ns": 1467000,
+   "rss_bytes": 4087808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 1,
+   "time_ns": 21375793,
+   "wall_ns": 48685292,
+   "cpu_ns": 48587000,
+   "rss_bytes": 17887232
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 1,
+   "time_ns": 457566,
+   "wall_ns": 1779652,
+   "cpu_ns": 1692000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 1,
+   "time_ns": 7519205,
+   "wall_ns": 10494201,
+   "cpu_ns": 10407000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 1,
+   "time_ns": 38962479,
+   "wall_ns": 41996072,
+   "cpu_ns": 41888999,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 1,
+   "time_ns": 197844275,
+   "wall_ns": 241021410,
+   "cpu_ns": 240848999,
+   "rss_bytes": 89980928
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 1,
+   "time_ns": 29864343,
+   "wall_ns": 39108578,
+   "cpu_ns": 38931999,
+   "rss_bytes": 17870848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 1,
+   "time_ns": 44041202,
+   "wall_ns": 47131790,
+   "cpu_ns": 46994999,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 1,
+   "time_ns": 254992,
+   "wall_ns": 1746121,
+   "cpu_ns": 1627000,
+   "rss_bytes": 4202496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 1,
+   "time_ns": 137466834,
+   "wall_ns": 180672752,
+   "cpu_ns": 180549000,
+   "rss_bytes": 74158080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 1,
+   "time_ns": 163410343,
+   "wall_ns": 176746539,
+   "cpu_ns": 176548000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 1,
+   "time_ns": 187099168,
+   "wall_ns": 201277878,
+   "cpu_ns": 201099000,
+   "rss_bytes": 72736768
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 1,
+   "time_ns": 46865861,
+   "wall_ns": 60456399,
+   "cpu_ns": 60273999,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 1,
+   "time_ns": 665439,
+   "wall_ns": 1570778,
+   "cpu_ns": 1414000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 1,
+   "time_ns": 6341356762,
+   "wall_ns": 6384424532,
+   "cpu_ns": 6383909000,
+   "rss_bytes": 139481088
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 1,
+   "time_ns": 131998,
+   "wall_ns": 1203757,
+   "cpu_ns": 1034000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 1,
+   "time_ns": 81522287,
+   "wall_ns": 125558722,
+   "cpu_ns": 125419999,
+   "rss_bytes": 74313728
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 1,
+   "time_ns": 54186128,
+   "wall_ns": 58833604,
+   "cpu_ns": 67827000,
+   "rss_bytes": 37187584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 1,
+   "time_ns": 176202051,
+   "wall_ns": 189687883,
+   "cpu_ns": 189525999,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 1,
+   "time_ns": 734323,
+   "wall_ns": 1735034,
+   "cpu_ns": 1566000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 1,
+   "time_ns": 67651889,
+   "wall_ns": 111769425,
+   "cpu_ns": 111636000,
+   "rss_bytes": 74199040
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 1,
+   "time_ns": 707242,
+   "wall_ns": 2414193,
+   "cpu_ns": 2255999,
+   "rss_bytes": 4173824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 1,
+   "time_ns": 29172015,
+   "wall_ns": 43066950,
+   "cpu_ns": 42964999,
+   "rss_bytes": 25772032
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 1,
+   "time_ns": 47727033,
+   "wall_ns": 51575490,
+   "cpu_ns": 51376000,
+   "rss_bytes": 16379904
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 1,
+   "time_ns": 757126,
+   "wall_ns": 1793542,
+   "cpu_ns": 1676000,
+   "rss_bytes": 2613248
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 1,
+   "time_ns": 1483601189,
+   "wall_ns": 1514214918,
+   "cpu_ns": 1514063000,
+   "rss_bytes": 43118592
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 1,
+   "time_ns": 233111037,
+   "wall_ns": 251803282,
+   "cpu_ns": 302489000,
+   "rss_bytes": 204115968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 1,
+   "time_ns": 134530157,
+   "wall_ns": 159718401,
+   "cpu_ns": 159524000,
+   "rss_bytes": 82079744
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 1,
+   "time_ns": 784367,
+   "wall_ns": 2733062,
+   "cpu_ns": 2490000,
+   "rss_bytes": 2793472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 1,
+   "time_ns": 496215,
+   "wall_ns": 11314472,
+   "cpu_ns": 11222000,
+   "rss_bytes": 11882496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 1,
+   "time_ns": 13120553,
+   "wall_ns": 22303446,
+   "cpu_ns": 22230000,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 1,
+   "time_ns": 45433501,
+   "wall_ns": 53991035,
+   "cpu_ns": 53879000,
+   "rss_bytes": 24424448
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 2,
+   "time_ns": 6386367161,
+   "wall_ns": 6429005293,
+   "cpu_ns": 6428596000,
+   "rss_bytes": 139517952
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 2,
+   "time_ns": 136178751,
+   "wall_ns": 162043446,
+   "cpu_ns": 161831999,
+   "rss_bytes": 82104320
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 2,
+   "time_ns": 132068,
+   "wall_ns": 1201860,
+   "cpu_ns": 1031999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 2,
+   "time_ns": 176229551,
+   "wall_ns": 190173093,
+   "cpu_ns": 190041000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 2,
+   "time_ns": 38663010,
+   "wall_ns": 42132890,
+   "cpu_ns": 41946000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 2,
+   "time_ns": 233690176,
+   "wall_ns": 252366810,
+   "cpu_ns": 303205000,
+   "rss_bytes": 204435456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 2,
+   "time_ns": 189955527,
+   "wall_ns": 204949032,
+   "cpu_ns": 204761000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 2,
+   "time_ns": 29189075,
+   "wall_ns": 43223374,
+   "cpu_ns": 43045000,
+   "rss_bytes": 25755648
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 2,
+   "time_ns": 16532672,
+   "wall_ns": 25787588,
+   "cpu_ns": 25641000,
+   "rss_bytes": 17960960
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 2,
+   "time_ns": 47514723,
+   "wall_ns": 51105483,
+   "cpu_ns": 50967000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 2,
+   "time_ns": 67839346,
+   "wall_ns": 111915046,
+   "cpu_ns": 111760000,
+   "rss_bytes": 74194944
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 2,
+   "time_ns": 44184433,
+   "wall_ns": 47729585,
+   "cpu_ns": 47556000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 2,
+   "time_ns": 802232,
+   "wall_ns": 2204773,
+   "cpu_ns": 2255000,
+   "rss_bytes": 3088384
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 2,
+   "time_ns": 260570,
+   "wall_ns": 1684895,
+   "cpu_ns": 1602000,
+   "rss_bytes": 4243456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 2,
+   "time_ns": 30066560,
+   "wall_ns": 38814076,
+   "cpu_ns": 38714999,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 2,
+   "time_ns": 13536162,
+   "wall_ns": 22677849,
+   "cpu_ns": 22566000,
+   "rss_bytes": 17833984
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 2,
+   "time_ns": 21434697,
+   "wall_ns": 49243964,
+   "cpu_ns": 49129999,
+   "rss_bytes": 17879040
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 2,
+   "time_ns": 728862,
+   "wall_ns": 1404965,
+   "cpu_ns": 1313000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 2,
+   "time_ns": 1525943844,
+   "wall_ns": 1556993137,
+   "cpu_ns": 1556845000,
+   "rss_bytes": 44171264
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 2,
+   "time_ns": 215533,
+   "wall_ns": 1881068,
+   "cpu_ns": 1728000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 2,
+   "time_ns": 51315758,
+   "wall_ns": 55796632,
+   "cpu_ns": 65022000,
+   "rss_bytes": 32960512
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 2,
+   "time_ns": 651867,
+   "wall_ns": 1458956,
+   "cpu_ns": 1344999,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 2,
+   "time_ns": 468072,
+   "wall_ns": 1877984,
+   "cpu_ns": 1790999,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 2,
+   "time_ns": 198743164,
+   "wall_ns": 240829973,
+   "cpu_ns": 240695000,
+   "rss_bytes": 89976832
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 2,
+   "time_ns": 81751040,
+   "wall_ns": 126331146,
+   "cpu_ns": 126108000,
+   "rss_bytes": 74297344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 2,
+   "time_ns": 163487949,
+   "wall_ns": 177811051,
+   "cpu_ns": 177616000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 2,
+   "time_ns": 502563,
+   "wall_ns": 11719420,
+   "cpu_ns": 11552999,
+   "rss_bytes": 11821056
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 2,
+   "time_ns": 737094,
+   "wall_ns": 1598214,
+   "cpu_ns": 1506999,
+   "rss_bytes": 2617344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 2,
+   "time_ns": 7269552,
+   "wall_ns": 10421244,
+   "cpu_ns": 10342999,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 2,
+   "time_ns": 686699,
+   "wall_ns": 2221789,
+   "cpu_ns": 2101999,
+   "rss_bytes": 4227072
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 2,
+   "time_ns": 137822534,
+   "wall_ns": 181203123,
+   "cpu_ns": 181065000,
+   "rss_bytes": 74227712
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 2,
+   "time_ns": 46940352,
+   "wall_ns": 61462341,
+   "cpu_ns": 61270000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 2,
+   "time_ns": 45424582,
+   "wall_ns": 54563855,
+   "cpu_ns": 54388999,
+   "rss_bytes": 24416256
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 3,
+   "time_ns": 661632,
+   "wall_ns": 1481800,
+   "cpu_ns": 1356000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 3,
+   "time_ns": 12947229,
+   "wall_ns": 22016118,
+   "cpu_ns": 21920000,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 3,
+   "time_ns": 50041218,
+   "wall_ns": 54041652,
+   "cpu_ns": 61811999,
+   "rss_bytes": 31793152
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 3,
+   "time_ns": 16404650,
+   "wall_ns": 25746457,
+   "cpu_ns": 25613999,
+   "rss_bytes": 17895424
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 3,
+   "time_ns": 163336312,
+   "wall_ns": 176509380,
+   "cpu_ns": 176374000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 3,
+   "time_ns": 258527,
+   "wall_ns": 1961258,
+   "cpu_ns": 1785000,
+   "rss_bytes": 4202496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 3,
+   "time_ns": 797885,
+   "wall_ns": 2040457,
+   "cpu_ns": 2124000,
+   "rss_bytes": 2793472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 3,
+   "time_ns": 38409761,
+   "wall_ns": 41431599,
+   "cpu_ns": 41335000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 3,
+   "time_ns": 135955256,
+   "wall_ns": 160586953,
+   "cpu_ns": 160408000,
+   "rss_bytes": 82128896
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 3,
+   "time_ns": 29889334,
+   "wall_ns": 39369749,
+   "cpu_ns": 39191000,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 3,
+   "time_ns": 192488,
+   "wall_ns": 1640298,
+   "cpu_ns": 1519000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 3,
+   "time_ns": 46717549,
+   "wall_ns": 49949140,
+   "cpu_ns": 49860000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 3,
+   "time_ns": 721401,
+   "wall_ns": 1660508,
+   "cpu_ns": 1558000,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 3,
+   "time_ns": 124065,
+   "wall_ns": 756113,
+   "cpu_ns": 678999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 3,
+   "time_ns": 81256820,
+   "wall_ns": 125587061,
+   "cpu_ns": 125479999,
+   "rss_bytes": 74293248
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 3,
+   "time_ns": 67797533,
+   "wall_ns": 112244880,
+   "cpu_ns": 112052999,
+   "rss_bytes": 74129408
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 3,
+   "time_ns": 6243735243,
+   "wall_ns": 6286280740,
+   "cpu_ns": 6285979999,
+   "rss_bytes": 139481088
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 3,
+   "time_ns": 44473436,
+   "wall_ns": 47965868,
+   "cpu_ns": 47793999,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 3,
+   "time_ns": 457946,
+   "wall_ns": 1972064,
+   "cpu_ns": 1848000,
+   "rss_bytes": 4091904
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 3,
+   "time_ns": 198619018,
+   "wall_ns": 241376563,
+   "cpu_ns": 241228000,
+   "rss_bytes": 89964544
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 3,
+   "time_ns": 21536279,
+   "wall_ns": 49687718,
+   "cpu_ns": 49506999,
+   "rss_bytes": 17870848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 3,
+   "time_ns": 135572663,
+   "wall_ns": 179899210,
+   "cpu_ns": 179749000,
+   "rss_bytes": 74182656
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 3,
+   "time_ns": 176922619,
+   "wall_ns": 191398118,
+   "cpu_ns": 191203999,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 3,
+   "time_ns": 735832,
+   "wall_ns": 1716702,
+   "cpu_ns": 1557000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 3,
+   "time_ns": 695231,
+   "wall_ns": 2122410,
+   "cpu_ns": 2023000,
+   "rss_bytes": 4210688
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 3,
+   "time_ns": 47068735,
+   "wall_ns": 60389944,
+   "cpu_ns": 60267000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 3,
+   "time_ns": 189493615,
+   "wall_ns": 204368091,
+   "cpu_ns": 204165000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 3,
+   "time_ns": 7290865,
+   "wall_ns": 10599812,
+   "cpu_ns": 10439000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 3,
+   "time_ns": 1485153206,
+   "wall_ns": 1516468607,
+   "cpu_ns": 1516199000,
+   "rss_bytes": 43106304
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 3,
+   "time_ns": 29333731,
+   "wall_ns": 43508500,
+   "cpu_ns": 43331999,
+   "rss_bytes": 25718784
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 3,
+   "time_ns": 45499673,
+   "wall_ns": 54552578,
+   "cpu_ns": 54411000,
+   "rss_bytes": 24363008
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 3,
+   "time_ns": 503765,
+   "wall_ns": 11897357,
+   "cpu_ns": 11765000,
+   "rss_bytes": 11849728
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 3,
+   "time_ns": 240831015,
+   "wall_ns": 259310163,
+   "cpu_ns": 310276000,
+   "rss_bytes": 236597248
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 4,
+   "time_ns": 163153920,
+   "wall_ns": 176126776,
+   "cpu_ns": 175936000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 4,
+   "time_ns": 269915,
+   "wall_ns": 1979787,
+   "cpu_ns": 1818999,
+   "rss_bytes": 4239360
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 4,
+   "time_ns": 201983,
+   "wall_ns": 1384375,
+   "cpu_ns": 1287000,
+   "rss_bytes": 4096000
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 4,
+   "time_ns": 135816929,
+   "wall_ns": 160617248,
+   "cpu_ns": 160464000,
+   "rss_bytes": 82104320
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 4,
+   "time_ns": 29928743,
+   "wall_ns": 39256089,
+   "cpu_ns": 39089000,
+   "rss_bytes": 17833984
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 4,
+   "time_ns": 68090372,
+   "wall_ns": 112137089,
+   "cpu_ns": 111970999,
+   "rss_bytes": 74166272
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 4,
+   "time_ns": 21549328,
+   "wall_ns": 49222732,
+   "cpu_ns": 49045000,
+   "rss_bytes": 17883136
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 4,
+   "time_ns": 700159,
+   "wall_ns": 2073948,
+   "cpu_ns": 1978999,
+   "rss_bytes": 4194304
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 4,
+   "time_ns": 135971230,
+   "wall_ns": 178718150,
+   "cpu_ns": 178583000,
+   "rss_bytes": 74194944
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 4,
+   "time_ns": 38808999,
+   "wall_ns": 42392768,
+   "cpu_ns": 42119000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 4,
+   "time_ns": 7528290,
+   "wall_ns": 10652722,
+   "cpu_ns": 10529000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 4,
+   "time_ns": 6225283042,
+   "wall_ns": 6267380641,
+   "cpu_ns": 6266774000,
+   "rss_bytes": 139481088
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 4,
+   "time_ns": 738378,
+   "wall_ns": 1811088,
+   "cpu_ns": 1631999,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 4,
+   "time_ns": 132118,
+   "wall_ns": 798959,
+   "cpu_ns": 709000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 4,
+   "time_ns": 515363,
+   "wall_ns": 11404076,
+   "cpu_ns": 11316000,
+   "rss_bytes": 11853824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 4,
+   "time_ns": 29347137,
+   "wall_ns": 42552036,
+   "cpu_ns": 42460000,
+   "rss_bytes": 25747456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 4,
+   "time_ns": 45311809,
+   "wall_ns": 54064636,
+   "cpu_ns": 53945000,
+   "rss_bytes": 24367104
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 4,
+   "time_ns": 47071760,
+   "wall_ns": 60378923,
+   "cpu_ns": 60226999,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 4,
+   "time_ns": 47683468,
+   "wall_ns": 51544413,
+   "cpu_ns": 51330000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 4,
+   "time_ns": 16493124,
+   "wall_ns": 25526072,
+   "cpu_ns": 25397000,
+   "rss_bytes": 17911808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 4,
+   "time_ns": 237292513,
+   "wall_ns": 255650426,
+   "cpu_ns": 307930000,
+   "rss_bytes": 203177984
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 4,
+   "time_ns": 683516,
+   "wall_ns": 1650097,
+   "cpu_ns": 1486000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 4,
+   "time_ns": 198149653,
+   "wall_ns": 241687068,
+   "cpu_ns": 241547999,
+   "rss_bytes": 89968640
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 4,
+   "time_ns": 81535517,
+   "wall_ns": 126000475,
+   "cpu_ns": 125792999,
+   "rss_bytes": 74317824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 4,
+   "time_ns": 469324,
+   "wall_ns": 2183086,
+   "cpu_ns": 2022999,
+   "rss_bytes": 4120576
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 4,
+   "time_ns": 782474,
+   "wall_ns": 2110308,
+   "cpu_ns": 2191000,
+   "rss_bytes": 3088384
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 4,
+   "time_ns": 731788,
+   "wall_ns": 1640803,
+   "cpu_ns": 1552000,
+   "rss_bytes": 2584576
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 4,
+   "time_ns": 1486805449,
+   "wall_ns": 1518002251,
+   "cpu_ns": 1517866000,
+   "rss_bytes": 43110400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 4,
+   "time_ns": 13583157,
+   "wall_ns": 23137587,
+   "cpu_ns": 22997000,
+   "rss_bytes": 17813504
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 4,
+   "time_ns": 52849331,
+   "wall_ns": 57440072,
+   "cpu_ns": 66737999,
+   "rss_bytes": 33804288
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 4,
+   "time_ns": 44406209,
+   "wall_ns": 47718231,
+   "cpu_ns": 47542999,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 4,
+   "time_ns": 189365739,
+   "wall_ns": 203013974,
+   "cpu_ns": 202850000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 4,
+   "time_ns": 176141602,
+   "wall_ns": 190255164,
+   "cpu_ns": 190067000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 5,
+   "time_ns": 727702,
+   "wall_ns": 1667092,
+   "cpu_ns": 1512000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 5,
+   "time_ns": 44072469,
+   "wall_ns": 46898910,
+   "cpu_ns": 46809000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 5,
+   "time_ns": 46827473,
+   "wall_ns": 50355679,
+   "cpu_ns": 50246000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 5,
+   "time_ns": 197837845,
+   "wall_ns": 240522851,
+   "cpu_ns": 240356000,
+   "rss_bytes": 89980928
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 5,
+   "time_ns": 234200532,
+   "wall_ns": 252720859,
+   "cpu_ns": 303419999,
+   "rss_bytes": 203382784
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 5,
+   "time_ns": 16422859,
+   "wall_ns": 25640514,
+   "cpu_ns": 25476000,
+   "rss_bytes": 17948672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 5,
+   "time_ns": 21436674,
+   "wall_ns": 49142759,
+   "cpu_ns": 49005000,
+   "rss_bytes": 17887232
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 5,
+   "time_ns": 47355305,
+   "wall_ns": 60830100,
+   "cpu_ns": 60712000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 5,
+   "time_ns": 12991439,
+   "wall_ns": 22399490,
+   "cpu_ns": 22229999,
+   "rss_bytes": 17842176
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 5,
+   "time_ns": 68074033,
+   "wall_ns": 112765570,
+   "cpu_ns": 112592000,
+   "rss_bytes": 74199040
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 5,
+   "time_ns": 136285020,
+   "wall_ns": 181628897,
+   "cpu_ns": 181396999,
+   "rss_bytes": 74174464
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 5,
+   "time_ns": 186971356,
+   "wall_ns": 201739822,
+   "cpu_ns": 201533000,
+   "rss_bytes": 72810496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 5,
+   "time_ns": 163427489,
+   "wall_ns": 177437376,
+   "cpu_ns": 177236000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 5,
+   "time_ns": 1525467066,
+   "wall_ns": 1557052663,
+   "cpu_ns": 1556803000,
+   "rss_bytes": 44154880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 5,
+   "time_ns": 29580518,
+   "wall_ns": 43520380,
+   "cpu_ns": 43345000,
+   "rss_bytes": 25747456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 5,
+   "time_ns": 136181335,
+   "wall_ns": 161442449,
+   "cpu_ns": 161265999,
+   "rss_bytes": 82104320
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 5,
+   "time_ns": 51378444,
+   "wall_ns": 56074583,
+   "cpu_ns": 64678000,
+   "rss_bytes": 34205696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 5,
+   "time_ns": 704488,
+   "wall_ns": 2308325,
+   "cpu_ns": 2178000,
+   "rss_bytes": 4194304
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 5,
+   "time_ns": 213931,
+   "wall_ns": 1412640,
+   "cpu_ns": 1321999,
+   "rss_bytes": 4075520
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 5,
+   "time_ns": 81585472,
+   "wall_ns": 125628866,
+   "cpu_ns": 125508999,
+   "rss_bytes": 74313728
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 5,
+   "time_ns": 818428,
+   "wall_ns": 2384519,
+   "cpu_ns": 2428999,
+   "rss_bytes": 2957312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 5,
+   "time_ns": 733861,
+   "wall_ns": 1689696,
+   "cpu_ns": 1595000,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 5,
+   "time_ns": 128783,
+   "wall_ns": 797718,
+   "cpu_ns": 706000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 5,
+   "time_ns": 30014739,
+   "wall_ns": 39280406,
+   "cpu_ns": 39198000,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 5,
+   "time_ns": 174837264,
+   "wall_ns": 188862153,
+   "cpu_ns": 188720000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 5,
+   "time_ns": 38623981,
+   "wall_ns": 42068210,
+   "cpu_ns": 41882000,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 5,
+   "time_ns": 255664,
+   "wall_ns": 1763026,
+   "cpu_ns": 1643999,
+   "rss_bytes": 4194304
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 5,
+   "time_ns": 519110,
+   "wall_ns": 11503736,
+   "cpu_ns": 11418999,
+   "rss_bytes": 11849728
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 5,
+   "time_ns": 675424,
+   "wall_ns": 1292429,
+   "cpu_ns": 1199000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 5,
+   "time_ns": 44973831,
+   "wall_ns": 53372887,
+   "cpu_ns": 53279999,
+   "rss_bytes": 24420352
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 5,
+   "time_ns": 6369450748,
+   "wall_ns": 6411898408,
+   "cpu_ns": 6411072999,
+   "rss_bytes": 139481088
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 5,
+   "time_ns": 463386,
+   "wall_ns": 2293753,
+   "cpu_ns": 2116000,
+   "rss_bytes": 4104192
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 5,
+   "time_ns": 7119867,
+   "wall_ns": 10317546,
+   "cpu_ns": 10211000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 6,
+   "time_ns": 1481059595,
+   "wall_ns": 1512698511,
+   "cpu_ns": 1512404999,
+   "rss_bytes": 43089920
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 6,
+   "time_ns": 740792,
+   "wall_ns": 1943217,
+   "cpu_ns": 1807000,
+   "rss_bytes": 2584576
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 6,
+   "time_ns": 81665742,
+   "wall_ns": 125506894,
+   "cpu_ns": 125388000,
+   "rss_bytes": 74244096
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 6,
+   "time_ns": 196404,
+   "wall_ns": 1887844,
+   "cpu_ns": 1718000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 6,
+   "time_ns": 692179,
+   "wall_ns": 1872901,
+   "cpu_ns": 1784000,
+   "rss_bytes": 4231168
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 6,
+   "time_ns": 16540355,
+   "wall_ns": 25343979,
+   "cpu_ns": 25264000,
+   "rss_bytes": 17928192
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 6,
+   "time_ns": 30006136,
+   "wall_ns": 39092925,
+   "cpu_ns": 38975000,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 6,
+   "time_ns": 851428,
+   "wall_ns": 2221374,
+   "cpu_ns": 2321000,
+   "rss_bytes": 2924544
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 6,
+   "time_ns": 176470515,
+   "wall_ns": 190116736,
+   "cpu_ns": 190006000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 6,
+   "time_ns": 509975,
+   "wall_ns": 12049405,
+   "cpu_ns": 11687999,
+   "rss_bytes": 11849728
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 6,
+   "time_ns": 134607553,
+   "wall_ns": 158816217,
+   "cpu_ns": 158665000,
+   "rss_bytes": 82137088
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 6,
+   "time_ns": 44072108,
+   "wall_ns": 47517018,
+   "cpu_ns": 47341000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 6,
+   "time_ns": 662304,
+   "wall_ns": 1441364,
+   "cpu_ns": 1321000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 6,
+   "time_ns": 13514484,
+   "wall_ns": 22760461,
+   "cpu_ns": 22671000,
+   "rss_bytes": 17805312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 6,
+   "time_ns": 722384,
+   "wall_ns": 1477037,
+   "cpu_ns": 1362999,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 6,
+   "time_ns": 197579037,
+   "wall_ns": 239570161,
+   "cpu_ns": 239423000,
+   "rss_bytes": 90013696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 6,
+   "time_ns": 29136031,
+   "wall_ns": 43292138,
+   "cpu_ns": 43106999,
+   "rss_bytes": 25681920
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 6,
+   "time_ns": 7237723,
+   "wall_ns": 10516154,
+   "cpu_ns": 10374000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 6,
+   "time_ns": 455173,
+   "wall_ns": 1938990,
+   "cpu_ns": 1821000,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 6,
+   "time_ns": 68398410,
+   "wall_ns": 112984208,
+   "cpu_ns": 112858000,
+   "rss_bytes": 74203136
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 6,
+   "time_ns": 51398364,
+   "wall_ns": 56131959,
+   "cpu_ns": 64686999,
+   "rss_bytes": 32628736
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 6,
+   "time_ns": 46708996,
+   "wall_ns": 50439184,
+   "cpu_ns": 50304999,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 6,
+   "time_ns": 164164085,
+   "wall_ns": 178056736,
+   "cpu_ns": 177899000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 6,
+   "time_ns": 46582476,
+   "wall_ns": 59968166,
+   "cpu_ns": 59782000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 6,
+   "time_ns": 6237486042,
+   "wall_ns": 6280730628,
+   "cpu_ns": 6279907000,
+   "rss_bytes": 139358208
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 6,
+   "time_ns": 38741687,
+   "wall_ns": 42183173,
+   "cpu_ns": 42002000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 6,
+   "time_ns": 22202263,
+   "wall_ns": 50155739,
+   "cpu_ns": 50024000,
+   "rss_bytes": 17862656
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 6,
+   "time_ns": 45441834,
+   "wall_ns": 54345507,
+   "cpu_ns": 54227000,
+   "rss_bytes": 24420352
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 6,
+   "time_ns": 136495226,
+   "wall_ns": 181221385,
+   "cpu_ns": 181057000,
+   "rss_bytes": 74227712
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 6,
+   "time_ns": 132259,
+   "wall_ns": 1175374,
+   "cpu_ns": 972999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 6,
+   "time_ns": 188724297,
+   "wall_ns": 202759652,
+   "cpu_ns": 202615000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 6,
+   "time_ns": 241501670,
+   "wall_ns": 260439474,
+   "cpu_ns": 312393999,
+   "rss_bytes": 238305280
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 6,
+   "time_ns": 270496,
+   "wall_ns": 2067173,
+   "cpu_ns": 1857999,
+   "rss_bytes": 4304896
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 7,
+   "time_ns": 21282793,
+   "wall_ns": 48949458,
+   "cpu_ns": 48821000,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 7,
+   "time_ns": 188102914,
+   "wall_ns": 202536367,
+   "cpu_ns": 202405999,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 7,
+   "time_ns": 136478481,
+   "wall_ns": 180886293,
+   "cpu_ns": 180693000,
+   "rss_bytes": 74231808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 7,
+   "time_ns": 46643617,
+   "wall_ns": 50421728,
+   "cpu_ns": 50224000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 7,
+   "time_ns": 125909,
+   "wall_ns": 874712,
+   "cpu_ns": 756000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 7,
+   "time_ns": 709485,
+   "wall_ns": 1340652,
+   "cpu_ns": 1262000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 7,
+   "time_ns": 6279617518,
+   "wall_ns": 6322248633,
+   "cpu_ns": 6321591000,
+   "rss_bytes": 139489280
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 7,
+   "time_ns": 176105076,
+   "wall_ns": 189655414,
+   "cpu_ns": 189463000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 7,
+   "time_ns": 53003684,
+   "wall_ns": 57792861,
+   "cpu_ns": 67235999,
+   "rss_bytes": 32727040
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 7,
+   "time_ns": 136068805,
+   "wall_ns": 161244813,
+   "cpu_ns": 161085999,
+   "rss_bytes": 82079744
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 7,
+   "time_ns": 195904,
+   "wall_ns": 1995936,
+   "cpu_ns": 1826999,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 7,
+   "time_ns": 81913244,
+   "wall_ns": 126334896,
+   "cpu_ns": 126206999,
+   "rss_bytes": 74272768
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 7,
+   "time_ns": 1504152434,
+   "wall_ns": 1535690540,
+   "cpu_ns": 1535441000,
+   "rss_bytes": 43155456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 7,
+   "time_ns": 164090654,
+   "wall_ns": 178117567,
+   "cpu_ns": 177953000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 7,
+   "time_ns": 749525,
+   "wall_ns": 2024749,
+   "cpu_ns": 1864000,
+   "rss_bytes": 2686976
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 7,
+   "time_ns": 67772720,
+   "wall_ns": 113055495,
+   "cpu_ns": 112904999,
+   "rss_bytes": 74199040
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 7,
+   "time_ns": 29099996,
+   "wall_ns": 43171165,
+   "cpu_ns": 42986000,
+   "rss_bytes": 25735168
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 7,
+   "time_ns": 466490,
+   "wall_ns": 2036246,
+   "cpu_ns": 1901999,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 7,
+   "time_ns": 501993,
+   "wall_ns": 11304067,
+   "cpu_ns": 11219000,
+   "rss_bytes": 11845632
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 7,
+   "time_ns": 13281574,
+   "wall_ns": 21931797,
+   "cpu_ns": 21844000,
+   "rss_bytes": 17833984
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 7,
+   "time_ns": 30534279,
+   "wall_ns": 39867226,
+   "cpu_ns": 39751999,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 7,
+   "time_ns": 663396,
+   "wall_ns": 1413732,
+   "cpu_ns": 1300000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 7,
+   "time_ns": 45158068,
+   "wall_ns": 53691686,
+   "cpu_ns": 53611000,
+   "rss_bytes": 24391680
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 7,
+   "time_ns": 696516,
+   "wall_ns": 2123607,
+   "cpu_ns": 2020000,
+   "rss_bytes": 4198400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 7,
+   "time_ns": 47218180,
+   "wall_ns": 60579124,
+   "cpu_ns": 60476000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 7,
+   "time_ns": 16394617,
+   "wall_ns": 25484439,
+   "cpu_ns": 25313000,
+   "rss_bytes": 17924096
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 7,
+   "time_ns": 244643456,
+   "wall_ns": 265724216,
+   "cpu_ns": 318065000,
+   "rss_bytes": 257429504
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 7,
+   "time_ns": 38545042,
+   "wall_ns": 41877554,
+   "cpu_ns": 41719000,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 7,
+   "time_ns": 197915732,
+   "wall_ns": 240431424,
+   "cpu_ns": 240268999,
+   "rss_bytes": 89944064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 7,
+   "time_ns": 7287147,
+   "wall_ns": 10707300,
+   "cpu_ns": 10547000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 7,
+   "time_ns": 820391,
+   "wall_ns": 2116907,
+   "cpu_ns": 2196999,
+   "rss_bytes": 2793472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 7,
+   "time_ns": 43912288,
+   "wall_ns": 46791920,
+   "cpu_ns": 46689000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 7,
+   "time_ns": 262024,
+   "wall_ns": 1816326,
+   "cpu_ns": 1700999,
+   "rss_bytes": 4268032
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 8,
+   "time_ns": 131778,
+   "wall_ns": 718138,
+   "cpu_ns": 628000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 8,
+   "time_ns": 163707599,
+   "wall_ns": 176577155,
+   "cpu_ns": 176484000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 8,
+   "time_ns": 21453239,
+   "wall_ns": 49316369,
+   "cpu_ns": 49129000,
+   "rss_bytes": 17879040
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 8,
+   "time_ns": 44031427,
+   "wall_ns": 47218810,
+   "cpu_ns": 47104000,
+   "rss_bytes": 14618624
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 8,
+   "time_ns": 7300608,
+   "wall_ns": 10553079,
+   "cpu_ns": 10431000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 8,
+   "time_ns": 653851,
+   "wall_ns": 1390437,
+   "cpu_ns": 1278000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 8,
+   "time_ns": 6242155705,
+   "wall_ns": 6284455951,
+   "cpu_ns": 6283974000,
+   "rss_bytes": 139517952
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 8,
+   "time_ns": 81136004,
+   "wall_ns": 125615674,
+   "cpu_ns": 125404999,
+   "rss_bytes": 74280960
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 8,
+   "time_ns": 175765564,
+   "wall_ns": 189607323,
+   "cpu_ns": 189413000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 8,
+   "time_ns": 136041436,
+   "wall_ns": 180423320,
+   "cpu_ns": 180215000,
+   "rss_bytes": 74231808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 8,
+   "time_ns": 50735979,
+   "wall_ns": 55567324,
+   "cpu_ns": 64329000,
+   "rss_bytes": 31727616
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 8,
+   "time_ns": 503023,
+   "wall_ns": 11581013,
+   "cpu_ns": 11472999,
+   "rss_bytes": 11821056
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 8,
+   "time_ns": 699277,
+   "wall_ns": 2093645,
+   "cpu_ns": 2003999,
+   "rss_bytes": 4206592
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 8,
+   "time_ns": 38709789,
+   "wall_ns": 41808519,
+   "cpu_ns": 41716000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 8,
+   "time_ns": 726208,
+   "wall_ns": 1457582,
+   "cpu_ns": 1356000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 8,
+   "time_ns": 199206237,
+   "wall_ns": 241501867,
+   "cpu_ns": 241388000,
+   "rss_bytes": 89960448
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 8,
+   "time_ns": 13115621,
+   "wall_ns": 22751581,
+   "cpu_ns": 22580999,
+   "rss_bytes": 17842176
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 8,
+   "time_ns": 234666260,
+   "wall_ns": 251643174,
+   "cpu_ns": 302129000,
+   "rss_bytes": 203485184
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 8,
+   "time_ns": 468462,
+   "wall_ns": 2179333,
+   "cpu_ns": 2026999,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 8,
+   "time_ns": 16474231,
+   "wall_ns": 25658144,
+   "cpu_ns": 25536000,
+   "rss_bytes": 17956864
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 8,
+   "time_ns": 735812,
+   "wall_ns": 1782991,
+   "cpu_ns": 1671999,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 8,
+   "time_ns": 135021820,
+   "wall_ns": 160883479,
+   "cpu_ns": 160744000,
+   "rss_bytes": 82104320
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 8,
+   "time_ns": 189046063,
+   "wall_ns": 203126509,
+   "cpu_ns": 202902000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 8,
+   "time_ns": 203205,
+   "wall_ns": 1895899,
+   "cpu_ns": 1731000,
+   "rss_bytes": 4087808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 8,
+   "time_ns": 46932072,
+   "wall_ns": 60119421,
+   "cpu_ns": 59944000,
+   "rss_bytes": 70586368
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 8,
+   "time_ns": 29010313,
+   "wall_ns": 42820365,
+   "cpu_ns": 42651999,
+   "rss_bytes": 25722880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 8,
+   "time_ns": 67761645,
+   "wall_ns": 112900261,
+   "cpu_ns": 112745999,
+   "rss_bytes": 74125312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 8,
+   "time_ns": 1476246076,
+   "wall_ns": 1507687190,
+   "cpu_ns": 1507383000,
+   "rss_bytes": 43069440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 8,
+   "time_ns": 29984743,
+   "wall_ns": 39305040,
+   "cpu_ns": 39157000,
+   "rss_bytes": 17817600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 8,
+   "time_ns": 789822,
+   "wall_ns": 2199423,
+   "cpu_ns": 2277000,
+   "rss_bytes": 3088384
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 8,
+   "time_ns": 45262562,
+   "wall_ns": 53928540,
+   "cpu_ns": 53835999,
+   "rss_bytes": 24383488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 8,
+   "time_ns": 260460,
+   "wall_ns": 1812354,
+   "cpu_ns": 1687000,
+   "rss_bytes": 4243456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 8,
+   "time_ns": 46422760,
+   "wall_ns": 49579998,
+   "cpu_ns": 49490999,
+   "rss_bytes": 16379904
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 9,
+   "time_ns": 51841274,
+   "wall_ns": 56470146,
+   "cpu_ns": 65314000,
+   "rss_bytes": 32448512
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 9,
+   "time_ns": 257286,
+   "wall_ns": 1911492,
+   "cpu_ns": 1785999,
+   "rss_bytes": 4190208
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 9,
+   "time_ns": 163906926,
+   "wall_ns": 177503447,
+   "cpu_ns": 177391000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 9,
+   "time_ns": 234390317,
+   "wall_ns": 251513299,
+   "cpu_ns": 301656000,
+   "rss_bytes": 203767808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 9,
+   "time_ns": 665316,
+   "wall_ns": 1624743,
+   "cpu_ns": 1459000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 9,
+   "time_ns": 770564,
+   "wall_ns": 2019824,
+   "cpu_ns": 2129000,
+   "rss_bytes": 2793472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 9,
+   "time_ns": 38572814,
+   "wall_ns": 41500889,
+   "cpu_ns": 41418000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 9,
+   "time_ns": 198156676,
+   "wall_ns": 240530573,
+   "cpu_ns": 240390000,
+   "rss_bytes": 89944064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 9,
+   "time_ns": 456204,
+   "wall_ns": 2224952,
+   "cpu_ns": 2053999,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 9,
+   "time_ns": 174729032,
+   "wall_ns": 187832785,
+   "cpu_ns": 187726000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 9,
+   "time_ns": 67400895,
+   "wall_ns": 111213916,
+   "cpu_ns": 111006000,
+   "rss_bytes": 74166272
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 9,
+   "time_ns": 16302784,
+   "wall_ns": 25367078,
+   "cpu_ns": 25189999,
+   "rss_bytes": 17956864
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 9,
+   "time_ns": 28992327,
+   "wall_ns": 42528457,
+   "cpu_ns": 42400000,
+   "rss_bytes": 25722880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 9,
+   "time_ns": 134077255,
+   "wall_ns": 158554831,
+   "cpu_ns": 158386000,
+   "rss_bytes": 82096128
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 9,
+   "time_ns": 44253611,
+   "wall_ns": 47607363,
+   "cpu_ns": 47423000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 9,
+   "time_ns": 47054295,
+   "wall_ns": 60265439,
+   "cpu_ns": 60116000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 9,
+   "time_ns": 741320,
+   "wall_ns": 1699786,
+   "cpu_ns": 1513000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 9,
+   "time_ns": 81326860,
+   "wall_ns": 124596467,
+   "cpu_ns": 124487999,
+   "rss_bytes": 74240000
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 9,
+   "time_ns": 514951,
+   "wall_ns": 11644518,
+   "cpu_ns": 11489000,
+   "rss_bytes": 11829248
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 9,
+   "time_ns": 186530816,
+   "wall_ns": 200052425,
+   "cpu_ns": 199913999,
+   "rss_bytes": 72757248
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 9,
+   "time_ns": 130265,
+   "wall_ns": 1093307,
+   "cpu_ns": 909000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 9,
+   "time_ns": 21516521,
+   "wall_ns": 48813610,
+   "cpu_ns": 48708999,
+   "rss_bytes": 17862656
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 9,
+   "time_ns": 12811876,
+   "wall_ns": 21641528,
+   "cpu_ns": 21547000,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 9,
+   "time_ns": 45454269,
+   "wall_ns": 53973346,
+   "cpu_ns": 53862999,
+   "rss_bytes": 24358912
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 9,
+   "time_ns": 7363297,
+   "wall_ns": 10690028,
+   "cpu_ns": 10567000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 9,
+   "time_ns": 46678242,
+   "wall_ns": 50247978,
+   "cpu_ns": 50126000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 9,
+   "time_ns": 6310339001,
+   "wall_ns": 6352691687,
+   "cpu_ns": 6352457999,
+   "rss_bytes": 139456512
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 9,
+   "time_ns": 205569,
+   "wall_ns": 2013682,
+   "cpu_ns": 1842000,
+   "rss_bytes": 4096000
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 9,
+   "time_ns": 30032551,
+   "wall_ns": 38929763,
+   "cpu_ns": 38827999,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 9,
+   "time_ns": 740051,
+   "wall_ns": 1661373,
+   "cpu_ns": 1569000,
+   "rss_bytes": 2600960
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 9,
+   "time_ns": 696295,
+   "wall_ns": 1893983,
+   "cpu_ns": 1811000,
+   "rss_bytes": 4231168
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 9,
+   "time_ns": 137136086,
+   "wall_ns": 180848116,
+   "cpu_ns": 180715000,
+   "rss_bytes": 74194944
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 9,
+   "time_ns": 1505290701,
+   "wall_ns": 1536705597,
+   "cpu_ns": 1536439999,
+   "rss_bytes": 43118592
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 10,
+   "time_ns": 46720706,
+   "wall_ns": 60252173,
+   "cpu_ns": 60084000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 10,
+   "time_ns": 13439158,
+   "wall_ns": 22726717,
+   "cpu_ns": 22553000,
+   "rss_bytes": 17801216
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 10,
+   "time_ns": 164072621,
+   "wall_ns": 177219590,
+   "cpu_ns": 177069000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 10,
+   "time_ns": 29271569,
+   "wall_ns": 43376267,
+   "cpu_ns": 43125000,
+   "rss_bytes": 25739264
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 10,
+   "time_ns": 261653,
+   "wall_ns": 1849255,
+   "cpu_ns": 1715999,
+   "rss_bytes": 4243456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 10,
+   "time_ns": 500571,
+   "wall_ns": 11382713,
+   "cpu_ns": 11297000,
+   "rss_bytes": 11825152
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 10,
+   "time_ns": 176410096,
+   "wall_ns": 189358318,
+   "cpu_ns": 189236000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 10,
+   "time_ns": 188798357,
+   "wall_ns": 203524417,
+   "cpu_ns": 203338000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 10,
+   "time_ns": 730326,
+   "wall_ns": 1690487,
+   "cpu_ns": 1529000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 10,
+   "time_ns": 50109431,
+   "wall_ns": 53915343,
+   "cpu_ns": 61083999,
+   "rss_bytes": 32317440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 10,
+   "time_ns": 742705,
+   "wall_ns": 1713151,
+   "cpu_ns": 1614000,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 10,
+   "time_ns": 16504549,
+   "wall_ns": 25664456,
+   "cpu_ns": 25580000,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 10,
+   "time_ns": 45305612,
+   "wall_ns": 54086279,
+   "cpu_ns": 53956000,
+   "rss_bytes": 24391680
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 10,
+   "time_ns": 7544312,
+   "wall_ns": 10732507,
+   "cpu_ns": 10605000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 10,
+   "time_ns": 198628,
+   "wall_ns": 1689916,
+   "cpu_ns": 1576000,
+   "rss_bytes": 4087808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 10,
+   "time_ns": 681873,
+   "wall_ns": 1833722,
+   "cpu_ns": 1751000,
+   "rss_bytes": 4190208
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 10,
+   "time_ns": 21444833,
+   "wall_ns": 48889190,
+   "cpu_ns": 48799000,
+   "rss_bytes": 17817600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 10,
+   "time_ns": 38509333,
+   "wall_ns": 41529845,
+   "cpu_ns": 41443999,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 10,
+   "time_ns": 233534615,
+   "wall_ns": 251584062,
+   "cpu_ns": 301794000,
+   "rss_bytes": 203485184
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 10,
+   "time_ns": 30137289,
+   "wall_ns": 39286479,
+   "cpu_ns": 39136000,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 10,
+   "time_ns": 649555,
+   "wall_ns": 1417858,
+   "cpu_ns": 1294000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 10,
+   "time_ns": 461592,
+   "wall_ns": 1791829,
+   "cpu_ns": 1712000,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 10,
+   "time_ns": 81542995,
+   "wall_ns": 125051981,
+   "cpu_ns": 124905999,
+   "rss_bytes": 74272768
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 10,
+   "time_ns": 135516986,
+   "wall_ns": 160655182,
+   "cpu_ns": 160434000,
+   "rss_bytes": 82100224
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 10,
+   "time_ns": 136267262,
+   "wall_ns": 181283530,
+   "cpu_ns": 181083000,
+   "rss_bytes": 74227712
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 10,
+   "time_ns": 46719144,
+   "wall_ns": 50411785,
+   "cpu_ns": 50228999,
+   "rss_bytes": 16375808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 10,
+   "time_ns": 68111768,
+   "wall_ns": 113171991,
+   "cpu_ns": 112992000,
+   "rss_bytes": 74174464
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 10,
+   "time_ns": 44006433,
+   "wall_ns": 47341688,
+   "cpu_ns": 47156000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 10,
+   "time_ns": 198976092,
+   "wall_ns": 241932008,
+   "cpu_ns": 241783000,
+   "rss_bytes": 90013696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 10,
+   "time_ns": 813061,
+   "wall_ns": 2454964,
+   "cpu_ns": 2511000,
+   "rss_bytes": 3088384
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 10,
+   "time_ns": 128042,
+   "wall_ns": 769245,
+   "cpu_ns": 674999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 10,
+   "time_ns": 6477855113,
+   "wall_ns": 6521600934,
+   "cpu_ns": 6521392000,
+   "rss_bytes": 139456512
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 10,
+   "time_ns": 1480054839,
+   "wall_ns": 1511225608,
+   "cpu_ns": 1511000000,
+   "rss_bytes": 43126784
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 11,
+   "time_ns": 6318036700,
+   "wall_ns": 6361287268,
+   "cpu_ns": 6360854000,
+   "rss_bytes": 139468800
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 11,
+   "time_ns": 815194,
+   "wall_ns": 2451439,
+   "cpu_ns": 2493000,
+   "rss_bytes": 2957312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 11,
+   "time_ns": 16614383,
+   "wall_ns": 25667930,
+   "cpu_ns": 25588000,
+   "rss_bytes": 17870848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 11,
+   "time_ns": 473471,
+   "wall_ns": 1895294,
+   "cpu_ns": 1785000,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 11,
+   "time_ns": 1481687311,
+   "wall_ns": 1512757870,
+   "cpu_ns": 1512604000,
+   "rss_bytes": 43126784
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 11,
+   "time_ns": 21278423,
+   "wall_ns": 49196160,
+   "cpu_ns": 49041999,
+   "rss_bytes": 17854464
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 11,
+   "time_ns": 651137,
+   "wall_ns": 1313021,
+   "cpu_ns": 1210000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 11,
+   "time_ns": 738228,
+   "wall_ns": 1545239,
+   "cpu_ns": 1470999,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 11,
+   "time_ns": 126250,
+   "wall_ns": 725960,
+   "cpu_ns": 646000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 11,
+   "time_ns": 7546595,
+   "wall_ns": 10534239,
+   "cpu_ns": 10454999,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 11,
+   "time_ns": 134923963,
+   "wall_ns": 160375778,
+   "cpu_ns": 160221999,
+   "rss_bytes": 82087936
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 11,
+   "time_ns": 30022756,
+   "wall_ns": 39366147,
+   "cpu_ns": 39196999,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 11,
+   "time_ns": 44152580,
+   "wall_ns": 47494616,
+   "cpu_ns": 47367999,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 11,
+   "time_ns": 29064838,
+   "wall_ns": 42815124,
+   "cpu_ns": 42709000,
+   "rss_bytes": 25718784
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 11,
+   "time_ns": 47304310,
+   "wall_ns": 61232672,
+   "cpu_ns": 61084000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 11,
+   "time_ns": 46565051,
+   "wall_ns": 50252715,
+   "cpu_ns": 50068999,
+   "rss_bytes": 16375808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 11,
+   "time_ns": 54199618,
+   "wall_ns": 59038420,
+   "cpu_ns": 68394000,
+   "rss_bytes": 38084608
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 11,
+   "time_ns": 240167773,
+   "wall_ns": 259821428,
+   "cpu_ns": 309830000,
+   "rss_bytes": 238522368
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 11,
+   "time_ns": 81975091,
+   "wall_ns": 126920852,
+   "cpu_ns": 126700000,
+   "rss_bytes": 74313728
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 11,
+   "time_ns": 45463098,
+   "wall_ns": 54592989,
+   "cpu_ns": 54412000,
+   "rss_bytes": 24420352
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 11,
+   "time_ns": 190054308,
+   "wall_ns": 204878725,
+   "cpu_ns": 204711999,
+   "rss_bytes": 72785920
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 11,
+   "time_ns": 259289,
+   "wall_ns": 1950807,
+   "cpu_ns": 1782000,
+   "rss_bytes": 4190208
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 11,
+   "time_ns": 12952649,
+   "wall_ns": 21692875,
+   "cpu_ns": 21617000,
+   "rss_bytes": 17801216
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 11,
+   "time_ns": 524797,
+   "wall_ns": 11794249,
+   "cpu_ns": 11684000,
+   "rss_bytes": 11849728
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 11,
+   "time_ns": 137215000,
+   "wall_ns": 180600310,
+   "cpu_ns": 180461999,
+   "rss_bytes": 74227712
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 11,
+   "time_ns": 700621,
+   "wall_ns": 2415004,
+   "cpu_ns": 2255000,
+   "rss_bytes": 4231168
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 11,
+   "time_ns": 194732,
+   "wall_ns": 1405639,
+   "cpu_ns": 1315000,
+   "rss_bytes": 4087808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 11,
+   "time_ns": 163318405,
+   "wall_ns": 176755720,
+   "cpu_ns": 176631999,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 11,
+   "time_ns": 68354411,
+   "wall_ns": 112775514,
+   "cpu_ns": 112560000,
+   "rss_bytes": 74199040
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 11,
+   "time_ns": 38945196,
+   "wall_ns": 42207922,
+   "cpu_ns": 42031000,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 11,
+   "time_ns": 175523051,
+   "wall_ns": 188124351,
+   "cpu_ns": 187963999,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 11,
+   "time_ns": 198605360,
+   "wall_ns": 241822126,
+   "cpu_ns": 241606000,
+   "rss_bytes": 90017792
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 11,
+   "time_ns": 716204,
+   "wall_ns": 1699220,
+   "cpu_ns": 1527000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 12,
+   "time_ns": 461633,
+   "wall_ns": 1724818,
+   "cpu_ns": 1648999,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 12,
+   "time_ns": 736145,
+   "wall_ns": 1346891,
+   "cpu_ns": 1282999,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 12,
+   "time_ns": 29909616,
+   "wall_ns": 38563933,
+   "cpu_ns": 38494000,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 12,
+   "time_ns": 197659180,
+   "wall_ns": 240236677,
+   "cpu_ns": 240076999,
+   "rss_bytes": 90013696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 12,
+   "time_ns": 233928881,
+   "wall_ns": 252034923,
+   "cpu_ns": 302050000,
+   "rss_bytes": 203694080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 12,
+   "time_ns": 7572814,
+   "wall_ns": 10871205,
+   "cpu_ns": 10721000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 12,
+   "time_ns": 51128970,
+   "wall_ns": 55133720,
+   "cpu_ns": 63962999,
+   "rss_bytes": 30306304
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 12,
+   "time_ns": 16413061,
+   "wall_ns": 25864145,
+   "cpu_ns": 25731999,
+   "rss_bytes": 17920000
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 12,
+   "time_ns": 68110073,
+   "wall_ns": 113330988,
+   "cpu_ns": 113158999,
+   "rss_bytes": 74199040
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 12,
+   "time_ns": 1442235,
+   "wall_ns": 5195968,
+   "cpu_ns": 4829000,
+   "rss_bytes": 4235264
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 12,
+   "time_ns": 59597038,
+   "wall_ns": 64102449,
+   "cpu_ns": 63882999,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 12,
+   "time_ns": 187519143,
+   "wall_ns": 201749048,
+   "cpu_ns": 201607999,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 12,
+   "time_ns": 6264040252,
+   "wall_ns": 6307261845,
+   "cpu_ns": 6306939000,
+   "rss_bytes": 139464704
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 12,
+   "time_ns": 257536,
+   "wall_ns": 2080973,
+   "cpu_ns": 1905000,
+   "rss_bytes": 4243456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 12,
+   "time_ns": 137204355,
+   "wall_ns": 180184906,
+   "cpu_ns": 180040999,
+   "rss_bytes": 74153984
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 12,
+   "time_ns": 210386,
+   "wall_ns": 1944468,
+   "cpu_ns": 1777999,
+   "rss_bytes": 4096000
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 12,
+   "time_ns": 29329004,
+   "wall_ns": 43073161,
+   "cpu_ns": 42956999,
+   "rss_bytes": 25747456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 12,
+   "time_ns": 21259124,
+   "wall_ns": 48877451,
+   "cpu_ns": 48749999,
+   "rss_bytes": 17776640
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 12,
+   "time_ns": 175051082,
+   "wall_ns": 188165472,
+   "cpu_ns": 188037999,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 12,
+   "time_ns": 675494,
+   "wall_ns": 1678149,
+   "cpu_ns": 1495000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 12,
+   "time_ns": 135405355,
+   "wall_ns": 160533215,
+   "cpu_ns": 160385999,
+   "rss_bytes": 82108416
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 12,
+   "time_ns": 44017107,
+   "wall_ns": 47320184,
+   "cpu_ns": 47149000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 12,
+   "time_ns": 46686092,
+   "wall_ns": 50117522,
+   "cpu_ns": 49982999,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 12,
+   "time_ns": 80799107,
+   "wall_ns": 124063033,
+   "cpu_ns": 123903999,
+   "rss_bytes": 74285056
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 12,
+   "time_ns": 45268545,
+   "wall_ns": 54286839,
+   "cpu_ns": 54105999,
+   "rss_bytes": 24420352
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 12,
+   "time_ns": 47262267,
+   "wall_ns": 61110239,
+   "cpu_ns": 60930000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 12,
+   "time_ns": 13125027,
+   "wall_ns": 22595440,
+   "cpu_ns": 22414000,
+   "rss_bytes": 17776640
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 12,
+   "time_ns": 801293,
+   "wall_ns": 2132550,
+   "cpu_ns": 2196000,
+   "rss_bytes": 2793472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 12,
+   "time_ns": 164159867,
+   "wall_ns": 176968379,
+   "cpu_ns": 176841000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 12,
+   "time_ns": 130346,
+   "wall_ns": 1148303,
+   "cpu_ns": 974000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 12,
+   "time_ns": 735423,
+   "wall_ns": 1691819,
+   "cpu_ns": 1591000,
+   "rss_bytes": 2617344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 12,
+   "time_ns": 1475485574,
+   "wall_ns": 1506582562,
+   "cpu_ns": 1506434000,
+   "rss_bytes": 43077632
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 12,
+   "time_ns": 512039,
+   "wall_ns": 11690274,
+   "cpu_ns": 11552000,
+   "rss_bytes": 11845632
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 13,
+   "time_ns": 186882848,
+   "wall_ns": 200589848,
+   "cpu_ns": 200446000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 13,
+   "time_ns": 6259447279,
+   "wall_ns": 6302853860,
+   "cpu_ns": 6302374000,
+   "rss_bytes": 139419648
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 13,
+   "time_ns": 45403388,
+   "wall_ns": 54520370,
+   "cpu_ns": 54338000,
+   "rss_bytes": 24420352
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 13,
+   "time_ns": 197451969,
+   "wall_ns": 239520482,
+   "cpu_ns": 239351999,
+   "rss_bytes": 90013696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 13,
+   "time_ns": 46604600,
+   "wall_ns": 50430382,
+   "cpu_ns": 50242000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 13,
+   "time_ns": 30056696,
+   "wall_ns": 39458216,
+   "cpu_ns": 39227000,
+   "rss_bytes": 17641472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 13,
+   "time_ns": 1480091496,
+   "wall_ns": 1510744948,
+   "cpu_ns": 1510143000,
+   "rss_bytes": 43130880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 13,
+   "time_ns": 728484,
+   "wall_ns": 1649054,
+   "cpu_ns": 1516000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 13,
+   "time_ns": 134188859,
+   "wall_ns": 158327244,
+   "cpu_ns": 158183000,
+   "rss_bytes": 82104320
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 13,
+   "time_ns": 29140251,
+   "wall_ns": 43032259,
+   "cpu_ns": 42841000,
+   "rss_bytes": 25772032
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 13,
+   "time_ns": 46854715,
+   "wall_ns": 60532553,
+   "cpu_ns": 60363000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 13,
+   "time_ns": 163831044,
+   "wall_ns": 177769061,
+   "cpu_ns": 177572999,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 13,
+   "time_ns": 805429,
+   "wall_ns": 2367873,
+   "cpu_ns": 2405000,
+   "rss_bytes": 2957312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 13,
+   "time_ns": 685338,
+   "wall_ns": 2044739,
+   "cpu_ns": 1974999,
+   "rss_bytes": 4231168
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 13,
+   "time_ns": 67604785,
+   "wall_ns": 111907141,
+   "cpu_ns": 111800999,
+   "rss_bytes": 74166272
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 13,
+   "time_ns": 135969291,
+   "wall_ns": 179912868,
+   "cpu_ns": 179745000,
+   "rss_bytes": 74153984
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 13,
+   "time_ns": 733371,
+   "wall_ns": 1956105,
+   "cpu_ns": 1792000,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 13,
+   "time_ns": 51643791,
+   "wall_ns": 55578177,
+   "cpu_ns": 64523000,
+   "rss_bytes": 33898496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 13,
+   "time_ns": 255573,
+   "wall_ns": 1806254,
+   "cpu_ns": 1687999,
+   "rss_bytes": 4182016
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 13,
+   "time_ns": 174952878,
+   "wall_ns": 188224429,
+   "cpu_ns": 188103000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 13,
+   "time_ns": 21653542,
+   "wall_ns": 49541499,
+   "cpu_ns": 49374999,
+   "rss_bytes": 17915904
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 13,
+   "time_ns": 43826812,
+   "wall_ns": 46627566,
+   "cpu_ns": 46522999,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 13,
+   "time_ns": 514450,
+   "wall_ns": 11355502,
+   "cpu_ns": 11256000,
+   "rss_bytes": 11853824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 13,
+   "time_ns": 7436184,
+   "wall_ns": 10365961,
+   "cpu_ns": 10279000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 13,
+   "time_ns": 16545463,
+   "wall_ns": 25673181,
+   "cpu_ns": 25568000,
+   "rss_bytes": 17960960
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 13,
+   "time_ns": 13073585,
+   "wall_ns": 22352769,
+   "cpu_ns": 22233000,
+   "rss_bytes": 17842176
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 13,
+   "time_ns": 81592108,
+   "wall_ns": 126069975,
+   "cpu_ns": 125900000,
+   "rss_bytes": 74317824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 13,
+   "time_ns": 665166,
+   "wall_ns": 1641709,
+   "cpu_ns": 1464000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 13,
+   "time_ns": 460490,
+   "wall_ns": 1723941,
+   "cpu_ns": 1651000,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 13,
+   "time_ns": 38573566,
+   "wall_ns": 41552727,
+   "cpu_ns": 41481000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 13,
+   "time_ns": 195132,
+   "wall_ns": 1594237,
+   "cpu_ns": 1498000,
+   "rss_bytes": 4087808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 13,
+   "time_ns": 239632111,
+   "wall_ns": 258371401,
+   "cpu_ns": 307853999,
+   "rss_bytes": 237629440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 13,
+   "time_ns": 129084,
+   "wall_ns": 1104403,
+   "cpu_ns": 939999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 14,
+   "time_ns": 198778,
+   "wall_ns": 1542930,
+   "cpu_ns": 1461000,
+   "rss_bytes": 4067328
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 14,
+   "time_ns": 6307957811,
+   "wall_ns": 6350639058,
+   "cpu_ns": 6350429999,
+   "rss_bytes": 139460608
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 14,
+   "time_ns": 21208165,
+   "wall_ns": 49350964,
+   "cpu_ns": 49173999,
+   "rss_bytes": 17883136
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 14,
+   "time_ns": 248846498,
+   "wall_ns": 267711955,
+   "cpu_ns": 313123999,
+   "rss_bytes": 236351488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 14,
+   "time_ns": 177094153,
+   "wall_ns": 191281707,
+   "cpu_ns": 191067000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 14,
+   "time_ns": 47501955,
+   "wall_ns": 51302946,
+   "cpu_ns": 51112000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 14,
+   "time_ns": 126439,
+   "wall_ns": 877995,
+   "cpu_ns": 750000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 14,
+   "time_ns": 257857,
+   "wall_ns": 1595109,
+   "cpu_ns": 1517000,
+   "rss_bytes": 4198400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 14,
+   "time_ns": 68451703,
+   "wall_ns": 112795158,
+   "cpu_ns": 112675000,
+   "rss_bytes": 74203136
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 14,
+   "time_ns": 187295518,
+   "wall_ns": 201918022,
+   "cpu_ns": 201743999,
+   "rss_bytes": 72724480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 14,
+   "time_ns": 137490215,
+   "wall_ns": 181052851,
+   "cpu_ns": 180854000,
+   "rss_bytes": 74227712
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 14,
+   "time_ns": 197315120,
+   "wall_ns": 239365773,
+   "cpu_ns": 239170000,
+   "rss_bytes": 89972736
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 14,
+   "time_ns": 500840,
+   "wall_ns": 11815872,
+   "cpu_ns": 11637999,
+   "rss_bytes": 11845632
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 14,
+   "time_ns": 29996354,
+   "wall_ns": 39050751,
+   "cpu_ns": 38946999,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 14,
+   "time_ns": 732777,
+   "wall_ns": 1785163,
+   "cpu_ns": 1664000,
+   "rss_bytes": 2678784
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 14,
+   "time_ns": 7291157,
+   "wall_ns": 9999212,
+   "cpu_ns": 9911000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 14,
+   "time_ns": 724985,
+   "wall_ns": 1395260,
+   "cpu_ns": 1290000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 14,
+   "time_ns": 81533300,
+   "wall_ns": 124294066,
+   "cpu_ns": 124168000,
+   "rss_bytes": 74317824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 14,
+   "time_ns": 44274092,
+   "wall_ns": 47750267,
+   "cpu_ns": 47570000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 14,
+   "time_ns": 164206587,
+   "wall_ns": 177831618,
+   "cpu_ns": 177672000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 14,
+   "time_ns": 16515669,
+   "wall_ns": 25746991,
+   "cpu_ns": 25571000,
+   "rss_bytes": 17911808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 14,
+   "time_ns": 13360645,
+   "wall_ns": 22453310,
+   "cpu_ns": 22321999,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 14,
+   "time_ns": 46852732,
+   "wall_ns": 60719545,
+   "cpu_ns": 60573000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 14,
+   "time_ns": 51688713,
+   "wall_ns": 56443613,
+   "cpu_ns": 65305000,
+   "rss_bytes": 33673216
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 14,
+   "time_ns": 29245730,
+   "wall_ns": 43288055,
+   "cpu_ns": 43158000,
+   "rss_bytes": 25739264
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 14,
+   "time_ns": 1485747844,
+   "wall_ns": 1516776484,
+   "cpu_ns": 1516584000,
+   "rss_bytes": 43094016
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 14,
+   "time_ns": 135935667,
+   "wall_ns": 161325913,
+   "cpu_ns": 161143000,
+   "rss_bytes": 82137088
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 14,
+   "time_ns": 45425216,
+   "wall_ns": 54694784,
+   "cpu_ns": 54395000,
+   "rss_bytes": 24424448
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 14,
+   "time_ns": 827149,
+   "wall_ns": 2322918,
+   "cpu_ns": 2388999,
+   "rss_bytes": 2793472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 14,
+   "time_ns": 38232145,
+   "wall_ns": 40920761,
+   "cpu_ns": 40825000,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 14,
+   "time_ns": 462913,
+   "wall_ns": 1923370,
+   "cpu_ns": 1816999,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 14,
+   "time_ns": 652117,
+   "wall_ns": 1267818,
+   "cpu_ns": 1188000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 14,
+   "time_ns": 680319,
+   "wall_ns": 1834917,
+   "cpu_ns": 1757999,
+   "rss_bytes": 4235264
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 15,
+   "time_ns": 175836400,
+   "wall_ns": 188788975,
+   "cpu_ns": 188675999,
+   "rss_bytes": 70848512
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 15,
+   "time_ns": 272908,
+   "wall_ns": 1958052,
+   "cpu_ns": 1802000,
+   "rss_bytes": 4206592
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 15,
+   "time_ns": 29846229,
+   "wall_ns": 38697281,
+   "cpu_ns": 38601000,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 15,
+   "time_ns": 46701406,
+   "wall_ns": 59964555,
+   "cpu_ns": 59812000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 15,
+   "time_ns": 189216784,
+   "wall_ns": 203282345,
+   "cpu_ns": 203078000,
+   "rss_bytes": 72724480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 15,
+   "time_ns": 163749702,
+   "wall_ns": 177323026,
+   "cpu_ns": 177134000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 15,
+   "time_ns": 6442516514,
+   "wall_ns": 6485095612,
+   "cpu_ns": 6484817000,
+   "rss_bytes": 139472896
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 15,
+   "time_ns": 747070,
+   "wall_ns": 2109614,
+   "cpu_ns": 1925000,
+   "rss_bytes": 2674688
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 15,
+   "time_ns": 808663,
+   "wall_ns": 2122154,
+   "cpu_ns": 2219999,
+   "rss_bytes": 2793472
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 15,
+   "time_ns": 45234482,
+   "wall_ns": 54215383,
+   "cpu_ns": 54123000,
+   "rss_bytes": 24395776
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 15,
+   "time_ns": 81501592,
+   "wall_ns": 125121031,
+   "cpu_ns": 124956000,
+   "rss_bytes": 74285056
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 15,
+   "time_ns": 1524057174,
+   "wall_ns": 1555934390,
+   "cpu_ns": 1555686000,
+   "rss_bytes": 43114496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 15,
+   "time_ns": 207421,
+   "wall_ns": 1918188,
+   "cpu_ns": 1764000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 15,
+   "time_ns": 67837055,
+   "wall_ns": 112365347,
+   "cpu_ns": 112209999,
+   "rss_bytes": 74166272
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 15,
+   "time_ns": 511877,
+   "wall_ns": 11803665,
+   "cpu_ns": 11632000,
+   "rss_bytes": 11853824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 15,
+   "time_ns": 128543,
+   "wall_ns": 808633,
+   "cpu_ns": 713000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 15,
+   "time_ns": 667511,
+   "wall_ns": 1252989,
+   "cpu_ns": 1170000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 15,
+   "time_ns": 234065447,
+   "wall_ns": 252248952,
+   "cpu_ns": 302551000,
+   "rss_bytes": 203464704
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 15,
+   "time_ns": 16325969,
+   "wall_ns": 25989314,
+   "cpu_ns": 25800999,
+   "rss_bytes": 17915904
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 15,
+   "time_ns": 38401432,
+   "wall_ns": 41322754,
+   "cpu_ns": 41194000,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 15,
+   "time_ns": 134322834,
+   "wall_ns": 159316885,
+   "cpu_ns": 159151000,
+   "rss_bytes": 82108416
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 15,
+   "time_ns": 725438,
+   "wall_ns": 1688993,
+   "cpu_ns": 1519000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 15,
+   "time_ns": 197846959,
+   "wall_ns": 240368752,
+   "cpu_ns": 240221000,
+   "rss_bytes": 90013696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 15,
+   "time_ns": 7235543,
+   "wall_ns": 10564056,
+   "cpu_ns": 10351000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 15,
+   "time_ns": 463715,
+   "wall_ns": 1874421,
+   "cpu_ns": 1759999,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 15,
+   "time_ns": 51396504,
+   "wall_ns": 55358427,
+   "cpu_ns": 64348999,
+   "rss_bytes": 30797824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 15,
+   "time_ns": 46612679,
+   "wall_ns": 50173059,
+   "cpu_ns": 50025000,
+   "rss_bytes": 16379904
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 15,
+   "time_ns": 135995292,
+   "wall_ns": 182045537,
+   "cpu_ns": 181875999,
+   "rss_bytes": 74231808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 15,
+   "time_ns": 695273,
+   "wall_ns": 2410145,
+   "cpu_ns": 2244000,
+   "rss_bytes": 4194304
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 15,
+   "time_ns": 21611137,
+   "wall_ns": 49499559,
+   "cpu_ns": 49392999,
+   "rss_bytes": 17887232
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 15,
+   "time_ns": 44091678,
+   "wall_ns": 47265888,
+   "cpu_ns": 47158000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 15,
+   "time_ns": 29207832,
+   "wall_ns": 42981693,
+   "cpu_ns": 42856000,
+   "rss_bytes": 25735168
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 15,
+   "time_ns": 13434842,
+   "wall_ns": 22693620,
+   "cpu_ns": 22567000,
+   "rss_bytes": 17801216
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 16,
+   "time_ns": 724046,
+   "wall_ns": 1455183,
+   "cpu_ns": 1339000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 16,
+   "time_ns": 67952788,
+   "wall_ns": 113034832,
+   "cpu_ns": 112913000,
+   "rss_bytes": 74166272
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 16,
+   "time_ns": 81291367,
+   "wall_ns": 125728712,
+   "cpu_ns": 125527000,
+   "rss_bytes": 74321920
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 16,
+   "time_ns": 46728923,
+   "wall_ns": 50489754,
+   "cpu_ns": 50321000,
+   "rss_bytes": 16379904
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 16,
+   "time_ns": 661583,
+   "wall_ns": 1409154,
+   "cpu_ns": 1280000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 16,
+   "time_ns": 38665939,
+   "wall_ns": 41748322,
+   "cpu_ns": 41661000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 16,
+   "time_ns": 138688,
+   "wall_ns": 874301,
+   "cpu_ns": 775000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 16,
+   "time_ns": 1512773999,
+   "wall_ns": 1543151365,
+   "cpu_ns": 1543038000,
+   "rss_bytes": 43126784
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 16,
+   "time_ns": 45727050,
+   "wall_ns": 54735572,
+   "cpu_ns": 54580000,
+   "rss_bytes": 24354816
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 16,
+   "time_ns": 30012668,
+   "wall_ns": 39296594,
+   "cpu_ns": 39158000,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 16,
+   "time_ns": 29003956,
+   "wall_ns": 42684486,
+   "cpu_ns": 42550000,
+   "rss_bytes": 25739264
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 16,
+   "time_ns": 12996324,
+   "wall_ns": 22233730,
+   "cpu_ns": 22104000,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 16,
+   "time_ns": 192649,
+   "wall_ns": 1596285,
+   "cpu_ns": 1485000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 16,
+   "time_ns": 47194722,
+   "wall_ns": 59926319,
+   "cpu_ns": 59809000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 16,
+   "time_ns": 6216845982,
+   "wall_ns": 6258767494,
+   "cpu_ns": 6258484999,
+   "rss_bytes": 139517952
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 16,
+   "time_ns": 197877645,
+   "wall_ns": 240179057,
+   "cpu_ns": 239967000,
+   "rss_bytes": 89931776
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 16,
+   "time_ns": 16377376,
+   "wall_ns": 25809014,
+   "cpu_ns": 25625000,
+   "rss_bytes": 17883136
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 16,
+   "time_ns": 517817,
+   "wall_ns": 11356454,
+   "cpu_ns": 11237000,
+   "rss_bytes": 11853824
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 16,
+   "time_ns": 164096493,
+   "wall_ns": 177387540,
+   "cpu_ns": 177257000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 16,
+   "time_ns": 812469,
+   "wall_ns": 2396154,
+   "cpu_ns": 2441999,
+   "rss_bytes": 2957312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 16,
+   "time_ns": 135881792,
+   "wall_ns": 179573288,
+   "cpu_ns": 179426000,
+   "rss_bytes": 74162176
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 16,
+   "time_ns": 7640020,
+   "wall_ns": 10952609,
+   "cpu_ns": 10793000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 16,
+   "time_ns": 698618,
+   "wall_ns": 2290716,
+   "cpu_ns": 2167000,
+   "rss_bytes": 4194304
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 16,
+   "time_ns": 470746,
+   "wall_ns": 1681342,
+   "cpu_ns": 1597000,
+   "rss_bytes": 4100096
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 16,
+   "time_ns": 43821111,
+   "wall_ns": 46502333,
+   "cpu_ns": 46415000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 16,
+   "time_ns": 229035532,
+   "wall_ns": 246542081,
+   "cpu_ns": 295894000,
+   "rss_bytes": 203984896
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 16,
+   "time_ns": 50797826,
+   "wall_ns": 55830114,
+   "cpu_ns": 64802000,
+   "rss_bytes": 30150656
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 16,
+   "time_ns": 174723053,
+   "wall_ns": 188310894,
+   "cpu_ns": 188164000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 16,
+   "time_ns": 136035572,
+   "wall_ns": 161070294,
+   "cpu_ns": 160863000,
+   "rss_bytes": 82108416
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 16,
+   "time_ns": 21222142,
+   "wall_ns": 49031697,
+   "cpu_ns": 48833000,
+   "rss_bytes": 17870848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 16,
+   "time_ns": 253280,
+   "wall_ns": 1672969,
+   "cpu_ns": 1575000,
+   "rss_bytes": 4243456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 16,
+   "time_ns": 725468,
+   "wall_ns": 1534272,
+   "cpu_ns": 1458000,
+   "rss_bytes": 2596864
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 16,
+   "time_ns": 186460379,
+   "wall_ns": 199711075,
+   "cpu_ns": 199602999,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 17,
+   "time_ns": 198386047,
+   "wall_ns": 240801340,
+   "cpu_ns": 240593000,
+   "rss_bytes": 90017792
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 17,
+   "time_ns": 1472402272,
+   "wall_ns": 1504123183,
+   "cpu_ns": 1503791000,
+   "rss_bytes": 43114496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 17,
+   "time_ns": 16439810,
+   "wall_ns": 25651316,
+   "cpu_ns": 25504000,
+   "rss_bytes": 17952768
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 17,
+   "time_ns": 163453439,
+   "wall_ns": 176990955,
+   "cpu_ns": 176842000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 17,
+   "time_ns": 45445528,
+   "wall_ns": 54471256,
+   "cpu_ns": 54297000,
+   "rss_bytes": 24358912
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 17,
+   "time_ns": 130396,
+   "wall_ns": 1030215,
+   "cpu_ns": 892000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 17,
+   "time_ns": 259530,
+   "wall_ns": 1666510,
+   "cpu_ns": 1573999,
+   "rss_bytes": 4198400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 17,
+   "time_ns": 67938407,
+   "wall_ns": 112744466,
+   "cpu_ns": 112629000,
+   "rss_bytes": 74203136
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 17,
+   "time_ns": 7461603,
+   "wall_ns": 10858387,
+   "cpu_ns": 10688999,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 17,
+   "time_ns": 29304877,
+   "wall_ns": 42973590,
+   "cpu_ns": 42852999,
+   "rss_bytes": 25747456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 17,
+   "time_ns": 656986,
+   "wall_ns": 1491176,
+   "cpu_ns": 1365000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 17,
+   "time_ns": 796013,
+   "wall_ns": 1981192,
+   "cpu_ns": 2072999,
+   "rss_bytes": 2957312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 17,
+   "time_ns": 6254770058,
+   "wall_ns": 6297333302,
+   "cpu_ns": 6297015000,
+   "rss_bytes": 139276288
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 17,
+   "time_ns": 13096595,
+   "wall_ns": 22459579,
+   "cpu_ns": 22295000,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 17,
+   "time_ns": 519049,
+   "wall_ns": 11309394,
+   "cpu_ns": 11189000,
+   "rss_bytes": 11837440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 17,
+   "time_ns": 696064,
+   "wall_ns": 2015994,
+   "cpu_ns": 1928000,
+   "rss_bytes": 4186112
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 17,
+   "time_ns": 44170445,
+   "wall_ns": 47312017,
+   "cpu_ns": 47217999,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 17,
+   "time_ns": 727311,
+   "wall_ns": 1698067,
+   "cpu_ns": 1591999,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 17,
+   "time_ns": 30027772,
+   "wall_ns": 39016404,
+   "cpu_ns": 38924000,
+   "rss_bytes": 17866752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 17,
+   "time_ns": 174383263,
+   "wall_ns": 187850784,
+   "cpu_ns": 187710000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 17,
+   "time_ns": 81336905,
+   "wall_ns": 126112848,
+   "cpu_ns": 125901999,
+   "rss_bytes": 74272768
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 17,
+   "time_ns": 730496,
+   "wall_ns": 1707531,
+   "cpu_ns": 1540999,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 17,
+   "time_ns": 136047370,
+   "wall_ns": 179891185,
+   "cpu_ns": 179751000,
+   "rss_bytes": 74227712
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 17,
+   "time_ns": 134525767,
+   "wall_ns": 159719207,
+   "cpu_ns": 159499000,
+   "rss_bytes": 82116608
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 17,
+   "time_ns": 53225718,
+   "wall_ns": 58269493,
+   "cpu_ns": 67715000,
+   "rss_bytes": 32817152
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 17,
+   "time_ns": 187227690,
+   "wall_ns": 201547690,
+   "cpu_ns": 201393000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 17,
+   "time_ns": 38627340,
+   "wall_ns": 41945428,
+   "cpu_ns": 41770999,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 17,
+   "time_ns": 467130,
+   "wall_ns": 1968133,
+   "cpu_ns": 1849999,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 17,
+   "time_ns": 46981161,
+   "wall_ns": 60306679,
+   "cpu_ns": 60189999,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 17,
+   "time_ns": 234102973,
+   "wall_ns": 251910353,
+   "cpu_ns": 302314000,
+   "rss_bytes": 203726848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 17,
+   "time_ns": 22171127,
+   "wall_ns": 49917896,
+   "cpu_ns": 49746000,
+   "rss_bytes": 17883136
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 17,
+   "time_ns": 193170,
+   "wall_ns": 1564236,
+   "cpu_ns": 1464000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 17,
+   "time_ns": 46549053,
+   "wall_ns": 49589995,
+   "cpu_ns": 49502000,
+   "rss_bytes": 16445440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 18,
+   "time_ns": 1474336373,
+   "wall_ns": 1505130734,
+   "cpu_ns": 1504965000,
+   "rss_bytes": 43155456
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 18,
+   "time_ns": 241121411,
+   "wall_ns": 260200599,
+   "cpu_ns": 311459999,
+   "rss_bytes": 235909120
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 18,
+   "time_ns": 176597816,
+   "wall_ns": 190861431,
+   "cpu_ns": 190666999,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 18,
+   "time_ns": 21410165,
+   "wall_ns": 49294491,
+   "cpu_ns": 49122000,
+   "rss_bytes": 17829888
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 18,
+   "time_ns": 649584,
+   "wall_ns": 1362885,
+   "cpu_ns": 1256000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 18,
+   "time_ns": 136817495,
+   "wall_ns": 180473449,
+   "cpu_ns": 180369000,
+   "rss_bytes": 74194944
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 18,
+   "time_ns": 205429,
+   "wall_ns": 1900641,
+   "cpu_ns": 1754000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 18,
+   "time_ns": 198871365,
+   "wall_ns": 241264455,
+   "cpu_ns": 241112000,
+   "rss_bytes": 89939968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 18,
+   "time_ns": 164177354,
+   "wall_ns": 178401581,
+   "cpu_ns": 178210999,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 18,
+   "time_ns": 67802643,
+   "wall_ns": 112075282,
+   "cpu_ns": 111861000,
+   "rss_bytes": 74158080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 18,
+   "time_ns": 51676084,
+   "wall_ns": 55965057,
+   "cpu_ns": 64640999,
+   "rss_bytes": 33804288
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 18,
+   "time_ns": 12972269,
+   "wall_ns": 22256264,
+   "cpu_ns": 22119999,
+   "rss_bytes": 17838080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 18,
+   "time_ns": 455263,
+   "wall_ns": 1885067,
+   "cpu_ns": 1772999,
+   "rss_bytes": 4100096
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 18,
+   "time_ns": 733029,
+   "wall_ns": 1595223,
+   "cpu_ns": 1508000,
+   "rss_bytes": 2646016
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 18,
+   "time_ns": 6332597428,
+   "wall_ns": 6374610036,
+   "cpu_ns": 6374042999,
+   "rss_bytes": 139485184
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 18,
+   "time_ns": 16468783,
+   "wall_ns": 25960761,
+   "cpu_ns": 25775000,
+   "rss_bytes": 17817600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 18,
+   "time_ns": 186817044,
+   "wall_ns": 201327209,
+   "cpu_ns": 201190999,
+   "rss_bytes": 72810496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 18,
+   "time_ns": 46918828,
+   "wall_ns": 60624096,
+   "cpu_ns": 60426000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 18,
+   "time_ns": 139109,
+   "wall_ns": 1081993,
+   "cpu_ns": 937999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 18,
+   "time_ns": 134851286,
+   "wall_ns": 159879989,
+   "cpu_ns": 159761000,
+   "rss_bytes": 82063360
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 18,
+   "time_ns": 81540851,
+   "wall_ns": 126582983,
+   "cpu_ns": 126378999,
+   "rss_bytes": 74240000
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 18,
+   "time_ns": 44253950,
+   "wall_ns": 47541592,
+   "cpu_ns": 47356000,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 18,
+   "time_ns": 686290,
+   "wall_ns": 2166870,
+   "cpu_ns": 2052999,
+   "rss_bytes": 4169728
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 18,
+   "time_ns": 29966960,
+   "wall_ns": 39050746,
+   "cpu_ns": 38963000,
+   "rss_bytes": 17813504
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 18,
+   "time_ns": 260420,
+   "wall_ns": 1655743,
+   "cpu_ns": 1553000,
+   "rss_bytes": 4222976
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 18,
+   "time_ns": 7338518,
+   "wall_ns": 10054842,
+   "cpu_ns": 9968000,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 18,
+   "time_ns": 38760641,
+   "wall_ns": 42245168,
+   "cpu_ns": 42123000,
+   "rss_bytes": 14614528
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 18,
+   "time_ns": 29280371,
+   "wall_ns": 43105318,
+   "cpu_ns": 42976999,
+   "rss_bytes": 25780224
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 18,
+   "time_ns": 728252,
+   "wall_ns": 1577536,
+   "cpu_ns": 1452000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 18,
+   "time_ns": 45224547,
+   "wall_ns": 53839779,
+   "cpu_ns": 53734000,
+   "rss_bytes": 24424448
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 18,
+   "time_ns": 520411,
+   "wall_ns": 11778638,
+   "cpu_ns": 11652000,
+   "rss_bytes": 11878400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 18,
+   "time_ns": 47330866,
+   "wall_ns": 50597526,
+   "cpu_ns": 50501000,
+   "rss_bytes": 16416768
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 18,
+   "time_ns": 815694,
+   "wall_ns": 2220200,
+   "cpu_ns": 2293000,
+   "rss_bytes": 2957312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "M",
+   "round": 19,
+   "time_ns": 1489129984,
+   "wall_ns": 1520086888,
+   "cpu_ns": 1519900000,
+   "rss_bytes": 43114496
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "S",
+   "round": 19,
+   "time_ns": 675794,
+   "wall_ns": 1605488,
+   "cpu_ns": 1463000,
+   "rss_bytes": 851968
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "L",
+   "round": 19,
+   "time_ns": 80625037,
+   "wall_ns": 123830916,
+   "cpu_ns": 123717000,
+   "rss_bytes": 74285056
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "M",
+   "round": 19,
+   "time_ns": 47576344,
+   "wall_ns": 51279139,
+   "cpu_ns": 51098999,
+   "rss_bytes": 16379904
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "L",
+   "round": 19,
+   "time_ns": 163700720,
+   "wall_ns": 176872888,
+   "cpu_ns": 176703000,
+   "rss_bytes": 70975488
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "L",
+   "round": 19,
+   "time_ns": 237036202,
+   "wall_ns": 254288862,
+   "cpu_ns": 306265000,
+   "rss_bytes": 203210752
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "L",
+   "round": 19,
+   "time_ns": 197643624,
+   "wall_ns": 240696954,
+   "cpu_ns": 240491000,
+   "rss_bytes": 90013696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "S",
+   "round": 19,
+   "time_ns": 703685,
+   "wall_ns": 2406760,
+   "cpu_ns": 2234000,
+   "rss_bytes": 4198400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "L",
+   "round": 19,
+   "time_ns": 176136874,
+   "wall_ns": 189195702,
+   "cpu_ns": 189054000,
+   "rss_bytes": 70979584
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "L",
+   "round": 19,
+   "time_ns": 137438857,
+   "wall_ns": 181210534,
+   "cpu_ns": 181007000,
+   "rss_bytes": 74231808
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 19,
+   "time_ns": 135928191,
+   "wall_ns": 161198517,
+   "cpu_ns": 160987000,
+   "rss_bytes": 82083840
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "S",
+   "round": 19,
+   "time_ns": 137696,
+   "wall_ns": 1090696,
+   "cpu_ns": 923000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "M",
+   "round": 19,
+   "time_ns": 13449844,
+   "wall_ns": 22419039,
+   "cpu_ns": 22343000,
+   "rss_bytes": 17793024
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "M",
+   "round": 19,
+   "time_ns": 16139078,
+   "wall_ns": 24781422,
+   "cpu_ns": 24669999,
+   "rss_bytes": 17821696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "S",
+   "round": 19,
+   "time_ns": 472869,
+   "wall_ns": 1909705,
+   "cpu_ns": 1795999,
+   "rss_bytes": 4153344
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "S",
+   "round": 19,
+   "time_ns": 199739,
+   "wall_ns": 1357236,
+   "cpu_ns": 1272000,
+   "rss_bytes": 4124672
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "L",
+   "round": 19,
+   "time_ns": 6295837181,
+   "wall_ns": 6338669829,
+   "cpu_ns": 6337752000,
+   "rss_bytes": 139313152
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "L",
+   "round": 19,
+   "time_ns": 186947696,
+   "wall_ns": 201304280,
+   "cpu_ns": 201117000,
+   "rss_bytes": 72806400
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp",
+   "size": "M",
+   "round": 19,
+   "time_ns": 45393306,
+   "wall_ns": 54616059,
+   "cpu_ns": 54428000,
+   "rss_bytes": 24420352
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle",
+   "size": "M",
+   "round": 19,
+   "time_ns": 38665355,
+   "wall_ns": 41920297,
+   "cpu_ns": 41780000,
+   "rss_bytes": 14745600
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "M",
+   "round": 19,
+   "time_ns": 50611363,
+   "wall_ns": 55107978,
+   "cpu_ns": 63733000,
+   "rss_bytes": 31244288
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-libdeflate",
+   "size": "L",
+   "round": 19,
+   "time_ns": 68498983,
+   "wall_ns": 113608944,
+   "cpu_ns": 113432000,
+   "rss_bytes": 74158080
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "M",
+   "round": 19,
+   "time_ns": 7621692,
+   "wall_ns": 10996524,
+   "cpu_ns": 10825999,
+   "rss_bytes": 14356480
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlibng",
+   "size": "S",
+   "round": 19,
+   "time_ns": 258788,
+   "wall_ns": 1654892,
+   "cpu_ns": 1553000,
+   "rss_bytes": 4161536
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "go",
+   "size": "S",
+   "round": 19,
+   "time_ns": 787671,
+   "wall_ns": 2028213,
+   "cpu_ns": 2120000,
+   "rss_bytes": 3088384
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rust",
+   "size": "S",
+   "round": 19,
+   "time_ns": 738848,
+   "wall_ns": 1596474,
+   "cpu_ns": 1513000,
+   "rss_bytes": 2682880
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python",
+   "size": "S",
+   "round": 19,
+   "time_ns": 21444796,
+   "wall_ns": 48488279,
+   "cpu_ns": 48182000,
+   "rss_bytes": 17678336
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "M",
+   "round": 19,
+   "time_ns": 43948709,
+   "wall_ns": 47207999,
+   "cpu_ns": 47116999,
+   "rss_bytes": 14749696
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-anthropic",
+   "size": "L",
+   "round": 19,
+   "time_ns": 46929781,
+   "wall_ns": 60786886,
+   "cpu_ns": 60574000,
+   "rss_bytes": 70717440
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 19,
+   "time_ns": 28962582,
+   "wall_ns": 43086427,
+   "cpu_ns": 42899999,
+   "rss_bytes": 25739264
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "cpp-zlib",
+   "size": "M",
+   "round": 19,
+   "time_ns": 29980348,
+   "wall_ns": 39081639,
+   "cpu_ns": 38950000,
+   "rss_bytes": 17805312
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "rattle-dialect",
+   "size": "S",
+   "round": 19,
+   "time_ns": 717076,
+   "wall_ns": 1435593,
+   "cpu_ns": 1322000,
+   "rss_bytes": 856064
+  },
+  {
+   "algo": "07-inflate",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 19,
+   "time_ns": 497086,
+   "wall_ns": 11277846,
+   "cpu_ns": 11195000,
+   "rss_bytes": 11845632
+  }
+ ]
+}

@@ -28,10 +28,10 @@ recomputes the medians.
 | N-body: Rattle 5–7% faster on Intel, 17% slower on AMD; Go 63–89% slower | 0.93/0.95 vs 1.17; 1.63–1.89 | main passes |
 | ChaCha20: 36–65 ms, 510–930 MB/s, within 12% | Rattle 514–830, C++ 527–931 MB/s | main passes |
 | Inflate (ours): C++, Rust, Rattle within ~20%; Go 28–56% slower than Rust; pure Python 28–31× C++; Python `zlib` 1.2–1.3× faster than our Rattle | C++/Rattle 1.16–1.21; Go/Rust 1.28–1.56; 27.9–31.0; Rattle/python-stdlib 1.21–1.33 | main passes |
-| Anthropic's inflate 1.47–1.53× faster than libdeflate in our harness; 1.7–1.9× zlib-ng; ~3× zlib | libdeflate/anthropic 1.47, 1.51, 1.53; zlib-ng 1.71–1.94; zlib 2.83–3.05 | main passes, `rattle-anthropic`, `cpp-libdeflate`, `cpp-zlibng`, `cpp-zlib` |
-| ~1.1 GB/s vs 0.72 on Turin, 0.74 vs 0.49 on Sapphire Rapids | 1084/716 and 740/485 MB/s (51,220,480 output bytes) | main passes, `07-inflate/tests/spec.py` OUTPUT_BYTES |
+| Anthropic's inflate vs libdeflate in our harness: Mozilla 1.29–1.44, Dickens 1.54–1.77; 1.09 vs 0.75 GB/s (Turin), 0.74 vs 0.54 (Sapphire Rapids); zlib-ng 1.72–1.86; zlib 2.60–2.90 (Mozilla) | `vs_libdeflate`, `mb_per_s` | `results/inflate-throughput.json` (passes 20261220T2204*Z, C library drivers with calloc, commit 8e8ae7a) |
+| C library drivers zero-filled 64 MiB inside the timer before the fix | libdeflate on the 149 KiB input: 16–29 ms before, 0.20–0.27 ms after | old main passes vs `results/inflate-throughput.json` |
+| x86-64-v4 changes inflate by at most 4%; Anthropic/libdeflate 1.28–1.44 | max deviation 3.9% (zlib, C4D) | v4 passes 20261220T2211*Z, 20261220T221407Z |
 | Anthropic's own benchmark, three machines: assembly 1.50–1.59 (zlib, warm), 1.56–1.62 (raw), 1.33–1.41 (fresh); faster variant 1.46–1.56, 1.56–1.62, 1.30–1.40; Turin at the top | their "Lead, decoding" tables, libdeflate column | `results/anthropic-zlib-benchmark/{c4,c4d,c3}-standard-8/report.md` |
-| x86-64-v4 changes inflate by at most 3%; Anthropic/libdeflate 1.49–1.54 | v4/v3 0.974–1.030 | v4 passes `20261220T171400Z-c4`, `20261220T154309Z-c4d`, `20261220T171436Z-c3` |
 | Sieve: Turin 0.23 s vs Sapphire Rapids 1.15 s (C++) | 235 and 1147 ms | main passes |
 | Anthropic's zlib: over 17,000 lines of AnTT | 17,254 non-empty lines of `*.antt` under `rattle/examples/zlib` | Rattle at the commit in `tools/install-rattle.sh` |
 
