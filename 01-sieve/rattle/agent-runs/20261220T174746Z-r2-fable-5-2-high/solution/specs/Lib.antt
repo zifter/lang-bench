@@ -1,0 +1,7 @@
+from Prim.Native.Nat use ℕ, ◌%◌, ◌<◌
+from RattleGenerated.Prelude use List, [], ⊤, ◌∷◌, ◌≡◌
+
+-- Each number of the list is odd and below 128, as a prime is that a wheel of the sieve may take.
+abbrev pub SmallOdd : List ℕ → Type 0
+SmallOdd [] = ⊤
+SmallOdd (prime ∷ rest) = (prime % 2 ≡ 1) × (prime < 128) × SmallOdd rest

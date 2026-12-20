@@ -1,0 +1,100 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use
+    algorithm-cross_off-given, algorithm-cross_off_all-given, algorithm-finish-given, algorithm-last-given,
+    algorithm-ones-given, algorithm-sieve-given, algorithm-stamp-given, algorithm-wheel-given,
+    algorithm-wheels-given
+from RattleGenerated.Prelude use length, min, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌≡◌, ◌≤◌
+
+-- The numbers here are the constants of src/algorithm.rt: SEGMENT is 49152 and SPARE is 8, and each
+-- pattern has one period and one segment, so 66169 is PERIOD_7 + SEGMENT, 61825 is PERIOD_19 + SEGMENT,
+-- 96179 is PERIOD_31 + SEGMENT and 156265 is PERIOD_43 + SEGMENT.
+
+-- Each byte adds at most 8 primes to the 3 that the wheel leaves out, and no buffer changes its length.
+abbrev pub algorithm-sieve {𝓁} : algorithm-sieve-given {𝓁, _}
+algorithm-sieve = record {
+  loop-start = λ now.
+      (now.limit < 2 ^ 32)
+      × (now.total ≡ now.limit / 30 + 1)
+      × (now.start ≤ now.total)
+      × (now.index ≤ now.start)
+      × (now.count ≤ 3 + 8 * now.start)
+      × (now.largest ≤ now.limit)
+      × (length now.segment ≡ min now.total 49152 + 8)
+      × (length now.sevens ≡ min now.total 66169 + 8)
+      × (length now.nineteens ≡ min now.total 61825 + 8)
+      × (length now.thirty_ones ≡ min now.total 96179 + 8)
+      × (length now.forty_threes ≡ min now.total 156265 + 8);
+  loop-start-measure = λ now. now.total - now.start;
+}
+
+abbrev pub algorithm-stamp {𝓁} : algorithm-stamp-given {𝓁, _}
+algorithm-stamp = record {
+  loop-i = λ now.
+      (now.len ≡ length now.segment.old) × (now.len ≡ length now.a.now) × (now.len ≡ length now.b.now)
+      × (now.len ≡ length now.c.now) × (now.len ≡ length now.d.now);
+  loop-i-measure = λ now. now.len - now.i;
+}
+
+abbrev pub algorithm-wheels {𝓁} : algorithm-wheels-given {𝓁, _}
+algorithm-wheels = record {
+  loop-i = λ now. (now.half ≤ 32768) × (length now.composite ≡ now.half);
+  loop-i-measure = λ now. now.half - now.i;
+  loop-multiple = λ now.
+      (now.half ≤ 32768) × (length now.composite ≡ now.half) × (now.i < now.half)
+      × (now.prime ≡ 2 * now.i + 1);
+  loop-multiple-measure = λ now. now.half - now.multiple;
+}
+
+-- Every multiple is at least `origin`, whose byte is in segment `wakes` or a later one.
+abbrev pub algorithm-wheel {𝓁} : algorithm-wheel-given {𝓁, _}
+algorithm-wheel = record {
+  loop-ahead = λ now.
+      (0 < now.prime) × (now.prime < 65536) × (now.origin < 2 ^ 32)
+      × (now.wakes ≡ now.origin / 30 / 49152) × (length now.next ≡ 8);
+  loop-ahead-measure = λ now. 30 - now.ahead;
+}
+
+abbrev pub algorithm-cross_off_all {𝓁} : algorithm-cross_off_all-given {𝓁, _}
+algorithm-cross_off_all = record {
+  loop-k = λ now. length now.bytes.old ≡ length now.args.bytes.old;
+  loop-k-measure = λ now. length now.wheels - now.k;
+}
+
+-- In a whole turn, `far` is the furthest of the eight bytes, and it is inside the segment.
+abbrev pub algorithm-cross_off {𝓁} : algorithm-cross_off-given {𝓁, _}
+algorithm-cross_off = record {
+  loop-far = λ now.
+      (length now.bytes.old ≡ length now.args.bytes.old)
+      × (now.len + 8 ≡ length now.bytes.old)
+      × (now.stop ≤ now.len)
+      × (0 < now.step) × (now.step < 65536)
+      × (0 < now.wheel.old.prime) × (now.wheel.old.prime < 65536) × (length now.wheel.old.next ≡ 8)
+      × (now.a ≤ now.far) × (now.b ≤ now.far) × (now.c ≤ now.far) × (now.d ≤ now.far)
+      × (now.e ≤ now.far) × (now.f ≤ now.far) × (now.g ≤ now.far) × (now.h ≤ now.far)
+      × (now.far < 2 ^ 32);
+  loop-far-measure = λ now. now.stop - now.far;
+}
+
+abbrev pub algorithm-finish {𝓁} : algorithm-finish-given {𝓁, _}
+algorithm-finish = record {
+  loop-next = λ now.
+      (length now.bytes.old ≡ length now.args.bytes.old)
+      × (now.len + 8 ≡ length now.bytes.old)
+      × (now.next < 2 ^ 32);
+  loop-next-measure = λ now. now.len - now.next;
+}
+
+abbrev pub algorithm-ones {𝓁} : algorithm-ones-given {𝓁, _}
+algorithm-ones = record {
+  words = λ now. now.count + 8 * length now.rest.now ≤ 8 * length now.bytes.now;
+  words-measure = λ now. length now.rest;
+  loop-byte = λ now. now.count + 8 * length now.byte-iterator ≤ 8 * length now.bytes.now;
+}
+
+abbrev pub algorithm-last {𝓁} : algorithm-last-given {𝓁, _}
+algorithm-last = record {
+  loop-i = λ now. now.i ≤ length now.bytes.now;
+  loop-i-measure = λ now. now.i;
+}

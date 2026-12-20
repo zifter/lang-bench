@@ -1,0 +1,39 @@
+-- Facts about the bits of a word, which the answers in Lib.antt cite.
+
+from Prim.Native.Nat use log2, suc, zero
+from Rattle.core.specs.Numbers.Bits use count_ones
+from RattleGenerated.Prelude use inl, inr, ℕ, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌≡◌, ◌≤◌, ◌⊎◌
+from native.Bits use log2_self-le, two-pow-le-two-pow, two-pow-pos
+from native.Nat use div-eq_of_lt, div-lt_iff_lt-mul, pow-add
+
+-- The highest bit of a word of `bits` bits is below `bits`.
+pub log_below : (word bits : ℕ) → 0 < word → word < 2 ^ bits → log2 word < bits
+log_below word bits set fits =
+  let low : 2 ^ log2 word ≤ word = log2_self-le word set in
+  let cases : (log2 word < bits) ⊎ (bits ≤ log2 word) = omega in
+  elim cases [ inl lt ↦ lt | inr ge ↦ absurd (omega (two-pow-le-two-pow bits (log2 word) ge)) ]
+
+-- A word of ones that is shifted right until `bits` bits are left is below `2 ^ bits`.
+pub mask_below : (bits : ℕ) → bits ≤ 64 → 18446744073709551615 / 2 ^ (64 - bits) < 2 ^ bits
+mask_below bits fits =
+  let sum : bits + (64 - bits) ≡ 64 = omega in
+  let whole : 2 ^ 64 ≡ 2 ^ bits * 2 ^ (64 - bits) = rw sum at (pow-add 2 bits (64 - bits)) in
+  let below : 18446744073709551615 < 2 ^ bits * 2 ^ (64 - bits) = omega in
+  (div-lt_iff_lt-mul {k = 2 ^ (64 - bits)} {x = 18446744073709551615} {y = 2 ^ bits} (two-pow-pos (64 - bits))).1 below
+
+-- Of the lowest `width` bits of a word, at most `width` are set.
+pub ones_within : (width word : ℕ) → count_ones width word ≤ width
+ones_within zero word = omega
+ones_within (suc width) word = omega (ones_within width word)
+
+-- A word below `2 ^ bits` has at most `bits` bits set.
+pub ones_below : (width bits word : ℕ) → word < 2 ^ bits → count_ones width word ≤ bits
+ones_below zero bits word small = omega
+ones_below (suc width) bits word small =
+  let cases : (width < bits) ⊎ (bits ≤ width) = omega in
+  elim cases [
+    inl lt ↦ omega (ones_within (suc width) word)
+  | inr ge ↦
+      let unset : word / 2 ^ width ≡ 0 = div-eq_of_lt (omega (two-pow-le-two-pow bits width ge)) in
+      omega (ones_below width bits word small)
+  ]

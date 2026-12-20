@@ -61,11 +61,16 @@ def spec(algo):
 
 def impl_src(algo, impl):
     """Source folder of an implementation: <lang> is the reference solution, <lang>-<variant> a variant,
-    <lang>-agent<N> the code the agent wrote in repeat N (the passing run of that repeat)."""
+    <lang>-agent<N> the code the agent wrote in repeat N (the passing run of that repeat), <lang>-fable<N> the same
+    for the Claude Fable 5.2 series."""
     lang, _, variant = impl.partition("-")
     if lang not in LANGS:
         sys.exit(f"unknown language {lang!r} in {impl!r}; add it to langs.json")
     d = algo_dir(algo) / lang
+    m = re.fullmatch(r"fable(\d+)", variant)  # the separate exploratory series: Claude Fable 5.2, effort high
+    if m:
+        runs = sorted(d.glob(f"agent-runs/*-r{m.group(1)}-fable-5-2-high/metrics.json"))
+        return runs[-1].parent / "solution" if runs else d / "agent-runs" / "missing"
     m = re.fullmatch(r"agent(\d+)", variant)
     if m:
         runs = sorted(d.glob(f"agent-runs/*-r{m.group(1)}/metrics.json"))
@@ -95,6 +100,9 @@ def impls(algo, only=None, agent=False):
         cands = [lang] + [f"{lang}-{v.name}" for v in sorted((algo_dir(algo) / lang / "variants").glob("*")) if v.is_dir()]
         if agent:
             cands += agent_impls(algo, lang)
+            cands += sorted({f"{lang}-fable{json.loads(p.read_text())['repeat']}"
+                             for p in (algo_dir(algo) / lang / "agent-runs").glob("*-fable-5-2-high/metrics.json")
+                             if json.loads(p.read_text()).get("status") == "pass"})
         for impl in cands:
             if (impl_src(algo, impl) / cfg["source"]).exists() and (not only or impl in only or lang in only):
                 out.append(impl)
