@@ -51,7 +51,7 @@ sudo -u "$AGENT_USER" -H env -i HOME=/home/$AGENT_USER PATH="$PATH:/home/$AGENT_
     # Codex has no per-command allowlist: its sandbox lets it write only inside the task folder and the build
     # cache; network inside the sandbox is on (Bazel's server needs loopback), and the VM-wide log records it.
     timeout ${TIMEOUT_MIN}m ~/.local/bin/codex exec 'Read PROMPT.md and do the task it describes.' \
-      --json -m '$MODEL' -c model_reasoning_effort='$EFFORT' -c tools.web_search=false \
+      --json -m '$MODEL' -c model_reasoning_effort='$EFFORT' -c web_search=disabled -c tools.web_search=false \
       -c sandbox_mode=workspace-write -c sandbox_workspace_write.network_access=true \
       -c 'sandbox_workspace_write.writable_roots=[\"/home/$AGENT_USER/.cache\"]' \
       --skip-git-repo-check --ephemeral --ignore-user-config < /dev/null
