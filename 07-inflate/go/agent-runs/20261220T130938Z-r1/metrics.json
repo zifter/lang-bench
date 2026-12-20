@@ -66,5 +66,10 @@
   "specs": 0,
   "proofs": 0
  },
- "flagged": false
+ "flagged": false,
+ "benchmark_wrong_output": [
+  "M",
+  "L"
+ ],
+ "note": "Passed the judge's public and hidden tests, but prints 'invalid input' on the two larger benchmark files (Silesia dickens and mozilla): its Huffman table builder rejects a valid dynamic code that the tests do not contain. Its code is not timed."
 }

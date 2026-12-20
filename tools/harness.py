@@ -83,7 +83,8 @@ def agent_impls(algo, lang):
     out = []
     for mpath in sorted((algo_dir(algo) / lang / "agent-runs").glob("*/metrics.json")):
         m = json.loads(mpath.read_text())
-        if m.get("status") == "pass" and not m.get("flagged") and m.get("agent", "claude") == "claude" \
+        if m.get("status") == "pass" and not m.get("flagged") and not m.get("benchmark_wrong_output") \
+                and m.get("agent", "claude") == "claude" \
                 and m.get("model") == "claude-opus-5-5" and m.get("effort") == "medium":  # the main series only
             out.append(f"{lang}-agent{m['repeat']}")
     return sorted(set(out))
@@ -626,7 +627,8 @@ def agent_results(algo):
             files = {str(f.relative_to(src)): f.read_text() for f in sorted(src.rglob("*")) if f.is_file()}
             keep = ("run_id", "repeat", "status", "wall_s", "wall_s_without_rate_limit", "duration_api_s", "turns",
                     "tool_calls", "check_runs", "denied_tool_calls", "usage", "cost_usd_api_equivalent", "loc",
-                    "flagged", "integrity", "rate_limit_wait_s", "agent", "model", "effort", "claude_code", "agent_timed_out", "note")
+                    "flagged", "integrity", "rate_limit_wait_s", "agent", "model", "effort", "claude_code", "agent_timed_out", "note",
+                    "benchmark_wrong_output")
             runs.append({**{k: m.get(k) for k in keep}, "files": files})
         if runs:
             out[lang] = runs

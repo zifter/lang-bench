@@ -1,0 +1,1999 @@
+{
+ "run_id": "20261220T191235Z-c4-standard-8",
+ "date": "20261220",
+ "machine": {
+  "platform": "linux-x86_64",
+  "label": "c4-standard-8",
+  "kernel": "7.0.0-1021-gcp",
+  "python_harness": "3.12.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz",
+  "vcpus": 8,
+  "memory_gib": 29,
+  "os": "Ubuntu 24.04.5 LTS",
+  "flags_avx512": true,
+  "threads_per_core": "2",
+  "machine_type": "c4-standard-8",
+  "zone": "europe-west4-a",
+  "cpu_platform": "Intel Emerald Rapids"
+ },
+ "toolchains": {
+  "rattle": "rattle 3237c1496bb7"
+ },
+ "commands": {
+  "rattle": {
+   "build": "{root}/tools/rattle-build.sh {src} {out}",
+   "run": "{out}"
+  }
+ },
+ "isa": {
+  "level": "x86-64-v3",
+  "c": [
+   "-march=x86-64-v3"
+  ],
+  "rust": [
+   "-C",
+   "target-cpu=x86-64-v3"
+  ],
+  "env": {
+   "GOAMD64": "v3"
+  }
+ },
+ "config": {
+  "runs": 20,
+  "warmup_rounds": 10,
+  "seed": 20261220,
+  "order": "all jobs shuffled each round",
+  "sizes": {
+   "01-sieve": {
+    "S": 1000000,
+    "M": 10000000,
+    "L": 100000000
+   }
+  },
+  "timeout_s": 900
+ },
+ "steal_ticks": 0,
+ "builds": {
+  "01-sieve/rattle-fable1": {
+   "source_sha256": "2f2a802f3f1e35d551184a88bcead18a8ea2d4666010884f1dd2f215fa79cd13",
+   "build_s": 7.63,
+   "build_cmd": "tools/rattle-build.sh 01-sieve/rattle/agent-runs/20261220T171133Z-r1-fable-5-2-high/solution .cache/build/01-sieve/rattle-fable1/main",
+   "binary_sha256": "5800bc23f292a49da36520bc0a8700ba3c764d7c07206df03edd4d3562bc8901"
+  },
+  "01-sieve/rattle-fable2": {
+   "source_sha256": "e183b9d7616209369199f89b6cd1cb680f621a05f2db7415327417ac3f0d479d",
+   "build_s": 8.07,
+   "build_cmd": "tools/rattle-build.sh 01-sieve/rattle/agent-runs/20261220T174746Z-r2-fable-5-2-high/solution .cache/build/01-sieve/rattle-fable2/main",
+   "binary_sha256": "000b136847c60a33c4ab2ec3574b1fa355b49c0eb020d3854e2ca3718ff9a0e2"
+  },
+  "01-sieve/rattle-fable3": {
+   "source_sha256": "4ed15e39db5a123201f4bdccd5c2b29cc5f825e2b8c5a2a6a797bd99cc636432",
+   "build_s": 8.22,
+   "build_cmd": "tools/rattle-build.sh 01-sieve/rattle/agent-runs/20261220T182052Z-r3-fable-5-2-high/solution .cache/build/01-sieve/rattle-fable3/main",
+   "binary_sha256": "80d838845bca793217d36520a50eecef1ce5560b1d722579a082d7bd4ffb2663"
+  }
+ },
+ "fixtures": {
+  "01-sieve": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3  public/n2.in\nf251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a  public/n2.out\n1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2  public/n3.in\n337b794ce718a09a620090d53541c3b4640a64133bbee2188444810cd3169f81  public/n3.out\n917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469  public/n10.in\n6f4a6f4375b02be1270609b2e558413b67c3cd69bf6549943ec1300177a9465f  public/n10.out\neea8254c7500ba3de996aa8ad6af399183f04e17d4a8102fde539dbc93a90012  public/n100.in\n55116a97732f27ec8497ebabb189dc0657c4297ade9a45fc25d9da508d1e15fa  public/n100.out\nddd5571bbf47c6991c3f946a7ceb57203d5ee066f3bddc081424638f09c45c7c  public/n7919.in\n5d8ac8e649b831d36e9b94ff6f4c875d38e483389eaad86151e0e2bb2251a684  public/n7919.out\n085c348f64a3b543e973a33749e90ba20847b99016a87e5228847597d61ce582  public/n1000000.in\nb909c998db20e495d55c1ff923bd81d61e84dd7c3e603ff96cfb6fca06e90cf9  public/n1000000.out\n085c348f64a3b543e973a33749e90ba20847b99016a87e5228847597d61ce582  bench/S.in  (1000000)\nde6aeb89b0d91519a443ac503ea9e652f130752e5ecc78cbcffc3e0f04e4bbf0  bench/M.in  (10000000)\n58b91a9ac77798a99aa0b71e99ce203c72f7dfd33d54e5fb2e6fdeec5379c95b  bench/L.in  (100000000)\n"
+ },
+ "summary": {
+  "01-sieve": {
+   "rattle-fable2": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.330612,
+     "q1_ms": 0.29143725,
+     "q3_ms": 0.34622225,
+     "min_ms": 0.283922,
+     "max_ms": 0.389583,
+     "sd_ms": 0.029550546183571107,
+     "wall_median_ms": 1.0633475,
+     "cpu_median_ms": 0.9624999999999999,
+     "rss_max_mib": 0.69140625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 12.723637499999999,
+     "q1_ms": 12.373263000000001,
+     "q3_ms": 13.070413499999999,
+     "min_ms": 11.239247,
+     "max_ms": 13.203774,
+     "sd_ms": 0.6143537443683037,
+     "wall_median_ms": 13.4514755,
+     "cpu_median_ms": 13.358499,
+     "rss_max_mib": 0.69140625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 1.2545929999999998,
+     "q1_ms": 1.1926315,
+     "q3_ms": 1.2691265,
+     "min_ms": 1.096438,
+     "max_ms": 1.320331,
+     "sd_ms": 0.07135185568132352,
+     "wall_median_ms": 2.0049894999999998,
+     "cpu_median_ms": 1.9054995,
+     "rss_max_mib": 0.69140625
+    }
+   },
+   "rattle-fable1": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.128747,
+     "q1_ms": 0.11442749999999999,
+     "q3_ms": 0.13147825,
+     "min_ms": 0.109118,
+     "max_ms": 0.148144,
+     "sd_ms": 0.010046580768835574,
+     "wall_median_ms": 0.8584465,
+     "cpu_median_ms": 0.7545,
+     "rss_max_mib": 0.31640625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 10.0492345,
+     "q1_ms": 9.7719115,
+     "q3_ms": 10.29792475,
+     "min_ms": 8.982922,
+     "max_ms": 10.356497,
+     "sd_ms": 0.4341017325240072,
+     "wall_median_ms": 10.7674345,
+     "cpu_median_ms": 10.6754995,
+     "rss_max_mib": 0.44140625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 0.8778475,
+     "q1_ms": 0.8055699999999999,
+     "q3_ms": 0.8813745,
+     "min_ms": 0.763678,
+     "max_ms": 0.897045,
+     "sd_ms": 0.050833277371251914,
+     "wall_median_ms": 1.6183835,
+     "cpu_median_ms": 1.5144994999999999,
+     "rss_max_mib": 0.44140625
+    }
+   },
+   "rattle-fable3": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.14479599999999998,
+     "q1_ms": 0.1370615,
+     "q3_ms": 0.14631625,
+     "min_ms": 0.126496,
+     "max_ms": 0.173662,
+     "sd_ms": 0.013097405359359097,
+     "wall_median_ms": 0.882031,
+     "cpu_median_ms": 0.7824995,
+     "rss_max_mib": 0.453125
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 6.463169,
+     "q1_ms": 6.15842,
+     "q3_ms": 6.63851775,
+     "min_ms": 5.776979,
+     "max_ms": 6.674422,
+     "sd_ms": 0.3061942431689229,
+     "wall_median_ms": 7.2030449999999995,
+     "cpu_median_ms": 7.102,
+     "rss_max_mib": 0.828125
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 0.7330785,
+     "q1_ms": 0.6704835,
+     "q3_ms": 0.7468792499999999,
+     "min_ms": 0.60668,
+     "max_ms": 0.77502,
+     "sd_ms": 0.047591246837024884,
+     "wall_median_ms": 1.4655705,
+     "cpu_median_ms": 1.367999,
+     "rss_max_mib": 0.703125
+    }
+   }
+  }
+ },
+ "observations": [
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 283922,
+   "wall_ns": 941542,
+   "cpu_ns": 839999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 11855808,
+   "wall_ns": 12543512,
+   "cpu_ns": 12452999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 131184,
+   "wall_ns": 920571,
+   "cpu_ns": 810000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 10064850,
+   "wall_ns": 10751496,
+   "cpu_ns": 10667000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 165624,
+   "wall_ns": 898512,
+   "cpu_ns": 801000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 6656977,
+   "wall_ns": 7370749,
+   "cpu_ns": 7268999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 1281020,
+   "wall_ns": 2045982,
+   "cpu_ns": 1952000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 882741,
+   "wall_ns": 1616647,
+   "cpu_ns": 1518000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 744251,
+   "wall_ns": 1476472,
+   "cpu_ns": 1375999,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 763678,
+   "wall_ns": 1467403,
+   "cpu_ns": 1369000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 113908,
+   "wall_ns": 750846,
+   "cpu_ns": 661000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 12669146,
+   "wall_ns": 13343155,
+   "cpu_ns": 13248000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 1254821,
+   "wall_ns": 1997483,
+   "cpu_ns": 1898000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 6168018,
+   "wall_ns": 6912188,
+   "cpu_ns": 6816999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 144506,
+   "wall_ns": 882999,
+   "cpu_ns": 785999,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 10296951,
+   "wall_ns": 11028894,
+   "cpu_ns": 10927999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 349676,
+   "wall_ns": 1093628,
+   "cpu_ns": 998000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 730284,
+   "wall_ns": 1428485,
+   "cpu_ns": 1331000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 12427704,
+   "wall_ns": 13125617,
+   "cpu_ns": 13031000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 886614,
+   "wall_ns": 1690202,
+   "cpu_ns": 1602000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 1270307,
+   "wall_ns": 2065890,
+   "cpu_ns": 1976000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 292085,
+   "wall_ns": 994445,
+   "cpu_ns": 904000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 128447,
+   "wall_ns": 838181,
+   "cpu_ns": 750999,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 114302,
+   "wall_ns": 802950,
+   "cpu_ns": 714000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 9789486,
+   "wall_ns": 10466974,
+   "cpu_ns": 10374000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 733950,
+   "wall_ns": 1430774,
+   "cpu_ns": 1336999,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 6647757,
+   "wall_ns": 7418104,
+   "cpu_ns": 7324000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 145641,
+   "wall_ns": 952104,
+   "cpu_ns": 850000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 12532303,
+   "wall_ns": 13276299,
+   "cpu_ns": 13185999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 10057579,
+   "wall_ns": 10876746,
+   "cpu_ns": 10780999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 129623,
+   "wall_ns": 842817,
+   "cpu_ns": 750000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 756433,
+   "wall_ns": 1535267,
+   "cpu_ns": 1438000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 1254365,
+   "wall_ns": 2006753,
+   "cpu_ns": 1906000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 331445,
+   "wall_ns": 1150830,
+   "cpu_ns": 1050000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 6002330,
+   "wall_ns": 6751860,
+   "cpu_ns": 6649000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 896097,
+   "wall_ns": 1690168,
+   "cpu_ns": 1591000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 145100,
+   "wall_ns": 901993,
+   "cpu_ns": 802000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 13051191,
+   "wall_ns": 13740816,
+   "cpu_ns": 13647000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 664401,
+   "wall_ns": 1364455,
+   "cpu_ns": 1272999,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 1255324,
+   "wall_ns": 1975410,
+   "cpu_ns": 1875000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 6544746,
+   "wall_ns": 7279895,
+   "cpu_ns": 7177999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 126318,
+   "wall_ns": 829347,
+   "cpu_ns": 730000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 9719188,
+   "wall_ns": 10436733,
+   "cpu_ns": 10357000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 333214,
+   "wall_ns": 1080866,
+   "cpu_ns": 985000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 768071,
+   "wall_ns": 1441452,
+   "cpu_ns": 1346000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 148144,
+   "wall_ns": 823916,
+   "cpu_ns": 734000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 159377,
+   "wall_ns": 787833,
+   "cpu_ns": 701999,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 1120609,
+   "wall_ns": 1755008,
+   "cpu_ns": 1677000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 6319243,
+   "wall_ns": 7027278,
+   "cpu_ns": 6940999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 13203774,
+   "wall_ns": 13963687,
+   "cpu_ns": 13862000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 10172852,
+   "wall_ns": 10978841,
+   "cpu_ns": 10881000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 746474,
+   "wall_ns": 1456206,
+   "cpu_ns": 1359999,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 319636,
+   "wall_ns": 1083217,
+   "cpu_ns": 989000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 888873,
+   "wall_ns": 1620120,
+   "cpu_ns": 1527999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 5864755,
+   "wall_ns": 6648592,
+   "cpu_ns": 6547000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 13181882,
+   "wall_ns": 13977555,
+   "cpu_ns": 13881999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 879801,
+   "wall_ns": 1641500,
+   "cpu_ns": 1540999,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 10317280,
+   "wall_ns": 11056450,
+   "cpu_ns": 10943999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 697301,
+   "wall_ns": 1479821,
+   "cpu_ns": 1383999,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 349788,
+   "wall_ns": 1131832,
+   "cpu_ns": 1042000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 1254225,
+   "wall_ns": 2032026,
+   "cpu_ns": 1927000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 131773,
+   "wall_ns": 876801,
+   "cpu_ns": 771000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 143954,
+   "wall_ns": 833795,
+   "cpu_ns": 744000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 11436132,
+   "wall_ns": 12117416,
+   "cpu_ns": 12020000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 655970,
+   "wall_ns": 1357893,
+   "cpu_ns": 1261000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 10047899,
+   "wall_ns": 10776388,
+   "cpu_ns": 10683999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 127812,
+   "wall_ns": 801011,
+   "cpu_ns": 709000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 114439,
+   "wall_ns": 869548,
+   "cpu_ns": 780000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 289494,
+   "wall_ns": 969170,
+   "cpu_ns": 866999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 769414,
+   "wall_ns": 1446731,
+   "cpu_ns": 1357999,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 5776979,
+   "wall_ns": 6464646,
+   "cpu_ns": 6377000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 1271787,
+   "wall_ns": 2010136,
+   "cpu_ns": 1909999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 880919,
+   "wall_ns": 1620731,
+   "cpu_ns": 1521000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 5780242,
+   "wall_ns": 6475182,
+   "cpu_ns": 6384000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 303560,
+   "wall_ns": 974816,
+   "cpu_ns": 888999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 10017416,
+   "wall_ns": 10706857,
+   "cpu_ns": 10621000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 13008820,
+   "wall_ns": 13702706,
+   "cpu_ns": 13607999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 142145,
+   "wall_ns": 874590,
+   "cpu_ns": 774000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 1268733,
+   "wall_ns": 2017275,
+   "cpu_ns": 1926000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 127871,
+   "wall_ns": 854855,
+   "cpu_ns": 752000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 748095,
+   "wall_ns": 1480412,
+   "cpu_ns": 1378000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 13176655,
+   "wall_ns": 13976704,
+   "cpu_ns": 13852999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 732207,
+   "wall_ns": 1544950,
+   "cpu_ns": 1447000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 345420,
+   "wall_ns": 1098163,
+   "cpu_ns": 1003000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 6538688,
+   "wall_ns": 7271223,
+   "cpu_ns": 7165000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 131345,
+   "wall_ns": 941189,
+   "cpu_ns": 835000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 897045,
+   "wall_ns": 1647178,
+   "cpu_ns": 1551000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 1259510,
+   "wall_ns": 2003592,
+   "cpu_ns": 1898999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 145182,
+   "wall_ns": 908642,
+   "cpu_ns": 811000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 10323695,
+   "wall_ns": 11064185,
+   "cpu_ns": 10961000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 6407763,
+   "wall_ns": 7143886,
+   "cpu_ns": 7050000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 639579,
+   "wall_ns": 1323873,
+   "cpu_ns": 1240000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 1264518,
+   "wall_ns": 2020296,
+   "cpu_ns": 1922999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 140508,
+   "wall_ns": 863284,
+   "cpu_ns": 763999,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 12778129,
+   "wall_ns": 13536608,
+   "cpu_ns": 13434000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 10300846,
+   "wall_ns": 11066944,
+   "cpu_ns": 10950999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 132440,
+   "wall_ns": 895966,
+   "cpu_ns": 797000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 876691,
+   "wall_ns": 1604436,
+   "cpu_ns": 1503000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 389583,
+   "wall_ns": 1126856,
+   "cpu_ns": 1031999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 6430892,
+   "wall_ns": 7189570,
+   "cpu_ns": 7084000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 10017702,
+   "wall_ns": 10758481,
+   "cpu_ns": 10662999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 126496,
+   "wall_ns": 806674,
+   "cpu_ns": 718000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 1098462,
+   "wall_ns": 1777569,
+   "cpu_ns": 1689999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 659397,
+   "wall_ns": 1312160,
+   "cpu_ns": 1228000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 12209940,
+   "wall_ns": 12931902,
+   "cpu_ns": 12837999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 869646,
+   "wall_ns": 1610381,
+   "cpu_ns": 1510999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 115582,
+   "wall_ns": 791613,
+   "cpu_ns": 704999,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 289052,
+   "wall_ns": 952283,
+   "cpu_ns": 863000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 127437,
+   "wall_ns": 837142,
+   "cpu_ns": 745000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 9137249,
+   "wall_ns": 9797716,
+   "cpu_ns": 9712000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 817032,
+   "wall_ns": 1472706,
+   "cpu_ns": 1377000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 1216639,
+   "wall_ns": 1929680,
+   "cpu_ns": 1840000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 761581,
+   "wall_ns": 1540937,
+   "cpu_ns": 1435999,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 6462577,
+   "wall_ns": 7216520,
+   "cpu_ns": 7120000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 288556,
+   "wall_ns": 1031862,
+   "cpu_ns": 937000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 113958,
+   "wall_ns": 774668,
+   "cpu_ns": 670999,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 12807303,
+   "wall_ns": 13470740,
+   "cpu_ns": 13382999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 879004,
+   "wall_ns": 1621123,
+   "cpu_ns": 1524000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 752280,
+   "wall_ns": 1485709,
+   "cpu_ns": 1390999,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 10050570,
+   "wall_ns": 10848631,
+   "cpu_ns": 10752000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 341314,
+   "wall_ns": 1050323,
+   "cpu_ns": 948000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 12903596,
+   "wall_ns": 13627913,
+   "cpu_ns": 13531000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 134925,
+   "wall_ns": 1038470,
+   "cpu_ns": 948000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 6649119,
+   "wall_ns": 7378932,
+   "cpu_ns": 7294999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 1248979,
+   "wall_ns": 2006387,
+   "cpu_ns": 1913000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 146208,
+   "wall_ns": 898164,
+   "cpu_ns": 799999,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 9947765,
+   "wall_ns": 10722656,
+   "cpu_ns": 10615000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 6674422,
+   "wall_ns": 7393055,
+   "cpu_ns": 7294999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 173662,
+   "wall_ns": 919589,
+   "cpu_ns": 830000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 1103831,
+   "wall_ns": 1916526,
+   "cpu_ns": 1827000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 672511,
+   "wall_ns": 1425122,
+   "cpu_ns": 1329000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 124796,
+   "wall_ns": 984735,
+   "cpu_ns": 880000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 13128081,
+   "wall_ns": 13841816,
+   "cpu_ns": 13739000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 880381,
+   "wall_ns": 1628554,
+   "cpu_ns": 1529000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 348629,
+   "wall_ns": 1077183,
+   "cpu_ns": 977000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 6522606,
+   "wall_ns": 7272950,
+   "cpu_ns": 7176999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 146641,
+   "wall_ns": 881063,
+   "cpu_ns": 779000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 10336158,
+   "wall_ns": 11089463,
+   "cpu_ns": 11005000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 12571027,
+   "wall_ns": 13329157,
+   "cpu_ns": 13222000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 114393,
+   "wall_ns": 885489,
+   "cpu_ns": 795999,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 775020,
+   "wall_ns": 1486971,
+   "cpu_ns": 1394000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 1270579,
+   "wall_ns": 2009464,
+   "cpu_ns": 1916999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 349431,
+   "wall_ns": 1076372,
+   "cpu_ns": 977000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 869061,
+   "wall_ns": 1574347,
+   "cpu_ns": 1477000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 336345,
+   "wall_ns": 1045037,
+   "cpu_ns": 945999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 6661761,
+   "wall_ns": 7404638,
+   "cpu_ns": 7306999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 880331,
+   "wall_ns": 1665832,
+   "cpu_ns": 1576999,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 131380,
+   "wall_ns": 862038,
+   "cpu_ns": 757000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 12646445,
+   "wall_ns": 13432211,
+   "cpu_ns": 13333999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 160395,
+   "wall_ns": 945947,
+   "cpu_ns": 850000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 689233,
+   "wall_ns": 1443255,
+   "cpu_ns": 1346000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 1233000,
+   "wall_ns": 1990708,
+   "cpu_ns": 1904999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 8982922,
+   "wall_ns": 9614967,
+   "cpu_ns": 9526000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 766819,
+   "wall_ns": 1621300,
+   "cpu_ns": 1428000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 1118996,
+   "wall_ns": 1871114,
+   "cpu_ns": 1782999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 130548,
+   "wall_ns": 916046,
+   "cpu_ns": 827000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 329779,
+   "wall_ns": 1084108,
+   "cpu_ns": 979000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 13166337,
+   "wall_ns": 13911103,
+   "cpu_ns": 13813999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 6463761,
+   "wall_ns": 7171832,
+   "cpu_ns": 7070000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 741868,
+   "wall_ns": 1474935,
+   "cpu_ns": 1387000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 10356497,
+   "wall_ns": 11133720,
+   "cpu_ns": 11045000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 145086,
+   "wall_ns": 892735,
+   "cpu_ns": 786999,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 1320331,
+   "wall_ns": 2077926,
+   "cpu_ns": 1975000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 284470,
+   "wall_ns": 959441,
+   "cpu_ns": 862000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 9389431,
+   "wall_ns": 10048085,
+   "cpu_ns": 9955000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 139933,
+   "wall_ns": 937412,
+   "cpu_ns": 837000,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 6635438,
+   "wall_ns": 7390264,
+   "cpu_ns": 7292000,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 11573625,
+   "wall_ns": 12215838,
+   "cpu_ns": 12124000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 134038,
+   "wall_ns": 830220,
+   "cpu_ns": 740000,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 735592,
+   "wall_ns": 1484018,
+   "cpu_ns": 1395000,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 851103,
+   "wall_ns": 1603983,
+   "cpu_ns": 1509000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 127528,
+   "wall_ns": 808290,
+   "cpu_ns": 719999,
+   "rss_bytes": 475136
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 1096438,
+   "wall_ns": 1800236,
+   "cpu_ns": 1715000,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 9131191,
+   "wall_ns": 9803153,
+   "cpu_ns": 9714000,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 771184,
+   "wall_ns": 1400969,
+   "cpu_ns": 1313999,
+   "rss_bytes": 462848
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 6129626,
+   "wall_ns": 6839727,
+   "cpu_ns": 6751999,
+   "rss_bytes": 868352
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 11239247,
+   "wall_ns": 11900269,
+   "cpu_ns": 11812999,
+   "rss_bytes": 724992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 109118,
+   "wall_ns": 780460,
+   "cpu_ns": 696999,
+   "rss_bytes": 331776
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 606680,
+   "wall_ns": 1299315,
+   "cpu_ns": 1215999,
+   "rss_bytes": 737280
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rattle-fable2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 305177,
+   "wall_ns": 1000122,
+   "cpu_ns": 917000,
+   "rss_bytes": 724992
+  }
+ ]
+}
