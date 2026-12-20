@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" font-family="sans-serif" font-size="13">
+<rect width="900" height="580" fill="white"/>
+<text x="70" y="24" font-size="18">Decompression</text>
+<text x="70" y="44" >12 Silesia files (tuned on), zlib format, warm process, Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz</text>
+<text x="750" y="547" >Pale: implementation is</text>
+<text x="750" y="565" >not formally verified.</text>
+<text x="450" y="565" text-anchor="middle">MiB/s of output, with the slowest and fastest repeat (right is better)</text>
+<polyline points="150 82 750 82" stroke-width="28" stroke="#7a0177" fill="none"/>
+<text x="140" y="87" text-anchor="end" fill="black">rattle-assembly</text>
+<text x="758" y="87" fill="black">1048 (1048–1048)</text>
+<polyline points="150 124 727.5883642608877 124" stroke-width="28" stroke="#d55e00" fill="none"/>
+<text x="140" y="129" text-anchor="end" fill="black">rattle-faster</text>
+<text x="735.5883642608877" y="129" fill="black">1009 (1009–1009)</text>
+<polyline points="150 166 544.2616583353629 166" stroke-width="28" stroke="#ddd" fill="none"/>
+<text x="140" y="171" text-anchor="end" fill="#888">libdeflate</text>
+<text x="552.2616583353629" y="171" fill="#888">689 (689–689)</text>
+<polyline points="150 208 494.4936502360663 208" stroke-width="28" stroke="#ddd" fill="none"/>
+<text x="140" y="213" text-anchor="end" fill="#888">isa-l</text>
+<text x="502.4936502360663" y="213" fill="#888">602 (602–602)</text>
+<polyline points="150 250 476.06691307063954 250" stroke-width="28" stroke="#e69f00" fill="none"/>
+<text x="140" y="255" text-anchor="end" fill="black">rattle-lean-zip</text>
+<text x="484.06691307063954" y="255" fill="black">570 (570–570)</text>
+<polyline points="150 292 437.8889741494115 292" stroke-width="28" stroke="#ddd" fill="none"/>
+<text x="140" y="297" text-anchor="end" fill="#888">zlib-rs</text>
+<text x="445.8889741494115" y="297" fill="#888">503 (503–503)</text>
+<polyline points="150 334 426.21155609791435 334" stroke-width="28" stroke="#ddd" fill="none"/>
+<text x="140" y="339" text-anchor="end" fill="#888">zlib-ng</text>
+<text x="434.21155609791435" y="339" fill="#888">483 (483–483)</text>
+<polyline points="150 376 358.64025125017304 376" stroke-width="28" stroke="#ddd" fill="none"/>
+<text x="140" y="381" text-anchor="end" fill="#888">miniz_oxide</text>
+<text x="366.64025125017304" y="381" fill="#888">365 (365–365)</text>
+<polyline points="150 418 315.46347215161325 418" stroke-width="28" stroke="#ddd" fill="none"/>
+<text x="140" y="423" text-anchor="end" fill="#888">zlib</text>
+<text x="323.46347215161325" y="423" fill="#888">289 (289–289)</text>
+<polyline points="150 460 198.47533616660627 460" stroke-width="28" stroke="#0072b2" fill="none"/>
+<text x="140" y="465" text-anchor="end" fill="black">lean-zip-pgo</text>
+<text x="206.47533616660627" y="465" fill="black">85 (85–85)</text>
+<polyline points="150 502 188.6139896597529 502" stroke-width="28" stroke="#00a0c6" fill="none"/>
+<text x="140" y="507" text-anchor="end" fill="black">lean-zip</text>
+<text x="196.6139896597529" y="507" fill="black">67 (67–67)</text>
+</svg>

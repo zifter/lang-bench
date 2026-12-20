@@ -2,7 +2,7 @@
 
 Anthropic's verified zlib in Rattle ships with a benchmark (`examples/zlib/benchmark/run.sh` in the Rattle repository,
 commit pinned in `tools/install-rattle.sh`). It builds their codecs and the C and Rust libraries they compare against,
-and times them on the Silesia corpus. We ran it unchanged on a Google Cloud VM:
+and times them on the Silesia corpus. We ran it unchanged on Google Cloud VMs of the three machine types:
 
     CORES=0,1,2,3 REPEATS=1 FILES=silesia ./run.sh <workdir>
 
@@ -10,13 +10,17 @@ One process per physical core (cores 0-3 of 4 physical, 8 vCPUs), one repeat (th
 took about 1.5 hours). `report.md` is their report; `timings.csv` holds every timing; `machine.txt` is the machine
 record their script writes.
 
-Decoding, their own "Lead" tables (their speed over another's, geometric mean over inputs, 95% range):
+Decoding, their own "Lead" tables: their speed over libdeflate's, geometric mean over inputs, per machine type
+(C4 Intel Emerald Rapids, C4D AMD Turin, C3 Intel Sapphire Rapids):
 
-| Format, process | rattle-assembly / libdeflate | rattle-faster / libdeflate | rattle-lean-zip / libdeflate |
-|---|---|---|---|
-| zlib, warm      | 1.59 (1.42–1.78) | 1.56 (1.39–1.74) | 0.84 |
-| raw, warm       | 1.62 (1.45–1.82) | 1.62 (1.45–1.82) | 0.85 |
-| zlib, fresh     | 1.41 (1.29–1.54) | 1.40 (1.28–1.52) | 0.85 |
+| Decoder | Format, process | C4 | C4D | C3 |
+|---|---|---|---|---|
+| rattle-assembly (AVX-512 assembly) | zlib, warm | 1.50 | 1.59 | 1.52 |
+| | raw, warm | 1.58 | 1.62 | 1.56 |
+| | zlib, fresh process | 1.33 | 1.41 | 1.35 |
+| rattle-faster (the default, no assembly) | zlib, warm | 1.46 | 1.56 | 1.46 |
+| | raw, warm | 1.57 | 1.62 | 1.56 |
+| | zlib, fresh process | 1.30 | 1.40 | 1.31 |
 
-Only on C4D (AMD EPYC 9B45). Our own harness measures their inflate (`07-inflate/rattle/variants/anthropic`) on all
-three machine types.
+Our own harness measures rattle-faster (`07-inflate/rattle/variants/anthropic`) on the same three machine types.
+The run needs room: run.sh unpacks every downloaded source archive whatever FILES says, more than 50 GB of disk.
