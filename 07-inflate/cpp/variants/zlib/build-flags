@@ -1,0 +1,1 @@
+-I{libs}/zlib/include {libs}/zlib/lib/libz.a

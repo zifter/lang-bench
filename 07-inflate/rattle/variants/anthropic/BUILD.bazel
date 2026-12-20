@@ -1,0 +1,14 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# Anthropic's verified inflate from the pinned Rattle commit (examples/zlib/inflate, the "faster" decoder, whose
+# contract is that it agrees with the reference decoder of examples/zlib/format), called by our harness.
+# Nothing of it is copied here: Bazel builds and proves it from the Rattle checkout.
+rattle_binary(
+    name = "main",
+    deps = [
+        "@rattle//examples/zlib/common",
+        "@rattle//examples/zlib/inflate",
+        "@rattle//library/std",
+    ],
+    o3 = True,
+)

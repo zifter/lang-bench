@@ -107,10 +107,14 @@ def platform_tag():
 
 # ── build
 
+ISA_LEVEL = os.environ.get("LANG_BENCH_ISA", "v3")  # v4 (AVX-512) only for the labeled 07-inflate series
+
+
 def isa_flags():
     """One common instruction set on every x86 machine: x86-64-v3 (AVX2, BMI2, FMA). Elsewhere: compiler default."""
     if LINUX_X86:
-        return {"c": ["-march=x86-64-v3"], "rust": ["-C", "target-cpu=x86-64-v3"], "env": {"GOAMD64": "v3"}}
+        return {"c": [f"-march=x86-64-{ISA_LEVEL}"], "rust": ["-C", f"target-cpu=x86-64-{ISA_LEVEL}"],
+                "env": {"GOAMD64": ISA_LEVEL}}
     return {"c": [], "rust": [], "env": {}}
 
 
@@ -147,6 +151,10 @@ def build(algo, impl, src=None, out_dir=None):
     rec = {"source_sha256": tree_sha(src)}
     if cfg.get("build"):
         cmd = expand(cfg["build"], **kw)
+        extra = src / "build-flags"  # a variant that links a library: its include and library paths
+        if extra.exists():
+            libs = str(Path(os.environ.get("LANG_BENCH_LIBS", "/opt/lang-bench/libs")) / ISA_LEVEL)
+            cmd += extra.read_text().replace("{libs}", libs).split()
         t = time.perf_counter()
         r = subprocess.run(cmd, capture_output=True, text=True, env=build_env())
         rec["build_s"] = round(time.perf_counter() - t, 2)
@@ -469,7 +477,7 @@ def bench(args):
         "machine": machine_info(label),
         "toolchains": toolchain_versions(langs),
         "commands": {lang: {"build": " ".join(LANGS[lang]["build"] or []), "run": " ".join(LANGS[lang]["run"])} for lang in langs},
-        "isa": isa_flags(),
+        "isa": {"level": f"x86-64-{ISA_LEVEL}", **isa_flags()},
         "config": {"runs": args.runs, "warmup_rounds": args.warmup, "seed": args.seed, "order": "all jobs shuffled each round",
                    "sizes": {a: spec(a).SIZES for a in sel_algos}, "timeout_s": TIMEOUT_S},
         "steal_ticks": None if steal0 is None else steal1 - steal0,
@@ -547,7 +555,7 @@ def loc(algo, impl, src=None):
 # ── export for the web page
 
 LEVELS = {"sieve": "simple", "base64": "medium", "binary-trees": "medium", "k-nucleotide": "medium",
-          "nbody": "hard", "chacha20": "hard"}
+          "nbody": "hard", "chacha20": "hard", "inflate": "hard"}
 
 
 def aggregate(runs):
@@ -555,7 +563,10 @@ def aggregate(runs):
     the range of the pass medians, and quartiles of all observations pooled."""
     groups = {}
     for r in runs:
-        groups.setdefault(r["machine"].get("machine_type") or r["machine"]["label"], []).append(r)
+        key = r["machine"].get("machine_type") or r["machine"]["label"]
+        if (r.get("isa") or {}).get("level", "x86-64-v3") != "x86-64-v3":
+            key += "/" + r["isa"]["level"].rsplit("-", 1)[1]  # a separate series, e.g. c4-standard-8/v4
+        groups.setdefault(key, []).append(r)
     machines = []
     for mtype, rs in groups.items():
         rs.sort(key=lambda r: r["run_id"])
@@ -619,6 +630,7 @@ def export(args):
     for a in algos():
         sp = spec(a)
         entry = {"id": a[3:], "dir": a, "level": LEVELS.get(a[3:]), "sizes": sp.SIZES, "doc": (sp.__doc__ or "").strip(),
+                 "output_bytes": getattr(sp, "OUTPUT_BYTES", None),
                  "impls": {}, "agent": agent_results(a)}
         measured_impls = {i for m in out["machines"] for i in m["results"].get(a[3:], {})}
         for impl in all_impls_anywhere(a):

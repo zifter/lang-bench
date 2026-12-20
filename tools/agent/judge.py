@@ -27,7 +27,8 @@ from agent.strip import strip_event  # noqa: E402
 # API list prices per million tokens (USD), for the API-price equivalent of a subscription run
 PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0}}
 ALLOWED_HOSTS = re.compile(r"(^|\.)(anthropic\.com|claude\.ai|claude\.com|sentry\.io|statsig\.com|statsigapi\.net|"
-                           r"datadoghq\.com)\.?$")  # Claude Code's API, login and telemetry endpoints
+                           r"datadoghq\.com|bcr\.bazel\.build|mirror\.bazel\.build)\.?$")
+# Claude Code's API, login and telemetry endpoints, and Bazel's module registry (fetched by Rattle's build in check.sh)
 # A command that could fetch code or documents from the internet
 NETWORK_CMD = re.compile(r"\b(curl|wget|pip3?|uv|cargo|go\s+(get|install|mod)|npm|npx|git\s+(clone|fetch|pull)|apt|http)\b")
 LOCAL_HOST = re.compile(r"\.internal\.?$|^localhost")  # the machine itself and the cloud metadata server: not logged

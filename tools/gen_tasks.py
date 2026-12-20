@@ -14,9 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = {k: v for k, v in json.loads((ROOT / "langs.json").read_text()).items() if not k.startswith("_")}
 
 TITLES = {"sieve": "Sieve of Eratosthenes", "base64": "Base64 decoding", "binary-trees": "Binary trees",
-          "k-nucleotide": "k-nucleotide", "nbody": "N-body simulation", "chacha20": "ChaCha20"}
+          "k-nucleotide": "k-nucleotide", "nbody": "N-body simulation", "chacha20": "ChaCha20",
+          "inflate": "Inflate (DEFLATE decompression)"}
 LEVELS = {"sieve": "simple", "base64": "medium", "binary-trees": "medium", "k-nucleotide": "medium",
-          "nbody": "hard", "chacha20": "hard"}
+          "nbody": "hard", "chacha20": "hard", "inflate": "hard"}
 
 IDIOM = {
     "cpp": "modern C++20 with the standard library",
@@ -117,7 +118,7 @@ def files():
         algo = d.name[3:]
         sp = spec(d)
         doc = (sp.__doc__ or "").strip()
-        sizes = "\n".join(f"| {k} | {v:,} |" for k, v in sp.SIZES.items())
+        sizes = "\n".join(f"| {k} | {v:,} |" if isinstance(v, int) else f"| {k} | {v} |" for k, v in sp.SIZES.items())
         out[d / "README.md"] = README.format(num=d.name[:2], title=TITLES[algo], level=LEVELS[algo], doc=doc,
                                              sizes=sizes, algo=algo, lang_example=f"{d.name}/cpp")
         for lang, cfg in LANGS.items():
