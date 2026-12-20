@@ -1,0 +1,5529 @@
+{
+ "run_id": "20261220T103747Z-c3-standard-8",
+ "date": "20261220",
+ "machine": {
+  "platform": "linux-x86_64",
+  "label": "c3-standard-8",
+  "kernel": "7.0.0-1021-gcp",
+  "python_harness": "3.12.3",
+  "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+  "vcpus": 8,
+  "memory_gib": 31,
+  "os": "Ubuntu 24.04.5 LTS",
+  "flags_avx512": true,
+  "threads_per_core": "2",
+  "machine_type": "c3-standard-8",
+  "zone": "europe-west4-a",
+  "cpu_platform": "Intel Sapphire Rapids"
+ },
+ "toolchains": {
+  "cpp": "clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)",
+  "go": "go version go1.27.5 linux/amd64",
+  "python": "Python 3.15.3",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+ },
+ "commands": {
+  "cpp": {
+   "build": "{root}/tools/cxx -std=c++20 -O3 {isa_c} -o {out} {srcfile}",
+   "run": "{out}"
+  },
+  "go": {
+   "build": "go build -trimpath -o {out} {srcfile}",
+   "run": "{out}"
+  },
+  "python": {
+   "build": "",
+   "run": "{python} {srcfile}"
+  },
+  "rust": {
+   "build": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort {isa_rust} -o {out} {srcfile}",
+   "run": "{out}"
+  }
+ },
+ "isa": {
+  "c": [
+   "-march=x86-64-v3"
+  ],
+  "rust": [
+   "-C",
+   "target-cpu=x86-64-v3"
+  ],
+  "env": {
+   "GOAMD64": "v3"
+  }
+ },
+ "config": {
+  "runs": 5,
+  "warmup_rounds": 1,
+  "seed": 20261220,
+  "order": "all jobs shuffled each round",
+  "sizes": {
+   "01-sieve": {
+    "S": 1000000,
+    "M": 10000000,
+    "L": 100000000
+   },
+   "02-base64": {
+    "S": 1048576,
+    "M": 16777216,
+    "L": 67108864
+   },
+   "03-binary-trees": {
+    "S": 14,
+    "M": 17,
+    "L": 20
+   },
+   "04-k-nucleotide": {
+    "S": 100000,
+    "M": 1000000,
+    "L": 10000000
+   },
+   "05-nbody": {
+    "S": 100000,
+    "M": 1000000,
+    "L": 5000000
+   },
+   "06-chacha20": {
+    "S": 1048576,
+    "M": 8388608,
+    "L": 33554432
+   }
+  },
+  "timeout_s": 900
+ },
+ "steal_ticks": 0,
+ "builds": {
+  "01-sieve/cpp": {
+   "source_sha256": "a1526358263ffce78cff62bcb386155b767fd6a29141aeea88e84453f3cc915a",
+   "build_s": 0.76,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/01-sieve/cpp/main 01-sieve/cpp/solution/main.cpp",
+   "binary_sha256": "97b12773d396cc778fe6a34e38b2b674eaa26a4b688ebff48e29373e54c5bc79"
+  },
+  "01-sieve/rust": {
+   "source_sha256": "6d407f777cc26cf5b07db071e762ce8b386b6ae02d62441b30891519553dc38e",
+   "build_s": 0.15,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/01-sieve/rust/main 01-sieve/rust/solution/main.rs",
+   "binary_sha256": "707d80832ecdf90b99994402e249078654778554890696182d9cfdb1a5da59d3"
+  },
+  "01-sieve/go": {
+   "source_sha256": "694401451b69f118265fad04b482adddb83c445b29580d3f957bde933f651f10",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/01-sieve/go/main 01-sieve/go/solution/main.go",
+   "binary_sha256": "a8be993c101039230daaab4cce38c13acc579ead1c8845dceca0cab206c9b3be"
+  },
+  "01-sieve/python": {
+   "source_sha256": "1096f7352237ee68043fe8cbb10dec21ed9fd96bd5f9bd27dc9494c314e829ee"
+  },
+  "01-sieve/python-loops": {
+   "source_sha256": "24836b192cb8527ae7c06a6d7b44a74d069db58adb45085bac01e6cd7444ce5d"
+  },
+  "02-base64/cpp": {
+   "source_sha256": "6e34e64a8a79077d8483ecb3b0f317a201219ba859ff97b8778f4c65706371bb",
+   "build_s": 0.78,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/02-base64/cpp/main 02-base64/cpp/solution/main.cpp",
+   "binary_sha256": "e9bcf7a161a5698614303dbfbc1ce0d1134672eb5f0bc2903d4efaa72fd87013"
+  },
+  "02-base64/rust": {
+   "source_sha256": "d727cc4d4076edc5540bcdb043b2a3f8035dffbe0d3730dc6671a5568ad4bcc4",
+   "build_s": 0.11,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/02-base64/rust/main 02-base64/rust/solution/main.rs",
+   "binary_sha256": "9344479696e2a120bf0128ea0b64ebd65aeebd203ae9767f919fc6b4970b985c"
+  },
+  "02-base64/rust-indexed": {
+   "source_sha256": "3cabd33e421f7073c3a971b961418eb407c999c0e1b5927daea20b773c32d131",
+   "build_s": 0.1,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/02-base64/rust-indexed/main 02-base64/rust/variants/indexed/main.rs",
+   "binary_sha256": "255377834a14548a87d50eebe07b9204fbeef251e7979f7700ce6af89461b389"
+  },
+  "02-base64/rust-unchecked": {
+   "source_sha256": "daf62841e32d2c50460b0d0d1a4c6fd091c3526234cefef7483b0609c83aa962",
+   "build_s": 0.1,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/02-base64/rust-unchecked/main 02-base64/rust/variants/unchecked/main.rs",
+   "binary_sha256": "006e57f7a7497005d313ffffa0ed0161f1d69ad0ee87a3537841250b5b791c91"
+  },
+  "02-base64/go": {
+   "source_sha256": "e95bd0f3b869dfca9decc712a63a9dbf2c02dc57c93c565902264a367d1646bb",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/02-base64/go/main 02-base64/go/solution/main.go",
+   "binary_sha256": "1620b5a5eb449b69e1256bc2aa7083ea4df1d509a45b9a5d070080092831db04"
+  },
+  "02-base64/python": {
+   "source_sha256": "98fbd7e410ff15ae46b1e67304737fcd7be7772cd5fa9ccdd33cee1e88b39315"
+  },
+  "02-base64/python-stdlib": {
+   "source_sha256": "010a7bbb52b9eba5a243ef5bab0761ee25c8c6fe68f984c79a0787577cc53acf"
+  },
+  "03-binary-trees/cpp": {
+   "source_sha256": "70bb4635d6b6d07a94f2fb2a853e5a7776de56bc55908f249c622f826e5f24fc",
+   "build_s": 0.8,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/03-binary-trees/cpp/main 03-binary-trees/cpp/solution/main.cpp",
+   "binary_sha256": "e0b0eae08df72b30de4d1e49940d5f5bc9fe39d6d1eb10d36ae2fab8a72aa8d7"
+  },
+  "03-binary-trees/rust": {
+   "source_sha256": "627fe65024d468f7062207dfc9edd2f9d51d69b68c7399d4fa12cfbdd808fcbb",
+   "build_s": 0.17,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/03-binary-trees/rust/main 03-binary-trees/rust/solution/main.rs",
+   "binary_sha256": "4e39e60b6307d462ca72a5ce27f9f94343db38a312f855c9dca5b0681c2de041"
+  },
+  "03-binary-trees/go": {
+   "source_sha256": "c3b74ae84a5b5b42851bc8685315c0d6917a07fe7c936c3bce23dc2e3afc5939",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/03-binary-trees/go/main 03-binary-trees/go/solution/main.go",
+   "binary_sha256": "93d7c5a8111066a78525029325b41feff010f036be50eb8f5ce0bbb91bff34d2"
+  },
+  "03-binary-trees/python": {
+   "source_sha256": "7b115a57d6ad2abfc8620fd162a9a925064813cf2a228b602853da53c533d743"
+  },
+  "04-k-nucleotide/cpp": {
+   "source_sha256": "486516325da83f13b0fd3db49bb83e44ec89a79cc45c2f21feb0c4a166b1db0c",
+   "build_s": 0.97,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/04-k-nucleotide/cpp/main 04-k-nucleotide/cpp/solution/main.cpp",
+   "binary_sha256": "d9a23834d9068be6f1c12ce9b4a61d30dce0d5e5771f5ce60a0325eb04717f55"
+  },
+  "04-k-nucleotide/rust": {
+   "source_sha256": "c80e7399a64acfa915c438b962bbe6d5e37f67b43fad724b09d2d90c19b7d290",
+   "build_s": 0.37,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/04-k-nucleotide/rust/main 04-k-nucleotide/rust/solution/main.rs",
+   "binary_sha256": "a038a84a475243b1184523d8c0b15d78b0e2b2d485873a893315863a54df06e0"
+  },
+  "04-k-nucleotide/go": {
+   "source_sha256": "c4c5219a4f79abe5b89a4bc8c96bb81cc65623188e0ace59f5e2e488d6187e5a",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/04-k-nucleotide/go/main 04-k-nucleotide/go/solution/main.go",
+   "binary_sha256": "005a117d2ce9829c1da109cb0ea4329bc030e051f842e8e43a1ddc5fa5889720"
+  },
+  "04-k-nucleotide/python": {
+   "source_sha256": "ecd006aff63ac59babfed6020b56ab100380f9e3c26ffee1cd45b57ccd665dda"
+  },
+  "05-nbody/cpp": {
+   "source_sha256": "fd8b2e55a25727c0354401a94053c32a9e9eada237d22a8675ecce45bfc2119c",
+   "build_s": 0.79,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/05-nbody/cpp/main 05-nbody/cpp/solution/main.cpp",
+   "binary_sha256": "b74dff307f73739fe9585c11a6ca2a8a624cc8098f9808f41bc43a05499d33c0"
+  },
+  "05-nbody/rust": {
+   "source_sha256": "911fd584c1b5c2b3f1a5a0f3e3dd7aa24c0888f4a925c7da8587043a769f2671",
+   "build_s": 0.17,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/05-nbody/rust/main 05-nbody/rust/solution/main.rs",
+   "binary_sha256": "577e7f1c894a32030fba2507a00b214a638616ec7a44705d9b470231bae247a0"
+  },
+  "05-nbody/go": {
+   "source_sha256": "050c113090586ac28d00662a7bd6f3794e185f89df4624f08d6a8b59e3ce8949",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/05-nbody/go/main 05-nbody/go/solution/main.go",
+   "binary_sha256": "7dc66ed0aed270fd215cd242e8af53fe2838883b21c7f6996d741b31ee5d93a2"
+  },
+  "05-nbody/python": {
+   "source_sha256": "8f851f63ffaabbcb3a7db8788775482437a5dbac48f7865f614387e1750b0fe4"
+  },
+  "06-chacha20/cpp": {
+   "source_sha256": "486cc7aea6fa4c3a141b8206e7f3dd496214f33e9c971193ffa32516e6e2cff3",
+   "build_s": 0.83,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/06-chacha20/cpp/main 06-chacha20/cpp/solution/main.cpp",
+   "binary_sha256": "bbdf12b0566dd5f6ced366dd6f65ac80414c64c8d42d7def072a320c1849221f"
+  },
+  "06-chacha20/rust": {
+   "source_sha256": "02c95e1a92b942f36d721fc081e53d7829c8d038f910f2b04cb945b10fa35936",
+   "build_s": 0.14,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/06-chacha20/rust/main 06-chacha20/rust/solution/main.rs",
+   "binary_sha256": "325cb1af4ecd11b490228a42b722b4f0f78556850d3da471fd3cc5a5b60add61"
+  },
+  "06-chacha20/go": {
+   "source_sha256": "1a86a203c58f27ee34c68ec6414bafa6d93152dfe1f8e07e69cbea298074fad2",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/06-chacha20/go/main 06-chacha20/go/solution/main.go",
+   "binary_sha256": "24e47d5242dd56ef974a9884e7101faa00e1ccdc4738113fd33f43f9ddcf2a8b"
+  },
+  "06-chacha20/python": {
+   "source_sha256": "5268383ead340d5c768a3bc594430fc9b338d0549e1accefe0b4e46fdac641f9"
+  }
+ },
+ "fixtures": {
+  "01-sieve": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3  public/n2.in\nf251ddc12234e0da8d3b778bd0f7463fb477f16f47757f5617dc8b4ff4d4f14a  public/n2.out\n1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2  public/n3.in\n337b794ce718a09a620090d53541c3b4640a64133bbee2188444810cd3169f81  public/n3.out\n917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469  public/n10.in\n6f4a6f4375b02be1270609b2e558413b67c3cd69bf6549943ec1300177a9465f  public/n10.out\neea8254c7500ba3de996aa8ad6af399183f04e17d4a8102fde539dbc93a90012  public/n100.in\n55116a97732f27ec8497ebabb189dc0657c4297ade9a45fc25d9da508d1e15fa  public/n100.out\nddd5571bbf47c6991c3f946a7ceb57203d5ee066f3bddc081424638f09c45c7c  public/n7919.in\n5d8ac8e649b831d36e9b94ff6f4c875d38e483389eaad86151e0e2bb2251a684  public/n7919.out\n085c348f64a3b543e973a33749e90ba20847b99016a87e5228847597d61ce582  public/n1000000.in\nb909c998db20e495d55c1ff923bd81d61e84dd7c3e603ff96cfb6fca06e90cf9  public/n1000000.out\n085c348f64a3b543e973a33749e90ba20847b99016a87e5228847597d61ce582  bench/S.in  (1000000)\nde6aeb89b0d91519a443ac503ea9e652f130752e5ecc78cbcffc3e0f04e4bbf0  bench/M.in  (10000000)\n58b91a9ac77798a99aa0b71e99ce203c72f7dfd33d54e5fb2e6fdeec5379c95b  bench/L.in  (100000000)\n",
+  "02-base64": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty.in\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty.out\n99df19ed635925767dcb1a836bb820cecef01e99c144d67f6f3df4151665eaf9  public/one-quad.in\n20fe1bd201cd900bdbffeaec0b42e40b51cbf6b37ae5fbeaddd83aab9a221837  public/one-quad.out\nd7e924568e9c1fcd2de171d6f7f3bad2622837a62a51340ebe76ec0e4c0d340f  public/rfc4648.in\nc3ab8ff13720e8ad9047dd39466b3c8974e592c2fa383d4a3960714caef0c4f2  public/rfc4648.out\n5b296064a889e479c181f6ed76e41fea9c8e66cb7c874c6d76fa6767be1accf0  public/all-alphabet.in\n314e584e52453022b0102a63c9d4b5615b7ed8430ffad4122b365162c1e52f6c  public/all-alphabet.out\n546fca1f164a20bdaded573a18431f525a6c912568f3a02465907da4cc376f6d  public/random-4k.in\n01ea5de4dbb8e019683e212c16d54f4d8c1641113855d63e84769a24ec30e463  public/random-4k.out\n426e36f134078c881009d9db960bc55103a43fd358d989cf267684c5f2db5aef  public/bad-length.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/bad-length.out\n67379d0c0f224ec23a7faf2b315ebf5810c00bc09e5fbdc5e40248b24bcd7185  public/bad-char.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/bad-char.out\n148a844d5748f0b1ffc0676b673dd504b24a4447a8c07eafb97b9f180a5b1a2f  public/padding.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/padding.out\n708b9e32296da58e1b4b00f3eda42402b6300bc20cdb1922a7858b648ad42c47  public/newline.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/newline.out\na3a6c0e82b047d95a13faf9887a8f22b9bce9ad133fd288432e2e0f790ac9cc8  public/high-byte.in\n12233423dee2d01404ed38640f12f07b233794691f3edceb09aa1f1c7d84a467  public/high-byte.out\nf442c73c7d19713eefc4947b1bdff505da72d1fb0e4e4397995603e55e4bc7e6  bench/S.in  (1048576)\ncd6bb7487d0ea915ebdb056632cc4234e6ade7030838655d5497556c22982b26  bench/M.in  (16777216)\n174a389bc050b8afbc8023cd2a90524bd915a9b9a7c4a949b9389ac66dee8f11  bench/L.in  (67108864)\n",
+  "03-binary-trees": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  public/n0.in\n1e93372ab23c98137fc156de0f57f67fb53ced95d810e56cf784bd18f6c439fd  public/n0.out\n7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d  public/n4.in\n1e93372ab23c98137fc156de0f57f67fb53ced95d810e56cf784bd18f6c439fd  public/n4.out\n06e9d52c1720fca412803e3b07c4b228ff113e303f4c7ab94665319d832bbfb7  public/n6.in\n1e93372ab23c98137fc156de0f57f67fb53ced95d810e56cf784bd18f6c439fd  public/n6.out\n10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58  public/n7.in\n3d9a43f3106a474d5f2891d8f02d74ae4bb12795becba68713091f2450c78dda  public/n7.out\n917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469  public/n10.in\nb7f92c56b5d8aeb0a4d698842d1d87a57b4909865c3c84e5e10313e16663c3cb  public/n10.out\n9a92adbc0cee38ef658c71ce1b1bf8c65668f166bfb213644c895ccb1ad07a25  bench/S.in  (14)\n54183f4323f377b737433a1e98229ead0fdc686f93bab057ecb612daa94002b5  bench/M.in  (17)\n5378796307535df3ec8d8b15a2e2dc5641419c3d3060cfe32238c0fa973f7aa3  bench/L.in  (20)\n",
+  "04-k-nucleotide": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty.in\n8c9dbdafde27be96f0413a3be0497ccc04c7c54bbfcddf106b1fa39ed7a1682b  public/empty.out\n333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3  public/one.in\n9ef8db95f48759dd006009c58731b9bdb3dd972b60c1d080f494760715301ad8  public/one.out\nb1c8bfd8a08388362a20b69912ec42b7a734c5ff62e646c5c87193536de53aed  public/tiny.in\n49744113f9a1732be9b40905a606d24a315e18ec3b055a69ad0eb1b71752599e  public/tiny.out\nf23aa9c5fc8fe090e0ea351895764ef60a5d8f21d0a6f0437b30292f9efcd364  public/probe-overlap.in\n72bb20b658424b792a233996c9dd79ed1608d8b4b9798f34cbfd68096aea5855  public/probe-overlap.out\na5389b866370e399f9ba8aa075e324214649cf742f5bb3d8c210efe523d71ffe  public/random-1k.in\n0035d8671486b603fb034fa069167e90a81136ffc2a16fdbc1cdccab114979cc  public/random-1k.out\naccfa1bfd42dee013b50a7beed5503196d527c39e262ff8016f1e82836c988f8  public/random-50k.in\n6efebc91fbda382b152a403b5e57fd5e0a3e4427ce0eee591b8bffdcf5bd97c4  public/random-50k.out\ne7c4684a2da9caf5c6921b7e8f4d6a4e45d22ba5fcaebf4edd003ff5ac05fc1d  bench/S.in  (100000)\n8c99e3b2ca6bdfc350204d90ccf23466ec9bd65c3b3e4ea262abb57468a887d8  bench/M.in  (1000000)\n603155fc8b04f438cecef7dbd781092eaca0572839d8d6b666d35f1b6dbdc182  bench/L.in  (10000000)\n",
+  "05-nbody": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa  public/n0.in\n34bc4d4151edc6b41bc68a7fe45586dd7470bf3a202be66a5e760a00f47f4580  public/n0.out\n4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865  public/n1.in\nd1aaedf80cee1d942f4934b9e887185b58c4c2d6ca5bee063bd50bd21984b8d2  public/n1.out\n917df3320d778ddbaa5c5c7742bc4046bf803c36ed2b050f30844ed206783469  public/n10.in\nb185a8e2643eaaa1267075de26dd31ef64eae0949b7d4330bf0f0fdf03cc93c5  public/n10.out\n83c02ac2d48c863dab2ccf6870455aadfc2cec073b8db269b517c879d76aa6d9  public/n1000.in\n76de83d6d51a74f82828547423f516e7815cfe8cfea6290a2831aa173f806de7  public/n1000.out\nb80500a01f984c764f1a3b486622d0ef7cc5b13fa9bd57ec9015113eaf875597  bench/S.in  (100000)\n085c348f64a3b543e973a33749e90ba20847b99016a87e5228847597d61ce582  bench/M.in  (1000000)\na3ee977aa98830c6d545a83f6a0e756983f823ae7621f9224e39cb1d3ed1b66b  bench/L.in  (5000000)\n",
+  "06-chacha20": "a7fb048634a7e0d1c084672a8a3ab7932051c3186f569f2e52c10d662cf30318  public/rfc8439-2.4.2.in\n24daf11c996cb497b6ed7087f377a4cde496a6ea830319b9b06b9eab832bbb74  public/rfc8439-2.4.2.out\nb5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa  public/rfc8439-a2-1.in\n29adad25af52c72ae3ed97fcbc4b8561bf0281b40d3c7fc3cdaded3f7cc424e9  public/rfc8439-a2-1.out\na7e1a5fd63f1cccc2a43a033bbb126b3bb1399bc899254a6ec63bf4895a186e0  public/empty.in\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty.out\n5c7f238ab728565f68616b81bb1fc58ef60619fef9d1d1820bea72dbac43416e  public/one-byte.in\naaa9402664f1a41f40ebbc52c9993eb66aeb366602958fdfaa283b71e64db123  public/one-byte.out\n9977d67909a8ddcc122a69c56f3865c01f6c6f3def6265364fb132e194c783c4  public/block-plus-one.in\n24d3830111238ba9bf5b1520a6c3582d5bf3c7dc67976741be007682e4a2a105  public/block-plus-one.out\n62b17e5926ccfb6b7070bbbbee7cb137e108cc68a9f7e412fe23d91eed5e99c7  public/random-10k.in\n4d01d6daca3cbda4faf16717f0d6508b7cb0f2203b1b1a04e247f01ddeb2bf70  public/random-10k.out\n4417ecfedfd027906493641cb23e170991f90ee0ffaeb95ed89691ac34faeac9  bench/S.in  (1048576)\n13198934f66ed7eea3f1cb7b4454a99581de0cf271fddbc2ea72e309ada25387  bench/M.in  (8388608)\nd92487049e703f9ddd842df86e5803168c2535c6967f4acf0a29e1f4a28d0727  bench/L.in  (33554432)\n"
+ },
+ "summary": {
+  "04-k-nucleotide": {
+   "cpp": {
+    "S": {
+     "n": 5,
+     "median_ms": 40.01569,
+     "q1_ms": 39.710569,
+     "q3_ms": 40.016352,
+     "min_ms": 39.261651,
+     "max_ms": 40.080369,
+     "sd_ms": 0.34217035541335145,
+     "wall_median_ms": 42.815611,
+     "cpu_median_ms": 42.610999,
+     "rss_max_mib": 10.34375
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 10759.64426,
+     "q1_ms": 10730.992042,
+     "q3_ms": 10777.257408,
+     "min_ms": 10715.242481,
+     "max_ms": 10814.83973,
+     "sd_ms": 39.20847619936427,
+     "wall_median_ms": 11930.56672,
+     "cpu_median_ms": 11929.845,
+     "rss_max_mib": 563.0703125
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 750.380034,
+     "q1_ms": 741.818491,
+     "q3_ms": 767.842551,
+     "min_ms": 705.275012,
+     "max_ms": 768.00588,
+     "sd_ms": 25.760158469241713,
+     "wall_median_ms": 759.955634,
+     "cpu_median_ms": 759.703999,
+     "rss_max_mib": 61.27734375
+    }
+   },
+   "go": {
+    "S": {
+     "n": 5,
+     "median_ms": 23.191446,
+     "q1_ms": 23.133899,
+     "q3_ms": 23.306938,
+     "min_ms": 22.929941,
+     "max_ms": 23.386157,
+     "sd_ms": 0.17530804092995872,
+     "wall_median_ms": 25.802108,
+     "cpu_median_ms": 32.744999,
+     "rss_max_mib": 8.2890625
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 356.262917,
+     "q1_ms": 355.989499,
+     "q3_ms": 363.320743,
+     "min_ms": 349.746096,
+     "max_ms": 373.074067,
+     "sd_ms": 8.897116583681855,
+     "wall_median_ms": 364.433455,
+     "cpu_median_ms": 497.335999,
+     "rss_max_mib": 89.12890625
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 4924.930664,
+     "q1_ms": 4911.77343,
+     "q3_ms": 4927.398312,
+     "min_ms": 4903.028734,
+     "max_ms": 4972.824563,
+     "sd_ms": 26.95315198281086,
+     "wall_median_ms": 4962.432946,
+     "cpu_median_ms": 6035.917,
+     "rss_max_mib": 633.00390625
+    }
+   },
+   "rust": {
+    "M": {
+     "n": 5,
+     "median_ms": 390.733575,
+     "q1_ms": 390.615547,
+     "q3_ms": 391.349369,
+     "min_ms": 387.307874,
+     "max_ms": 394.66196,
+     "sd_ms": 2.6153675109029133,
+     "wall_median_ms": 393.108781,
+     "cpu_median_ms": 392.862999,
+     "rss_max_mib": 103.171875
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 24.992565,
+     "q1_ms": 24.809756,
+     "q3_ms": 25.106225,
+     "min_ms": 23.650722,
+     "max_ms": 25.33417,
+     "sd_ms": 0.6585697813446201,
+     "wall_median_ms": 26.827503,
+     "cpu_median_ms": 26.622,
+     "rss_max_mib": 8.4921875
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 4821.489152,
+     "q1_ms": 4809.770132,
+     "q3_ms": 4836.367635,
+     "min_ms": 4760.296074,
+     "max_ms": 4842.241802,
+     "sd_ms": 32.61899712212197,
+     "wall_median_ms": 4828.657842,
+     "cpu_median_ms": 4828.249,
+     "rss_max_mib": 611.875
+    }
+   },
+   "python": {
+    "M": {
+     "n": 5,
+     "median_ms": 1070.323585,
+     "q1_ms": 1064.995971,
+     "q3_ms": 1072.414278,
+     "min_ms": 1038.836977,
+     "max_ms": 1072.78993,
+     "sd_ms": 14.33647991345823,
+     "wall_median_ms": 1106.862928,
+     "cpu_median_ms": 1106.569,
+     "rss_max_mib": 134.375
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 85.568731,
+     "q1_ms": 85.139542,
+     "q3_ms": 85.795262,
+     "min_ms": 84.531971,
+     "max_ms": 86.047706,
+     "sd_ms": 0.5966894352712308,
+     "wall_median_ms": 118.524903,
+     "cpu_median_ms": 118.281,
+     "rss_max_mib": 26.9296875
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 13576.093475,
+     "q1_ms": 13562.490907,
+     "q3_ms": 13601.505323,
+     "min_ms": 13551.223615,
+     "max_ms": 13638.98922,
+     "sd_ms": 35.03022914704817,
+     "wall_median_ms": 13623.237739,
+     "cpu_median_ms": 13620.95,
+     "rss_max_mib": 929.29296875
+    }
+   }
+  },
+  "06-chacha20": {
+   "go": {
+    "S": {
+     "n": 5,
+     "median_ms": 4.501407,
+     "q1_ms": 4.485365,
+     "q3_ms": 4.560204,
+     "min_ms": 4.455526,
+     "max_ms": 6.168558,
+     "sd_ms": 0.7468962638496058,
+     "wall_median_ms": 7.487247,
+     "cpu_median_ms": 7.764999,
+     "rss_max_mib": 3.0234375
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 140.938567,
+     "q1_ms": 140.858825,
+     "q3_ms": 141.061234,
+     "min_ms": 140.761907,
+     "max_ms": 141.200236,
+     "sd_ms": 0.17161874820572126,
+     "wall_median_ms": 169.258935,
+     "cpu_median_ms": 170.458,
+     "rss_max_mib": 34.3984375
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 35.298092,
+     "q1_ms": 35.290256,
+     "q3_ms": 35.312613,
+     "min_ms": 35.259009,
+     "max_ms": 37.317155,
+     "sd_ms": 0.9067865758752172,
+     "wall_median_ms": 44.274854,
+     "cpu_median_ms": 45.335999,
+     "rss_max_mib": 10.2734375
+    }
+   },
+   "python": {
+    "M": {
+     "n": 5,
+     "median_ms": 9721.021713,
+     "q1_ms": 9715.384064,
+     "q3_ms": 9809.182171,
+     "min_ms": 9708.403096,
+     "max_ms": 9968.042412,
+     "sd_ms": 110.56019555358311,
+     "wall_median_ms": 9752.231293,
+     "cpu_median_ms": 9750.407,
+     "rss_max_mib": 43.36328125
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 39041.530567,
+     "q1_ms": 38900.042706,
+     "q3_ms": 39147.373592,
+     "min_ms": 38861.759761,
+     "max_ms": 39176.038581,
+     "sd_ms": 141.70594590374745,
+     "wall_median_ms": 39107.949097,
+     "cpu_median_ms": 39106.07,
+     "rss_max_mib": 139.34765625
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 1219.195699,
+     "q1_ms": 1216.731697,
+     "q3_ms": 1223.578684,
+     "min_ms": 1215.11259,
+     "max_ms": 1265.322431,
+     "sd_ms": 21.113306836031693,
+     "wall_median_ms": 1239.116065,
+     "cpu_median_ms": 1238.212,
+     "rss_max_mib": 15.36328125
+    }
+   },
+   "rust": {
+    "L": {
+     "n": 5,
+     "median_ms": 64.770793,
+     "q1_ms": 64.695672,
+     "q3_ms": 64.804919,
+     "min_ms": 64.61575,
+     "max_ms": 65.833145,
+     "sd_ms": 0.5023290413043029,
+     "wall_median_ms": 93.999545,
+     "cpu_median_ms": 93.807999,
+     "rss_max_mib": 34.17578125
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 16.255581,
+     "q1_ms": 16.246856,
+     "q3_ms": 16.279979,
+     "min_ms": 16.198425,
+     "max_ms": 16.333047,
+     "sd_ms": 0.049194060269508254,
+     "wall_median_ms": 25.041505,
+     "cpu_median_ms": 24.828,
+     "rss_max_mib": 10.05078125
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 2.027955,
+     "q1_ms": 2.025991,
+     "q3_ms": 2.041697,
+     "min_ms": 2.01772,
+     "max_ms": 2.044175,
+     "sd_ms": 0.011151666368754051,
+     "wall_median_ms": 4.444556,
+     "cpu_median_ms": 4.269999,
+     "rss_max_mib": 3.17578125
+    }
+   },
+   "cpp": {
+    "M": {
+     "n": 5,
+     "median_ms": 15.927991,
+     "q1_ms": 15.92682,
+     "q3_ms": 15.934822,
+     "min_ms": 15.912544,
+     "max_ms": 15.94978,
+     "sd_ms": 0.013533241769805289,
+     "wall_median_ms": 50.833282,
+     "cpu_median_ms": 50.614999,
+     "rss_max_mib": 19.375
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 63.717758,
+     "q1_ms": 63.696137,
+     "q3_ms": 63.746348,
+     "min_ms": 63.6552,
+     "max_ms": 63.75361,
+     "sd_ms": 0.04001816829641236,
+     "wall_median_ms": 202.882936,
+     "cpu_median_ms": 202.704,
+     "rss_max_mib": 67.37109375
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 2.005983,
+     "q1_ms": 2.000829,
+     "q3_ms": 2.007036,
+     "min_ms": 1.990563,
+     "max_ms": 2.011296,
+     "sd_ms": 0.007957754727308456,
+     "wall_median_ms": 8.029325,
+     "cpu_median_ms": 7.866999,
+     "rss_max_mib": 5.37109375
+    }
+   }
+  },
+  "05-nbody": {
+   "go": {
+    "M": {
+     "n": 5,
+     "median_ms": 86.266595,
+     "q1_ms": 86.244895,
+     "q3_ms": 86.286451,
+     "min_ms": 86.219305,
+     "max_ms": 86.348021,
+     "sd_ms": 0.048793272228863385,
+     "wall_median_ms": 88.468101,
+     "cpu_median_ms": 89.006999,
+     "rss_max_mib": 2.15625
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 8.670471,
+     "q1_ms": 8.636238,
+     "q3_ms": 8.684192,
+     "min_ms": 8.624092,
+     "max_ms": 8.736654,
+     "sd_ms": 0.04441639620455486,
+     "wall_median_ms": 10.889763,
+     "cpu_median_ms": 11.156,
+     "rss_max_mib": 2.15625
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 431.02339,
+     "q1_ms": 430.896714,
+     "q3_ms": 431.388335,
+     "min_ms": 430.498935,
+     "max_ms": 431.879439,
+     "sd_ms": 0.5225312985059285,
+     "wall_median_ms": 433.24047,
+     "cpu_median_ms": 434.217999,
+     "rss_max_mib": 2.15625
+    }
+   },
+   "python": {
+    "S": {
+     "n": 5,
+     "median_ms": 359.98553,
+     "q1_ms": 356.047871,
+     "q3_ms": 361.7732,
+     "min_ms": 356.015969,
+     "max_ms": 364.057809,
+     "sd_ms": 3.5427224526575274,
+     "wall_median_ms": 377.351934,
+     "cpu_median_ms": 377.127,
+     "rss_max_mib": 11.4140625
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 17789.362869,
+     "q1_ms": 17785.859057,
+     "q3_ms": 17808.775774,
+     "min_ms": 17779.141716,
+     "max_ms": 18160.689738,
+     "sd_ms": 165.7929581948537,
+     "wall_median_ms": 17807.654298,
+     "cpu_median_ms": 17805.448,
+     "rss_max_mib": 11.41796875
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 3558.378727,
+     "q1_ms": 3558.028903,
+     "q3_ms": 3565.720147,
+     "min_ms": 3555.930454,
+     "max_ms": 3627.552474,
+     "sd_ms": 30.651993643452286,
+     "wall_median_ms": 3576.553609,
+     "cpu_median_ms": 3576.146,
+     "rss_max_mib": 11.41015625
+    }
+   },
+   "cpp": {
+    "L": {
+     "n": 5,
+     "median_ms": 333.832673,
+     "q1_ms": 331.462182,
+     "q3_ms": 334.235165,
+     "min_ms": 331.355629,
+     "max_ms": 337.297234,
+     "sd_ms": 2.435564015856347,
+     "wall_median_ms": 336.076213,
+     "cpu_median_ms": 335.797,
+     "rss_max_mib": 3.71875
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 66.81341,
+     "q1_ms": 66.781947,
+     "q3_ms": 67.518221,
+     "min_ms": 66.439133,
+     "max_ms": 67.631709,
+     "sd_ms": 0.5142328871338347,
+     "wall_median_ms": 69.415922,
+     "cpu_median_ms": 68.796,
+     "rss_max_mib": 3.8046875
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 6.703974,
+     "q1_ms": 6.703699,
+     "q3_ms": 6.720087,
+     "min_ms": 6.69183,
+     "max_ms": 6.797572,
+     "sd_ms": 0.0426456916968172,
+     "wall_median_ms": 8.762356,
+     "cpu_median_ms": 8.572,
+     "rss_max_mib": 3.71875
+    }
+   },
+   "rust": {
+    "L": {
+     "n": 5,
+     "median_ms": 265.778055,
+     "q1_ms": 265.742625,
+     "q3_ms": 265.893808,
+     "min_ms": 265.694393,
+     "max_ms": 265.933281,
+     "sd_ms": 0.10140827268424346,
+     "wall_median_ms": 267.652614,
+     "cpu_median_ms": 267.414999,
+     "rss_max_mib": 2.1328125
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 5.340119,
+     "q1_ms": 5.316526,
+     "q3_ms": 5.343946,
+     "min_ms": 5.307453,
+     "max_ms": 5.361262,
+     "sd_ms": 0.02173458809593603,
+     "wall_median_ms": 6.928428,
+     "cpu_median_ms": 6.77,
+     "rss_max_mib": 2.12109375
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 53.179399,
+     "q1_ms": 53.153261,
+     "q3_ms": 53.210157,
+     "min_ms": 53.092195,
+     "max_ms": 53.24584,
+     "sd_ms": 0.05830110293811094,
+     "wall_median_ms": 54.802864,
+     "cpu_median_ms": 54.594,
+     "rss_max_mib": 2.1328125
+    }
+   }
+  },
+  "02-base64": {
+   "rust": {
+    "L": {
+     "n": 5,
+     "median_ms": 45.911507,
+     "q1_ms": 45.693647,
+     "q3_ms": 45.990651,
+     "min_ms": 45.154833,
+     "max_ms": 46.534605,
+     "sd_ms": 0.49992620094449797,
+     "wall_median_ms": 99.790714,
+     "cpu_median_ms": 99.591,
+     "rss_max_mib": 114.17578125
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 0.711963,
+     "q1_ms": 0.70826,
+     "q3_ms": 0.722383,
+     "min_ms": 0.6733,
+     "max_ms": 0.726051,
+     "sd_ms": 0.020927292521967573,
+     "wall_median_ms": 3.088126,
+     "cpu_median_ms": 2.93,
+     "rss_max_mib": 3.92578125
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 11.384269,
+     "q1_ms": 11.323897,
+     "q3_ms": 11.423442,
+     "min_ms": 11.301649,
+     "max_ms": 11.558894,
+     "sd_ms": 0.10185352155276735,
+     "wall_median_ms": 25.477966,
+     "cpu_median_ms": 25.203999,
+     "rss_max_mib": 30.17578125
+    }
+   },
+   "cpp": {
+    "M": {
+     "n": 5,
+     "median_ms": 11.052536,
+     "q1_ms": 11.046547,
+     "q3_ms": 11.278894,
+     "min_ms": 10.951246,
+     "max_ms": 11.360541,
+     "sd_ms": 0.17314763050558893,
+     "wall_median_ms": 79.577074,
+     "cpu_median_ms": 79.37,
+     "rss_max_mib": 33.37109375
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 0.611126,
+     "q1_ms": 0.609573,
+     "q3_ms": 0.614265,
+     "min_ms": 0.607952,
+     "max_ms": 0.616914,
+     "sd_ms": 0.0036163638506101314,
+     "wall_median_ms": 6.783977,
+     "cpu_median_ms": 6.501999,
+     "rss_max_mib": 5.19140625
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 46.207945,
+     "q1_ms": 46.136308,
+     "q3_ms": 46.224112,
+     "min_ms": 46.106048,
+     "max_ms": 46.253948,
+     "sd_ms": 0.06207277619214391,
+     "wall_median_ms": 324.941182,
+     "cpu_median_ms": 324.648999,
+     "rss_max_mib": 123.4296875
+    }
+   },
+   "python-stdlib": {
+    "S": {
+     "n": 5,
+     "median_ms": 0.831341,
+     "q1_ms": 0.810148,
+     "q3_ms": 0.849736,
+     "min_ms": 0.808012,
+     "max_ms": 0.863845,
+     "sd_ms": 0.02439333057005543,
+     "wall_median_ms": 18.228848,
+     "cpu_median_ms": 18.049,
+     "rss_max_mib": 12.875
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 53.817264,
+     "q1_ms": 53.817088,
+     "q3_ms": 54.191769,
+     "min_ms": 53.60139,
+     "max_ms": 54.67513,
+     "sd_ms": 0.4231453677002746,
+     "wall_median_ms": 121.241868,
+     "cpu_median_ms": 121.025,
+     "rss_max_mib": 123.1171875
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 13.446851,
+     "q1_ms": 13.300357,
+     "q3_ms": 13.705693,
+     "min_ms": 13.169306,
+     "max_ms": 13.715385,
+     "sd_ms": 0.24262404150619504,
+     "wall_median_ms": 43.372837,
+     "cpu_median_ms": 43.148999,
+     "rss_max_mib": 39.140625
+    }
+   },
+   "rust-unchecked": {
+    "L": {
+     "n": 5,
+     "median_ms": 42.673751,
+     "q1_ms": 42.359651,
+     "q3_ms": 43.094342,
+     "min_ms": 42.196471,
+     "max_ms": 43.238961,
+     "sd_ms": 0.45145715099353534,
+     "wall_median_ms": 95.453919,
+     "cpu_median_ms": 95.231,
+     "rss_max_mib": 114.15234375
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 0.67895,
+     "q1_ms": 0.676933,
+     "q3_ms": 0.68275,
+     "min_ms": 0.663678,
+     "max_ms": 0.688743,
+     "sd_ms": 0.009285917278330665,
+     "wall_median_ms": 3.144222,
+     "cpu_median_ms": 2.983,
+     "rss_max_mib": 3.92578125
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 10.692209,
+     "q1_ms": 10.66642,
+     "q3_ms": 11.024326,
+     "min_ms": 10.596087,
+     "max_ms": 11.073947,
+     "sd_ms": 0.22127504034052276,
+     "wall_median_ms": 25.164063,
+     "cpu_median_ms": 24.978,
+     "rss_max_mib": 30.17578125
+    }
+   },
+   "python": {
+    "L": {
+     "n": 5,
+     "median_ms": 7710.175146,
+     "q1_ms": 7670.790649,
+     "q3_ms": 7733.548774,
+     "min_ms": 7617.241193,
+     "max_ms": 7788.976751,
+     "sd_ms": 64.73437061249973,
+     "wall_median_ms": 7779.517089,
+     "cpu_median_ms": 7779.058,
+     "rss_max_mib": 171.14453125
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 120.473422,
+     "q1_ms": 119.997403,
+     "q3_ms": 120.496132,
+     "min_ms": 119.425953,
+     "max_ms": 121.228631,
+     "sd_ms": 0.667732570972611,
+     "wall_median_ms": 138.066548,
+     "cpu_median_ms": 137.866,
+     "rss_max_mib": 13.6171875
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 1941.226248,
+     "q1_ms": 1921.213222,
+     "q3_ms": 1943.625846,
+     "min_ms": 1906.356154,
+     "max_ms": 1954.141074,
+     "sd_ms": 19.2084559881143,
+     "wall_median_ms": 1971.854607,
+     "cpu_median_ms": 1971.538,
+     "rss_max_mib": 51.11328125
+    }
+   },
+   "rust-indexed": {
+    "S": {
+     "n": 5,
+     "median_ms": 0.838497,
+     "q1_ms": 0.827747,
+     "q3_ms": 0.843112,
+     "min_ms": 0.801223,
+     "max_ms": 0.855951,
+     "sd_ms": 0.0205919979118103,
+     "wall_median_ms": 3.249562,
+     "cpu_median_ms": 3.048999,
+     "rss_max_mib": 3.92578125
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 53.338753,
+     "q1_ms": 53.30451,
+     "q3_ms": 53.524435,
+     "min_ms": 52.892416,
+     "max_ms": 53.736403,
+     "sd_ms": 0.3126023966403664,
+     "wall_median_ms": 107.843445,
+     "cpu_median_ms": 107.627,
+     "rss_max_mib": 114.17578125
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 13.238692,
+     "q1_ms": 13.226268,
+     "q3_ms": 13.247824,
+     "min_ms": 13.193133,
+     "max_ms": 13.737289,
+     "sd_ms": 0.2293785338620425,
+     "wall_median_ms": 27.747471,
+     "cpu_median_ms": 27.596,
+     "rss_max_mib": 30.17578125
+    }
+   },
+   "go": {
+    "S": {
+     "n": 5,
+     "median_ms": 0.909235,
+     "q1_ms": 0.908356,
+     "q3_ms": 0.94243,
+     "min_ms": 0.905434,
+     "max_ms": 1.389199,
+     "sd_ms": 0.2119978719673856,
+     "wall_median_ms": 3.82694,
+     "cpu_median_ms": 3.973,
+     "rss_max_mib": 3.8984375
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 61.933023,
+     "q1_ms": 58.256779,
+     "q3_ms": 61.968291,
+     "min_ms": 57.732886,
+     "max_ms": 63.309241,
+     "sd_ms": 2.4845606809579026,
+     "wall_median_ms": 115.254694,
+     "cpu_median_ms": 116.367999,
+     "rss_max_mib": 114.5234375
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 15.871794,
+     "q1_ms": 15.808955,
+     "q3_ms": 15.886863,
+     "min_ms": 15.399613,
+     "max_ms": 16.430465,
+     "sd_ms": 0.3670640781948029,
+     "wall_median_ms": 30.9469,
+     "cpu_median_ms": 32.156999,
+     "rss_max_mib": 30.5234375
+    }
+   }
+  },
+  "01-sieve": {
+   "rust": {
+    "S": {
+     "n": 5,
+     "median_ms": 2.804671,
+     "q1_ms": 2.765619,
+     "q3_ms": 2.825915,
+     "min_ms": 2.746052,
+     "max_ms": 2.950689,
+     "sd_ms": 0.080257753938171,
+     "wall_median_ms": 4.428462,
+     "cpu_median_ms": 4.243999,
+     "rss_max_mib": 3.06640625
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 1224.227116,
+     "q1_ms": 1223.89106,
+     "q3_ms": 1242.829611,
+     "min_ms": 1219.268708,
+     "max_ms": 1261.472837,
+     "sd_ms": 17.65544482807618,
+     "wall_median_ms": 1225.99546,
+     "cpu_median_ms": 1225.716,
+     "rss_max_mib": 97.42578125
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 44.994116,
+     "q1_ms": 44.921415,
+     "q3_ms": 45.019379,
+     "min_ms": 44.342198,
+     "max_ms": 45.141411,
+     "sd_ms": 0.3129146372314642,
+     "wall_median_ms": 46.721921,
+     "cpu_median_ms": 46.537999,
+     "rss_max_mib": 11.67578125
+    }
+   },
+   "cpp": {
+    "M": {
+     "n": 5,
+     "median_ms": 38.039929,
+     "q1_ms": 37.871148,
+     "q3_ms": 38.135392,
+     "min_ms": 37.821796,
+     "max_ms": 38.473107,
+     "sd_ms": 0.2592335275370456,
+     "wall_median_ms": 40.259025,
+     "cpu_median_ms": 40.051,
+     "rss_max_mib": 12.79296875
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 2.044952,
+     "q1_ms": 1.991928,
+     "q3_ms": 2.047411,
+     "min_ms": 1.970913,
+     "max_ms": 2.065335,
+     "sd_ms": 0.04044263869605943,
+     "wall_median_ms": 4.005042,
+     "cpu_median_ms": 3.858,
+     "rss_max_mib": 4.29296875
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 1162.889564,
+     "q1_ms": 1162.515641,
+     "q3_ms": 1167.132325,
+     "min_ms": 1151.719556,
+     "max_ms": 1190.34451,
+     "sd_ms": 14.278034182656148,
+     "wall_median_ms": 1165.155313,
+     "cpu_median_ms": 1164.829,
+     "rss_max_mib": 98.66796875
+    }
+   },
+   "go": {
+    "S": {
+     "n": 5,
+     "median_ms": 2.343665,
+     "q1_ms": 2.315577,
+     "q3_ms": 2.446043,
+     "min_ms": 2.288164,
+     "max_ms": 3.215144,
+     "sd_ms": 0.39220873801625067,
+     "wall_median_ms": 4.40117,
+     "cpu_median_ms": 4.64,
+     "rss_max_mib": 3.03125
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 1208.17226,
+     "q1_ms": 1195.225831,
+     "q3_ms": 1212.604162,
+     "min_ms": 1194.495561,
+     "max_ms": 1242.37416,
+     "sd_ms": 19.462930023183805,
+     "wall_median_ms": 1216.233691,
+     "cpu_median_ms": 1219.221,
+     "rss_max_mib": 97.90625
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 41.692506,
+     "q1_ms": 41.579279,
+     "q3_ms": 42.662389,
+     "min_ms": 41.086145,
+     "max_ms": 42.848742,
+     "sd_ms": 0.7520609759924383,
+     "wall_median_ms": 44.736458,
+     "cpu_median_ms": 45.549,
+     "rss_max_mib": 11.90625
+    }
+   },
+   "python": {
+    "S": {
+     "n": 5,
+     "median_ms": 2.861018,
+     "q1_ms": 2.845154,
+     "q3_ms": 2.876385,
+     "min_ms": 2.832053,
+     "max_ms": 2.910077,
+     "sd_ms": 0.030235572630595127,
+     "wall_median_ms": 19.172099,
+     "cpu_median_ms": 18.997999,
+     "rss_max_mib": 12.91796875
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 1321.592106,
+     "q1_ms": 1308.522882,
+     "q3_ms": 1321.868262,
+     "min_ms": 1306.392423,
+     "max_ms": 1335.210869,
+     "sd_ms": 11.683959526251595,
+     "wall_median_ms": 1340.434073,
+     "cpu_median_ms": 1340.174,
+     "rss_max_mib": 154.31640625
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 48.001533,
+     "q1_ms": 47.941437,
+     "q3_ms": 48.003218,
+     "min_ms": 47.675065,
+     "max_ms": 48.474955,
+     "sd_ms": 0.2884250946862996,
+     "wall_median_ms": 65.282848,
+     "cpu_median_ms": 65.083,
+     "rss_max_mib": 27.26953125
+    }
+   },
+   "python-loops": {
+    "M": {
+     "n": 5,
+     "median_ms": 730.671538,
+     "q1_ms": 729.144267,
+     "q3_ms": 735.543664,
+     "min_ms": 725.393902,
+     "max_ms": 747.940689,
+     "sd_ms": 8.733646682818607,
+     "wall_median_ms": 747.815212,
+     "cpu_median_ms": 747.586,
+     "rss_max_mib": 87.390625
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 8727.543322,
+     "q1_ms": 8715.862414,
+     "q3_ms": 8746.854379,
+     "min_ms": 8708.77371,
+     "max_ms": 8749.125445,
+     "sd_ms": 18.066800162205734,
+     "wall_median_ms": 8744.646703,
+     "cpu_median_ms": 8744.048,
+     "rss_max_mib": 774.015625
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 55.362807,
+     "q1_ms": 55.344544,
+     "q3_ms": 55.363495,
+     "min_ms": 54.95629,
+     "max_ms": 55.550957,
+     "sd_ms": 0.21786278871642822,
+     "wall_median_ms": 72.352802,
+     "cpu_median_ms": 72.142,
+     "rss_max_mib": 18.76953125
+    }
+   }
+  },
+  "03-binary-trees": {
+   "rust": {
+    "M": {
+     "n": 5,
+     "median_ms": 519.500288,
+     "q1_ms": 518.803669,
+     "q3_ms": 521.450445,
+     "min_ms": 515.540581,
+     "max_ms": 606.021081,
+     "sd_ms": 39.05392762571466,
+     "wall_median_ms": 522.008465,
+     "cpu_median_ms": 521.783,
+     "rss_max_mib": 18.10546875
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 5898.836019,
+     "q1_ms": 5895.838051,
+     "q3_ms": 5925.406111,
+     "min_ms": 5863.438515,
+     "max_ms": 5941.693097,
+     "sd_ms": 30.050277739951902,
+     "wall_median_ms": 5905.667396,
+     "cpu_median_ms": 5905.155,
+     "rss_max_mib": 130.0546875
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 54.027578,
+     "q1_ms": 54.015312,
+     "q3_ms": 54.066845,
+     "min_ms": 53.764083,
+     "max_ms": 54.189648,
+     "sd_ms": 0.15514579080239313,
+     "wall_median_ms": 55.683052,
+     "cpu_median_ms": 55.484,
+     "rss_max_mib": 4.0546875
+    }
+   },
+   "go": {
+    "S": {
+     "n": 5,
+     "median_ms": 52.70693,
+     "q1_ms": 52.640648,
+     "q3_ms": 52.759508,
+     "min_ms": 51.816213,
+     "max_ms": 52.91148,
+     "sd_ms": 0.4313963788874451,
+     "wall_median_ms": 55.064915,
+     "cpu_median_ms": 77.387,
+     "rss_max_mib": 7.859375
+    },
+    "L": {
+     "n": 5,
+     "median_ms": 5928.662273,
+     "q1_ms": 5924.851375,
+     "q3_ms": 5929.119954,
+     "min_ms": 5909.218408,
+     "max_ms": 5930.913936,
+     "sd_ms": 8.852166959152594,
+     "wall_median_ms": 5938.457865,
+     "cpu_median_ms": 15002.723,
+     "rss_max_mib": 132.69140625
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 579.782654,
+     "q1_ms": 579.148498,
+     "q3_ms": 580.681857,
+     "min_ms": 577.240658,
+     "max_ms": 615.06895,
+     "sd_ms": 16.084711304977564,
+     "wall_median_ms": 582.693884,
+     "cpu_median_ms": 1415.698999,
+     "rss_max_mib": 17.5
+    }
+   },
+   "python": {
+    "L": {
+     "n": 5,
+     "median_ms": 27565.866939,
+     "q1_ms": 27533.857033,
+     "q3_ms": 27612.136609,
+     "min_ms": 27334.114077,
+     "max_ms": 27632.371353,
+     "sd_ms": 119.09893579657033,
+     "wall_median_ms": 27583.14613,
+     "cpu_median_ms": 27575.838,
+     "rss_max_mib": 139.68359375
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 226.300254,
+     "q1_ms": 225.805578,
+     "q3_ms": 226.58066,
+     "min_ms": 225.166173,
+     "max_ms": 228.117201,
+     "sd_ms": 1.1030470913495507,
+     "wall_median_ms": 243.276252,
+     "cpu_median_ms": 243.049,
+     "rss_max_mib": 13.25
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 2248.733918,
+     "q1_ms": 2247.525672,
+     "q3_ms": 2249.942719,
+     "min_ms": 2245.556971,
+     "max_ms": 2257.016409,
+     "sd_ms": 4.370333461546268,
+     "wall_median_ms": 2266.127627,
+     "cpu_median_ms": 2265.79,
+     "rss_max_mib": 27.14453125
+    }
+   },
+   "cpp": {
+    "L": {
+     "n": 5,
+     "median_ms": 7234.451696,
+     "q1_ms": 7229.9616,
+     "q3_ms": 7250.961869,
+     "min_ms": 7212.993556,
+     "max_ms": 7268.764278,
+     "sd_ms": 21.253255581493615,
+     "wall_median_ms": 7284.006205,
+     "cpu_median_ms": 7283.552,
+     "rss_max_mib": 131.67578125
+    },
+    "M": {
+     "n": 5,
+     "median_ms": 666.824465,
+     "q1_ms": 666.005616,
+     "q3_ms": 667.005833,
+     "min_ms": 665.969703,
+     "max_ms": 672.799509,
+     "sd_ms": 2.8773284463927666,
+     "wall_median_ms": 673.858526,
+     "cpu_median_ms": 673.65,
+     "rss_max_mib": 19.67578125
+    },
+    "S": {
+     "n": 5,
+     "median_ms": 70.91241,
+     "q1_ms": 70.8882,
+     "q3_ms": 71.239728,
+     "min_ms": 70.718628,
+     "max_ms": 72.922933,
+     "sd_ms": 0.9067421681102096,
+     "wall_median_ms": 73.899326,
+     "cpu_median_ms": 73.646999,
+     "rss_max_mib": 5.625
+    }
+   }
+  }
+ },
+ "observations": [
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "S",
+   "round": 0,
+   "time_ns": 39710569,
+   "wall_ns": 42508605,
+   "cpu_ns": 42269000,
+   "rss_bytes": 10792960
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "S",
+   "round": 0,
+   "time_ns": 4485365,
+   "wall_ns": 7121096,
+   "cpu_ns": 7396999,
+   "rss_bytes": 3170304
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "M",
+   "round": 0,
+   "time_ns": 9809182171,
+   "wall_ns": 9839344338,
+   "cpu_ns": 9838783000,
+   "rss_bytes": 45170688
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "M",
+   "round": 0,
+   "time_ns": 86348021,
+   "wall_ns": 88641702,
+   "cpu_ns": 89040000,
+   "rss_bytes": 1966080
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "L",
+   "round": 0,
+   "time_ns": 10777257408,
+   "wall_ns": 11942593904,
+   "cpu_ns": 11941837000,
+   "rss_bytes": 590417920
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "S",
+   "round": 0,
+   "time_ns": 23191446,
+   "wall_ns": 25424760,
+   "cpu_ns": 32432000,
+   "rss_bytes": 8691712
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "L",
+   "round": 0,
+   "time_ns": 45990651,
+   "wall_ns": 99790714,
+   "cpu_ns": 99591000,
+   "rss_bytes": 119476224
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "L",
+   "round": 0,
+   "time_ns": 39176038581,
+   "wall_ns": 39242099490,
+   "cpu_ns": 39239226000,
+   "rss_bytes": 146116608
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "M",
+   "round": 0,
+   "time_ns": 11046547,
+   "wall_ns": 78635788,
+   "cpu_ns": 78406999,
+   "rss_bytes": 34951168
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "S",
+   "round": 0,
+   "time_ns": 2746052,
+   "wall_ns": 4431416,
+   "cpu_ns": 4247000,
+   "rss_bytes": 3198976
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "M",
+   "round": 0,
+   "time_ns": 37821796,
+   "wall_ns": 39685733,
+   "cpu_ns": 39547000,
+   "rss_bytes": 13414400
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "S",
+   "round": 0,
+   "time_ns": 3215144,
+   "wall_ns": 5304955,
+   "cpu_ns": 5641999,
+   "rss_bytes": 3014656
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "M",
+   "round": 0,
+   "time_ns": 391349369,
+   "wall_ns": 393470814,
+   "cpu_ns": 393286000,
+   "rss_bytes": 108109824
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "M",
+   "round": 0,
+   "time_ns": 521450445,
+   "wall_ns": 523984731,
+   "cpu_ns": 523732000,
+   "rss_bytes": 18984960
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 0,
+   "time_ns": 808012,
+   "wall_ns": 18245766,
+   "cpu_ns": 18049000,
+   "rss_bytes": 13488128
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "S",
+   "round": 0,
+   "time_ns": 2910077,
+   "wall_ns": 19172099,
+   "cpu_ns": 18997999,
+   "rss_bytes": 13475840
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "S",
+   "round": 0,
+   "time_ns": 51816213,
+   "wall_ns": 54227602,
+   "cpu_ns": 76005000,
+   "rss_bytes": 8089600
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1308522882,
+   "wall_ns": 1327754878,
+   "cpu_ns": 1326735000,
+   "rss_bytes": 161730560
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "S",
+   "round": 0,
+   "time_ns": 25106225,
+   "wall_ns": 26827503,
+   "cpu_ns": 26638999,
+   "rss_bytes": 8900608
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "S",
+   "round": 0,
+   "time_ns": 359985530,
+   "wall_ns": 377351934,
+   "cpu_ns": 377127000,
+   "rss_bytes": 11841536
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "S",
+   "round": 0,
+   "time_ns": 711963,
+   "wall_ns": 3128874,
+   "cpu_ns": 2963000,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "S",
+   "round": 0,
+   "time_ns": 1970913,
+   "wall_ns": 3747374,
+   "cpu_ns": 3601000,
+   "rss_bytes": 4501504
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "L",
+   "round": 0,
+   "time_ns": 43238961,
+   "wall_ns": 96297288,
+   "cpu_ns": 96156000,
+   "rss_bytes": 119693312
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "L",
+   "round": 0,
+   "time_ns": 7733548774,
+   "wall_ns": 7802215756,
+   "cpu_ns": 7800316000,
+   "rss_bytes": 179421184
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "S",
+   "round": 0,
+   "time_ns": 609573,
+   "wall_ns": 6892545,
+   "cpu_ns": 6640999,
+   "rss_bytes": 5423104
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 0,
+   "time_ns": 54675130,
+   "wall_ns": 123785070,
+   "cpu_ns": 123578000,
+   "rss_bytes": 129069056
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "L",
+   "round": 0,
+   "time_ns": 64615750,
+   "wall_ns": 93520804,
+   "cpu_ns": 93276000,
+   "rss_bytes": 35704832
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "L",
+   "round": 0,
+   "time_ns": 27632371353,
+   "wall_ns": 27650162374,
+   "cpu_ns": 27644668000,
+   "rss_bytes": 146468864
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "S",
+   "round": 0,
+   "time_ns": 801223,
+   "wall_ns": 3326391,
+   "cpu_ns": 3048999,
+   "rss_bytes": 3985408
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "L",
+   "round": 0,
+   "time_ns": 141200236,
+   "wall_ns": 170214941,
+   "cpu_ns": 171488999,
+   "rss_bytes": 36069376
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "L",
+   "round": 0,
+   "time_ns": 334235165,
+   "wall_ns": 336619073,
+   "cpu_ns": 336345000,
+   "rss_bytes": 3899392
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "S",
+   "round": 0,
+   "time_ns": 908356,
+   "wall_ns": 3826940,
+   "cpu_ns": 3972000,
+   "rss_bytes": 4087808
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "M",
+   "round": 0,
+   "time_ns": 747940689,
+   "wall_ns": 765065547,
+   "cpu_ns": 764849999,
+   "rss_bytes": 91607040
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "L",
+   "round": 0,
+   "time_ns": 5925406111,
+   "wall_ns": 5932164244,
+   "cpu_ns": 5931740000,
+   "rss_bytes": 136372224
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "M",
+   "round": 0,
+   "time_ns": 15934822,
+   "wall_ns": 50984013,
+   "cpu_ns": 50706000,
+   "rss_bytes": 20254720
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "S",
+   "round": 0,
+   "time_ns": 676933,
+   "wall_ns": 3209701,
+   "cpu_ns": 3015000,
+   "rss_bytes": 4083712
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "M",
+   "round": 0,
+   "time_ns": 16198425,
+   "wall_ns": 24511270,
+   "cpu_ns": 24338000,
+   "rss_bytes": 10473472
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1242374160,
+   "wall_ns": 1248533621,
+   "cpu_ns": 1251763000,
+   "rss_bytes": 102367232
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "S",
+   "round": 0,
+   "time_ns": 225805578,
+   "wall_ns": 243090858,
+   "cpu_ns": 242838000,
+   "rss_bytes": 13877248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "L",
+   "round": 0,
+   "time_ns": 63753610,
+   "wall_ns": 203684689,
+   "cpu_ns": 203496999,
+   "rss_bytes": 70643712
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "L",
+   "round": 0,
+   "time_ns": 17808775774,
+   "wall_ns": 17826934337,
+   "cpu_ns": 17825917000,
+   "rss_bytes": 11874304
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "M",
+   "round": 0,
+   "time_ns": 768005880,
+   "wall_ns": 777596766,
+   "cpu_ns": 776489999,
+   "rss_bytes": 64253952
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "L",
+   "round": 0,
+   "time_ns": 58256779,
+   "wall_ns": 109863406,
+   "cpu_ns": 111164000,
+   "rss_bytes": 120086528
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "S",
+   "round": 0,
+   "time_ns": 8636238,
+   "wall_ns": 10927574,
+   "cpu_ns": 11215000,
+   "rss_bytes": 2260992
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "L",
+   "round": 0,
+   "time_ns": 265933281,
+   "wall_ns": 267629098,
+   "cpu_ns": 267416000,
+   "rss_bytes": 2236416
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "M",
+   "round": 0,
+   "time_ns": 42848742,
+   "wall_ns": 45910118,
+   "cpu_ns": 47035000,
+   "rss_bytes": 12320768
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "M",
+   "round": 0,
+   "time_ns": 48003218,
+   "wall_ns": 66128916,
+   "cpu_ns": 65235000,
+   "rss_bytes": 28385280
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "L",
+   "round": 0,
+   "time_ns": 7268764278,
+   "wall_ns": 7318479683,
+   "cpu_ns": 7318037000,
+   "rss_bytes": 137981952
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "L",
+   "round": 0,
+   "time_ns": 4836367635,
+   "wall_ns": 4843659913,
+   "cpu_ns": 4843147000,
+   "rss_bytes": 641486848
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "S",
+   "round": 0,
+   "time_ns": 5316526,
+   "wall_ns": 6960296,
+   "cpu_ns": 6781000,
+   "rss_bytes": 2170880
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1242829611,
+   "wall_ns": 1244407303,
+   "cpu_ns": 1244130000,
+   "rss_bytes": 102158336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "M",
+   "round": 0,
+   "time_ns": 1064995971,
+   "wall_ns": 1101804642,
+   "cpu_ns": 1101480000,
+   "rss_bytes": 140853248
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "M",
+   "round": 0,
+   "time_ns": 66439133,
+   "wall_ns": 69415922,
+   "cpu_ns": 68477000,
+   "rss_bytes": 3833856
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "L",
+   "round": 0,
+   "time_ns": 431879439,
+   "wall_ns": 434246586,
+   "cpu_ns": 435304000,
+   "rss_bytes": 2097152
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "M",
+   "round": 0,
+   "time_ns": 11384269,
+   "wall_ns": 26028411,
+   "cpu_ns": 25812000,
+   "rss_bytes": 31641600
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "M",
+   "round": 0,
+   "time_ns": 37317155,
+   "wall_ns": 47007430,
+   "cpu_ns": 48209999,
+   "rss_bytes": 10481664
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "L",
+   "round": 0,
+   "time_ns": 53524435,
+   "wall_ns": 108557072,
+   "cpu_ns": 108324999,
+   "rss_bytes": 119611392
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "M",
+   "round": 0,
+   "time_ns": 15399613,
+   "wall_ns": 29426519,
+   "cpu_ns": 30377000,
+   "rss_bytes": 31584256
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "S",
+   "round": 0,
+   "time_ns": 85795262,
+   "wall_ns": 118886579,
+   "cpu_ns": 118652000,
+   "rss_bytes": 28151808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "S",
+   "round": 0,
+   "time_ns": 2025991,
+   "wall_ns": 4369545,
+   "cpu_ns": 4192999,
+   "rss_bytes": 3198976
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "L",
+   "round": 0,
+   "time_ns": 5930913936,
+   "wall_ns": 5939187840,
+   "cpu_ns": 14972284000,
+   "rss_bytes": 135933952
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 0,
+   "time_ns": 13446851,
+   "wall_ns": 43372837,
+   "cpu_ns": 43148999,
+   "rss_bytes": 41013248
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "M",
+   "round": 0,
+   "time_ns": 577240658,
+   "wall_ns": 580610663,
+   "cpu_ns": 1402104000,
+   "rss_bytes": 18350080
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "M",
+   "round": 0,
+   "time_ns": 44994116,
+   "wall_ns": 46721921,
+   "cpu_ns": 46537999,
+   "rss_bytes": 12242944
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "M",
+   "round": 0,
+   "time_ns": 349746096,
+   "wall_ns": 356914909,
+   "cpu_ns": 483510999,
+   "rss_bytes": 93458432
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "S",
+   "round": 0,
+   "time_ns": 6691830,
+   "wall_ns": 8740460,
+   "cpu_ns": 8563999,
+   "rss_bytes": 3854336
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "M",
+   "round": 0,
+   "time_ns": 665969703,
+   "wall_ns": 672913685,
+   "cpu_ns": 672731000,
+   "rss_bytes": 20631552
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "S",
+   "round": 0,
+   "time_ns": 70912410,
+   "wall_ns": 73849828,
+   "cpu_ns": 73640000,
+   "rss_bytes": 5808128
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "S",
+   "round": 0,
+   "time_ns": 119425953,
+   "wall_ns": 137184298,
+   "cpu_ns": 136983000,
+   "rss_bytes": 14270464
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "L",
+   "round": 0,
+   "time_ns": 4972824563,
+   "wall_ns": 5011034178,
+   "cpu_ns": 6100792000,
+   "rss_bytes": 659333120
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "S",
+   "round": 0,
+   "time_ns": 2011296,
+   "wall_ns": 8193012,
+   "cpu_ns": 8010999,
+   "rss_bytes": 5570560
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "L",
+   "round": 0,
+   "time_ns": 8746854379,
+   "wall_ns": 8764213180,
+   "cpu_ns": 8763668000,
+   "rss_bytes": 811597824
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "S",
+   "round": 0,
+   "time_ns": 54189648,
+   "wall_ns": 56003022,
+   "cpu_ns": 55810000,
+   "rss_bytes": 4173824
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "M",
+   "round": 0,
+   "time_ns": 53153261,
+   "wall_ns": 54654169,
+   "cpu_ns": 54484000,
+   "rss_bytes": 2224128
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "M",
+   "round": 0,
+   "time_ns": 13238692,
+   "wall_ns": 26990855,
+   "cpu_ns": 26844999,
+   "rss_bytes": 31641600
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "M",
+   "round": 0,
+   "time_ns": 3565720147,
+   "wall_ns": 3584127088,
+   "cpu_ns": 3583824000,
+   "rss_bytes": 11964416
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "S",
+   "round": 0,
+   "time_ns": 55363495,
+   "wall_ns": 72514601,
+   "cpu_ns": 72252000,
+   "rss_bytes": 19648512
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "L",
+   "round": 0,
+   "time_ns": 13562490907,
+   "wall_ns": 13610658542,
+   "cpu_ns": 13609373999,
+   "rss_bytes": 974147584
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "L",
+   "round": 0,
+   "time_ns": 46136308,
+   "wall_ns": 325022477,
+   "cpu_ns": 324777000,
+   "rss_bytes": 129335296
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "S",
+   "round": 0,
+   "time_ns": 1216731697,
+   "wall_ns": 1236077134,
+   "cpu_ns": 1235329999,
+   "rss_bytes": 16109568
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "M",
+   "round": 0,
+   "time_ns": 2245556971,
+   "wall_ns": 2263207282,
+   "cpu_ns": 2262892000,
+   "rss_bytes": 28442624
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1167132325,
+   "wall_ns": 1169367004,
+   "cpu_ns": 1169089000,
+   "rss_bytes": 103460864
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "M",
+   "round": 0,
+   "time_ns": 10666420,
+   "wall_ns": 25164063,
+   "cpu_ns": 24947999,
+   "rss_bytes": 31567872
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "M",
+   "round": 0,
+   "time_ns": 1906356154,
+   "wall_ns": 1936172161,
+   "cpu_ns": 1935803000,
+   "rss_bytes": 53460992
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "L",
+   "round": 1,
+   "time_ns": 18160689738,
+   "wall_ns": 18178961313,
+   "cpu_ns": 18176032000,
+   "rss_bytes": 11960320
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "S",
+   "round": 1,
+   "time_ns": 25334170,
+   "wall_ns": 27079340,
+   "cpu_ns": 26909000,
+   "rss_bytes": 8904704
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "M",
+   "round": 1,
+   "time_ns": 13737289,
+   "wall_ns": 27891522,
+   "cpu_ns": 27742999,
+   "rss_bytes": 31641600
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 1,
+   "time_ns": 831341,
+   "wall_ns": 18452351,
+   "cpu_ns": 18252000,
+   "rss_bytes": 13471744
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1195225831,
+   "wall_ns": 1203155258,
+   "cpu_ns": 1205986000,
+   "rss_bytes": 102367232
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "S",
+   "round": 1,
+   "time_ns": 2047411,
+   "wall_ns": 4106340,
+   "cpu_ns": 3934000,
+   "rss_bytes": 4464640
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "S",
+   "round": 1,
+   "time_ns": 8684192,
+   "wall_ns": 10677517,
+   "cpu_ns": 11021999,
+   "rss_bytes": 2097152
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "M",
+   "round": 1,
+   "time_ns": 3555930454,
+   "wall_ns": 3574297312,
+   "cpu_ns": 3573911000,
+   "rss_bytes": 11870208
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "L",
+   "round": 1,
+   "time_ns": 27612136609,
+   "wall_ns": 27629416707,
+   "cpu_ns": 27620960999,
+   "rss_bytes": 146448384
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "L",
+   "round": 1,
+   "time_ns": 63655200,
+   "wall_ns": 201401832,
+   "cpu_ns": 201176000,
+   "rss_bytes": 70643712
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "M",
+   "round": 1,
+   "time_ns": 355989499,
+   "wall_ns": 364020346,
+   "cpu_ns": 497335999,
+   "rss_bytes": 84545536
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "S",
+   "round": 1,
+   "time_ns": 121228631,
+   "wall_ns": 139103439,
+   "cpu_ns": 138861000,
+   "rss_bytes": 14278656
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "M",
+   "round": 1,
+   "time_ns": 15886863,
+   "wall_ns": 30744125,
+   "cpu_ns": 31857999,
+   "rss_bytes": 32006144
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "L",
+   "round": 1,
+   "time_ns": 5941693097,
+   "wall_ns": 5949903872,
+   "cpu_ns": 5949454000,
+   "rss_bytes": 136331264
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "S",
+   "round": 1,
+   "time_ns": 225166173,
+   "wall_ns": 242343656,
+   "cpu_ns": 242125999,
+   "rss_bytes": 13877248
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "L",
+   "round": 1,
+   "time_ns": 265778055,
+   "wall_ns": 267652614,
+   "cpu_ns": 267414999,
+   "rss_bytes": 2170880
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "M",
+   "round": 1,
+   "time_ns": 16255581,
+   "wall_ns": 25244052,
+   "cpu_ns": 24885000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "L",
+   "round": 1,
+   "time_ns": 46253948,
+   "wall_ns": 324941182,
+   "cpu_ns": 324648999,
+   "rss_bytes": 129425408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "L",
+   "round": 1,
+   "time_ns": 4927398312,
+   "wall_ns": 4962949459,
+   "cpu_ns": 5864888000,
+   "rss_bytes": 663752704
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "S",
+   "round": 1,
+   "time_ns": 2861018,
+   "wall_ns": 19780645,
+   "cpu_ns": 19559000,
+   "rss_bytes": 13545472
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "S",
+   "round": 1,
+   "time_ns": 855951,
+   "wall_ns": 3162915,
+   "cpu_ns": 3011000,
+   "rss_bytes": 4001792
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "S",
+   "round": 1,
+   "time_ns": 72922933,
+   "wall_ns": 75572021,
+   "cpu_ns": 75396999,
+   "rss_bytes": 5890048
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "S",
+   "round": 1,
+   "time_ns": 726051,
+   "wall_ns": 3065408,
+   "cpu_ns": 2915999,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "S",
+   "round": 1,
+   "time_ns": 1215112590,
+   "wall_ns": 1234255529,
+   "cpu_ns": 1234035000,
+   "rss_bytes": 15876096
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 1,
+   "time_ns": 53601390,
+   "wall_ns": 121241868,
+   "cpu_ns": 121025000,
+   "rss_bytes": 129085440
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "M",
+   "round": 1,
+   "time_ns": 9715384064,
+   "wall_ns": 9745414017,
+   "cpu_ns": 9744829000,
+   "rss_bytes": 45219840
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 1,
+   "time_ns": 13300357,
+   "wall_ns": 42557638,
+   "cpu_ns": 42353000,
+   "rss_bytes": 41005056
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "M",
+   "round": 1,
+   "time_ns": 394661960,
+   "wall_ns": 397075174,
+   "cpu_ns": 396808999,
+   "rss_bytes": 108113920
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "S",
+   "round": 1,
+   "time_ns": 52640648,
+   "wall_ns": 55042357,
+   "cpu_ns": 76964999,
+   "rss_bytes": 7974912
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "M",
+   "round": 1,
+   "time_ns": 66781947,
+   "wall_ns": 68933820,
+   "cpu_ns": 68734000,
+   "rss_bytes": 3989504
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "L",
+   "round": 1,
+   "time_ns": 64770793,
+   "wall_ns": 93999545,
+   "cpu_ns": 93807999,
+   "rss_bytes": 35573760
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "L",
+   "round": 1,
+   "time_ns": 52892416,
+   "wall_ns": 108573581,
+   "cpu_ns": 108305000,
+   "rss_bytes": 119525376
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "M",
+   "round": 1,
+   "time_ns": 729144267,
+   "wall_ns": 746605208,
+   "cpu_ns": 746308000,
+   "rss_bytes": 91607040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "S",
+   "round": 1,
+   "time_ns": 6168558,
+   "wall_ns": 9162535,
+   "cpu_ns": 9602000,
+   "rss_bytes": 3010560
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "L",
+   "round": 1,
+   "time_ns": 8715862414,
+   "wall_ns": 8732610451,
+   "cpu_ns": 8732025000,
+   "rss_bytes": 811577344
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "S",
+   "round": 1,
+   "time_ns": 2950689,
+   "wall_ns": 4586442,
+   "cpu_ns": 4386000,
+   "rss_bytes": 3133440
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "S",
+   "round": 1,
+   "time_ns": 54066845,
+   "wall_ns": 55595064,
+   "cpu_ns": 55447000,
+   "rss_bytes": 4186112
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "S",
+   "round": 1,
+   "time_ns": 614265,
+   "wall_ns": 6449029,
+   "cpu_ns": 6319000,
+   "rss_bytes": 5406720
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "M",
+   "round": 1,
+   "time_ns": 666824465,
+   "wall_ns": 673858526,
+   "cpu_ns": 673650000,
+   "rss_bytes": 20631552
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "M",
+   "round": 1,
+   "time_ns": 750380034,
+   "wall_ns": 759955634,
+   "cpu_ns": 759703999,
+   "rss_bytes": 64139264
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "S",
+   "round": 1,
+   "time_ns": 682750,
+   "wall_ns": 3144222,
+   "cpu_ns": 2983000,
+   "rss_bytes": 4042752
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "S",
+   "round": 1,
+   "time_ns": 6703974,
+   "wall_ns": 8471642,
+   "cpu_ns": 8328000,
+   "rss_bytes": 3842048
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "S",
+   "round": 1,
+   "time_ns": 2288164,
+   "wall_ns": 4088221,
+   "cpu_ns": 4369000,
+   "rss_bytes": 3178496
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "L",
+   "round": 1,
+   "time_ns": 337297234,
+   "wall_ns": 339209756,
+   "cpu_ns": 338945999,
+   "rss_bytes": 3895296
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "M",
+   "round": 1,
+   "time_ns": 15912544,
+   "wall_ns": 50833282,
+   "cpu_ns": 50614999,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "S",
+   "round": 1,
+   "time_ns": 356047871,
+   "wall_ns": 373936382,
+   "cpu_ns": 373714999,
+   "rss_bytes": 11845632
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "S",
+   "round": 1,
+   "time_ns": 85568731,
+   "wall_ns": 118524903,
+   "cpu_ns": 118281000,
+   "rss_bytes": 28176384
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "L",
+   "round": 1,
+   "time_ns": 61933023,
+   "wall_ns": 115254694,
+   "cpu_ns": 116488000,
+   "rss_bytes": 119824384
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "M",
+   "round": 1,
+   "time_ns": 11323897,
+   "wall_ns": 25477966,
+   "cpu_ns": 25203999,
+   "rss_bytes": 31641600
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "L",
+   "round": 1,
+   "time_ns": 13551223615,
+   "wall_ns": 13598713902,
+   "cpu_ns": 13594757999,
+   "rss_bytes": 974434304
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "M",
+   "round": 1,
+   "time_ns": 2247525672,
+   "wall_ns": 2264850468,
+   "cpu_ns": 2264530000,
+   "rss_bytes": 28454912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "S",
+   "round": 1,
+   "time_ns": 23306938,
+   "wall_ns": 25522709,
+   "cpu_ns": 32952999,
+   "rss_bytes": 8679424
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "M",
+   "round": 1,
+   "time_ns": 579782654,
+   "wall_ns": 582693884,
+   "cpu_ns": 1416062000,
+   "rss_bytes": 17694720
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "L",
+   "round": 1,
+   "time_ns": 140938567,
+   "wall_ns": 169038101,
+   "cpu_ns": 170352999,
+   "rss_bytes": 35938304
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "M",
+   "round": 1,
+   "time_ns": 37871148,
+   "wall_ns": 40158323,
+   "cpu_ns": 39913000,
+   "rss_bytes": 13414400
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "M",
+   "round": 1,
+   "time_ns": 1038836977,
+   "wall_ns": 1075662356,
+   "cpu_ns": 1075387999,
+   "rss_bytes": 140902400
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "L",
+   "round": 1,
+   "time_ns": 38861759761,
+   "wall_ns": 38927745783,
+   "cpu_ns": 38924499999,
+   "rss_bytes": 146108416
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "L",
+   "round": 1,
+   "time_ns": 10715242481,
+   "wall_ns": 11873302521,
+   "cpu_ns": 11872392000,
+   "rss_bytes": 590385152
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "L",
+   "round": 1,
+   "time_ns": 45154833,
+   "wall_ns": 95693609,
+   "cpu_ns": 95459999,
+   "rss_bytes": 119607296
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1219268708,
+   "wall_ns": 1221294318,
+   "cpu_ns": 1220810000,
+   "rss_bytes": 102088704
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "M",
+   "round": 1,
+   "time_ns": 41692506,
+   "wall_ns": 44736458,
+   "cpu_ns": 45549000,
+   "rss_bytes": 12189696
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "L",
+   "round": 1,
+   "time_ns": 5909218408,
+   "wall_ns": 5918541473,
+   "cpu_ns": 15021094000,
+   "rss_bytes": 139137024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "S",
+   "round": 1,
+   "time_ns": 40080369,
+   "wall_ns": 42815611,
+   "cpu_ns": 42610999,
+   "rss_bytes": 10846208
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "M",
+   "round": 1,
+   "time_ns": 11024326,
+   "wall_ns": 25569766,
+   "cpu_ns": 25387000,
+   "rss_bytes": 31576064
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1190344510,
+   "wall_ns": 1192688298,
+   "cpu_ns": 1192356000,
+   "rss_bytes": 103460864
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "S",
+   "round": 1,
+   "time_ns": 942430,
+   "wall_ns": 3782975,
+   "cpu_ns": 3941000,
+   "rss_bytes": 3956736
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "S",
+   "round": 1,
+   "time_ns": 5361262,
+   "wall_ns": 6790652,
+   "cpu_ns": 6627999,
+   "rss_bytes": 2088960
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "M",
+   "round": 1,
+   "time_ns": 86266595,
+   "wall_ns": 88218014,
+   "cpu_ns": 88549000,
+   "rss_bytes": 2260992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "M",
+   "round": 1,
+   "time_ns": 47941437,
+   "wall_ns": 65282848,
+   "cpu_ns": 65083000,
+   "rss_bytes": 28385280
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "L",
+   "round": 1,
+   "time_ns": 7234451696,
+   "wall_ns": 7284006205,
+   "cpu_ns": 7283552000,
+   "rss_bytes": 138039296
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "L",
+   "round": 1,
+   "time_ns": 7670790649,
+   "wall_ns": 7738652388,
+   "cpu_ns": 7738062999,
+   "rss_bytes": 179421184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "S",
+   "round": 1,
+   "time_ns": 2000829,
+   "wall_ns": 8269005,
+   "cpu_ns": 8045000,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1306392423,
+   "wall_ns": 1324766523,
+   "cpu_ns": 1324496000,
+   "rss_bytes": 161812480
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "L",
+   "round": 1,
+   "time_ns": 42673751,
+   "wall_ns": 95463319,
+   "cpu_ns": 95250000,
+   "rss_bytes": 119644160
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "M",
+   "round": 1,
+   "time_ns": 45019379,
+   "wall_ns": 46883388,
+   "cpu_ns": 46632000,
+   "rss_bytes": 12242944
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "M",
+   "round": 1,
+   "time_ns": 53179399,
+   "wall_ns": 54749376,
+   "cpu_ns": 54581000,
+   "rss_bytes": 2170880
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "M",
+   "round": 1,
+   "time_ns": 515540581,
+   "wall_ns": 518213540,
+   "cpu_ns": 517978999,
+   "rss_bytes": 18931712
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "S",
+   "round": 1,
+   "time_ns": 2044175,
+   "wall_ns": 4444556,
+   "cpu_ns": 4269999,
+   "rss_bytes": 3198976
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "L",
+   "round": 1,
+   "time_ns": 430896714,
+   "wall_ns": 433080238,
+   "cpu_ns": 434217999,
+   "rss_bytes": 2260992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "S",
+   "round": 1,
+   "time_ns": 55362807,
+   "wall_ns": 72352802,
+   "cpu_ns": 72142000,
+   "rss_bytes": 19636224
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "M",
+   "round": 1,
+   "time_ns": 1954141074,
+   "wall_ns": 1982945809,
+   "cpu_ns": 1982677000,
+   "rss_bytes": 53596160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "M",
+   "round": 1,
+   "time_ns": 35298092,
+   "wall_ns": 43604753,
+   "cpu_ns": 44623000,
+   "rss_bytes": 10612736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "L",
+   "round": 1,
+   "time_ns": 4760296074,
+   "wall_ns": 4767302893,
+   "cpu_ns": 4766785000,
+   "rss_bytes": 641597440
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "M",
+   "round": 1,
+   "time_ns": 10951246,
+   "wall_ns": 78080424,
+   "cpu_ns": 77896000,
+   "rss_bytes": 34938880
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "L",
+   "round": 2,
+   "time_ns": 5898836019,
+   "wall_ns": 5905667396,
+   "cpu_ns": 5905155000,
+   "rss_bytes": 136372224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "M",
+   "round": 2,
+   "time_ns": 1072414278,
+   "wall_ns": 1109114529,
+   "cpu_ns": 1108688000,
+   "rss_bytes": 140779520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "L",
+   "round": 2,
+   "time_ns": 4911773430,
+   "wall_ns": 4949887662,
+   "cpu_ns": 5841606000,
+   "rss_bytes": 661524480
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "S",
+   "round": 2,
+   "time_ns": 663678,
+   "wall_ns": 3103962,
+   "cpu_ns": 2944999,
+   "rss_bytes": 4087808
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "M",
+   "round": 2,
+   "time_ns": 47675065,
+   "wall_ns": 64545002,
+   "cpu_ns": 64371000,
+   "rss_bytes": 28594176
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1162515641,
+   "wall_ns": 1164719136,
+   "cpu_ns": 1164458000,
+   "rss_bytes": 103460864
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "L",
+   "round": 2,
+   "time_ns": 46207945,
+   "wall_ns": 321632662,
+   "cpu_ns": 321408000,
+   "rss_bytes": 129363968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "M",
+   "round": 2,
+   "time_ns": 35312613,
+   "wall_ns": 44274854,
+   "cpu_ns": 45335999,
+   "rss_bytes": 10743808
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "M",
+   "round": 2,
+   "time_ns": 41579279,
+   "wall_ns": 44267155,
+   "cpu_ns": 45329000,
+   "rss_bytes": 12353536
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "S",
+   "round": 2,
+   "time_ns": 2044952,
+   "wall_ns": 4005042,
+   "cpu_ns": 3858000,
+   "rss_bytes": 4448256
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "L",
+   "round": 2,
+   "time_ns": 5928662273,
+   "wall_ns": 5938457865,
+   "cpu_ns": 15037885000,
+   "rss_bytes": 138358784
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "S",
+   "round": 2,
+   "time_ns": 5343946,
+   "wall_ns": 6972582,
+   "cpu_ns": 6798000,
+   "rss_bytes": 2224128
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "M",
+   "round": 2,
+   "time_ns": 44921415,
+   "wall_ns": 46522943,
+   "cpu_ns": 46373000,
+   "rss_bytes": 12128256
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "S",
+   "round": 2,
+   "time_ns": 708260,
+   "wall_ns": 3200749,
+   "cpu_ns": 3010000,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "S",
+   "round": 2,
+   "time_ns": 2765619,
+   "wall_ns": 4133781,
+   "cpu_ns": 3948000,
+   "rss_bytes": 3215360
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "M",
+   "round": 2,
+   "time_ns": 580681857,
+   "wall_ns": 583673711,
+   "cpu_ns": 1415698999,
+   "rss_bytes": 17694720
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 2,
+   "time_ns": 54191769,
+   "wall_ns": 121884326,
+   "cpu_ns": 121683000,
+   "rss_bytes": 129085440
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "S",
+   "round": 2,
+   "time_ns": 4455526,
+   "wall_ns": 7487247,
+   "cpu_ns": 7764999,
+   "rss_bytes": 3170304
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "S",
+   "round": 2,
+   "time_ns": 2343665,
+   "wall_ns": 4401170,
+   "cpu_ns": 4640000,
+   "rss_bytes": 3014656
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "L",
+   "round": 2,
+   "time_ns": 7710175146,
+   "wall_ns": 7779517089,
+   "cpu_ns": 7779058000,
+   "rss_bytes": 179429376
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "M",
+   "round": 2,
+   "time_ns": 38039929,
+   "wall_ns": 40366376,
+   "cpu_ns": 40126999,
+   "rss_bytes": 13365248
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "S",
+   "round": 2,
+   "time_ns": 39261651,
+   "wall_ns": 41987057,
+   "cpu_ns": 41773000,
+   "rss_bytes": 10846208
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "L",
+   "round": 2,
+   "time_ns": 431388335,
+   "wall_ns": 433670874,
+   "cpu_ns": 434619000,
+   "rss_bytes": 2260992
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "M",
+   "round": 2,
+   "time_ns": 86219305,
+   "wall_ns": 88440755,
+   "cpu_ns": 88882000,
+   "rss_bytes": 2260992
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "M",
+   "round": 2,
+   "time_ns": 1943625846,
+   "wall_ns": 1973452802,
+   "cpu_ns": 1973192000,
+   "rss_bytes": 53583872
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1261472837,
+   "wall_ns": 1263365191,
+   "cpu_ns": 1263081000,
+   "rss_bytes": 102158336
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "M",
+   "round": 2,
+   "time_ns": 53210157,
+   "wall_ns": 55116087,
+   "cpu_ns": 54903999,
+   "rss_bytes": 2170880
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "M",
+   "round": 2,
+   "time_ns": 10692209,
+   "wall_ns": 25149383,
+   "cpu_ns": 24978000,
+   "rss_bytes": 31608832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "S",
+   "round": 2,
+   "time_ns": 24992565,
+   "wall_ns": 26846152,
+   "cpu_ns": 26622000,
+   "rss_bytes": 8900608
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "L",
+   "round": 2,
+   "time_ns": 63717758,
+   "wall_ns": 203065696,
+   "cpu_ns": 202856999,
+   "rss_bytes": 70586368
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "L",
+   "round": 2,
+   "time_ns": 7250961869,
+   "wall_ns": 7300333255,
+   "cpu_ns": 7299816000,
+   "rss_bytes": 138072064
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "L",
+   "round": 2,
+   "time_ns": 331462182,
+   "wall_ns": 333738053,
+   "cpu_ns": 333322000,
+   "rss_bytes": 3862528
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "L",
+   "round": 2,
+   "time_ns": 42196471,
+   "wall_ns": 93938755,
+   "cpu_ns": 93717000,
+   "rss_bytes": 119672832
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "S",
+   "round": 2,
+   "time_ns": 2017720,
+   "wall_ns": 4619012,
+   "cpu_ns": 4405000,
+   "rss_bytes": 3133440
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "M",
+   "round": 2,
+   "time_ns": 11278894,
+   "wall_ns": 79833301,
+   "cpu_ns": 79677000,
+   "rss_bytes": 34992128
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "M",
+   "round": 2,
+   "time_ns": 387307874,
+   "wall_ns": 389805511,
+   "cpu_ns": 389557000,
+   "rss_bytes": 108179456
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "M",
+   "round": 2,
+   "time_ns": 606021081,
+   "wall_ns": 608707075,
+   "cpu_ns": 608367999,
+   "rss_bytes": 18886656
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "M",
+   "round": 2,
+   "time_ns": 730671538,
+   "wall_ns": 747815212,
+   "cpu_ns": 747586000,
+   "rss_bytes": 91631616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "S",
+   "round": 2,
+   "time_ns": 84531971,
+   "wall_ns": 117827345,
+   "cpu_ns": 117216000,
+   "rss_bytes": 28065792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "L",
+   "round": 2,
+   "time_ns": 140761907,
+   "wall_ns": 169258935,
+   "cpu_ns": 170458000,
+   "rss_bytes": 36069376
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 2,
+   "time_ns": 13169306,
+   "wall_ns": 42249224,
+   "cpu_ns": 41997999,
+   "rss_bytes": 41005056
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "S",
+   "round": 2,
+   "time_ns": 226300254,
+   "wall_ns": 243276252,
+   "cpu_ns": 243049000,
+   "rss_bytes": 13885440
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "M",
+   "round": 2,
+   "time_ns": 3558028903,
+   "wall_ns": 3575789946,
+   "cpu_ns": 3575478000,
+   "rss_bytes": 11837440
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "L",
+   "round": 2,
+   "time_ns": 53736403,
+   "wall_ns": 107843445,
+   "cpu_ns": 107627000,
+   "rss_bytes": 119656448
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "M",
+   "round": 2,
+   "time_ns": 666005616,
+   "wall_ns": 673466225,
+   "cpu_ns": 673191999,
+   "rss_bytes": 20631552
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "L",
+   "round": 2,
+   "time_ns": 4821489152,
+   "wall_ns": 4828657842,
+   "cpu_ns": 4828249000,
+   "rss_bytes": 641536000
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "S",
+   "round": 2,
+   "time_ns": 8670471,
+   "wall_ns": 10889763,
+   "cpu_ns": 11156000,
+   "rss_bytes": 2097152
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "L",
+   "round": 2,
+   "time_ns": 38900042706,
+   "wall_ns": 38966255033,
+   "cpu_ns": 38963829999,
+   "rss_bytes": 145866752
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "M",
+   "round": 2,
+   "time_ns": 16430465,
+   "wall_ns": 32311658,
+   "cpu_ns": 33466999,
+   "rss_bytes": 31875072
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "L",
+   "round": 2,
+   "time_ns": 17789362869,
+   "wall_ns": 17807654298,
+   "cpu_ns": 17805448000,
+   "rss_bytes": 11829248
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "S",
+   "round": 2,
+   "time_ns": 364057809,
+   "wall_ns": 382009080,
+   "cpu_ns": 381785000,
+   "rss_bytes": 11845632
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "L",
+   "round": 2,
+   "time_ns": 46534605,
+   "wall_ns": 102865225,
+   "cpu_ns": 101902000,
+   "rss_bytes": 119656448
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "L",
+   "round": 2,
+   "time_ns": 265742625,
+   "wall_ns": 267674073,
+   "cpu_ns": 267375000,
+   "rss_bytes": 2174976
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1194495561,
+   "wall_ns": 1202818316,
+   "cpu_ns": 1205771999,
+   "rss_bytes": 102236160
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "L",
+   "round": 2,
+   "time_ns": 27533857033,
+   "wall_ns": 27551826149,
+   "cpu_ns": 27546614000,
+   "rss_bytes": 146407424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "M",
+   "round": 2,
+   "time_ns": 373074067,
+   "wall_ns": 382646189,
+   "cpu_ns": 515451000,
+   "rss_bytes": 87990272
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "M",
+   "round": 2,
+   "time_ns": 13247824,
+   "wall_ns": 27979793,
+   "cpu_ns": 27810000,
+   "rss_bytes": 31641600
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "S",
+   "round": 2,
+   "time_ns": 71239728,
+   "wall_ns": 74114859,
+   "cpu_ns": 73897000,
+   "rss_bytes": 5894144
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "S",
+   "round": 2,
+   "time_ns": 827747,
+   "wall_ns": 3171517,
+   "cpu_ns": 3012000,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "L",
+   "round": 2,
+   "time_ns": 10759644260,
+   "wall_ns": 11930566720,
+   "cpu_ns": 11929845000,
+   "rss_bytes": 590422016
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "M",
+   "round": 2,
+   "time_ns": 2248733918,
+   "wall_ns": 2266127627,
+   "cpu_ns": 2265790000,
+   "rss_bytes": 28409856
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "M",
+   "round": 2,
+   "time_ns": 767842551,
+   "wall_ns": 776798734,
+   "cpu_ns": 776540999,
+   "rss_bytes": 64253952
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "S",
+   "round": 2,
+   "time_ns": 1219195699,
+   "wall_ns": 1239116065,
+   "cpu_ns": 1238212000,
+   "rss_bytes": 15851520
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "S",
+   "round": 2,
+   "time_ns": 52911480,
+   "wall_ns": 55772310,
+   "cpu_ns": 79085000,
+   "rss_bytes": 8196096
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "S",
+   "round": 2,
+   "time_ns": 607952,
+   "wall_ns": 6870261,
+   "cpu_ns": 6525000,
+   "rss_bytes": 5443584
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 2,
+   "time_ns": 849736,
+   "wall_ns": 18193336,
+   "cpu_ns": 18029999,
+   "rss_bytes": 13488128
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "M",
+   "round": 2,
+   "time_ns": 15926820,
+   "wall_ns": 50519247,
+   "cpu_ns": 50317999,
+   "rss_bytes": 20271104
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "S",
+   "round": 2,
+   "time_ns": 6720087,
+   "wall_ns": 8951743,
+   "cpu_ns": 8744000,
+   "rss_bytes": 3862528
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "S",
+   "round": 2,
+   "time_ns": 119997403,
+   "wall_ns": 138066548,
+   "cpu_ns": 137866000,
+   "rss_bytes": 14274560
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "S",
+   "round": 2,
+   "time_ns": 2832053,
+   "wall_ns": 18913147,
+   "cpu_ns": 18716000,
+   "rss_bytes": 13541376
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "S",
+   "round": 2,
+   "time_ns": 54015312,
+   "wall_ns": 55644893,
+   "cpu_ns": 55484000,
+   "rss_bytes": 4231168
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "M",
+   "round": 2,
+   "time_ns": 67518221,
+   "wall_ns": 69473759,
+   "cpu_ns": 69311000,
+   "rss_bytes": 3911680
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "S",
+   "round": 2,
+   "time_ns": 2007036,
+   "wall_ns": 7992465,
+   "cpu_ns": 7856000,
+   "rss_bytes": 5627904
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "M",
+   "round": 2,
+   "time_ns": 11558894,
+   "wall_ns": 25318143,
+   "cpu_ns": 25141000,
+   "rss_bytes": 31428608
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "S",
+   "round": 2,
+   "time_ns": 23133899,
+   "wall_ns": 25802108,
+   "cpu_ns": 32744999,
+   "rss_bytes": 8683520
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1321868262,
+   "wall_ns": 1340725774,
+   "cpu_ns": 1340459000,
+   "rss_bytes": 161808384
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "L",
+   "round": 2,
+   "time_ns": 13576093475,
+   "wall_ns": 13623237739,
+   "cpu_ns": 13620950000,
+   "rss_bytes": 974102528
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "S",
+   "round": 2,
+   "time_ns": 905434,
+   "wall_ns": 3836057,
+   "cpu_ns": 4000000,
+   "rss_bytes": 3796992
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "M",
+   "round": 2,
+   "time_ns": 9721021713,
+   "wall_ns": 9752231293,
+   "cpu_ns": 9750407000,
+   "rss_bytes": 45469696
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "L",
+   "round": 2,
+   "time_ns": 64804919,
+   "wall_ns": 94898374,
+   "cpu_ns": 94679000,
+   "rss_bytes": 35835904
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "S",
+   "round": 2,
+   "time_ns": 55550957,
+   "wall_ns": 72426590,
+   "cpu_ns": 72168000,
+   "rss_bytes": 19644416
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "M",
+   "round": 2,
+   "time_ns": 16246856,
+   "wall_ns": 24132342,
+   "cpu_ns": 23905999,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "L",
+   "round": 2,
+   "time_ns": 63309241,
+   "wall_ns": 115999576,
+   "cpu_ns": 117315999,
+   "rss_bytes": 119664640
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "L",
+   "round": 2,
+   "time_ns": 8708773710,
+   "wall_ns": 8726042801,
+   "cpu_ns": 8724431000,
+   "rss_bytes": 811581440
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "M",
+   "round": 3,
+   "time_ns": 86244895,
+   "wall_ns": 88468101,
+   "cpu_ns": 89041000,
+   "rss_bytes": 2260992
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "M",
+   "round": 3,
+   "time_ns": 67631709,
+   "wall_ns": 69749784,
+   "cpu_ns": 69565000,
+   "rss_bytes": 3899392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "M",
+   "round": 3,
+   "time_ns": 35259009,
+   "wall_ns": 45087458,
+   "cpu_ns": 45547000,
+   "rss_bytes": 10743808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "M",
+   "round": 3,
+   "time_ns": 741818491,
+   "wall_ns": 750669739,
+   "cpu_ns": 750396000,
+   "rss_bytes": 64253952
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "L",
+   "round": 3,
+   "time_ns": 13638989220,
+   "wall_ns": 13686895140,
+   "cpu_ns": 13683603000,
+   "rss_bytes": 974401536
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 3,
+   "time_ns": 13705693,
+   "wall_ns": 44103837,
+   "cpu_ns": 43913999,
+   "rss_bytes": 41009152
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "L",
+   "round": 3,
+   "time_ns": 8749125445,
+   "wall_ns": 8766261167,
+   "cpu_ns": 8765728999,
+   "rss_bytes": 811556864
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "S",
+   "round": 3,
+   "time_ns": 228117201,
+   "wall_ns": 244985081,
+   "cpu_ns": 244782000,
+   "rss_bytes": 13869056
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "S",
+   "round": 3,
+   "time_ns": 23650722,
+   "wall_ns": 25296758,
+   "cpu_ns": 25136000,
+   "rss_bytes": 8904704
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "S",
+   "round": 3,
+   "time_ns": 1990563,
+   "wall_ns": 7637357,
+   "cpu_ns": 7483000,
+   "rss_bytes": 5586944
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1223891060,
+   "wall_ns": 1225489564,
+   "cpu_ns": 1225161000,
+   "rss_bytes": 102039552
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "M",
+   "round": 3,
+   "time_ns": 390615547,
+   "wall_ns": 393017622,
+   "cpu_ns": 392802000,
+   "rss_bytes": 108183552
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "S",
+   "round": 3,
+   "time_ns": 611126,
+   "wall_ns": 6783977,
+   "cpu_ns": 6501999,
+   "rss_bytes": 5410816
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "L",
+   "round": 3,
+   "time_ns": 39147373592,
+   "wall_ns": 39213331670,
+   "cpu_ns": 39211614999,
+   "rss_bytes": 145842176
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "S",
+   "round": 3,
+   "time_ns": 70888200,
+   "wall_ns": 73899326,
+   "cpu_ns": 73646999,
+   "rss_bytes": 5898240
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "M",
+   "round": 3,
+   "time_ns": 45141411,
+   "wall_ns": 47583408,
+   "cpu_ns": 46641000,
+   "rss_bytes": 12165120
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "S",
+   "round": 3,
+   "time_ns": 722383,
+   "wall_ns": 3088126,
+   "cpu_ns": 2930000,
+   "rss_bytes": 3919872
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "S",
+   "round": 3,
+   "time_ns": 120473422,
+   "wall_ns": 137706596,
+   "cpu_ns": 137512000,
+   "rss_bytes": 14249984
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "M",
+   "round": 3,
+   "time_ns": 3627552474,
+   "wall_ns": 3645558535,
+   "cpu_ns": 3645267000,
+   "rss_bytes": 11874304
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "S",
+   "round": 3,
+   "time_ns": 2825915,
+   "wall_ns": 4428462,
+   "cpu_ns": 4243999,
+   "rss_bytes": 3198976
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "S",
+   "round": 3,
+   "time_ns": 4560204,
+   "wall_ns": 7305296,
+   "cpu_ns": 7638999,
+   "rss_bytes": 3170304
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "S",
+   "round": 3,
+   "time_ns": 688743,
+   "wall_ns": 2859678,
+   "cpu_ns": 2720000,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "S",
+   "round": 3,
+   "time_ns": 2446043,
+   "wall_ns": 4307960,
+   "cpu_ns": 4553000,
+   "rss_bytes": 3014656
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "L",
+   "round": 3,
+   "time_ns": 10814839730,
+   "wall_ns": 11973253641,
+   "cpu_ns": 11972182000,
+   "rss_bytes": 590372864
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "M",
+   "round": 3,
+   "time_ns": 2257016409,
+   "wall_ns": 2274221795,
+   "cpu_ns": 2273878000,
+   "rss_bytes": 28463104
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "L",
+   "round": 3,
+   "time_ns": 43094342,
+   "wall_ns": 95453919,
+   "cpu_ns": 95231000,
+   "rss_bytes": 119697408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "S",
+   "round": 3,
+   "time_ns": 85139542,
+   "wall_ns": 118178450,
+   "cpu_ns": 117919999,
+   "rss_bytes": 28160000
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "S",
+   "round": 3,
+   "time_ns": 54956290,
+   "wall_ns": 72119680,
+   "cpu_ns": 71161000,
+   "rss_bytes": 19644416
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "M",
+   "round": 3,
+   "time_ns": 15871794,
+   "wall_ns": 30946900,
+   "cpu_ns": 32156999,
+   "rss_bytes": 31744000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "L",
+   "round": 3,
+   "time_ns": 4924930664,
+   "wall_ns": 4962432946,
+   "cpu_ns": 6061493000,
+   "rss_bytes": 662048768
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "M",
+   "round": 3,
+   "time_ns": 53092195,
+   "wall_ns": 54802864,
+   "cpu_ns": 54594000,
+   "rss_bytes": 2236416
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "L",
+   "round": 3,
+   "time_ns": 7229961600,
+   "wall_ns": 7278800726,
+   "cpu_ns": 7278270000,
+   "rss_bytes": 137945088
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "M",
+   "round": 3,
+   "time_ns": 16279979,
+   "wall_ns": 25399271,
+   "cpu_ns": 25218000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "M",
+   "round": 3,
+   "time_ns": 1941226248,
+   "wall_ns": 1971854607,
+   "cpu_ns": 1971538000,
+   "rss_bytes": 53596160
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "L",
+   "round": 3,
+   "time_ns": 5895838051,
+   "wall_ns": 5903758547,
+   "cpu_ns": 5903313000,
+   "rss_bytes": 136343552
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "L",
+   "round": 3,
+   "time_ns": 65833145,
+   "wall_ns": 95175465,
+   "cpu_ns": 94961999,
+   "rss_bytes": 35602432
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "M",
+   "round": 3,
+   "time_ns": 615068950,
+   "wall_ns": 618057806,
+   "cpu_ns": 1426866000,
+   "rss_bytes": 18219008
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "M",
+   "round": 3,
+   "time_ns": 11052536,
+   "wall_ns": 79577074,
+   "cpu_ns": 79370000,
+   "rss_bytes": 34988032
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "L",
+   "round": 3,
+   "time_ns": 57732886,
+   "wall_ns": 109306743,
+   "cpu_ns": 110348000,
+   "rss_bytes": 119795712
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "L",
+   "round": 3,
+   "time_ns": 46106048,
+   "wall_ns": 322294510,
+   "cpu_ns": 322003000,
+   "rss_bytes": 129359872
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "M",
+   "round": 3,
+   "time_ns": 672799509,
+   "wall_ns": 680278828,
+   "cpu_ns": 679980000,
+   "rss_bytes": 20578304
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "S",
+   "round": 3,
+   "time_ns": 6703699,
+   "wall_ns": 8762356,
+   "cpu_ns": 8572000,
+   "rss_bytes": 3899392
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "L",
+   "round": 3,
+   "time_ns": 17779141716,
+   "wall_ns": 17797154257,
+   "cpu_ns": 17795831000,
+   "rss_bytes": 11841536
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "M",
+   "round": 3,
+   "time_ns": 42662389,
+   "wall_ns": 45536773,
+   "cpu_ns": 46648999,
+   "rss_bytes": 12484608
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "L",
+   "round": 3,
+   "time_ns": 140858825,
+   "wall_ns": 169336122,
+   "cpu_ns": 170771000,
+   "rss_bytes": 36069376
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "S",
+   "round": 3,
+   "time_ns": 40015690,
+   "wall_ns": 42974009,
+   "cpu_ns": 42714999,
+   "rss_bytes": 10846208
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1321592106,
+   "wall_ns": 1340434073,
+   "cpu_ns": 1340174000,
+   "rss_bytes": 161742848
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "S",
+   "round": 3,
+   "time_ns": 8736654,
+   "wall_ns": 10887333,
+   "cpu_ns": 11115000,
+   "rss_bytes": 2097152
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "M",
+   "round": 3,
+   "time_ns": 13226268,
+   "wall_ns": 27747471,
+   "cpu_ns": 27596000,
+   "rss_bytes": 31559680
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "L",
+   "round": 3,
+   "time_ns": 7617241193,
+   "wall_ns": 7684408040,
+   "cpu_ns": 7683936999,
+   "rss_bytes": 179458048
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "L",
+   "round": 3,
+   "time_ns": 265694393,
+   "wall_ns": 267605544,
+   "cpu_ns": 267374000,
+   "rss_bytes": 2105344
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "S",
+   "round": 3,
+   "time_ns": 361773200,
+   "wall_ns": 380923736,
+   "cpu_ns": 379975000,
+   "rss_bytes": 11821056
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "S",
+   "round": 3,
+   "time_ns": 52759508,
+   "wall_ns": 55546141,
+   "cpu_ns": 77387000,
+   "rss_bytes": 8241152
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "L",
+   "round": 3,
+   "time_ns": 431023390,
+   "wall_ns": 433240470,
+   "cpu_ns": 434156999,
+   "rss_bytes": 1966080
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "M",
+   "round": 3,
+   "time_ns": 48474955,
+   "wall_ns": 65792424,
+   "cpu_ns": 65379999,
+   "rss_bytes": 28594176
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "L",
+   "round": 3,
+   "time_ns": 4809770132,
+   "wall_ns": 4816588836,
+   "cpu_ns": 4816157000,
+   "rss_bytes": 641478656
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "S",
+   "round": 3,
+   "time_ns": 2065335,
+   "wall_ns": 4110430,
+   "cpu_ns": 3954000,
+   "rss_bytes": 4464640
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "L",
+   "round": 3,
+   "time_ns": 5924851375,
+   "wall_ns": 5934022443,
+   "cpu_ns": 14995396000,
+   "rss_bytes": 138596352
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "S",
+   "round": 3,
+   "time_ns": 1389199,
+   "wall_ns": 4422640,
+   "cpu_ns": 4667999,
+   "rss_bytes": 3796992
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "M",
+   "round": 3,
+   "time_ns": 11073947,
+   "wall_ns": 26230114,
+   "cpu_ns": 26045000,
+   "rss_bytes": 31641600
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "S",
+   "round": 3,
+   "time_ns": 53764083,
+   "wall_ns": 55683052,
+   "cpu_ns": 55445000,
+   "rss_bytes": 4251648
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "S",
+   "round": 3,
+   "time_ns": 2041697,
+   "wall_ns": 4234103,
+   "cpu_ns": 4096000,
+   "rss_bytes": 3330048
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "L",
+   "round": 3,
+   "time_ns": 27565866939,
+   "wall_ns": 27583146130,
+   "cpu_ns": 27575838000,
+   "rss_bytes": 146440192
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "S",
+   "round": 3,
+   "time_ns": 5340119,
+   "wall_ns": 6928428,
+   "cpu_ns": 6770000,
+   "rss_bytes": 2117632
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "M",
+   "round": 3,
+   "time_ns": 9968042412,
+   "wall_ns": 9997958784,
+   "cpu_ns": 9996063000,
+   "rss_bytes": 45240320
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1151719556,
+   "wall_ns": 1154078149,
+   "cpu_ns": 1153780000,
+   "rss_bytes": 103460864
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "L",
+   "round": 3,
+   "time_ns": 53304510,
+   "wall_ns": 107471303,
+   "cpu_ns": 107261000,
+   "rss_bytes": 119721984
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "L",
+   "round": 3,
+   "time_ns": 45693647,
+   "wall_ns": 99157639,
+   "cpu_ns": 98918000,
+   "rss_bytes": 119721984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "M",
+   "round": 3,
+   "time_ns": 363320743,
+   "wall_ns": 370628767,
+   "cpu_ns": 494141000,
+   "rss_bytes": 86904832
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "M",
+   "round": 3,
+   "time_ns": 15949780,
+   "wall_ns": 51634941,
+   "cpu_ns": 51416000,
+   "rss_bytes": 20303872
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "M",
+   "round": 3,
+   "time_ns": 11423442,
+   "wall_ns": 25794463,
+   "cpu_ns": 25620999,
+   "rss_bytes": 31543296
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 3,
+   "time_ns": 810148,
+   "wall_ns": 18228848,
+   "cpu_ns": 18053999,
+   "rss_bytes": 13492224
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "M",
+   "round": 3,
+   "time_ns": 735543664,
+   "wall_ns": 752441609,
+   "cpu_ns": 752237000,
+   "rss_bytes": 91447296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "S",
+   "round": 3,
+   "time_ns": 23386157,
+   "wall_ns": 25907090,
+   "cpu_ns": 32904999,
+   "rss_bytes": 8429568
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1208172260,
+   "wall_ns": 1216233691,
+   "cpu_ns": 1219221000,
+   "rss_bytes": 102400000
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 3,
+   "time_ns": 53817088,
+   "wall_ns": 121114157,
+   "cpu_ns": 120909999,
+   "rss_bytes": 129089536
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "M",
+   "round": 3,
+   "time_ns": 38473107,
+   "wall_ns": 40778808,
+   "cpu_ns": 40524000,
+   "rss_bytes": 13336576
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "L",
+   "round": 3,
+   "time_ns": 331355629,
+   "wall_ns": 333422895,
+   "cpu_ns": 333223000,
+   "rss_bytes": 3870720
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "M",
+   "round": 3,
+   "time_ns": 518803669,
+   "wall_ns": 522006519,
+   "cpu_ns": 521745000,
+   "rss_bytes": 18927616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "M",
+   "round": 3,
+   "time_ns": 1072789930,
+   "wall_ns": 1109177009,
+   "cpu_ns": 1108528999,
+   "rss_bytes": 140734464
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "S",
+   "round": 3,
+   "time_ns": 838497,
+   "wall_ns": 3249562,
+   "cpu_ns": 3051000,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "S",
+   "round": 3,
+   "time_ns": 2845154,
+   "wall_ns": 18994987,
+   "cpu_ns": 18836000,
+   "rss_bytes": 13463552
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "L",
+   "round": 3,
+   "time_ns": 63746348,
+   "wall_ns": 202882936,
+   "cpu_ns": 202704000,
+   "rss_bytes": 70615040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "S",
+   "round": 3,
+   "time_ns": 1223578684,
+   "wall_ns": 1243102873,
+   "cpu_ns": 1242649000,
+   "rss_bytes": 15843328
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "S",
+   "round": 4,
+   "time_ns": 8624092,
+   "wall_ns": 11200058,
+   "cpu_ns": 11157000,
+   "rss_bytes": 2260992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1335210869,
+   "wall_ns": 1353692920,
+   "cpu_ns": 1353451999,
+   "rss_bytes": 161800192
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "L",
+   "round": 4,
+   "time_ns": 13601505323,
+   "wall_ns": 13649785956,
+   "cpu_ns": 13646020000,
+   "rss_bytes": 974188544
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "S",
+   "round": 4,
+   "time_ns": 616914,
+   "wall_ns": 6680050,
+   "cpu_ns": 6495000,
+   "rss_bytes": 5431296
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "M",
+   "round": 4,
+   "time_ns": 519500288,
+   "wall_ns": 522008465,
+   "cpu_ns": 521783000,
+   "rss_bytes": 18882560
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "S",
+   "round": 4,
+   "time_ns": 226580660,
+   "wall_ns": 244223452,
+   "cpu_ns": 243986000,
+   "rss_bytes": 13893632
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "S",
+   "round": 4,
+   "time_ns": 1991928,
+   "wall_ns": 3988480,
+   "cpu_ns": 3800999,
+   "rss_bytes": 4501504
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "S",
+   "round": 4,
+   "time_ns": 86047706,
+   "wall_ns": 118814136,
+   "cpu_ns": 118641000,
+   "rss_bytes": 28237824
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "M",
+   "round": 4,
+   "time_ns": 53245840,
+   "wall_ns": 54961993,
+   "cpu_ns": 54749000,
+   "rss_bytes": 2105344
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "S",
+   "round": 4,
+   "time_ns": 1265322431,
+   "wall_ns": 1284442151,
+   "cpu_ns": 1284199999,
+   "rss_bytes": 15859712
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "L",
+   "round": 4,
+   "time_ns": 5863438515,
+   "wall_ns": 5871558153,
+   "cpu_ns": 5871000000,
+   "rss_bytes": 136323072
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "S",
+   "round": 4,
+   "time_ns": 22929941,
+   "wall_ns": 28197762,
+   "cpu_ns": 32385999,
+   "rss_bytes": 8634368
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "S",
+   "round": 4,
+   "time_ns": 70718628,
+   "wall_ns": 73463217,
+   "cpu_ns": 73263000,
+   "rss_bytes": 5832704
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "S",
+   "round": 4,
+   "time_ns": 673300,
+   "wall_ns": 2803882,
+   "cpu_ns": 2663000,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "L",
+   "round": 4,
+   "time_ns": 61968291,
+   "wall_ns": 115275999,
+   "cpu_ns": 116367999,
+   "rss_bytes": 119955456
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "M",
+   "round": 4,
+   "time_ns": 86286451,
+   "wall_ns": 88594610,
+   "cpu_ns": 89006999,
+   "rss_bytes": 1966080
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "L",
+   "round": 4,
+   "time_ns": 4842241802,
+   "wall_ns": 4849262892,
+   "cpu_ns": 4848859000,
+   "rss_bytes": 641536000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "S",
+   "round": 4,
+   "time_ns": 40016352,
+   "wall_ns": 42915939,
+   "cpu_ns": 42700999,
+   "rss_bytes": 10821632
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "M",
+   "round": 4,
+   "time_ns": 15927991,
+   "wall_ns": 49808850,
+   "cpu_ns": 49616000,
+   "rss_bytes": 20312064
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "S",
+   "round": 4,
+   "time_ns": 2027955,
+   "wall_ns": 4500739,
+   "cpu_ns": 4331000,
+   "rss_bytes": 3330048
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "M",
+   "round": 4,
+   "time_ns": 44342198,
+   "wall_ns": 45878037,
+   "cpu_ns": 45716000,
+   "rss_bytes": 12242944
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "M",
+   "round": 4,
+   "time_ns": 667005833,
+   "wall_ns": 673891621,
+   "cpu_ns": 673652000,
+   "rss_bytes": 20590592
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "M",
+   "round": 4,
+   "time_ns": 9708403096,
+   "wall_ns": 9738553762,
+   "cpu_ns": 9737900000,
+   "rss_bytes": 45240320
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "L",
+   "round": 4,
+   "time_ns": 64695672,
+   "wall_ns": 93802325,
+   "cpu_ns": 93587000,
+   "rss_bytes": 35700736
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "L",
+   "round": 4,
+   "time_ns": 46224112,
+   "wall_ns": 326284351,
+   "cpu_ns": 326007999,
+   "rss_bytes": 129277952
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "S",
+   "round": 4,
+   "time_ns": 4501407,
+   "wall_ns": 7565358,
+   "cpu_ns": 7823999,
+   "rss_bytes": 3141632
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "S",
+   "round": 4,
+   "time_ns": 5307453,
+   "wall_ns": 6775601,
+   "cpu_ns": 6593000,
+   "rss_bytes": 2170880
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "S",
+   "round": 4,
+   "time_ns": 2804671,
+   "wall_ns": 4068342,
+   "cpu_ns": 3950999,
+   "rss_bytes": 3198976
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "L",
+   "round": 4,
+   "time_ns": 27334114077,
+   "wall_ns": 27351250514,
+   "cpu_ns": 27342668000,
+   "rss_bytes": 146395136
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "L",
+   "round": 4,
+   "time_ns": 5929119954,
+   "wall_ns": 5939667655,
+   "cpu_ns": 15002723000,
+   "rss_bytes": 138113024
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "S",
+   "round": 4,
+   "time_ns": 843112,
+   "wall_ns": 3268604,
+   "cpu_ns": 3110000,
+   "rss_bytes": 4112384
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "L",
+   "round": 4,
+   "time_ns": 17785859057,
+   "wall_ns": 17803990004,
+   "cpu_ns": 17803374000,
+   "rss_bytes": 11972608
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "L",
+   "round": 4,
+   "time_ns": 333832673,
+   "wall_ns": 336076213,
+   "cpu_ns": 335797000,
+   "rss_bytes": 3850240
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1162889564,
+   "wall_ns": 1165155313,
+   "cpu_ns": 1164829000,
+   "rss_bytes": 103460864
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "python",
+   "size": "M",
+   "round": 4,
+   "time_ns": 2249942719,
+   "wall_ns": 2267457778,
+   "cpu_ns": 2266744000,
+   "rss_bytes": 28430336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "S",
+   "round": 4,
+   "time_ns": 24809756,
+   "wall_ns": 26527365,
+   "cpu_ns": 26353000,
+   "rss_bytes": 8904704
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "L",
+   "round": 4,
+   "time_ns": 45911507,
+   "wall_ns": 100046596,
+   "cpu_ns": 99868000,
+   "rss_bytes": 119472128
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "L",
+   "round": 4,
+   "time_ns": 53817264,
+   "wall_ns": 120045351,
+   "cpu_ns": 119825999,
+   "rss_bytes": 129097728
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "S",
+   "round": 4,
+   "time_ns": 55344544,
+   "wall_ns": 72199218,
+   "cpu_ns": 71972000,
+   "rss_bytes": 19681280
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "L",
+   "round": 4,
+   "time_ns": 141061234,
+   "wall_ns": 167396819,
+   "cpu_ns": 168720999,
+   "rss_bytes": 35938304
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "go",
+   "size": "L",
+   "round": 4,
+   "time_ns": 430498935,
+   "wall_ns": 432855643,
+   "cpu_ns": 433760999,
+   "rss_bytes": 2260992
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "M",
+   "round": 4,
+   "time_ns": 725393902,
+   "wall_ns": 742630190,
+   "cpu_ns": 742398999,
+   "rss_bytes": 91635712
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "M",
+   "round": 4,
+   "time_ns": 1921213222,
+   "wall_ns": 1950790375,
+   "cpu_ns": 1950490000,
+   "rss_bytes": 53272576
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "M",
+   "round": 4,
+   "time_ns": 10596087,
+   "wall_ns": 25107591,
+   "cpu_ns": 24898999,
+   "rss_bytes": 31567872
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "cpp",
+   "size": "L",
+   "round": 4,
+   "time_ns": 7212993556,
+   "wall_ns": 7262096238,
+   "cpu_ns": 7261629999,
+   "rss_bytes": 138035200
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "S",
+   "round": 4,
+   "time_ns": 2876385,
+   "wall_ns": 19655479,
+   "cpu_ns": 19431999,
+   "rss_bytes": 13287424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "M",
+   "round": 4,
+   "time_ns": 705275012,
+   "wall_ns": 713941188,
+   "cpu_ns": 713754000,
+   "rss_bytes": 64217088
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust",
+   "size": "M",
+   "round": 4,
+   "time_ns": 390733575,
+   "wall_ns": 393108781,
+   "cpu_ns": 392862999,
+   "rss_bytes": 108109824
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "M",
+   "round": 4,
+   "time_ns": 356262917,
+   "wall_ns": 364433455,
+   "cpu_ns": 517329999,
+   "rss_bytes": 80351232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "L",
+   "round": 4,
+   "time_ns": 63696137,
+   "wall_ns": 201032623,
+   "cpu_ns": 200848000,
+   "rss_bytes": 70639616
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "M",
+   "round": 4,
+   "time_ns": 3558378727,
+   "wall_ns": 3576553609,
+   "cpu_ns": 3576146000,
+   "rss_bytes": 11821056
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "rust",
+   "size": "L",
+   "round": 4,
+   "time_ns": 265893808,
+   "wall_ns": 267705135,
+   "cpu_ns": 267449000,
+   "rss_bytes": 2236416
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "M",
+   "round": 4,
+   "time_ns": 15808955,
+   "wall_ns": 31727162,
+   "cpu_ns": 32717999,
+   "rss_bytes": 31875072
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "S",
+   "round": 4,
+   "time_ns": 120496132,
+   "wall_ns": 138400703,
+   "cpu_ns": 138157000,
+   "rss_bytes": 14262272
+  },
+  {
+   "algo": "02-base64",
+   "impl": "cpp",
+   "size": "M",
+   "round": 4,
+   "time_ns": 11360541,
+   "wall_ns": 80943896,
+   "cpu_ns": 80721999,
+   "rss_bytes": 34992128
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python-loops",
+   "size": "L",
+   "round": 4,
+   "time_ns": 8727543322,
+   "wall_ns": 8744646703,
+   "cpu_ns": 8744048000,
+   "rss_bytes": 811614208
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp",
+   "size": "L",
+   "round": 4,
+   "time_ns": 10730992042,
+   "wall_ns": 11909578474,
+   "cpu_ns": 11908767000,
+   "rss_bytes": 590364672
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "M",
+   "round": 4,
+   "time_ns": 579148498,
+   "wall_ns": 582224891,
+   "cpu_ns": 1415487000,
+   "rss_bytes": 17170432
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "M",
+   "round": 4,
+   "time_ns": 41086145,
+   "wall_ns": 43915202,
+   "cpu_ns": 44716000,
+   "rss_bytes": 12484608
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "S",
+   "round": 4,
+   "time_ns": 6797572,
+   "wall_ns": 8796726,
+   "cpu_ns": 8619000,
+   "rss_bytes": 3866624
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "S",
+   "round": 4,
+   "time_ns": 863845,
+   "wall_ns": 17868817,
+   "cpu_ns": 17742000,
+   "rss_bytes": 13500416
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python",
+   "size": "M",
+   "round": 4,
+   "time_ns": 1070323585,
+   "wall_ns": 1106862928,
+   "cpu_ns": 1106569000,
+   "rss_bytes": 140824576
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "rust",
+   "size": "S",
+   "round": 4,
+   "time_ns": 54027578,
+   "wall_ns": 55850923,
+   "cpu_ns": 55650000,
+   "rss_bytes": 4186112
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1212604162,
+   "wall_ns": 1218778563,
+   "cpu_ns": 1222222000,
+   "rss_bytes": 102662144
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "cpp",
+   "size": "M",
+   "round": 4,
+   "time_ns": 66813410,
+   "wall_ns": 68986891,
+   "cpu_ns": 68796000,
+   "rss_bytes": 3866624
+  },
+  {
+   "algo": "02-base64",
+   "impl": "go",
+   "size": "S",
+   "round": 4,
+   "time_ns": 909235,
+   "wall_ns": 3797849,
+   "cpu_ns": 3973000,
+   "rss_bytes": 3796992
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust",
+   "size": "M",
+   "round": 4,
+   "time_ns": 11301649,
+   "wall_ns": 25086182,
+   "cpu_ns": 24930000,
+   "rss_bytes": 31641600
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "L",
+   "round": 4,
+   "time_ns": 53338753,
+   "wall_ns": 105089311,
+   "cpu_ns": 104876000,
+   "rss_bytes": 119590912
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-indexed",
+   "size": "M",
+   "round": 4,
+   "time_ns": 13193133,
+   "wall_ns": 27497841,
+   "cpu_ns": 27261999,
+   "rss_bytes": 31576064
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "L",
+   "round": 4,
+   "time_ns": 42359651,
+   "wall_ns": 94527254,
+   "cpu_ns": 94303000,
+   "rss_bytes": 119672832
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python",
+   "size": "L",
+   "round": 4,
+   "time_ns": 39041530567,
+   "wall_ns": 39107949097,
+   "cpu_ns": 39106070000,
+   "rss_bytes": 145899520
+  },
+  {
+   "algo": "02-base64",
+   "impl": "rust-unchecked",
+   "size": "S",
+   "round": 4,
+   "time_ns": 678950,
+   "wall_ns": 3219505,
+   "cpu_ns": 3013000,
+   "rss_bytes": 4116480
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "python",
+   "size": "M",
+   "round": 4,
+   "time_ns": 48001533,
+   "wall_ns": 64633020,
+   "cpu_ns": 64465999,
+   "rss_bytes": 28573696
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp",
+   "size": "S",
+   "round": 4,
+   "time_ns": 2005983,
+   "wall_ns": 8029325,
+   "cpu_ns": 7866999,
+   "rss_bytes": 5632000
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python",
+   "size": "L",
+   "round": 4,
+   "time_ns": 7788976751,
+   "wall_ns": 7857299883,
+   "cpu_ns": 7856833999,
+   "rss_bytes": 179412992
+  },
+  {
+   "algo": "05-nbody",
+   "impl": "python",
+   "size": "S",
+   "round": 4,
+   "time_ns": 356015969,
+   "wall_ns": 374259671,
+   "cpu_ns": 373984000,
+   "rss_bytes": 11968512
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "rust",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1224227116,
+   "wall_ns": 1225995460,
+   "cpu_ns": 1225716000,
+   "rss_bytes": 102088704
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "cpp",
+   "size": "M",
+   "round": 4,
+   "time_ns": 38135392,
+   "wall_ns": 40259025,
+   "cpu_ns": 40051000,
+   "rss_bytes": 13369344
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go",
+   "size": "L",
+   "round": 4,
+   "time_ns": 4903028734,
+   "wall_ns": 4940076757,
+   "cpu_ns": 6035917000,
+   "rss_bytes": 657629184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust",
+   "size": "M",
+   "round": 4,
+   "time_ns": 16333047,
+   "wall_ns": 25041505,
+   "cpu_ns": 24828000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go",
+   "size": "M",
+   "round": 4,
+   "time_ns": 35290256,
+   "wall_ns": 43957883,
+   "cpu_ns": 44977000,
+   "rss_bytes": 10772480
+  },
+  {
+   "algo": "01-sieve",
+   "impl": "go",
+   "size": "S",
+   "round": 4,
+   "time_ns": 2315577,
+   "wall_ns": 4523638,
+   "cpu_ns": 4732999,
+   "rss_bytes": 3178496
+  },
+  {
+   "algo": "03-binary-trees",
+   "impl": "go",
+   "size": "S",
+   "round": 4,
+   "time_ns": 52706930,
+   "wall_ns": 55064915,
+   "cpu_ns": 79463000,
+   "rss_bytes": 8089600
+  },
+  {
+   "algo": "02-base64",
+   "impl": "python-stdlib",
+   "size": "M",
+   "round": 4,
+   "time_ns": 13715385,
+   "wall_ns": 43979088,
+   "cpu_ns": 43773000,
+   "rss_bytes": 41041920
+  }
+ ]
+}

@@ -561,7 +561,7 @@ def aggregate(runs):
                 "q1_ms": q1, "q3_ms": q3, "min_ms": t[0], "max_ms": t[-1], "n": len(t),
                 "wall_median_ms": statistics.median(o["wall_ns"] / 1e6 for o in obs),
                 "cpu_median_ms": statistics.median(o["cpu_ns"] / 1e6 for o in obs),
-                "rss_max_mib": max(o["rss_bytes"] for o in obs) / 2**20}
+                "rss_max_mib": max((o["rss_bytes"] for o in obs if o["rss_bytes"] is not None), default=0) / 2**20 or None}
         machines.append({
             "id": mtype, "cpu": m0.get("cpu"), "cpu_platform": m0.get("cpu_platform"), "vcpus": m0.get("vcpus"),
             "memory_gib": m0.get("memory_gib"), "os": m0.get("os"), "kernel": m0.get("kernel"),

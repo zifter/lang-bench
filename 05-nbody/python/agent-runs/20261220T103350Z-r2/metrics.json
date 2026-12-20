@@ -1,0 +1,71 @@
+{
+ "run_id": "20261220T103350Z-r2",
+ "algo": "05-nbody",
+ "lang": "python",
+ "repeat": 2,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/nbody-python-20261220T103350Z-r2",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  1.04,
+  1.02
+ ],
+ "started": 1797762831.8239403,
+ "ended": 1797762870.9676588,
+ "wall_s": 39.1,
+ "turns": 9,
+ "tool_calls": 8,
+ "check_runs": 1,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.py check.sh; ls tests tools; cat tools/* | head -50; head -5 tests/*",
+  "cat tools/task.json; python3 --version",
+  "python3 - <<'EOF'\nimport re\nsrc = open('solution/main.py').read()\nnew = '''def _make_bodies() -> list[tuple[list[float], list[float], float]]:\n    \"\"\"Return (position, velocity, mass) for the Sun and ",
+  "printf 100000 > /tmp/nb.in && python3 solution/main.py /tmp/nb.in"
+ ],
+ "bash_executed": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.py check.sh; ls tests tools; cat tools/* | head -50; head -5 tests/*",
+  "cat tools/task.json; python3 --version"
+ ],
+ "fetch_commands": [],
+ "duration_s": 38.581,
+ "duration_api_s": 38.088,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 4507,
+  "cache_read": 166780,
+  "cache_write_5m": 0,
+  "cache_write_1h": 13620
+ },
+ "cost_usd_api_equivalent": 0.2325,
+ "cost_usd_reported": 0.23252,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 39.1,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 4,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 1027173120,
+ "judge_result": "RESULT: 5/5 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 12,
+  "algorithm": 58,
+  "contracts": 0
+ },
+ "flagged": false
+}

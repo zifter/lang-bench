@@ -1,0 +1,17 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-sieve-given
+from Prim.Native.Nat use ℕ
+from RattleGenerated.Prelude use length, ◌+◌, ◌-◌, ◌*◌, ◌/◌, ◌<◌, ◌≤◌, ◌≡◌, ◌^◌
+
+-- Each loop keeps the length of the flags and the bounds that make its indices and additions safe.
+abbrev pub algorithm-sieve {𝓁} : algorithm-sieve-given {𝓁, _}
+algorithm-sieve = record {
+  loop-p = λ now. (length now.composite ≡ now.limit + 1) × (2 ≤ now.p) × (now.limit < 2 ^ 32);
+  loop-p-measure = λ now. now.limit + 1 - now.p;
+  loop-m = λ now. (length now.composite ≡ now.limit + 1) × (2 ≤ now.p) × (now.p ≤ now.limit) × (now.limit < 2 ^ 32);
+  loop-m-measure = λ now. now.limit + 1 - now.m;
+  loop-i = λ now. (length now.composite ≡ now.limit + 1) × (now.count ≤ now.i) × (2 ≤ now.i) × (now.limit < 2 ^ 32);
+  loop-i-measure = λ now. now.limit + 1 - now.i;
+}

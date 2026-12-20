@@ -1,0 +1,67 @@
+{
+ "run_id": "20261220T102123Z-r2",
+ "algo": "01-sieve",
+ "lang": "python",
+ "repeat": 2,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/sieve-python-20261220T102123Z-r2",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  1.64,
+  1.76
+ ],
+ "started": 1797762085.0836613,
+ "ended": 1797762150.0997772,
+ "wall_s": 65.0,
+ "turns": 11,
+ "tool_calls": 10,
+ "check_runs": 1,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "ls -la /home/agent/runs/sieve-python-20261220T102123Z-r2",
+  "cd /home/agent/runs/sieve-python-20261220T102123Z-r2; cat check.sh; cat solution/main.py; ls tests tools; head -5 tests/*; cat tools/* | head -50",
+  "cd /tmp && mkdir -p sv && echo 1000000000 > sv/n.in && python3 /home/agent/runs/sieve-python-20261220T102123Z-r2/solution/main.py sv/n.in"
+ ],
+ "bash_executed": [
+  "ls -la /home/agent/runs/sieve-python-20261220T102123Z-r2"
+ ],
+ "fetch_commands": [],
+ "duration_s": 64.511,
+ "duration_api_s": 64.017,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 6570,
+  "cache_read": 167782,
+  "cache_write_5m": 0,
+  "cache_write_1h": 15211
+ },
+ "cost_usd_api_equivalent": 0.2867,
+ "cost_usd_reported": 0.28670840000000003,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 65.0,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 3,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 494665952,
+ "judge_result": "RESULT: 11/11 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 11,
+  "algorithm": 60,
+  "contracts": 0
+ },
+ "flagged": false
+}

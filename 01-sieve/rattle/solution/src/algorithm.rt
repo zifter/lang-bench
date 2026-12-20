@@ -1,0 +1,33 @@
+#![targets("x86_64-linux")]
+
+// BEGIN ALGORITHM
+/// Counts the primes p <= n and finds the largest one (0 if there is none).
+/// n is a u32, so n + 1 and every index fit in a usize without a precondition.
+#[total]
+pub fn sieve(n: u32) -> (u32, u32) {
+    let limit = n as usize;
+    let mut composite: Vec<bool> = Vec::zeroed(limit + 1);
+    let mut p: usize = 2;
+    while p <= limit / p {
+        if !composite[p] {
+            let mut m = p * p;
+            while m <= limit {
+                composite[m] = true;
+                m += p;
+            }
+        }
+        p += 1;
+    }
+    let mut count: u32 = 0;
+    let mut largest: u32 = 0;
+    let mut i: usize = 2;
+    while i <= limit {
+        if !composite[i] {
+            count += 1;
+            largest = i as u32;
+        }
+        i += 1;
+    }
+    (count, largest)
+}
+// END ALGORITHM

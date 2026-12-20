@@ -1,0 +1,3 @@
+{"run_id": "20261220T103432Z-r2", "algo": "06-chacha20", "lang": "go", "repeat": 2, "model": "claude-opus-5-5", "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)", "workspace": "/home/agent/runs/chacha20-go-20261220T103432Z-r2", "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ", "timeout_min": 90, "exit_status": 0, "load_avg": [1.02, 1.06],
+ "started": 1797762873.751956852, "ended": 1797762908.003346620}

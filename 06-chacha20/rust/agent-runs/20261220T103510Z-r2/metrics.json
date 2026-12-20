@@ -1,0 +1,71 @@
+{
+ "run_id": "20261220T103510Z-r2",
+ "algo": "06-chacha20",
+ "lang": "rust",
+ "repeat": 2,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/chacha20-rust-20261220T103510Z-r2",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  1.05,
+  1.02
+ ],
+ "started": 1797762911.2550297,
+ "ended": 1797762959.9631457,
+ "wall_s": 48.7,
+ "turns": 9,
+ "tool_calls": 8,
+ "check_runs": 1,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.rs check.sh; ls tests tools; cat tools/* | head -50",
+  "cat tools/task.json",
+  "cat > /tmp/alg.rs <<'EOF'\n// BEGIN ALGORITHM\n/// Number of blocks computed together. Each state word is held as a `[u32; LANES]` vector (one lane per\n/// block), so the round function is plain lane-wi",
+  "cd /tmp && head -c 100000048 /dev/urandom > big.in && rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o cc /home/agent/runs/chacha20-rust-20261220T103510"
+ ],
+ "bash_executed": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.rs check.sh; ls tests tools; cat tools/* | head -50",
+  "cat tools/task.json"
+ ],
+ "fetch_commands": [],
+ "duration_s": 48.182,
+ "duration_api_s": 47.419,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 6008,
+  "cache_read": 165732,
+  "cache_write_5m": 0,
+  "cache_write_1h": 14957
+ },
+ "cost_usd_api_equivalent": 0.273,
+ "cost_usd_reported": 0.2730264,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 48.7,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 3,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 928167899,
+ "judge_result": "RESULT: 10/10 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 15,
+  "algorithm": 93,
+  "contracts": 0
+ },
+ "flagged": false
+}

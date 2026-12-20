@@ -1,0 +1,63 @@
+{
+ "run_id": "20261220T103432Z-r2",
+ "algo": "06-chacha20",
+ "lang": "go",
+ "repeat": 2,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/chacha20-go-20261220T103432Z-r2",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  1.02,
+  1.06
+ ],
+ "started": 1797762873.751957,
+ "ended": 1797762908.0033467,
+ "wall_s": 34.3,
+ "turns": 6,
+ "tool_calls": 5,
+ "check_runs": 1,
+ "denied_tool_calls": 1,
+ "bash_attempted": [
+  "ls -la && go version"
+ ],
+ "bash_executed": [],
+ "fetch_commands": [],
+ "duration_s": 33.623,
+ "duration_api_s": 33.193,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 10,
+  "output": 2821,
+  "cache_read": 91081,
+  "cache_write_5m": 0,
+  "cache_write_1h": 9846
+ },
+ "cost_usd_api_equivalent": 0.1534,
+ "cost_usd_reported": 0.1534442,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 34.3,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 413680841,
+ "judge_result": "RESULT: 10/10 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 22,
+  "algorithm": 84,
+  "contracts": 0
+ },
+ "flagged": false
+}

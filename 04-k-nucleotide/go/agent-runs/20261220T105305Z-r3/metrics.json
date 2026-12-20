@@ -1,0 +1,66 @@
+{
+ "run_id": "20261220T105305Z-r3",
+ "algo": "04-k-nucleotide",
+ "lang": "go",
+ "repeat": 3,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/k-nucleotide-go-20261220T105305Z-r3",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  0.03,
+  0.01
+ ],
+ "started": 1797763986.9929383,
+ "ended": 1797764031.680283,
+ "wall_s": 44.7,
+ "turns": 12,
+ "tool_calls": 11,
+ "check_runs": 1,
+ "denied_tool_calls": 1,
+ "bash_attempted": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.go check.sh; ls tests tools solution; go version"
+ ],
+ "bash_executed": [
+  "cat PROMPT.md && ls -la"
+ ],
+ "fetch_commands": [],
+ "duration_s": 44.065,
+ "duration_api_s": 43.522,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 4934,
+  "cache_read": 163076,
+  "cache_write_5m": 0,
+  "cache_write_1h": 14125
+ },
+ "cost_usd_api_equivalent": 0.2444,
+ "cost_usd_reported": 0.24435920000000003,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 44.7,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 3,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 458924760,
+ "judge_result": "RESULT: 8/8 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 31,
+  "algorithm": 123,
+  "contracts": 0
+ },
+ "flagged": false
+}

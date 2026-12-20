@@ -1,0 +1,16 @@
+  public all-alphabet             ok
+  public bad-char                 ok
+  public bad-length               ok
+  public empty                    ok
+  public high-byte                ok
+  public newline                  ok
+  public one-quad                 ok
+  public padding                  ok
+  public random-4k                ok
+  public rfc4648                  ok
+  hidden random0                  ok
+  hidden random1                  ok
+  hidden random2                  ok
+  hidden random3                  ok
+  hidden one-bad-byte             ok
+RESULT: 15/15 passed — all tests pass
