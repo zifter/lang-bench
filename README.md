@@ -192,8 +192,9 @@ behaviour. CPU time (user + sys) is recorded next to wall time, so work on other
 `./run-agent.sh ALGO LANG [REPEAT]` copies the language folder's stub, `PROMPT.md`, the public tests and a checker
 into a fresh task folder, runs Claude Code headless there (`claude -p`, fixed model and effort, tools limited to
 reading and editing files in the folder and running `./check.sh` by configuration, no web tools; Claude Code still runs some read-only shell commands such
-as `cat` and `ls` on its own, and `metrics.json` counts them), logs every DNS query and new outgoing TCP
-connection on the VM, then judges the result from a pristine copy: public and hidden tests with a fresh random seed, a clean
+as `cat` and `ls` on its own, and `metrics.json` counts them), captures outgoing TCP SYN packets and UDP port 53
+(DNS) traffic on the VM (flags for unexpected DNS names and network-fetch command patterns; not complete network
+monitoring), then judges the result from a pristine copy: public and hidden tests with a fresh random seed, a clean
 rebuild, proofs for Rattle, and a check that only the `ALGORITHM` region changed. The run folder gets the solution,
 a sanitized transcript and `metrics.json` (status, wall time, turns, tool calls, `check.sh` runs, tokens, the
 API-price equivalent, rate-limit waits, network summary).

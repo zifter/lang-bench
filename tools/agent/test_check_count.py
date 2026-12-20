@@ -18,6 +18,9 @@ CASES = {
     "cat ./check.sh && ls -la": 0,
     "grep foo check.sh": 0,
     "echo ./check.sh": 0,
+    "echo 'x; ./check.sh ; y'": 0,
+    'echo "run ./check.sh next"': 0,
+    "false && ./check.sh": 1,  # inferred from the text: a list that short-circuits still counts
 }
 bad = {cmd: (check_invocations(cmd), want) for cmd, want in CASES.items() if check_invocations(cmd) != want}
 if bad:

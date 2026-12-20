@@ -82,8 +82,11 @@ CHECK_WORDS = re.compile(r"^(?:\w+=\S*\s+)*(?:(?:time|timeout\s+\S+|nice|env)\s+
 
 
 def check_invocations(cmd):
-    """How many times a shell command runs ./check.sh: the script in command position, alone or in a pipeline or a
-    list (`./check.sh 2>&1 | tail`, `date; ./check.sh; date`), not as an argument (`cat check.sh`)."""
+    """How many times a shell command runs ./check.sh, inferred from the command text, not from observed processes:
+    the script in command position, alone or in a pipeline or a list (`./check.sh 2>&1 | tail`,
+    `date; ./check.sh; date`), not as an argument (`cat check.sh`) and not inside quotes (`echo 'x; ./check.sh'`).
+    A list that may short-circuit still counts (`false && ./check.sh` gives 1)."""
+    cmd = re.sub(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"", "''", cmd)
     n = 0
     for segment in re.split(r"\n|&&|\|\||;|\||&|\(|\)|\$\(|`", cmd):
         if CHECK_WORDS.match(segment.strip()):

@@ -37,7 +37,7 @@ passes that ran the same source, and quartiles of all their observations pooled.
 | The inflate chart pools the corrected pass with the earlier pass for unchanged programs: Anthropic n=40, C libraries n=20, Mozilla 1.29–1.44 | `vs_libdeflate`, `mb_per_s` | `results/inflate-throughput.json`, export |
 | 1.09 vs 0.75 GB/s (Turin), 0.74 vs 0.54 (Sapphire Rapids) on Mozilla | 51,220,480 output bytes | `results/inflate-throughput.json`, `07-inflate/tests/spec.py` OUTPUT_BYTES |
 | C library drivers zero-filled 64 MiB inside the timer before the fix | libdeflate on the 149 KiB input: 16–29 ms before, 0.20–0.27 ms after | old main passes vs corrected passes |
-| x86-64-v4 (07-inflate only, inflate explorer only): C, C++, Go and Rust get v4 flags; Rattle binaries identical, Python unchanged; corrected v3 vs v4 passes within 4% on every file | max change S 2.4%, M 3.7%, L 3.9%; chart (v4 vs pooled v3): the unchanged dialect binary shifts 6.7% on S (C4), so that shift is not due to recompiling | `results/20261220T2204*Z-*` vs `20261220T2211*Z-*`, `20261220T221407Z-*`; `langs.json`, `tools/harness.py` `isa_flags` |
+| x86-64-v4 (07-inflate only, inflate explorer only): C, C++, Go and Rust get v4 flags; Rattle binaries identical, Python unchanged; corrected v3 vs v4 passes within 4% on every file | max change S 2.4%, M 3.7%, L 3.9%; the chart combines two passes per ISA for unchanged programs (n=40) and the corrected pass alone for each C library (n=20); there the unchanged dialect binary shifts 6.7% on S (C4: 0.98350 vs 0.91792 ms, medians of the pass medians), against 1.8% between the corrected passes alone, so that shift is not due to recompiling | `results/20261220T2204*Z-*` vs `20261220T2211*Z-*`, `20261220T221407Z-*`; `langs.json`, `tools/harness.py` `isa_flags` |
 | Anthropic's own benchmark, once per machine type, 12 Silesia files × 10 settings: zlib warm 1.46–1.59, raw 1.56–1.62, fresh process 1.30–1.41 (builds "faster" and "assembly"); Turin at the top; fresh-process rattle-faster loses 3 of 120 comparisons on C4 | their "Lead, decoding" tables, libdeflate column; `timings.csv` | `results/anthropic-zlib-benchmark/{c4,c4d,c3}-standard-8/` |
 | Both upstream builds call the same inflate implementation | | Rattle `examples/zlib/variants/{faster,assembly}/src/lib.rt` |
 | `#[never_panics]`: the function doesn't panic; `#[total]`: it doesn't panic and terminates if no thread is starved (total code does no IO); both under the stated preconditions; explicit wrapping arithmetic remains legal | | Rattle `docs/GUIDE.md` (contract table) and `docs/REFERENCE.md` (attribute table) at the pinned commit |
@@ -49,7 +49,7 @@ Swaps and counters: `experiments/why-rattle-fast`. Intel: `results/why-rattle-fa
 measured runs after 2 warm-up runs per configuration, whole-process counters) and `attribution-c4-standard-16.json`
 (three builds, 7 runs each, no separate warm-up). AMD: `results/why-rattle-fast/c4d-standard-8.json` (swaps, 10
 after 2, timings only; glibc huge-page requests included, mimalloc with huge pages and the ported hasher with huge
-pages not run). "Huge pages" means requested, not verified. Substituting mimalloc is a similar design, not a test of
+pages absent from the retained AMD run). "Huge pages" means requested, not verified. Substituting mimalloc is a similar design, not a test of
 Rattle's own allocator. The experiments do not isolate the effect of proofs.
 
 | Claim | Value | Evidence |
@@ -70,9 +70,9 @@ Rattle's own allocator. The experiments do not isolate the effect of proofs.
 Counted runs: Opus 5.5, effort medium, repeat 1–3, not flagged (`0*/*/agent-runs/*/metrics.json` with
 `repeat > 0` and `flagged` false). Shell figures are recounted from the published transcripts with
 `python3 tools/agent/judge.py --recount 0*/*/agent-runs/2*/` (it updates the run folders given to it):
-`check_runs` counts executions of `./check.sh` in command position (alone, in a pipeline or a list, not as an
+`check_runs` counts executions of `./check.sh` inferred from the command text, in command position (alone, in a pipeline or a list, not as an
 argument such as `cat check.sh`) in shell calls that were not denied, whether the build passed or not
-(`tools/agent/test_check_count.py` has the cases); `bash_denied` counts shell calls refused by the permission
+(not inside quotes; a list that may short-circuit still counts; `tools/agent/test_check_count.py` has the cases); `bash_denied` counts shell calls refused by the permission
 rules; `bash_other_succeeded` counts shell calls that were neither denied nor errors and whose command does not
 start with `./check.sh`.
 
