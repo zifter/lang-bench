@@ -36,25 +36,30 @@ for x86-64 Linux. Read [What Rattle proves here](#what-rattle-proves-here) befor
 
 ## What we found
 
-> [!NOTE]
-> **Preliminary.** Four passes on three Google Cloud machine types (c4-standard-8 twice, c4d-standard-8,
-> c3-standard-8), 20 December 2026: the median of 5 runs at the largest size, as ratios to the fastest
-> implementation in the same pass. Rattle and the agent experiment are not in these numbers yet. This section
-> will be replaced by the final results; the raw data is in [`results/`](results/).
+Three Google Cloud machine types (c4-standard-8, c4d-standard-8, c3-standard-8), 20 December 2026: 10 warm-up and
+20 measured runs per implementation and size, the median at the largest size, ranges over the three machines.
+[`results/CLAIMS.md`](results/CLAIMS.md) lists every number with the file it comes from.
 
+- **Proved Rattle runs at the speed of Rust.** On the sieve, Base64, n-body, ChaCha20 and inflate, Rattle is
+  0.87–1.17× Rust's time. On binary trees and k-nucleotide it is 0.42–0.58×, and the same Rust source compiled by
+  Rattle is just as fast: the cause is Rattle's library, not the proofs (its mimalloc-like allocator on binary
+  trees; on k-nucleotide its default hash function, which is not resistant to hash flooding). Rust with mimalloc,
+  or with the same hasher, gets 65–100% of the way ([experiments/why-rattle-fast](experiments/why-rattle-fast)).
+- **Proofs remove runtime checks without `unsafe`.** No hot function of the plain Rattle programs keeps a call to a
+  bounds or overflow check. Against idiomatic Rust, whose optimizer removes most of them too, that is worth a few
+  percent at most here.
+- **Anthropic's verified inflate is 1.3–1.8× faster than libdeflate** in this harness, depending on the file and
+  the CPU, and 1.30–1.62× in Anthropic's own benchmark, rerun on the same machines
+  ([results/anthropic-zlib-benchmark](results/anthropic-zlib-benchmark)).
 - **Python spans three orders of magnitude.** From 1.1–1.3× the fastest on the sieve, where slice assignment
-  runs in C, to 610–740× on ChaCha20, where every 32-bit operation goes through the interpreter. The same sieve
-  with plain loops is 7.5–24×.
+  runs in C, to 610–740× on ChaCha20, where every 32-bit operation goes through the interpreter.
 - **The idiomatic C++ k-nucleotide is the outlier among compiled languages.** With `std::unordered_map` it is
-  2.2–2.7× behind Rust and Go, and Python's `Counter` is only 1.2–1.3× behind it.
-- **Bounds checks cost something, but not much.** The Rust Base64 decoder with plain indices is 21–25% slower
-  than the same code with `get_unchecked`; the idiomatic Rust solution is 2–8% behind it.
-- **Rust is fastest on floating point.** On n-body, C++ is 1.3–1.4× and Go 1.6–1.9× behind it. On binary
-  trees Rust and Go are level and C++ is 1.2–1.3× behind.
-- **Rattle:** _TODO after the Rattle runs: runtime against the others, and what the proofs cost in code and
-  build time._
-- **Claude Code writing each one:** _TODO after the agent runs: pass rate, time and tokens per language,
-  and how the agent's code compares with the hand-written solutions._
+  2.1–2.7× behind Rust.
+- **Claude Code (Opus 5.5, effort medium) passed the judge in 84 of 84 C++, Rust, Go and Python runs and 17 of
+  21 Rattle runs.** All four Rattle failures followed a denied shell command. A passing Rattle run took about 3.5×
+  the time and 4× the cost of the same task in Rust. One passing Go run was still wrong on the larger benchmark
+  files, which the per-run output check caught. A follow-up with Claude Fable 5.2 on the Rattle sieve passed 3 of
+  3, at about 35 minutes and $26 per run.
 
 ## Quick start
 
@@ -196,8 +201,14 @@ toolchains, the checks and the judge.
 
 ## What Rattle proves here
 
-TODO after the Rattle runs: per algorithm, the contract of each function, what the proofs cover (memory safety,
-no overflow, no out-of-bounds index, termination, functional correctness against a spec) and what they don't.
+| Algorithm | Memory safety, no UB | Never panics, no overflow | Functional correctness |
+|---|---|---|---|
+| sieve, base64, nbody, chacha20 | yes | yes, `#[total]` | no |
+| binary-trees | yes | no (an `assert` limits the depth; counters wrap) | no |
+| k-nucleotide | yes | no | no |
+| inflate (ours) | yes | no (malformed input returns `None`) | no |
+| inflate (`rattle-anthropic`, Anthropic's) | yes | yes, `#![total]` | yes, against a reference decoder |
+
 The trusted base is Rattle's own list: the front end that lowers source to MIR, AnTT, the x86 and Linux model
 (tested against real machines, not proved), and the toolchain binary itself. See the Rattle repository's
 README and `rattle/docs/THREAT_MODEL.md`.
