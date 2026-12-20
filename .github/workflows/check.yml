@@ -21,6 +21,11 @@ jobs:
         with:
           path: /opt/lang-bench
           key: toolchains-${{ hashFiles('tools/install-toolchains.sh') }}
+      - name: Cache the compression corpora (pinned by SHA-256 in 07-inflate/tests/spec.py)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/corpus
+          key: corpus-${{ hashFiles('07-inflate/tests/spec.py') }}
       - name: Install pinned toolchains
         run: sudo bash tools/install-toolchains.sh /opt/lang-bench
       - name: Published agent transcripts carry no service metadata

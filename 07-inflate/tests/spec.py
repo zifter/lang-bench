@@ -14,6 +14,8 @@ import hashlib
 import io
 import os
 import tarfile
+import time
+import urllib.error
 import urllib.request
 import zipfile
 import zlib
@@ -39,7 +41,14 @@ def corpus_file(name):
     if not archive.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
         req = urllib.request.Request(url, headers={"User-Agent": "lang-bench-fixtures/1.0"})  # one site refuses Python's default agent
-        data = urllib.request.urlopen(req, timeout=300).read()
+        for attempt in range(6):  # the corpus servers are university machines that sometimes answer 503
+            try:
+                data = urllib.request.urlopen(req, timeout=300).read()
+                break
+            except (urllib.error.URLError, TimeoutError) as e:
+                if attempt == 5:
+                    raise SystemExit(f"{url}: {e}")
+                time.sleep(15 * 2 ** attempt)
         if hashlib.sha256(data).hexdigest() != sha:
             raise SystemExit(f"{url}: SHA-256 differs from the pinned one")
         archive.write_bytes(data)
