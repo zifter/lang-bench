@@ -1,0 +1,9 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# The Rust reference solution, unchanged, compiled by Rattle in its Rust dialect (a .rs file): memory safety is
+# proved, overflow and out-of-bounds indexing are checked at run time and abort, as in Rust.
+rattle_binary(
+    name = "main",
+    deps = ["@rattle//library/std"],
+    o3 = True,
+)

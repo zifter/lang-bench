@@ -498,10 +498,19 @@ def count_lines(path, style):
     return parts
 
 
-def loc(algo, impl):
+def loc(algo, impl, src=None):
     lang = impl.split("-")[0]
-    src = impl_src(algo, impl)
-    parts = count_lines(src / LANGS[lang]["source"], LANGS[lang]["comments"])
+    src = Path(src) if src else impl_src(algo, impl)
+    if lang == "rattle":  # a crate: the harness in src/main.rs, the algorithm and its contracts in .rt files
+        parts = {"harness": 0, "algorithm": 0, "contracts": 0}
+        for f in sorted((src / "src").rglob("*.r[st]")):
+            c = count_lines(f, "c")
+            if f.suffix == ".rs" and "BEGIN ALGORITHM" not in f.read_text():
+                c = {"harness": c["harness"] + c["algorithm"], "algorithm": 0, "contracts": 0}
+            for k in parts:
+                parts[k] += c[k]
+    else:
+        parts = count_lines(src / LANGS[lang]["source"], LANGS[lang]["comments"])
     for kind in ("specs", "proofs"):
         parts[kind] = sum(count_lines(f, "antt")["harness"] + count_lines(f, "antt")["algorithm"] for f in sorted((src / kind).rglob("*.antt"))) if (src / kind).exists() else 0
     return parts

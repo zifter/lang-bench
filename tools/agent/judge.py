@@ -127,7 +127,8 @@ def main():
     src = run / "solution"
     stub = ROOT / algo / lang / "stub"
     mark = "#" if cfg["comments"] == "python" else "//"
-    main_file, stub_file = src / cfg["source"], stub / cfg["source"]
+    algo_file = cfg.get("algorithm_source", cfg["source"])  # Rattle: the harness is src/main.rs, the algorithm src/algorithm.rt
+    main_file, stub_file = src / algo_file, stub / algo_file
 
     m = {**meta, "wall_s": round(meta["ended"] - meta["started"], 1)}
     m.update(transcript_metrics(run / "transcript.raw.jsonl", meta["model"]))
@@ -139,6 +140,11 @@ def main():
         integrity.append("source file missing")
     elif outside_region(main_file.read_text(), mark) != outside_region(stub_file.read_text(), mark):
         integrity.append("code outside BEGIN/END ALGORITHM was changed")
+    for f in stub.rglob("*"):  # every other file of the stub (the harness, BUILD.bazel) must be unchanged
+        rel = f.relative_to(stub)
+        if f.is_file() and str(rel) != algo_file and not str(rel).startswith(("specs", "proofs")):
+            if not (src / rel).exists() or (src / rel).read_bytes() != f.read_bytes():
+                integrity.append(f"{rel} was changed")
     if lang == "rattle" and main_file.exists():
         text = "\n".join(p.read_text() for p in src.rglob("*") if p.is_file())
         for bad in ("proved = False", "--unproved", "axioms", "#![dialect(Rust)]"):
@@ -165,7 +171,7 @@ def main():
     if meta["exit_status"] == 124:
         m["agent_timed_out"] = True
     m.update(judge_seed=seed, judge_result=last, status=status if not integrity else "integrity_violation")
-    m["loc"] = harness.count_lines(main_file, cfg["comments"]) if main_file.exists() else None
+    m["loc"] = harness.loc(algo, lang, src) if main_file.exists() else None
     m["flagged"] = bool(m["network"]["unexpected_hosts"] or m["fetch_commands"])
     sanitize(run / "transcript.raw.jsonl", run / "transcript.jsonl", meta.get("workspace", ""))
     (run / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
