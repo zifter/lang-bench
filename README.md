@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.png">
-    <img src="assets/cover.png" alt="lang-bench: Rattle vs C++, Rust, Go and Python. A grid of six algorithms by five languages." width="840">
+    <img src="assets/cover.png" alt="lang-bench: Rattle vs C++, Rust, Go and Python. A grid of algorithms by language, one dot per solution." width="840">
   </picture>
 </p>
 
@@ -19,7 +19,7 @@ independent references, timed on cloud x86, and written again from scratch by Cl
 ![Python 3.15](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)
 ![Rattle research preview](https://img.shields.io/badge/Rattle-research%20preview-e3241b)
 
-The same six algorithms in C++, Rust, Go, Python and [Rattle](https://github.com/anthropics/rattle), each written
+The same algorithms in C++, Rust, Go, Python and [Rattle](https://github.com/anthropics/rattle), each written
 the way that language's developers would write it, checked against independent references and timed on several
 x86 cloud machines. A second experiment has an AI agent (Claude Code) write each algorithm in each language from
 the same stub, and measures how long it takes, how many tokens it uses and whether the result is correct.
