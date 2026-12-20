@@ -1,0 +1,8 @@
+// BEGIN ALGORITHM
+/// Decodes Base64 (standard alphabet, no padding, no whitespace).
+/// Returns None if the text is not valid in this format.
+#[total]
+pub fn decode(text: &[u8]) -> Option<Vec<u8>> {
+    todo!()
+}
+// END ALGORITHM

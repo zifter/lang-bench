@@ -39,10 +39,10 @@ PROMPT = """# {title} in {lang_name}
 
 ## Your job
 
-`solution/{source}` is a complete program except for the part marked TODO between `BEGIN ALGORITHM` and
-`END ALGORITHM`. It already reads the input file, times the algorithm, prints the result and reports the time.
+{what} is a complete program except for the part marked TODO between `BEGIN ALGORITHM` and
+`END ALGORITHM`{where}. It already reads the input file, times the algorithm, prints the result and reports the time.
 Implement the marked functions there. You may add helper functions and types inside that region. Do not change
-the code outside it, `check.sh` or `tests/`.
+the code outside it, `check.sh` or `tests/`.{own_files}
 
 - Write the code the way an experienced {lang_name} developer would write it for production: {idiom}.
 - Single-threaded. No third-party libraries. No hand-written SIMD intrinsics or assembly.
@@ -65,6 +65,9 @@ and examples. The build fails unless every proof checks.
 
 - Write the algorithm in plain Rattle (not the Rust dialect), so that the compiler proves memory safety and
   the absence of overflow and out-of-bounds indexing: no runtime bounds checks.
+- Loop invariants go in `solution/proofs/Invariants.antt`, lemmas and answers to goals in other files of
+  `solution/proofs/`, definitions for contracts in `solution/specs/`. The Rattle checkout, with the standard
+  library's sources and contracts, is readable at the path in `$RATTLE_HOME`.
 - Give the main algorithm function a contract: `#[total]` or `#[never_panics]` where it holds, and the
   `requires`/`ensures` clauses the proofs need. Do not weaken the contracts that `solution/` already has,
   and do not add `proved = False`, `--unproved` or axioms.
@@ -121,7 +124,11 @@ def files():
             if not (d / lang).exists():
                 continue
             out[d / lang / "PROMPT.md"] = PROMPT.format(
-                title=TITLES[algo], lang_name=cfg["name"], doc=doc, source=cfg["source"], idiom=IDIOM[lang],
+                title=TITLES[algo], lang_name=cfg["name"], doc=doc, source=cfg.get("algorithm_source", cfg["source"]),
+                what="The Rattle crate in `solution/`" if lang == "rattle" else f"`solution/{cfg['source']}`",
+                where=" in `solution/src/algorithm.rt`" if lang == "rattle" else "",
+                own_files=" Your proofs and specifications go in `solution/proofs/` and `solution/specs/`." if lang == "rattle" else "",
+                idiom=IDIOM[lang],
                 build=BUILD[lang], extra=RATTLE_EXTRA if lang == "rattle" else "")
             out[d / lang / "check.sh"] = CHECK_SH.format(algo=algo, lang=lang)
     return out

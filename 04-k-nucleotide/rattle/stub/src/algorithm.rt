@@ -1,0 +1,13 @@
+// BEGIN ALGORITHM
+pub const PROBES: [&str; 5] = ["GGT", "GGTA", "GGTATT", "GGTATTTTAATT", "GGTATTTTAATTTATAGT"];
+
+/// All k-mers of dna with their counts, most frequent first, then alphabetically. Use a hash map.
+pub fn frequencies(dna: &[u8], k: usize) -> Vec<(&[u8], u64)> {
+    todo!()
+}
+
+/// How many times probe occurs in dna (overlaps count): count all k-mers of its length in a hash map.
+pub fn occurrences(dna: &[u8], probe: &str) -> u64 {
+    todo!()
+}
+// END ALGORITHM
