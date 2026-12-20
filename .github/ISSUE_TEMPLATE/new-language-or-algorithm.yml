@@ -1,0 +1,40 @@
+name: New language or algorithm
+description: Propose adding a language or an algorithm to the benchmark
+labels: [proposal]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! A new language or algorithm is a lot of work for every column or row of the table, so let's
+        agree on the shape first. CONTRIBUTING.md lists what each one needs.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What
+      options:
+        - A language
+        - An algorithm
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Proposal
+      description: |
+        A language: which toolchain and version, how it builds and runs, what "idiomatic" means for it.
+        An algorithm: the task, its level (simple, medium, hard), and what it would show that the current ones do not.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Independent reference
+      description: For an algorithm, how its output is checked without trusting any of the solutions (a different method, known answers, a standard's test vectors).
+    validations:
+      required: false
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I can write the implementations in every language (or the new language for every algorithm)

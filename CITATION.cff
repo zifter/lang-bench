@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or its results, please cite it as below."
+type: software
+title: "lang-bench: Rattle vs C++, Rust, Go and Python"
+abstract: >-
+  The same algorithms in C++, Rust, Go, Python and Rattle, each written the way that language's developers
+  would write it, checked against independent references and timed on several x86 cloud machines; and an
+  experiment in which an AI agent (Claude Code) writes each algorithm in each language from the same stub.
+authors:
+  - family-names: Strakachuk
+    given-names: Aleh
+repository-code: "https://github.com/zifter/lang-bench"
+license: Apache-2.0
+keywords:
+  - benchmark
+  - programming languages
+  - Rattle
+  - formal verification
+  - Rust
+  - C++
+  - Go
+  - Python
+  - LLM coding agents
+  - Claude Code

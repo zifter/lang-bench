@@ -1,0 +1,46 @@
+name: Result discrepancy
+description: Your timings, memory or agent results differ from the ones published here
+labels: [results]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Different machine types give different numbers, so the most useful report compares the same machine
+        type, or the same machine across runs. Attach your `results/<run-id>/results.json`: it records the
+        machine, toolchains, commands and fixture hashes.
+  - type: input
+    id: ours
+    attributes:
+      label: Our run
+      description: The run you compare with, for example `results/20261220T103747Z-c3-standard-8`.
+    validations:
+      required: true
+  - type: textarea
+    id: diff
+    attributes:
+      label: What differs
+      description: Algorithm, implementation, size, our number, your number.
+    validations:
+      required: true
+  - type: textarea
+    id: machine
+    attributes:
+      label: Your machine
+      description: Cloud and machine type, or CPU model, memory, OS and kernel. Was anything else running?
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How you ran it
+      description: The exact command, and whether you used the pinned toolchains, the Docker image or your own.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: results.json
+      description: Drag the file here, or link to it.
+    validations:
+      required: false
