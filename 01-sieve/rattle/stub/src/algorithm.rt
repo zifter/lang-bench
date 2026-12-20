@@ -1,0 +1,7 @@
+// BEGIN ALGORITHM
+/// Counts the primes p <= n and finds the largest one (0 if there is none).
+#[total]
+pub fn sieve(n: u32) -> (u32, u32) {
+    todo!()
+}
+// END ALGORITHM

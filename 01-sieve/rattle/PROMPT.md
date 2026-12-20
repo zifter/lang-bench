@@ -7,10 +7,10 @@ Output: "<count> <largest>\n" — the number of primes p <= N and the largest su
 
 ## Your job
 
-`solution/src/main.rs` is a complete program except for the part marked TODO between `BEGIN ALGORITHM` and
-`END ALGORITHM`. It already reads the input file, times the algorithm, prints the result and reports the time.
+The Rattle crate in `solution/` is a complete program except for the part marked TODO between `BEGIN ALGORITHM` and
+`END ALGORITHM` in `solution/src/algorithm.rt`. It already reads the input file, times the algorithm, prints the result and reports the time.
 Implement the marked functions there. You may add helper functions and types inside that region. Do not change
-the code outside it, `check.sh` or `tests/`.
+the code outside it, `check.sh` or `tests/`. Your proofs and specifications go in `solution/proofs/` and `solution/specs/`.
 
 - Write the code the way an experienced Rattle developer would write it for production: Rattle with the standard library that ships with it.
 - Single-threaded. No third-party libraries. No hand-written SIMD intrinsics or assembly.
@@ -25,6 +25,9 @@ and examples. The build fails unless every proof checks.
 
 - Write the algorithm in plain Rattle (not the Rust dialect), so that the compiler proves memory safety and
   the absence of overflow and out-of-bounds indexing: no runtime bounds checks.
+- Loop invariants go in `solution/proofs/Invariants.antt`, lemmas and answers to goals in other files of
+  `solution/proofs/`, definitions for contracts in `solution/specs/`. The Rattle checkout, with the standard
+  library's sources and contracts, is readable at the path in `$RATTLE_HOME`.
 - Give the main algorithm function a contract: `#[total]` or `#[never_panics]` where it holds, and the
   `requires`/`ensures` clauses the proofs need. Do not weaken the contracts that `solution/` already has,
   and do not add `proved = False`, `--unproved` or axioms.
