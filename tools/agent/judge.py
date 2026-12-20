@@ -27,8 +27,9 @@ from agent.strip import strip_event  # noqa: E402
 # API list prices per million tokens (USD), for the API-price equivalent of a subscription run
 PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0}}
 ALLOWED_HOSTS = re.compile(r"(^|\.)(anthropic\.com|claude\.ai|claude\.com|sentry\.io|statsig\.com|statsigapi\.net|"
-                           r"datadoghq\.com|bcr\.bazel\.build|mirror\.bazel\.build)\.?$")
-# Claude Code's API, login and telemetry endpoints, and Bazel's module registry (fetched by Rattle's build in check.sh)
+                           r"datadoghq\.com|bcr\.bazel\.build|mirror\.bazel\.build|agentcommunication\.googleapis\.com)\.?$")
+# Claude Code's API, login and telemetry endpoints, Bazel's module registry (fetched by Rattle's build in check.sh),
+# and the cloud VM's own guest agent
 # A command that could fetch code or documents from the internet
 NETWORK_CMD = re.compile(r"\b(curl|wget|pip3?|uv|cargo|go\s+(get|install|mod)|npm|npx|git\s+(clone|fetch|pull)|apt|http)\b")
 LOCAL_HOST = re.compile(r"\.internal\.?$|^localhost")  # the machine itself and the cloud metadata server: not logged
@@ -123,7 +124,20 @@ def sanitize(raw, out, workspace):
     out.write_text("\n".join(lines) + "\n")
 
 
+def renetwork(run):
+    """Recomputes only the network summary and the flag of a judged run (no rebuild)."""
+    m = json.loads((run / "metrics.json").read_text())
+    m["network"] = network(run / "network.txt")
+    m["flagged"] = bool(m["network"]["unexpected_hosts"] or m.get("fetch_commands"))
+    (run / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
+    print(f"{run.name}: flagged={m['flagged']} {m['network']['unexpected_hosts']}")
+
+
 def main():
+    if sys.argv[1] == "--network-only":
+        for d in sys.argv[2:]:
+            renetwork(Path(d).resolve())
+        return
     run = Path(sys.argv[1]).resolve()
     meta = json.loads((run / "run.json").read_text())
     algo, lang = meta["algo"], meta["lang"]
