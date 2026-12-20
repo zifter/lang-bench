@@ -16,6 +16,8 @@ ENV_FILE=${LANG_BENCH_ENV:-/opt/lang-bench/env.sh}
 algo_dir=$(ls -d 0?-"$ALGO")
 run_id=$(date -u +%Y%m%dT%H%M%SZ)-r$REP
 [ "$AGENT_CLI" = claude ] || run_id=$run_id-$AGENT_CLI
+# another model or effort is a separate series: its run folders carry the model name
+[ "$AGENT_CLI" != claude ] || [ "$MODEL-$EFFORT" = claude-opus-5-5-medium ] || run_id=$run_id-${MODEL#claude-}-$EFFORT
 out=$PWD/$algo_dir/$LANG_/agent-runs/$run_id
 ws=/home/$AGENT_USER/runs/$ALGO-$LANG_-$run_id
 mkdir -p "$out"

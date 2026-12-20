@@ -78,7 +78,8 @@ def agent_impls(algo, lang):
     out = []
     for mpath in sorted((algo_dir(algo) / lang / "agent-runs").glob("*/metrics.json")):
         m = json.loads(mpath.read_text())
-        if m.get("status") == "pass" and not m.get("flagged") and m.get("agent", "claude") == "claude":
+        if m.get("status") == "pass" and not m.get("flagged") and m.get("agent", "claude") == "claude" \
+                and m.get("model") == "claude-opus-5-5" and m.get("effort") == "medium":  # the main series only
             out.append(f"{lang}-agent{m['repeat']}")
     return sorted(set(out))
 

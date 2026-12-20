@@ -26,6 +26,7 @@ from agent.strip import strip_event  # noqa: E402
 
 # API list prices per million tokens (USD), for the API-price equivalent of a subscription run
 PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0},
+          "claude-fable-5-2": {"input": 8.0, "output": 40.0, "cache_read": 0.80, "cache_write_5m": 10.0, "cache_write_1h": 16.0},
           # OpenAI Standard tier (up to 272K input tokens), as published by price aggregators in December 2026
           "gpt-6.3-astra": {"input": 8.0, "output": 40.0, "cache_read": 0.40, "cache_write_5m": 0.0, "cache_write_1h": 0.0}}
 
