@@ -15,7 +15,7 @@ recomputes the medians.
 | Rattle on binary trees and k-nucleotide | 0.51–0.58 and 0.42–0.57 of Rust | main passes |
 | Rust source compiled by Rattle (dialect), binary trees / k-nucleotide | 0.57–0.59 / 0.39–0.52 of Rust | main passes, `rattle-dialect` |
 | Dialect vs Rust on the other algorithms within 6% except N-body | sieve 0.96–1.00, Base64 1.03–1.06, ChaCha20 0.95–0.97, inflate 0.94–1.03; N-body 1.14–1.35 | main passes |
-| Rust and C++ within 12% on four of seven | C++/Rust: sieve 0.89–0.95, Base64 0.97–1.00, ChaCha20 0.88–0.99, inflate 1.06–1.11 | main passes |
+| Rust and C++ within 13% on four of seven | C++/Rust: sieve 0.89–0.95, Base64 0.97–1.00, ChaCha20 0.88–0.99, inflate 1.05–1.13 (with the re-measured inflate passes) | main passes |
 | C++ k-nucleotide 2.1–2.7× Rust; N-body 26–38% slower | 2.12–2.68; 1.26–1.38 | main passes |
 | Go ties Rust on trees and hash maps; ChaCha20 2.2–2.8× | Go/Rust trees 1.01–1.07, k-nuc 0.95–1.04, ChaCha20 2.15–2.80 | main passes |
 | Go CPU time per wall second on binary trees | 2.51–2.59 | main passes, `cpu_ns`/`wall_ns` |
