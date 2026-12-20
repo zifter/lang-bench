@@ -79,7 +79,7 @@ Have Claude Code write one algorithm in one language and judge the result (Linux
 
 ## The matrix
 
-Six algorithms, from simple to hard, each in five languages. Every cell is a folder with the hand-written
+The algorithms, from simple to hard, each in five languages. Every cell is a folder with the hand-written
 solution, the stub the agent starts from, the exact prompt and the agent's runs.
 
 | | what it stresses | C++ | Rust | Go | Python | Rattle |
@@ -212,8 +212,8 @@ In short; the details are in [Run the benchmark](#run-the-benchmark) and
   fails the whole benchmark.
 - **Time the algorithm, not the I/O.** Each program measures only the call between `BEGIN ALGORITHM` and
   `END ALGORITHM` and reports it as `time_ns`. Wall time, CPU time and peak RSS are recorded next to it.
-- **Fresh processes, shuffled order.** One warm-up round and five measured rounds; in each round every job runs
-  once in a fresh process, in an order shuffled with a fixed seed, so drift of the machine spreads over all jobs.
+- **Fresh processes, shuffled order.** Warm-up rounds, then measured rounds; in each round every job runs once
+  in a fresh process, in an order shuffled with a fixed seed, so drift of the machine spreads over all jobs.
 - **One instruction set everywhere.** x86-64-v3 for every compiled language, no `-march=native`, so the same
   binary runs on every machine type.
 - **The agent gets the same task in every language.** The same stub and prompt template for every language,
@@ -245,8 +245,8 @@ In short; the details are in [Run the benchmark](#run-the-benchmark) and
 - Cloud machines share hosts. Two passes on the same machine type can differ in absolute time (by up to 1.7× on
   the memory-bound sieve so far); ratios within one pass are steadier. Each machine type is measured in more
   than one pass, at different times.
-- Five measured rounds per job. The quartiles are in `results.json`: read a difference of a few percent
-  together with them.
+- Each job is a small number of measured runs (the count is in each `results.json`, with the quartiles): read
+  a difference of a few percent together with the quartiles.
 - The agent experiment uses one model at one effort setting, a few repeats per cell, and the agent's own
   stochasticity. Rattle is new, so a model has seen far less Rattle than C++ or Python; the agent gets read
   access to Rattle's documentation for that reason.
