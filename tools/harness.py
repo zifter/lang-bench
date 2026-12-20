@@ -60,20 +60,38 @@ def spec(algo):
 
 
 def impl_src(algo, impl):
+    """Source folder of an implementation: <lang> is the reference solution, <lang>-<variant> a variant,
+    <lang>-agent<N> the code the agent wrote in repeat N (the passing run of that repeat)."""
     lang, _, variant = impl.partition("-")
     if lang not in LANGS:
         sys.exit(f"unknown language {lang!r} in {impl!r}; add it to langs.json")
     d = algo_dir(algo) / lang
+    m = re.fullmatch(r"agent(\d+)", variant)
+    if m:
+        runs = sorted(d.glob(f"agent-runs/*-r{m.group(1)}/metrics.json"))
+        return runs[-1].parent / "solution" if runs else d / "agent-runs" / "missing"
     return d / "variants" / variant if variant else d / "solution"
 
 
-def impls(algo, only=None):
+def agent_impls(algo, lang):
+    """agent<N> implementations whose run passed the judge."""
+    out = []
+    for mpath in sorted((algo_dir(algo) / lang / "agent-runs").glob("*/metrics.json")):
+        m = json.loads(mpath.read_text())
+        if m.get("status") == "pass" and not m.get("flagged"):
+            out.append(f"{lang}-agent{m['repeat']}")
+    return sorted(set(out))
+
+
+def impls(algo, only=None, agent=False):
     """Implementations of an algorithm that have a source and can run on this machine."""
     out = []
     for lang, cfg in LANGS.items():
         if cfg.get("only_on") and platform_tag() not in cfg["only_on"]:
             continue
         cands = [lang] + [f"{lang}-{v.name}" for v in sorted((algo_dir(algo) / lang / "variants").glob("*")) if v.is_dir()]
+        if agent:
+            cands += agent_impls(algo, lang)
         for impl in cands:
             if (impl_src(algo, impl) / cfg["source"]).exists() and (not only or impl in only or lang in only):
                 out.append(impl)
@@ -373,7 +391,7 @@ def bench(args):
 
     jobs, builds, cmds = [], {}, {}
     for a in sel_algos:
-        for impl in impls(a, only):
+        for impl in impls(a, only, agent=args.agent):
             cmd, rec = build(a, impl)
             cmds[(a, impl)] = cmd
             builds[f"{a}/{impl}"] = rec
@@ -491,29 +509,91 @@ def loc(algo, impl):
 
 # ── export for the web page
 
+LEVELS = {"sieve": "simple", "base64": "medium", "binary-trees": "medium", "k-nucleotide": "medium",
+          "nbody": "hard", "chacha20": "hard"}
+
+
+def aggregate(runs):
+    """Per machine type: every pass of the benchmark on it merged. For each job the median of the pass medians,
+    the range of the pass medians, and quartiles of all observations pooled."""
+    groups = {}
+    for r in runs:
+        groups.setdefault(r["machine"].get("machine_type") or r["machine"]["label"], []).append(r)
+    machines = []
+    for mtype, rs in groups.items():
+        rs.sort(key=lambda r: r["run_id"])
+        m0 = rs[-1]["machine"]
+        results = {}
+        keys = {(o["algo"], o["impl"], o["size"]) for r in rs for o in r["observations"]}
+        for a, impl, size in sorted(keys):
+            # only passes that measured the current source of this implementation (an edited one starts afresh)
+            sha = lambda r: r["builds"].get(f"{a}/{impl}", {}).get("source_sha256")  # noqa: E731
+            have = [r for r in rs if impl in r["summary"].get(a, {}) and size in r["summary"][a][impl]]
+            same = [r for r in have if sha(r) == sha(have[-1])]
+            per_pass = [r["summary"][a][impl][size] for r in same]
+            obs = [o for r in same for o in r["observations"] if (o["algo"], o["impl"], o["size"]) == (a, impl, size)]
+            t = sorted(o["time_ns"] / 1e6 for o in obs)
+            q1, q3 = quantiles(t)
+            meds = [p["median_ms"] for p in per_pass]
+            results.setdefault(a[3:], {}).setdefault(impl, {})[size] = {
+                "median_ms": statistics.median(meds), "pass_min_ms": min(meds), "pass_max_ms": max(meds), "passes": len(meds),
+                "q1_ms": q1, "q3_ms": q3, "min_ms": t[0], "max_ms": t[-1], "n": len(t),
+                "wall_median_ms": statistics.median(o["wall_ns"] / 1e6 for o in obs),
+                "cpu_median_ms": statistics.median(o["cpu_ns"] / 1e6 for o in obs),
+                "rss_max_mib": max(o["rss_bytes"] for o in obs) / 2**20}
+        machines.append({
+            "id": mtype, "cpu": m0.get("cpu"), "cpu_platform": m0.get("cpu_platform"), "vcpus": m0.get("vcpus"),
+            "memory_gib": m0.get("memory_gib"), "os": m0.get("os"), "kernel": m0.get("kernel"),
+            "threads_per_core": m0.get("threads_per_core"), "avx512": m0.get("flags_avx512"),
+            "passes": [{"run_id": r["run_id"], "zone": r["machine"].get("zone"), "steal_ticks": r.get("steal_ticks"),
+                        "runs": r["config"]["runs"]} for r in rs],
+            "toolchains": rs[-1]["toolchains"], "commands": rs[-1]["commands"], "results": results})
+    order = ["c4-standard-8", "c4d-standard-8", "c3-standard-8"]
+    machines.sort(key=lambda m: order.index(m["id"]) if m["id"] in order else len(order))
+    return machines
+
+
+def agent_results(algo):
+    """Every agent run of an algorithm, per language: metrics and the code the agent wrote."""
+    out = {}
+    for lang in LANGS:
+        runs = []
+        for d in sorted((algo_dir(algo) / lang / "agent-runs").glob("*/metrics.json")):
+            m = json.loads(d.read_text())
+            src = d.parent / "solution"
+            files = {str(f.relative_to(src)): f.read_text() for f in sorted(src.rglob("*")) if f.is_file()}
+            keep = ("run_id", "repeat", "status", "wall_s", "wall_s_without_rate_limit", "duration_api_s", "turns",
+                    "tool_calls", "check_runs", "denied_tool_calls", "usage", "cost_usd_api_equivalent", "loc",
+                    "flagged", "integrity", "rate_limit_wait_s", "model", "effort", "claude_code", "agent_timed_out")
+            runs.append({**{k: m.get(k) for k in keep}, "files": files})
+        if runs:
+            out[lang] = runs
+    return out
+
+
 def export(args):
-    runs = []
-    for p in sorted((ROOT / "results").glob("*/results.json")):
-        r = json.loads(p.read_text())
-        r.pop("observations", None)  # the page needs summaries; raw observations stay in the repository
-        runs.append(r)
-    out = {"algos": []}
+    runs = [json.loads(p.read_text()) for p in sorted((ROOT / "results").glob("*/results.json"))]
+    out = {"langs": {k: {"name": v["name"]} for k, v in LANGS.items()}, "algos": [], "machines": aggregate(runs)}
     for a in algos():
         sp = spec(a)
-        entry = {"id": a[3:], "dir": a, "sizes": sp.SIZES, "doc": (sp.__doc__ or "").strip(), "impls": {}}
-        for impl in impls(a) + [i for i in all_impls_anywhere(a) if i not in impls(a)]:
+        entry = {"id": a[3:], "dir": a, "level": LEVELS.get(a[3:]), "sizes": sp.SIZES, "doc": (sp.__doc__ or "").strip(),
+                 "impls": {}, "agent": agent_results(a)}
+        for impl in all_impls_anywhere(a):
             lang = impl.split("-")[0]
             src = impl_src(a, impl)
-            files = {LANGS[lang]["source"]: (src / LANGS[lang]["source"]).read_text()}
-            for kind in ("specs", "proofs"):
-                for f in sorted((src / kind).rglob("*.antt")) if (src / kind).exists() else []:
+            files = {}
+            for f in sorted(src.rglob("*")):
+                if f.is_file() and f.suffix in (".rt", ".rs", ".cpp", ".go", ".py", ".antt") and "__pycache__" not in f.parts:
                     files[str(f.relative_to(src))] = f.read_text()
+            main = LANGS[lang]["source"]
+            files = {main: files.pop(main), **files}
             entry["impls"][impl] = {"lang": lang, "files": files, "loc": loc(a, impl)}
         out["algos"].append(entry)
-    out["langs"] = {k: {"name": v["name"]} for k, v in LANGS.items()}
-    out["runs"] = runs
+    disasm = ROOT / "results" / "disasm.json"
+    if disasm.exists():
+        out["disasm"] = json.loads(disasm.read_text())
     Path(args.file).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
-    print(f"wrote {args.file}: {len(out['algos'])} algorithms, {len(runs)} runs")
+    print(f"wrote {args.file}: {len(out['algos'])} algorithms, {len(out['machines'])} machine types, {len(runs)} passes")
 
 
 def all_impls_anywhere(algo):
@@ -561,6 +641,7 @@ def main():
     b.add_argument("--warmup", type=int, default=1)
     b.add_argument("--seed", type=int, default=20261220)
     b.add_argument("--label", help="machine label in the run id, e.g. c4-standard-8")
+    b.add_argument("--agent", action="store_true", help="also time the code the agent wrote (passing runs)")
     e = sub.add_parser("export")
     e.add_argument("file")
     s = sub.add_parser("summary")

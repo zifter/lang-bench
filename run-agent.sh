@@ -35,6 +35,7 @@ tools=("Read(./**)" "Edit(./**)" "Write(./**)" Glob Grep "Bash(./check.sh)" "Bas
 printf -v tools_q "'%s' " "${tools[@]}"
 
 claude_version=$(sudo -u "$AGENT_USER" -H bash -lc 'claude --version' | head -1)
+load_before=$(cut -d' ' -f1 /proc/loadavg)
 started=$(date +%s.%N)
 set +e
 sudo -u "$AGENT_USER" -H env -i HOME=/home/$AGENT_USER PATH="$PATH:/home/$AGENT_USER/.local/bin" TERM=dumb \
@@ -48,12 +49,13 @@ sudo -u "$AGENT_USER" -H env -i HOME=/home/$AGENT_USER PATH="$PATH:/home/$AGENT_
 status=${PIPESTATUS[0]}
 set -e
 ended=$(date +%s.%N)
+load_after=$(cut -d' ' -f1 /proc/loadavg)
 sleep 1
 sudo kill "$tcpdump_pid" 2>/dev/null || true
 
 cat > "$out/run.json" <<JSON
 {"run_id": "$run_id", "algo": "$algo_dir", "lang": "$LANG_", "repeat": $REP, "model": "$MODEL", "effort": "$EFFORT",
- "claude_code": "$claude_version", "workspace": "$ws", "allowed_tools": "$(printf '%s ' "${tools[@]}" | sed 's/"/\\"/g')", "timeout_min": $TIMEOUT_MIN, "exit_status": $status,
+ "claude_code": "$claude_version", "workspace": "$ws", "allowed_tools": "$(printf '%s ' "${tools[@]}" | sed 's/"/\\"/g')", "timeout_min": $TIMEOUT_MIN, "exit_status": $status, "load_avg": [$load_before, $load_after],
  "started": $started, "ended": $ended}
 JSON
 sudo cp -r "$ws/solution" "$out/solution"

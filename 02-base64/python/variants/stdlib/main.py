@@ -4,14 +4,14 @@ import sys
 import time
 
 # BEGIN ALGORITHM
-ALPHABET = frozenset(b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/")
-
-
 def decode(text: bytes) -> bytes | None:
     """The decoded bytes, or None if the text is not valid Base64 without padding."""
-    if len(text) % 4 or not ALPHABET.issuperset(text):
+    if len(text) % 4 or b"=" in text:
         return None
-    return binascii.a2b_base64(text, strict_mode=True)
+    try:
+        return binascii.a2b_base64(text, strict_mode=True)  # rejects any byte outside the alphabet
+    except binascii.Error:
+        return None
 # END ALGORITHM
 
 
