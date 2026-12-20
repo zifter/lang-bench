@@ -1,0 +1,4 @@
+# Pages that need a signed-in browser, or refuse automated requests
+^https://github\.com/zifter/lang-bench/security/advisories/new
+^https://github\.com/zifter/lang-bench/issues/new
+^https://www\.linkedin\.com/

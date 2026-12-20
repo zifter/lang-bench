@@ -1,0 +1,48 @@
+name: Bug
+description: A check, build, script or document in this repository does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a timing that does not match ours, use **Result discrepancy** instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected and what happened instead. Paste the command and its output.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Algorithm, implementation or script, for example `02-base64 / rust-unchecked` or `run-agent.sh`.
+    validations:
+      required: true
+  - type: dropdown
+    id: env
+    attributes:
+      label: Toolchains
+      options:
+        - Pinned, installed by tools/install-toolchains.sh
+        - Pinned, the Docker image
+        - My own toolchains (versions below)
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Environment
+      description: OS, CPU, and the output of `clang++ --version`, `rustc --version`, `go version`, `python3 --version` if relevant.
+      render: text
+    validations:
+      required: false
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: Output of `git rev-parse --short HEAD`.
+    validations:
+      required: false
