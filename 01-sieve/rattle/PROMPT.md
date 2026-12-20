@@ -7,7 +7,7 @@ Output: "<count> <largest>\n" — the number of primes p <= N and the largest su
 
 ## Your job
 
-`solution/src/main.rt` is a complete program except for the part marked TODO between `BEGIN ALGORITHM` and
+`solution/src/main.rs` is a complete program except for the part marked TODO between `BEGIN ALGORITHM` and
 `END ALGORITHM`. It already reads the input file, times the algorithm, prints the result and reports the time.
 Implement the marked functions there. You may add helper functions and types inside that region. Do not change
 the code outside it, `check.sh` or `tests/`.
