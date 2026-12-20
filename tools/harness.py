@@ -599,8 +599,11 @@ def export(args):
         sp = spec(a)
         entry = {"id": a[3:], "dir": a, "level": LEVELS.get(a[3:]), "sizes": sp.SIZES, "doc": (sp.__doc__ or "").strip(),
                  "impls": {}, "agent": agent_results(a)}
+        measured_impls = {i for m in out["machines"] for i in m["results"].get(a[3:], {})}
         for impl in all_impls_anywhere(a):
             lang = impl.split("-")[0]
+            if lang == "rattle" and impl not in measured_impls:
+                continue  # a Rattle crate is shown once it has been built, proved and measured
             src = impl_src(a, impl)
             files = {}
             for f in sorted(src.rglob("*")):
