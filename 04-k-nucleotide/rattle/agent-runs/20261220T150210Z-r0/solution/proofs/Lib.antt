@@ -1,0 +1,98 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+from Rattle.core.specs.Lemmas.Auto use with_powers
+from Rattle.core.specs.Lemmas.Lists use at_replicate
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound, at_set_other, at_set_same
+from RattleGenerated.Prelude use List, Some, inl, inr, length, ℕ, ◌*◌, ◌+◌, ◌<◌, ◌^◌, ◌≡◌, ◌⊎◌
+from native.List use get_elem?, replicate, set
+from std.Path use ap, sym, ◌∙◌
+from Rattle.main.crate.needs use
+    algorithm-impl-Counts-add-invariant_of-self-then-slot-eq0-goal,
+    algorithm-impl-Counts-add-invariant_of-self-then-slot-key-goal,
+    algorithm-impl-Counts-with_room-invariant_of-result-goal
+
+-- Writing `value` to one slot of a table whose counts are at most `added` leaves them at most
+-- `added + 1`, if `value`'s count is.
+pub bump-bounded :
+    (slots : List ℕ) (i value added : ℕ) → i < length slots
+    → ((j s : ℕ) → get_elem? slots j ≡ Some s → s < (added + 1) * 2 ^ 64)
+    → value < (added + 2) * 2 ^ 64
+    → (j s : ℕ) → get_elem? (set slots i value) j ≡ Some s → s < (added + 2) * 2 ^ 64
+bump-bounded slots i value added inside old fresh j s found =
+  let cases : (j < i) ⊎ ((j ≡ i) ⊎ (i < j)) = omega in
+  elim cases [
+    inl below ↦
+      let other : get_elem? (set slots i value) j ≡ get_elem? slots j =
+        at_set_other slots i j value (λ same. omega only (below, same)) in
+      let before : s < (added + 1) * 2 ^ 64 = old j s (sym other ∙ found) in
+      omega only (before)
+  | inr rest ↦ elim rest [
+      inl same ↦ grind (at_set_same slots i value inside, found, same, fresh)
+    | inr above ↦
+        let other : get_elem? (set slots i value) j ≡ get_elem? slots j =
+          at_set_other slots i j value (λ same. omega only (above, same)) in
+        let before : s < (added + 1) * 2 ^ 64 = old j s (sym other ∙ found) in
+        omega only (before)
+    ]
+  ]
+
+pub ruleset default_tactic = (with_powers)
+
+pub algorithm-impl-Counts-with_room-invariant_of-result {𝓁}
+    : algorithm-impl-Counts-with_room-invariant_of-result-goal {𝓁}
+algorithm-impl-Counts-with_room-invariant_of-result known =
+  let size = known.size.result in
+  record {
+    fits = grind (with_powers, known.zeroed.ensures.len, known.size.is, known.prove);
+    bounded = λ j s found.
+      let below : j < length known.zeroed.result = at_bound known.zeroed.result j found in
+      let inside : j < size = grind (below, known.zeroed.ensures.len) in
+      let nothing : ℕ = 0 in
+      let zeros : get_elem? (replicate size nothing) j ≡ Some nothing = at_replicate size j nothing inside in
+      let zero : s ≡ 0 = grind (zeros, found, known.zeroed.ensures.elements) in
+      omega only (zero);
+  }
+
+pub algorithm-impl-Counts-add-invariant_of-self-then-slot-eq0 {𝓁}
+    : algorithm-impl-Counts-add-invariant_of-self-then-slot-eq0-goal {𝓁}
+algorithm-impl-Counts-add-invariant_of-self-then-slot-eq0 known =
+  let old = known.args.self.old in
+  let i = known.probe.i in
+  let value = 18446744073709551616 + known.args.key in
+  let slots-are : known.borrow-deref_mut.new ≡ set old.slots i value =
+    grind (known.deref_mut.ensures.before, known.deref_mut.ensures.after, known.end-value) in
+  let inside : i < length old.slots = grind (known.probe.invariant, known.ranges.self-invariant.fits) in
+  let small : value < (old.added + 2) * 2 ^ 64 = omega only (known.ranges.key) in
+  record {
+    fits = grind (slots-are, known.ranges.self-invariant.fits);
+    bounded = λ j s found.
+      let after : s < (old.added + 2) * 2 ^ 64 =
+        bump-bounded old.slots i value old.added inside known.ranges.self-invariant.bounded small j s
+          (ap (λ list. get_elem? list j) (sym slots-are) ∙ found) in
+      omega only (after);
+  }
+
+pub algorithm-impl-Counts-add-invariant_of-self-then-slot-key {𝓁}
+    : algorithm-impl-Counts-add-invariant_of-self-then-slot-key-goal {𝓁}
+algorithm-impl-Counts-add-invariant_of-self-then-slot-key known =
+  let old = known.args.self.old in
+  let i = known.probe.i in
+  let slot = known.element-value.value in
+  let value = slot + 18446744073709551616 in
+  let slots-are : known.borrow-deref_mut-then-slot-key.new ≡ set old.slots i value =
+    grind (known.deref_mut-then-slot-key.ensures.before, known.deref_mut-then-slot-key.ensures.after,
+      known.end-value) in
+  let inside : i < length old.slots = grind (known.probe.invariant, known.ranges.self-invariant.fits) in
+  let found-slot : get_elem? old.slots i ≡ Some slot =
+    grind (known.deref-slot.ensures.value, known.element-value.is) in
+  let before : slot < (old.added + 1) * 2 ^ 64 = known.ranges.self-invariant.bounded i slot found-slot in
+  let small : value < (old.added + 2) * 2 ^ 64 = omega only (before) in
+  record {
+    fits = grind (slots-are, known.ranges.self-invariant.fits);
+    bounded = λ j s found.
+      let after : s < (old.added + 2) * 2 ^ 64 =
+        bump-bounded old.slots i value old.added inside known.ranges.self-invariant.bounded small j s
+          (ap (λ list. get_elem? list j) (sym slots-are) ∙ found) in
+      omega only (after);
+  }

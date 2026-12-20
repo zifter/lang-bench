@@ -1,0 +1,32 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use
+    algorithm-copy_match-given, algorithm-longest_length-given, algorithm-dynamic_tables-given,
+    algorithm-impl-Reader-refill_slow-given
+from RattleGenerated.Prelude use length, ℕ, ◌<◌, ◌≤◌, ◌+◌, ◌-◌, ◌*◌
+
+abbrev pub algorithm-impl-Reader-refill_slow {𝓁} : algorithm-impl-Reader-refill_slow-given {𝓁, _}
+algorithm-impl-Reader-refill_slow = record {
+  fill = λ now. (now.self.old.cnt ≤ 64) × (now.self.old.extra ≤ 8) × (now.self.old.cnt ≤ 8 * (now.self.old.pos + now.self.old.extra));
+  fill-measure = λ now. 64 - now.self.cnt;
+}
+
+abbrev pub algorithm-copy_match {𝓁} : algorithm-copy_match-given {𝓁, _}
+algorithm-copy_match = record {
+  copy = λ now. now.start < length now.out.old;
+  copy-measure = λ now. now.left;
+}
+
+abbrev pub algorithm-longest_length {𝓁} : algorithm-longest_length-given {𝓁, _}
+algorithm-longest_length = record {
+  kraft = λ now. now.longest < 16;
+}
+
+abbrev pub algorithm-dynamic_tables {𝓁} : algorithm-dynamic_tables-given {𝓁, _}
+algorithm-dynamic_tables = record {
+  order = λ now. now.ncl ≤ 19;
+  lengths = λ now. (now.i ≤ now.total) × (now.total ≤ 320) × (now.nlit ≤ 288) × (now.nlit ≤ now.total);
+  lengths-measure = λ now. now.total - now.i;
+  repeat = λ now. (now.i + now.rep ≤ now.total) × (now.total ≤ 320) × (now.nlit ≤ 288) × (now.nlit ≤ now.total);
+}

@@ -1,0 +1,103 @@
+// BEGIN ALGORITHM
+use std::collections::HashMap;
+
+pub const PROBES: [&str; 5] = ["GGT", "GGTA", "GGTATT", "GGTATTTTAATT", "GGTATTTTAATTTATAGT"];
+
+/// The 2-bit code of a base: A = 0, C = 1, G = 2, T = 3. Other bytes share these codes, so callers
+/// pack only text that `all_bases` accepts (the input holds nothing else).
+#[total]
+#[inline(always)]
+fn code(base: u8) -> u64 {
+    (((base >> 1) ^ (base >> 2)) & 3) as u64
+}
+
+/// Whether every byte of text is one of A, C, G, T.
+#[total]
+fn all_bases(text: &[u8]) -> bool {
+    for &byte in text {
+        if !(byte == b'A' || byte == b'C' || byte == b'G' || byte == b'T') {
+            return false;
+        }
+    }
+    true
+}
+
+/// The bases of kmer packed two bits apiece, the last base lowest.
+#[total]
+fn pack(kmer: &[u8]) -> u64 {
+    let mut key = 0;
+    for &base in kmer {
+        key = (key << 2) | code(base);
+    }
+    key
+}
+
+/// Counts every k-mer of dna, each keyed by the slice of dna where it occurs.
+#[total]
+fn count_slices(dna: &[u8], k: usize) -> HashMap<&[u8], u64> {
+    let mut counts: HashMap<&[u8], u64> = HashMap::new();
+    if k == 0 {
+        // The empty k-mer occurs before each base and at the end.
+        counts.insert(&dna[..0], dna.len() as u64 + 1);
+        return counts;
+    }
+    for kmer in dna.windows(k) {
+        let count = counts.entry(kmer).or_insert(0);
+        *count = count.wrapping_add(1);
+    }
+    counts
+}
+
+/// Counts every k-mer of dna, each keyed by its bases packed two bits apiece, the last base lowest.
+#[total]
+fn count_packed(dna: &[u8], k: usize) -> HashMap<u64, u64>
+    requires { 1 ≤ k × k ≤ 32 }
+{
+    if dna.len() < k {
+        return HashMap::new();
+    }
+    // Room for every distinct k-mer up front, so the map never grows while counting.
+    let windows = dna.len() - k + 1;
+    let distinct = if k < 16 && (1 << (2 * k)) < windows { 1 << (2 * k) } else { windows };
+    let mut counts: HashMap<u64, u64> = HashMap::with_capacity(distinct);
+    let mask = u64::MAX >> (64 - 2 * k);
+    let (head, tail) = dna.split_at(k - 1);
+    let mut key = pack(head);
+    for &base in tail {
+        key = ((key << 2) | code(base)) & mask;
+        let count = counts.entry(key).or_insert(0);
+        *count = count.wrapping_add(1);
+    }
+    counts
+}
+
+/// All k-mers of dna with their counts, most frequent first, then alphabetically. Use a hash map.
+#[total]
+pub fn frequencies(dna: &[u8], k: usize) -> Vec<(&[u8], u64)> {
+    let counts = count_slices(dna, k);
+    let mut sorted: Vec<(&[u8], u64)> = Vec::new();
+    for (kmer, count) in counts {
+        sorted.push((kmer, count));
+    }
+    sorted.sort_unstable_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
+    sorted
+}
+
+/// How many times probe occurs in dna (overlaps count): count all k-mers of its length in a hash map.
+#[total]
+pub fn occurrences(dna: &[u8], probe: &str) -> u64 {
+    let bases = probe.as_bytes();
+    let k = bases.len();
+    if 1 <= k && k <= 32 && all_bases(bases) {
+        match count_packed(dna, k).get(&pack(bases)) {
+            Some(&count) => count,
+            None => 0,
+        }
+    } else {
+        match count_slices(dna, k).get(bases) {
+            Some(&count) => count,
+            None => 0,
+        }
+    }
+}
+// END ALGORITHM
