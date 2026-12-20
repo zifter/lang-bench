@@ -1,0 +1,9094 @@
+{
+ "run_id": "20261220T182454Z-c3-standard-8",
+ "date": "20261220",
+ "machine": {
+  "platform": "linux-x86_64",
+  "label": "c3-standard-8",
+  "kernel": "7.0.0-1021-gcp",
+  "python_harness": "3.12.3",
+  "cpu": "Intel(R) Xeon(R) Platinum 8481C CPU @ 2.70GHz",
+  "vcpus": 8,
+  "memory_gib": 31,
+  "os": "Ubuntu 24.04.5 LTS",
+  "flags_avx512": true,
+  "threads_per_core": "2",
+  "machine_type": "c3-standard-8",
+  "zone": "europe-west4-a",
+  "cpu_platform": "Intel Sapphire Rapids"
+ },
+ "toolchains": {
+  "cpp": "clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)",
+  "go": "go version go1.27.5 linux/amd64",
+  "python": "Python 3.15.3",
+  "rattle": "rattle 3237c1496bb7",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+ },
+ "commands": {
+  "cpp": {
+   "build": "{root}/tools/cxx -std=c++20 -O3 {isa_c} -o {out} {srcfile}",
+   "run": "{out}"
+  },
+  "go": {
+   "build": "go build -trimpath -o {out} {srcfile}",
+   "run": "{out}"
+  },
+  "python": {
+   "build": "",
+   "run": "{python} {srcfile}"
+  },
+  "rattle": {
+   "build": "{root}/tools/rattle-build.sh {src} {out}",
+   "run": "{out}"
+  },
+  "rust": {
+   "build": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort {isa_rust} -o {out} {srcfile}",
+   "run": "{out}"
+  }
+ },
+ "isa": {
+  "level": "x86-64-v3",
+  "c": [
+   "-march=x86-64-v3"
+  ],
+  "rust": [
+   "-C",
+   "target-cpu=x86-64-v3"
+  ],
+  "env": {
+   "GOAMD64": "v3"
+  }
+ },
+ "config": {
+  "runs": 20,
+  "warmup_rounds": 10,
+  "seed": 20261220,
+  "order": "all jobs shuffled each round",
+  "sizes": {
+   "04-k-nucleotide": {
+    "S": 100000,
+    "M": 1000000,
+    "L": 10000000
+   }
+  },
+  "timeout_s": 900
+ },
+ "steal_ticks": 0,
+ "builds": {
+  "04-k-nucleotide/cpp-agent1": {
+   "source_sha256": "d9c3eb5ea8f41123820c24a1b6b0266e6a9a6ae9b9af0f293028c783879346c1",
+   "build_s": 1.06,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/04-k-nucleotide/cpp-agent1/main 04-k-nucleotide/cpp/agent-runs/20261220T092419Z-r1/solution/main.cpp",
+   "binary_sha256": "fa982ff734be89d709ae3a11a93475bcbc14b545d0078901afeaae92471391e0"
+  },
+  "04-k-nucleotide/cpp-agent2": {
+   "source_sha256": "87c9cb49419560a45d6d0a942f44f9aaee8a1ffea866c4aa333326b3a9fa1c2b",
+   "build_s": 1.09,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/04-k-nucleotide/cpp-agent2/main 04-k-nucleotide/cpp/agent-runs/20261220T103022Z-r2/solution/main.cpp",
+   "binary_sha256": "c16b2aff970b4106e521136d4840749422c01300b22b06c58f0bcab09ee99183"
+  },
+  "04-k-nucleotide/cpp-agent3": {
+   "source_sha256": "4a8a7484bb547ef23567f0379bb4f4bb469aa1889607ebfd417f431974cf5e65",
+   "build_s": 1.15,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/04-k-nucleotide/cpp-agent3/main 04-k-nucleotide/cpp/agent-runs/20261220T105353Z-r3/solution/main.cpp",
+   "binary_sha256": "c02b9dd3e45c5d38b5679316de7db2962ae14a13798cbb6693db8ca6e1e02b6a"
+  },
+  "04-k-nucleotide/rust-agent1": {
+   "source_sha256": "17f544a542993909a05332f761b5735cf6ff8d3556180f989e0a802205a1f400",
+   "build_s": 0.39,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/04-k-nucleotide/rust-agent1/main 04-k-nucleotide/rust/agent-runs/20261220T092315Z-r1/solution/main.rs",
+   "binary_sha256": "9562f025878b0dca70ccd2518b6c50a3a2ead024534882469cab96decca32a8f"
+  },
+  "04-k-nucleotide/rust-agent2": {
+   "source_sha256": "f058b2fdc173aa3b972ee39a7987696f456c051be934488218e70e46b9af3953",
+   "build_s": 0.38,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/04-k-nucleotide/rust-agent2/main 04-k-nucleotide/rust/agent-runs/20261220T102900Z-r2/solution/main.rs",
+   "binary_sha256": "1550e7c24b77d5f0a9a7de37a7369f0b4cfe54fbd0f5650f1603cefa3725f256"
+  },
+  "04-k-nucleotide/rust-agent3": {
+   "source_sha256": "dea02b9065ac35bff64ea2bb76e87ebf8a48b8fbca00d33f4af2f855e6925f62",
+   "build_s": 0.38,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/04-k-nucleotide/rust-agent3/main 04-k-nucleotide/rust/agent-runs/20261220T105203Z-r3/solution/main.rs",
+   "binary_sha256": "3b0099d270ee8281f422b59f97f328a5440ba3d834700045aa4629881633e1c3"
+  },
+  "04-k-nucleotide/go-agent1": {
+   "source_sha256": "d9e7a7a43233173977a62056bfcaaed0be56018f16b512d617810e91b0618c38",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/04-k-nucleotide/go-agent1/main 04-k-nucleotide/go/agent-runs/20261220T092531Z-r1/solution/main.go",
+   "binary_sha256": "b09377857f56a09b080954b9741de13165a6e3264319b052a6a24e50dcfdf10f"
+  },
+  "04-k-nucleotide/go-agent2": {
+   "source_sha256": "5418e2ba1003cff390563a3c52cc8cf336fabc80e06135a8024112c32a5aed8f",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/04-k-nucleotide/go-agent2/main 04-k-nucleotide/go/agent-runs/20261220T102822Z-r2/solution/main.go",
+   "binary_sha256": "ddae3ada0bc4520d2c7952b3449150c171775eabb17e15a43d351a37f6b5f9e6"
+  },
+  "04-k-nucleotide/go-agent3": {
+   "source_sha256": "47d52022f354c915ee6b046fe644a66eb897aad4e0f664c85fb996d00162dcd3",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/04-k-nucleotide/go-agent3/main 04-k-nucleotide/go/agent-runs/20261220T105305Z-r3/solution/main.go",
+   "binary_sha256": "0eef0823154a36ce53d639b103d454bd0c2681616193a6328773b094c90291ab"
+  },
+  "04-k-nucleotide/python-agent1": {
+   "source_sha256": "68d4636f69628b6a211eddc18b14c6598122cdbeeb52d64b4f59fd20f78610c6"
+  },
+  "04-k-nucleotide/python-agent2": {
+   "source_sha256": "ce22c97c9542f129e33c0c17e92945aa08d60b8779e32030f1a3dd790a5c3e77"
+  },
+  "04-k-nucleotide/python-agent3": {
+   "source_sha256": "7eff0d7ca2177fa35a82b764e6e864c9f5b69ff83caa2af3ab2c8bf09c15bacf"
+  },
+  "04-k-nucleotide/rattle-agent1": {
+   "source_sha256": "854d09bb57795103585d3d00c1b3c6c2e61c4812c894a05814fa0cde88f63a82",
+   "build_s": 6.08,
+   "build_cmd": "tools/rattle-build.sh 04-k-nucleotide/rattle/agent-runs/20261220T124604Z-r1/solution .cache/build/04-k-nucleotide/rattle-agent1/main",
+   "binary_sha256": "738495b5b50435ca043af84414e5ec42a7c2364b9c5f30bc1e588decd15209c8"
+  },
+  "04-k-nucleotide/rattle-agent2": {
+   "source_sha256": "18615da33408245dc767c1def5d0f359b7b1fdd77a6f073feb5a207074147e1b",
+   "build_s": 6.62,
+   "build_cmd": "tools/rattle-build.sh 04-k-nucleotide/rattle/agent-runs/20261220T133341Z-r2/solution .cache/build/04-k-nucleotide/rattle-agent2/main",
+   "binary_sha256": "84cb2684c19437737358f0977a94f4e404262337baa5d61057e8933df38cc217"
+  }
+ },
+ "fixtures": {
+  "04-k-nucleotide": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty.in\n8c9dbdafde27be96f0413a3be0497ccc04c7c54bbfcddf106b1fa39ed7a1682b  public/empty.out\n333e0a1e27815d0ceee55c473fe3dc93d56c63e3bee2b3b4aee8eed6d70191a3  public/one.in\n9ef8db95f48759dd006009c58731b9bdb3dd972b60c1d080f494760715301ad8  public/one.out\nb1c8bfd8a08388362a20b69912ec42b7a734c5ff62e646c5c87193536de53aed  public/tiny.in\n49744113f9a1732be9b40905a606d24a315e18ec3b055a69ad0eb1b71752599e  public/tiny.out\nf23aa9c5fc8fe090e0ea351895764ef60a5d8f21d0a6f0437b30292f9efcd364  public/probe-overlap.in\n72bb20b658424b792a233996c9dd79ed1608d8b4b9798f34cbfd68096aea5855  public/probe-overlap.out\na5389b866370e399f9ba8aa075e324214649cf742f5bb3d8c210efe523d71ffe  public/random-1k.in\n0035d8671486b603fb034fa069167e90a81136ffc2a16fdbc1cdccab114979cc  public/random-1k.out\naccfa1bfd42dee013b50a7beed5503196d527c39e262ff8016f1e82836c988f8  public/random-50k.in\n6efebc91fbda382b152a403b5e57fd5e0a3e4427ce0eee591b8bffdcf5bd97c4  public/random-50k.out\ne7c4684a2da9caf5c6921b7e8f4d6a4e45d22ba5fcaebf4edd003ff5ac05fc1d  bench/S.in  (100000)\n8c99e3b2ca6bdfc350204d90ccf23466ec9bd65c3b3e4ea262abb57468a887d8  bench/M.in  (1000000)\n603155fc8b04f438cecef7dbd781092eaca0572839d8d6b666d35f1b6dbdc182  bench/L.in  (10000000)\n"
+ },
+ "summary": {
+  "04-k-nucleotide": {
+   "cpp-agent1": {
+    "L": {
+     "n": 20,
+     "median_ms": 1642.2597855,
+     "q1_ms": 1632.6576429999998,
+     "q3_ms": 1659.12239825,
+     "min_ms": 1622.800026,
+     "max_ms": 1690.299877,
+     "sd_ms": 18.08000741688965,
+     "wall_median_ms": 1683.158583,
+     "cpu_median_ms": 1682.804,
+     "rss_max_mib": 810.90625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 9.4895615,
+     "q1_ms": 9.368420500000001,
+     "q3_ms": 9.62145675,
+     "min_ms": 8.565548,
+     "max_ms": 10.516179,
+     "sd_ms": 0.4667518709822394,
+     "wall_median_ms": 12.186723,
+     "cpu_median_ms": 12.006,
+     "rss_max_mib": 10.109375
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 126.095263,
+     "q1_ms": 124.08712125,
+     "q3_ms": 132.61240600000002,
+     "min_ms": 121.82577,
+     "max_ms": 138.762488,
+     "sd_ms": 5.080619761881392,
+     "wall_median_ms": 133.517933,
+     "cpu_median_ms": 133.305,
+     "rss_max_mib": 66.30078125
+    }
+   },
+   "go-agent1": {
+    "S": {
+     "n": 20,
+     "median_ms": 12.153226499999999,
+     "q1_ms": 11.984843999999999,
+     "q3_ms": 12.358830999999999,
+     "min_ms": 11.732932,
+     "max_ms": 14.306119,
+     "sd_ms": 0.8282603661154982,
+     "wall_median_ms": 14.306206,
+     "cpu_median_ms": 15.0964995,
+     "rss_max_mib": 6.1875
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 3495.4959639999997,
+     "q1_ms": 3461.0058074999997,
+     "q3_ms": 3536.19970525,
+     "min_ms": 3386.903855,
+     "max_ms": 3573.047169,
+     "sd_ms": 55.20762957362629,
+     "wall_median_ms": 3528.8889245,
+     "cpu_median_ms": 3551.0515,
+     "rss_max_mib": 591.5625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 213.58084300000002,
+     "q1_ms": 205.1071355,
+     "q3_ms": 235.07912025,
+     "min_ms": 192.265172,
+     "max_ms": 267.439111,
+     "sd_ms": 20.579308933073136,
+     "wall_median_ms": 219.616134,
+     "cpu_median_ms": 224.66049900000002,
+     "rss_max_mib": 48.15625
+    }
+   },
+   "go-agent2": {
+    "M": {
+     "n": 20,
+     "median_ms": 267.4105135,
+     "q1_ms": 261.28502949999995,
+     "q3_ms": 277.39277225,
+     "min_ms": 253.74152,
+     "max_ms": 296.470945,
+     "sd_ms": 12.407097882988612,
+     "wall_median_ms": 273.2665855,
+     "cpu_median_ms": 280.7435,
+     "rss_max_mib": 64.125
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 4041.7067500000003,
+     "q1_ms": 3980.61207525,
+     "q3_ms": 4159.45942825,
+     "min_ms": 3843.846519,
+     "max_ms": 4270.925113,
+     "sd_ms": 131.73323150111764,
+     "wall_median_ms": 4082.207799,
+     "cpu_median_ms": 4110.3294995,
+     "rss_max_mib": 485.96875
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 11.8526745,
+     "q1_ms": 11.612165749999999,
+     "q3_ms": 13.40146575,
+     "min_ms": 10.743836,
+     "max_ms": 14.323516,
+     "sd_ms": 1.0675772547323708,
+     "wall_median_ms": 13.993425,
+     "cpu_median_ms": 14.8565,
+     "rss_max_mib": 6.25
+    }
+   },
+   "rattle-agent1": {
+    "L": {
+     "n": 20,
+     "median_ms": 2266.9720155,
+     "q1_ms": 2215.3259605,
+     "q3_ms": 2300.7191865,
+     "min_ms": 2203.536828,
+     "max_ms": 2339.310045,
+     "sd_ms": 45.61973400163919,
+     "wall_median_ms": 2278.187912,
+     "cpu_median_ms": 2277.8884995,
+     "rss_max_mib": 457.84765625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 14.868146500000002,
+     "q1_ms": 14.80986875,
+     "q3_ms": 14.965332749999998,
+     "min_ms": 14.318155,
+     "max_ms": 15.261099,
+     "sd_ms": 0.18689669630081163,
+     "wall_median_ms": 16.5194605,
+     "cpu_median_ms": 16.3404995,
+     "rss_max_mib": 8.39453125
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 160.1317325,
+     "q1_ms": 158.92634825,
+     "q3_ms": 162.13570950000002,
+     "min_ms": 156.861304,
+     "max_ms": 166.910016,
+     "sd_ms": 2.4274442689907296,
+     "wall_median_ms": 165.444317,
+     "cpu_median_ms": 165.2615,
+     "rss_max_mib": 65.14453125
+    }
+   },
+   "cpp-agent2": {
+    "L": {
+     "n": 20,
+     "median_ms": 1759.322831,
+     "q1_ms": 1750.0648175000001,
+     "q3_ms": 1770.4525965,
+     "min_ms": 1732.938842,
+     "max_ms": 1802.196129,
+     "sd_ms": 17.635111206904423,
+     "wall_median_ms": 1800.141309,
+     "cpu_median_ms": 1799.799,
+     "rss_max_mib": 810.90625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 10.183672999999999,
+     "q1_ms": 10.10853275,
+     "q3_ms": 10.39894225,
+     "min_ms": 10.000938,
+     "max_ms": 10.906838,
+     "sd_ms": 0.24585764950951758,
+     "wall_median_ms": 12.804617,
+     "cpu_median_ms": 12.6344995,
+     "rss_max_mib": 10.09765625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 134.63844799999998,
+     "q1_ms": 133.080907,
+     "q3_ms": 137.21233175000003,
+     "min_ms": 130.268754,
+     "max_ms": 147.039947,
+     "sd_ms": 4.1454971303602655,
+     "wall_median_ms": 142.26067849999998,
+     "cpu_median_ms": 142.05700000000002,
+     "rss_max_mib": 66.30078125
+    }
+   },
+   "rust-agent1": {
+    "M": {
+     "n": 20,
+     "median_ms": 69.6227765,
+     "q1_ms": 69.08672425,
+     "q3_ms": 70.99378025,
+     "min_ms": 66.287139,
+     "max_ms": 82.423851,
+     "sd_ms": 3.604153224734053,
+     "wall_median_ms": 71.9523895,
+     "cpu_median_ms": 71.7675,
+     "rss_max_mib": 37.171875
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 4.5594,
+     "q1_ms": 4.5256125,
+     "q3_ms": 4.6150225,
+     "min_ms": 4.496799,
+     "max_ms": 4.784281,
+     "sd_ms": 0.09362927107676199,
+     "wall_median_ms": 6.394311,
+     "cpu_median_ms": 6.1684995,
+     "rss_max_mib": 4.37109375
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 1253.6712995,
+     "q1_ms": 1243.5914412500001,
+     "q3_ms": 1288.95481825,
+     "min_ms": 1226.467769,
+     "max_ms": 1335.290757,
+     "sd_ms": 33.47449644387264,
+     "wall_median_ms": 1261.0263894999998,
+     "cpu_median_ms": 1260.7655,
+     "rss_max_mib": 419.7578125
+    }
+   },
+   "go-agent3": {
+    "L": {
+     "n": 20,
+     "median_ms": 3533.070014,
+     "q1_ms": 3489.3993852500003,
+     "q3_ms": 3568.62945675,
+     "min_ms": 3356.378221,
+     "max_ms": 3612.859967,
+     "sd_ms": 71.21734137644341,
+     "wall_median_ms": 3577.785919,
+     "cpu_median_ms": 3595.4714995,
+     "rss_max_mib": 591.46875
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 216.3099875,
+     "q1_ms": 207.97599475,
+     "q3_ms": 250.9813465,
+     "min_ms": 179.496686,
+     "max_ms": 276.430569,
+     "sd_ms": 27.32951849135564,
+     "wall_median_ms": 222.74922800000002,
+     "cpu_median_ms": 227.6055,
+     "rss_max_mib": 75.21875
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 12.332065,
+     "q1_ms": 11.947114000000001,
+     "q3_ms": 12.76655175,
+     "min_ms": 11.303089,
+     "max_ms": 14.132288,
+     "sd_ms": 0.7976064457991668,
+     "wall_median_ms": 14.661151499999999,
+     "cpu_median_ms": 15.4089995,
+     "rss_max_mib": 6.625
+    }
+   },
+   "rattle-agent2": {
+    "S": {
+     "n": 20,
+     "median_ms": 4.3749985,
+     "q1_ms": 4.3088365,
+     "q3_ms": 4.521216,
+     "min_ms": 4.095572,
+     "max_ms": 4.631708,
+     "sd_ms": 0.1491857794990069,
+     "wall_median_ms": 5.7273075,
+     "cpu_median_ms": 5.5625,
+     "rss_max_mib": 2.6875
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 1094.1148014999999,
+     "q1_ms": 1067.61110625,
+     "q3_ms": 1121.6527632500001,
+     "min_ms": 1017.769767,
+     "max_ms": 1288.055756,
+     "sd_ms": 62.9370632650824,
+     "wall_median_ms": 1102.1601185,
+     "cpu_median_ms": 1101.9205000000002,
+     "rss_max_mib": 284.0
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 63.597374,
+     "q1_ms": 63.03879975,
+     "q3_ms": 65.327438,
+     "min_ms": 62.291206,
+     "max_ms": 70.58728,
+     "sd_ms": 2.269934005798739,
+     "wall_median_ms": 67.2371785,
+     "cpu_median_ms": 66.903999,
+     "rss_max_mib": 35.5625
+    }
+   },
+   "cpp-agent3": {
+    "S": {
+     "n": 20,
+     "median_ms": 10.353741,
+     "q1_ms": 10.29064075,
+     "q3_ms": 10.420537750000001,
+     "min_ms": 9.486676,
+     "max_ms": 11.385704,
+     "sd_ms": 0.3243400957459179,
+     "wall_median_ms": 13.0191245,
+     "cpu_median_ms": 12.8235,
+     "rss_max_mib": 10.09765625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 1802.249534,
+     "q1_ms": 1793.4621232499999,
+     "q3_ms": 1820.16498075,
+     "min_ms": 1764.740163,
+     "max_ms": 1840.434331,
+     "sd_ms": 19.829277154382062,
+     "wall_median_ms": 1841.8671610000001,
+     "cpu_median_ms": 1841.513,
+     "rss_max_mib": 810.90625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 137.49393750000002,
+     "q1_ms": 134.889254,
+     "q3_ms": 139.41800725000002,
+     "min_ms": 131.584579,
+     "max_ms": 150.879953,
+     "sd_ms": 4.884510773015897,
+     "wall_median_ms": 144.7989105,
+     "cpu_median_ms": 144.6054995,
+     "rss_max_mib": 66.30078125
+    }
+   },
+   "python-agent1": {
+    "M": {
+     "n": 20,
+     "median_ms": 1235.173718,
+     "q1_ms": 1212.790305,
+     "q3_ms": 1259.1399827500002,
+     "min_ms": 1180.349941,
+     "max_ms": 1320.044709,
+     "sd_ms": 37.50434819329057,
+     "wall_median_ms": 1273.0880395,
+     "cpu_median_ms": 1272.7935,
+     "rss_max_mib": 136.2734375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 100.26625200000001,
+     "q1_ms": 99.44915425,
+     "q3_ms": 100.80771675,
+     "min_ms": 98.782223,
+     "max_ms": 106.572666,
+     "sd_ms": 1.7700414121205559,
+     "wall_median_ms": 133.48972400000002,
+     "cpu_median_ms": 133.1475,
+     "rss_max_mib": 29.05078125
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 15366.107200999999,
+     "q1_ms": 15160.645360999999,
+     "q3_ms": 15554.153019250001,
+     "min_ms": 14761.689894,
+     "max_ms": 15747.002013,
+     "sd_ms": 289.4193146680221,
+     "wall_median_ms": 15415.945455000001,
+     "cpu_median_ms": 15412.0125,
+     "rss_max_mib": 931.3203125
+    }
+   },
+   "rust-agent2": {
+    "S": {
+     "n": 20,
+     "median_ms": 4.505623999999999,
+     "q1_ms": 4.470998,
+     "q3_ms": 4.555968,
+     "min_ms": 4.347164,
+     "max_ms": 4.76663,
+     "sd_ms": 0.09385536575054426,
+     "wall_median_ms": 6.2796125,
+     "cpu_median_ms": 6.105999499999999,
+     "rss_max_mib": 4.375
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 1309.3598455000001,
+     "q1_ms": 1288.5960635,
+     "q3_ms": 1327.36269075,
+     "min_ms": 1278.599852,
+     "max_ms": 1360.219808,
+     "sd_ms": 25.345521105175468,
+     "wall_median_ms": 1318.958982,
+     "cpu_median_ms": 1318.7129995,
+     "rss_max_mib": 451.625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 119.84099900000001,
+     "q1_ms": 118.58687725,
+     "q3_ms": 122.380854,
+     "min_ms": 117.638367,
+     "max_ms": 129.955333,
+     "sd_ms": 3.1243916379092598,
+     "wall_median_ms": 123.6176205,
+     "cpu_median_ms": 123.441,
+     "rss_max_mib": 69.03125
+    }
+   },
+   "python-agent3": {
+    "L": {
+     "n": 20,
+     "median_ms": 16084.9308605,
+     "q1_ms": 15821.869225,
+     "q3_ms": 16302.85799475,
+     "min_ms": 15635.833499,
+     "max_ms": 16706.260122,
+     "sd_ms": 330.02457068680553,
+     "wall_median_ms": 16136.22131,
+     "cpu_median_ms": 16130.9765,
+     "rss_max_mib": 931.7734375
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 1308.968742,
+     "q1_ms": 1282.036228,
+     "q3_ms": 1332.97482975,
+     "min_ms": 1257.868031,
+     "max_ms": 1370.809394,
+     "sd_ms": 33.42875599125188,
+     "wall_median_ms": 1346.3647225,
+     "cpu_median_ms": 1345.9705,
+     "rss_max_mib": 136.765625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 107.43418199999999,
+     "q1_ms": 106.52884524999999,
+     "q3_ms": 108.15399875,
+     "min_ms": 104.403538,
+     "max_ms": 113.70097,
+     "sd_ms": 2.1128819792920517,
+     "wall_median_ms": 140.6702735,
+     "cpu_median_ms": 140.434,
+     "rss_max_mib": 29.31640625
+    }
+   },
+   "python-agent2": {
+    "L": {
+     "n": 20,
+     "median_ms": 15269.8180225,
+     "q1_ms": 14907.31263125,
+     "q3_ms": 15594.92749425,
+     "min_ms": 14740.550124,
+     "max_ms": 16096.932882,
+     "sd_ms": 383.8027359586761,
+     "wall_median_ms": 15320.513257999999,
+     "cpu_median_ms": 15314.427499500001,
+     "rss_max_mib": 931.28515625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 1231.0666350000001,
+     "q1_ms": 1216.89738075,
+     "q3_ms": 1259.00883875,
+     "min_ms": 1182.088795,
+     "max_ms": 1299.035335,
+     "sd_ms": 31.445264595535075,
+     "wall_median_ms": 1268.4823975,
+     "cpu_median_ms": 1267.8645000000001,
+     "rss_max_mib": 136.27734375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 100.165302,
+     "q1_ms": 99.46797950000001,
+     "q3_ms": 100.840544,
+     "min_ms": 98.15113,
+     "max_ms": 112.638237,
+     "sd_ms": 3.2108951057064075,
+     "wall_median_ms": 133.20054399999998,
+     "cpu_median_ms": 133.0104995,
+     "rss_max_mib": 28.83203125
+    }
+   },
+   "rust-agent3": {
+    "M": {
+     "n": 20,
+     "median_ms": 72.849538,
+     "q1_ms": 71.72680100000001,
+     "q3_ms": 73.88499275000001,
+     "min_ms": 69.146733,
+     "max_ms": 84.24789,
+     "sd_ms": 3.711682201459042,
+     "wall_median_ms": 75.22031150000001,
+     "cpu_median_ms": 75.0175,
+     "rss_max_mib": 37.17578125
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 948.0489745,
+     "q1_ms": 923.36542275,
+     "q3_ms": 997.1345535,
+     "min_ms": 892.695875,
+     "max_ms": 1040.730202,
+     "sd_ms": 50.72416905168064,
+     "wall_median_ms": 955.3173340000001,
+     "cpu_median_ms": 954.9324995,
+     "rss_max_mib": 283.75390625
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 4.8537125,
+     "q1_ms": 4.82034175,
+     "q3_ms": 4.89293775,
+     "min_ms": 4.667994,
+     "max_ms": 4.989008,
+     "sd_ms": 0.06824889234981264,
+     "wall_median_ms": 6.620706,
+     "cpu_median_ms": 6.442999,
+     "rss_max_mib": 4.375
+    }
+   }
+  }
+ },
+ "observations": [
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1690299877,
+   "wall_ns": 1730204334,
+   "cpu_ns": 1729863000,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 12254277,
+   "wall_ns": 14621003,
+   "cpu_ns": 15420000,
+   "rss_bytes": 6324224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 296470945,
+   "wall_ns": 303449922,
+   "cpu_ns": 310994999,
+   "rss_bytes": 64880640
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 9576976,
+   "wall_ns": 12218022,
+   "cpu_ns": 12052000,
+   "rss_bytes": 10485760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 3571738767,
+   "wall_ns": 3617889302,
+   "cpu_ns": 3637507000,
+   "rss_bytes": 620298240
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 4268502159,
+   "wall_ns": 4310823512,
+   "cpu_ns": 4338937000,
+   "rss_bytes": 509575168
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 2301196710,
+   "wall_ns": 2313101537,
+   "cpu_ns": 2312789000,
+   "rss_bytes": 480083968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 13462344,
+   "wall_ns": 15817959,
+   "cpu_ns": 16767000,
+   "rss_bytes": 6520832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1754264650,
+   "wall_ns": 1793897192,
+   "cpu_ns": 1793620000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 15261099,
+   "wall_ns": 17092736,
+   "cpu_ns": 16900000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 76326508,
+   "wall_ns": 78692849,
+   "cpu_ns": 78515000,
+   "rss_bytes": 38903808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 10473439,
+   "wall_ns": 13361196,
+   "cpu_ns": 13170000,
+   "rss_bytes": 10588160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 133997105,
+   "wall_ns": 141190078,
+   "cpu_ns": 140994999,
+   "rss_bytes": 69488640
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 3570009918,
+   "wall_ns": 3617303226,
+   "cpu_ns": 3637366000,
+   "rss_bytes": 604209152
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 242403499,
+   "wall_ns": 251263022,
+   "cpu_ns": 254594000,
+   "rss_bytes": 78872576
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 4631708,
+   "wall_ns": 6101128,
+   "cpu_ns": 5926000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 10589588,
+   "wall_ns": 13189200,
+   "cpu_ns": 13023000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 1289772284,
+   "wall_ns": 1326936672,
+   "cpu_ns": 1326651000,
+   "rss_bytes": 142860288
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 4412710,
+   "wall_ns": 6227442,
+   "cpu_ns": 6088000,
+   "rss_bytes": 4587520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 267439111,
+   "wall_ns": 273270102,
+   "cpu_ns": 279035000,
+   "rss_bytes": 42106880
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 16706260122,
+   "wall_ns": 16758723911,
+   "cpu_ns": 16754475000,
+   "rss_bytes": 976752640
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 12308619,
+   "wall_ns": 14694247,
+   "cpu_ns": 15660000,
+   "rss_bytes": 6520832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 100800110,
+   "wall_ns": 134328616,
+   "cpu_ns": 134137000,
+   "rss_bytes": 30195712
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 16096932882,
+   "wall_ns": 16147053420,
+   "cpu_ns": 16145484000,
+   "rss_bytes": 976158720
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 77787401,
+   "wall_ns": 80154589,
+   "cpu_ns": 79943999,
+   "rss_bytes": 38912000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1027111298,
+   "wall_ns": 1034824313,
+   "cpu_ns": 1034526000,
+   "rss_bytes": 297467904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 159904674,
+   "wall_ns": 164977738,
+   "cpu_ns": 164756000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 1264636047,
+   "wall_ns": 1303103219,
+   "cpu_ns": 1302579000,
+   "rss_bytes": 142811136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 4890102,
+   "wall_ns": 6647131,
+   "cpu_ns": 6474000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1813193402,
+   "wall_ns": 1853149962,
+   "cpu_ns": 1852866999,
+   "rss_bytes": 850268160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 15646208714,
+   "wall_ns": 15694431488,
+   "cpu_ns": 15691576000,
+   "rss_bytes": 976203776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1324048208,
+   "wall_ns": 1334380158,
+   "cpu_ns": 1334061999,
+   "rss_bytes": 473497600
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 141037379,
+   "wall_ns": 147899591,
+   "cpu_ns": 147704000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 1370809394,
+   "wall_ns": 1408572149,
+   "cpu_ns": 1408302000,
+   "rss_bytes": 143343616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 111568101,
+   "wall_ns": 146497638,
+   "cpu_ns": 146302000,
+   "rss_bytes": 30674944
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 134263159,
+   "wall_ns": 141325486,
+   "cpu_ns": 141133000,
+   "rss_bytes": 69505024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 103877798,
+   "wall_ns": 137046853,
+   "cpu_ns": 136838000,
+   "rss_bytes": 30117888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1183059886,
+   "wall_ns": 1190437508,
+   "cpu_ns": 1190138000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 4714487,
+   "wall_ns": 6588516,
+   "cpu_ns": 6413000,
+   "rss_bytes": 4440064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 63604812,
+   "wall_ns": 66951386,
+   "cpu_ns": 66808999,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1314014745,
+   "wall_ns": 1321630709,
+   "cpu_ns": 1321399000,
+   "rss_bytes": 440078336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 117682328,
+   "wall_ns": 121546007,
+   "cpu_ns": 121321000,
+   "rss_bytes": 72228864
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 239356404,
+   "wall_ns": 245420184,
+   "cpu_ns": 250948000,
+   "rss_bytes": 42139648
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 64952367,
+   "wall_ns": 68418995,
+   "cpu_ns": 68220000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 119080381,
+   "wall_ns": 123011811,
+   "cpu_ns": 122818000,
+   "rss_bytes": 72265728
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1658220230,
+   "wall_ns": 1699066331,
+   "cpu_ns": 1698805000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 4301647,
+   "wall_ns": 5687970,
+   "cpu_ns": 5515999,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 2328617047,
+   "wall_ns": 2339816245,
+   "cpu_ns": 2339523000,
+   "rss_bytes": 480088064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 15724995673,
+   "wall_ns": 15775095980,
+   "cpu_ns": 15772617000,
+   "rss_bytes": 976166912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1120347770,
+   "wall_ns": 1128294370,
+   "cpu_ns": 1127956999,
+   "rss_bytes": 297783296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 143748348,
+   "wall_ns": 151379759,
+   "cpu_ns": 151168000,
+   "rss_bytes": 69517312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1802196129,
+   "wall_ns": 1844397376,
+   "cpu_ns": 1843805999,
+   "rss_bytes": 850268160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1833570913,
+   "wall_ns": 1875501550,
+   "cpu_ns": 1875145000,
+   "rss_bytes": 850157568
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 1281281888,
+   "wall_ns": 1319567271,
+   "cpu_ns": 1319072000,
+   "rss_bytes": 142843904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 276838477,
+   "wall_ns": 284208833,
+   "cpu_ns": 291641000,
+   "rss_bytes": 65273856
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 14306119,
+   "wall_ns": 16804522,
+   "cpu_ns": 17744000,
+   "rss_bytes": 5799936
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 3596036855,
+   "wall_ns": 3648239103,
+   "cpu_ns": 3666063000,
+   "rss_bytes": 617185280
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 4159338547,
+   "wall_ns": 4198508418,
+   "cpu_ns": 4226903000,
+   "rss_bytes": 508002304
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 10483414,
+   "wall_ns": 13184197,
+   "cpu_ns": 13007000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 100830537,
+   "wall_ns": 134066094,
+   "cpu_ns": 133892999,
+   "rss_bytes": 30117888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1272914287,
+   "wall_ns": 1280329725,
+   "cpu_ns": 1280026000,
+   "rss_bytes": 440082432
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 4788041,
+   "wall_ns": 6571802,
+   "cpu_ns": 6409999,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 4643035,
+   "wall_ns": 6304794,
+   "cpu_ns": 6170000,
+   "rss_bytes": 4562944
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 1332323844,
+   "wall_ns": 1368823536,
+   "cpu_ns": 1368278999,
+   "rss_bytes": 143249408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 107253156,
+   "wall_ns": 140517633,
+   "cpu_ns": 140312000,
+   "rss_bytes": 30740480
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 14309339,
+   "wall_ns": 16627785,
+   "cpu_ns": 17279000,
+   "rss_bytes": 6520832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 105313622,
+   "wall_ns": 139500312,
+   "cpu_ns": 139281000,
+   "rss_bytes": 30150656
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 138762488,
+   "wall_ns": 146457983,
+   "cpu_ns": 146273000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 15745487195,
+   "wall_ns": 15796381330,
+   "cpu_ns": 15790960000,
+   "rss_bytes": 976252928
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 15084475,
+   "wall_ns": 16979094,
+   "cpu_ns": 16805000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1343645201,
+   "wall_ns": 1353410484,
+   "cpu_ns": 1353155000,
+   "rss_bytes": 473563136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 1275953126,
+   "wall_ns": 1312859488,
+   "cpu_ns": 1312575000,
+   "rss_bytes": 142888960
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 12483436,
+   "wall_ns": 14932033,
+   "cpu_ns": 15799999,
+   "rss_bytes": 6422528
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 3573047169,
+   "wall_ns": 3627607659,
+   "cpu_ns": 3647906000,
+   "rss_bytes": 618725376
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1040730202,
+   "wall_ns": 1048056925,
+   "cpu_ns": 1047795000,
+   "rss_bytes": 297533440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 4776237,
+   "wall_ns": 6758092,
+   "cpu_ns": 6580000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 140476648,
+   "wall_ns": 147438217,
+   "cpu_ns": 147229000,
+   "rss_bytes": 69513216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 162397942,
+   "wall_ns": 167040228,
+   "cpu_ns": 166862000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 10146527,
+   "wall_ns": 12859299,
+   "cpu_ns": 12686000,
+   "rss_bytes": 10481664
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 16592375646,
+   "wall_ns": 16642321556,
+   "cpu_ns": 16636969000,
+   "rss_bytes": 976748544
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 69301068,
+   "wall_ns": 71722796,
+   "cpu_ns": 71521000,
+   "rss_bytes": 38887424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 72029916,
+   "wall_ns": 74331036,
+   "cpu_ns": 74156000,
+   "rss_bytes": 38912000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 10243509,
+   "wall_ns": 12845162,
+   "cpu_ns": 12686000,
+   "rss_bytes": 10534912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 262278832,
+   "wall_ns": 267542846,
+   "cpu_ns": 272613000,
+   "rss_bytes": 43614208
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 246128808,
+   "wall_ns": 252866826,
+   "cpu_ns": 258484000,
+   "rss_bytes": 42016768
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 4666025,
+   "wall_ns": 6461227,
+   "cpu_ns": 6279000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 4432239,
+   "wall_ns": 5563451,
+   "cpu_ns": 5439000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 147039947,
+   "wall_ns": 154456725,
+   "cpu_ns": 154299000,
+   "rss_bytes": 69427200
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 82423851,
+   "wall_ns": 85186964,
+   "cpu_ns": 84989000,
+   "rss_bytes": 38973440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 2324667455,
+   "wall_ns": 2336751276,
+   "cpu_ns": 2336204000,
+   "rss_bytes": 480079872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 9327352,
+   "wall_ns": 12000405,
+   "cpu_ns": 11834999,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 4777614,
+   "wall_ns": 6416034,
+   "cpu_ns": 6253000,
+   "rss_bytes": 4587520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 13790706,
+   "wall_ns": 15783267,
+   "cpu_ns": 16730000,
+   "rss_bytes": 6553600
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 12071996,
+   "wall_ns": 13966240,
+   "cpu_ns": 14900000,
+   "rss_bytes": 6127616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 113700970,
+   "wall_ns": 147077746,
+   "cpu_ns": 146907999,
+   "rss_bytes": 30601216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 148001332,
+   "wall_ns": 155425391,
+   "cpu_ns": 155233999,
+   "rss_bytes": 69505024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 4214170653,
+   "wall_ns": 4258613653,
+   "cpu_ns": 4288145000,
+   "rss_bytes": 503676928
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 276430569,
+   "wall_ns": 282828494,
+   "cpu_ns": 288533000,
+   "rss_bytes": 43253760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 136409981,
+   "wall_ns": 144016225,
+   "cpu_ns": 143808000,
+   "rss_bytes": 69431296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 14040817,
+   "wall_ns": 16338332,
+   "cpu_ns": 17260000,
+   "rss_bytes": 6455296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1347406556,
+   "wall_ns": 1357562979,
+   "cpu_ns": 1357317999,
+   "rss_bytes": 473485312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 15031347,
+   "wall_ns": 16898063,
+   "cpu_ns": 16698000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 1320044709,
+   "wall_ns": 1358515804,
+   "cpu_ns": 1357651000,
+   "rss_bytes": 142684160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 292290444,
+   "wall_ns": 300279791,
+   "cpu_ns": 307521999,
+   "rss_bytes": 67239936
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1791069507,
+   "wall_ns": 1832292523,
+   "cpu_ns": 1831973000,
+   "rss_bytes": 850268160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 3577296837,
+   "wall_ns": 3628865241,
+   "cpu_ns": 3647719000,
+   "rss_bytes": 602374144
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 63016863,
+   "wall_ns": 66533324,
+   "cpu_ns": 66335999,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 1316230705,
+   "wall_ns": 1352696098,
+   "cpu_ns": 1352484000,
+   "rss_bytes": 143339520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1288055756,
+   "wall_ns": 1296836282,
+   "cpu_ns": 1296286000,
+   "rss_bytes": 297783296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 1272442150,
+   "wall_ns": 1310591237,
+   "cpu_ns": 1306714999,
+   "rss_bytes": 142827520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 100439907,
+   "wall_ns": 133347128,
+   "cpu_ns": 133162999,
+   "rss_bytes": 30199808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 16643512475,
+   "wall_ns": 16692417218,
+   "cpu_ns": 16688047000,
+   "rss_bytes": 976752640
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 3515668432,
+   "wall_ns": 3548243223,
+   "cpu_ns": 3574741000,
+   "rss_bytes": 324042752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 10422535,
+   "wall_ns": 13106272,
+   "cpu_ns": 12927999,
+   "rss_bytes": 10534912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1827162655,
+   "wall_ns": 1866797403,
+   "cpu_ns": 1866523000,
+   "rss_bytes": 850259968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 125911355,
+   "wall_ns": 129727629,
+   "cpu_ns": 129537999,
+   "rss_bytes": 72200192
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1328820241,
+   "wall_ns": 1336172491,
+   "cpu_ns": 1335891999,
+   "rss_bytes": 440143872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 15706131685,
+   "wall_ns": 15756926170,
+   "cpu_ns": 15755623000,
+   "rss_bytes": 976244736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 100056145,
+   "wall_ns": 134121189,
+   "cpu_ns": 133025000,
+   "rss_bytes": 30109696
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1663758654,
+   "wall_ns": 1703987719,
+   "cpu_ns": 1703688000,
+   "rss_bytes": 850296832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 10124391,
+   "wall_ns": 12710729,
+   "cpu_ns": 12535999,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 72376403,
+   "wall_ns": 74573337,
+   "cpu_ns": 74420000,
+   "rss_bytes": 38977536
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 15747002013,
+   "wall_ns": 15797091847,
+   "cpu_ns": 15791061000,
+   "rss_bytes": 976068608
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1007645637,
+   "wall_ns": 1015417398,
+   "cpu_ns": 1015137000,
+   "rss_bytes": 297467904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 4549214,
+   "wall_ns": 6464361,
+   "cpu_ns": 6284000,
+   "rss_bytes": 4534272
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 163193581,
+   "wall_ns": 168446452,
+   "cpu_ns": 168249999,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 3586208617,
+   "wall_ns": 3626408181,
+   "cpu_ns": 3646091000,
+   "rss_bytes": 615088128
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 11463440,
+   "wall_ns": 13655763,
+   "cpu_ns": 14447000,
+   "rss_bytes": 5996544
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 74803351,
+   "wall_ns": 77074774,
+   "cpu_ns": 76880000,
+   "rss_bytes": 38862848
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 1252387555,
+   "wall_ns": 1290921339,
+   "cpu_ns": 1290599000,
+   "rss_bytes": 142688256
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 2308136520,
+   "wall_ns": 2318827786,
+   "cpu_ns": 2318303000,
+   "rss_bytes": 480075776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 64384240,
+   "wall_ns": 68030375,
+   "cpu_ns": 67760000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 100590864,
+   "wall_ns": 132811333,
+   "cpu_ns": 132604000,
+   "rss_bytes": 30232576
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 120353447,
+   "wall_ns": 124405808,
+   "cpu_ns": 124216000,
+   "rss_bytes": 72380416
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 15763709152,
+   "wall_ns": 15815073302,
+   "cpu_ns": 15809334999,
+   "rss_bytes": 976261120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1840434331,
+   "wall_ns": 1879687651,
+   "cpu_ns": 1879204000,
+   "rss_bytes": 850288640
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 73840519,
+   "wall_ns": 76157612,
+   "cpu_ns": 75955000,
+   "rss_bytes": 38912000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1038870963,
+   "wall_ns": 1045855272,
+   "cpu_ns": 1045585999,
+   "rss_bytes": 297533440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 15741540923,
+   "wall_ns": 15794209803,
+   "cpu_ns": 15792791000,
+   "rss_bytes": 976248832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 3567645862,
+   "wall_ns": 3615238350,
+   "cpu_ns": 3634343000,
+   "rss_bytes": 599195648
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 14943328,
+   "wall_ns": 16561476,
+   "cpu_ns": 16383000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 255819466,
+   "wall_ns": 261581615,
+   "cpu_ns": 266686999,
+   "rss_bytes": 43253760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 233653359,
+   "wall_ns": 239251667,
+   "cpu_ns": 244665000,
+   "rss_bytes": 44072960
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1778092626,
+   "wall_ns": 1818741557,
+   "cpu_ns": 1818471000,
+   "rss_bytes": 850268160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 109042465,
+   "wall_ns": 142978118,
+   "cpu_ns": 142206000,
+   "rss_bytes": 30609408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 4667994,
+   "wall_ns": 6441630,
+   "cpu_ns": 6249999,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 1345798544,
+   "wall_ns": 1383321439,
+   "cpu_ns": 1383070000,
+   "rss_bytes": 143347712
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 1262123336,
+   "wall_ns": 1299423151,
+   "cpu_ns": 1299181000,
+   "rss_bytes": 142794752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 10368837,
+   "wall_ns": 13334100,
+   "cpu_ns": 13108000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 10732583,
+   "wall_ns": 13655457,
+   "cpu_ns": 13471000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 112638237,
+   "wall_ns": 146872838,
+   "cpu_ns": 146663000,
+   "rss_bytes": 30146560
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 166910016,
+   "wall_ns": 171785344,
+   "cpu_ns": 171080000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 4592540,
+   "wall_ns": 6451840,
+   "cpu_ns": 6280000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 9062173,
+   "wall_ns": 11410937,
+   "cpu_ns": 11275000,
+   "rss_bytes": 10534912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 16498663905,
+   "wall_ns": 16548652752,
+   "cpu_ns": 16542843000,
+   "rss_bytes": 976613376
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 279055658,
+   "wall_ns": 285316072,
+   "cpu_ns": 292292999,
+   "rss_bytes": 64356352
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 4270925113,
+   "wall_ns": 4310040575,
+   "cpu_ns": 4337587000,
+   "rss_bytes": 507215872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1168954066,
+   "wall_ns": 1177046430,
+   "cpu_ns": 1176780000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 4311233,
+   "wall_ns": 5661875,
+   "cpu_ns": 5476999,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 150879953,
+   "wall_ns": 158842347,
+   "cpu_ns": 158675000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 133969330,
+   "wall_ns": 141497212,
+   "cpu_ns": 141289000,
+   "rss_bytes": 69492736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1360219808,
+   "wall_ns": 1369990234,
+   "cpu_ns": 1369695000,
+   "rss_bytes": 473559040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 12522211,
+   "wall_ns": 14881889,
+   "cpu_ns": 16004999,
+   "rss_bytes": 6193152
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 13444869,
+   "wall_ns": 15703751,
+   "cpu_ns": 16625000,
+   "rss_bytes": 6553600
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1305223318,
+   "wall_ns": 1313022597,
+   "cpu_ns": 1312757000,
+   "rss_bytes": 440041472
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1643122920,
+   "wall_ns": 1684651508,
+   "cpu_ns": 1684317000,
+   "rss_bytes": 850268160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 4589589,
+   "wall_ns": 6388082,
+   "cpu_ns": 6207000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 135257343,
+   "wall_ns": 142316386,
+   "cpu_ns": 142163999,
+   "rss_bytes": 69521408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 84247890,
+   "wall_ns": 86620326,
+   "cpu_ns": 86430000,
+   "rss_bytes": 38969344
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 4528729,
+   "wall_ns": 6367686,
+   "cpu_ns": 6170999,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 12747329,
+   "wall_ns": 15089353,
+   "cpu_ns": 15885000,
+   "rss_bytes": 6418432
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1037804932,
+   "wall_ns": 1045208293,
+   "cpu_ns": 1044946999,
+   "rss_bytes": 297467904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 248532107,
+   "wall_ns": 254340981,
+   "cpu_ns": 259691999,
+   "rss_bytes": 43646976
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 16200180827,
+   "wall_ns": 16251878836,
+   "cpu_ns": 16246558000,
+   "rss_bytes": 976527360
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 3520489649,
+   "wall_ns": 3552095349,
+   "cpu_ns": 3576414000,
+   "rss_bytes": 341671936
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1673756132,
+   "wall_ns": 1715407516,
+   "cpu_ns": 1715016000,
+   "rss_bytes": 850079744
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 10559506,
+   "wall_ns": 13504911,
+   "cpu_ns": 13328000,
+   "rss_bytes": 10575872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 100305025,
+   "wall_ns": 134784629,
+   "cpu_ns": 134106000,
+   "rss_bytes": 30461952
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1778673285,
+   "wall_ns": 1819060728,
+   "cpu_ns": 1818726000,
+   "rss_bytes": 850259968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 160358791,
+   "wall_ns": 165863433,
+   "cpu_ns": 165648000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 4218224021,
+   "wall_ns": 4262318611,
+   "cpu_ns": 4290712000,
+   "rss_bytes": 506036224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 2339310045,
+   "wall_ns": 2351165113,
+   "cpu_ns": 2350867999,
+   "rss_bytes": 480071680
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 107801537,
+   "wall_ns": 141479603,
+   "cpu_ns": 141266000,
+   "rss_bytes": 30597120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 4502272,
+   "wall_ns": 6307623,
+   "cpu_ns": 6130999,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 63749929,
+   "wall_ns": 67164598,
+   "cpu_ns": 66998999,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1306986616,
+   "wall_ns": 1314119098,
+   "cpu_ns": 1313850000,
+   "rss_bytes": 440074240
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 1368980138,
+   "wall_ns": 1406462941,
+   "cpu_ns": 1405929000,
+   "rss_bytes": 143327232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 289626830,
+   "wall_ns": 296940899,
+   "cpu_ns": 304251999,
+   "rss_bytes": 65404928
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1344562080,
+   "wall_ns": 1354679983,
+   "cpu_ns": 1354219000,
+   "rss_bytes": 473460736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 15562373284,
+   "wall_ns": 15612241979,
+   "cpu_ns": 15606554999,
+   "rss_bytes": 976166912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 12066917,
+   "wall_ns": 14268877,
+   "cpu_ns": 14979000,
+   "rss_bytes": 6488064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 14868239,
+   "wall_ns": 16384144,
+   "cpu_ns": 16233000,
+   "rss_bytes": 8802304
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 14922119410,
+   "wall_ns": 14971188585,
+   "cpu_ns": 14966431000,
+   "rss_bytes": 976330752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 99151821,
+   "wall_ns": 131973999,
+   "cpu_ns": 131756999,
+   "rss_bytes": 30191616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 120120801,
+   "wall_ns": 123930609,
+   "cpu_ns": 123755000,
+   "rss_bytes": 72265728
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 3386903855,
+   "wall_ns": 3417466271,
+   "cpu_ns": 3441684999,
+   "rss_bytes": 329154560
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 1184690111,
+   "wall_ns": 1222615774,
+   "cpu_ns": 1222118000,
+   "rss_bytes": 142888960
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 10580899,
+   "wall_ns": 13462498,
+   "cpu_ns": 13288000,
+   "rss_bytes": 10395648
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 137771347,
+   "wall_ns": 145035759,
+   "cpu_ns": 144880999,
+   "rss_bytes": 69505024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 11774072,
+   "wall_ns": 14032060,
+   "cpu_ns": 14943000,
+   "rss_bytes": 6029312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 124334433,
+   "wall_ns": 131541844,
+   "cpu_ns": 131376000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1808657175,
+   "wall_ns": 1848703493,
+   "cpu_ns": 1848406000,
+   "rss_bytes": 850202624
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 4629362,
+   "wall_ns": 6032186,
+   "cpu_ns": 5853000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1064971014,
+   "wall_ns": 1072613671,
+   "cpu_ns": 1072357000,
+   "rss_bytes": 297730048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 131427479,
+   "wall_ns": 139002227,
+   "cpu_ns": 138765000,
+   "rss_bytes": 69517312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 69938618,
+   "wall_ns": 72298153,
+   "cpu_ns": 72101000,
+   "rss_bytes": 38903808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 1227246624,
+   "wall_ns": 1264292612,
+   "cpu_ns": 1263425000,
+   "rss_bytes": 142491648
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 206791839,
+   "wall_ns": 213384464,
+   "cpu_ns": 218296000,
+   "rss_bytes": 43450368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 9490981,
+   "wall_ns": 12152820,
+   "cpu_ns": 11969000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 4923637,
+   "wall_ns": 6529767,
+   "cpu_ns": 6406000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 121825770,
+   "wall_ns": 128908431,
+   "cpu_ns": 128740000,
+   "rss_bytes": 69517312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 11732932,
+   "wall_ns": 13968954,
+   "cpu_ns": 14876999,
+   "rss_bytes": 6356992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 4544761,
+   "wall_ns": 6274678,
+   "cpu_ns": 6118999,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 4564337,
+   "wall_ns": 6131474,
+   "cpu_ns": 5988999,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 157193933,
+   "wall_ns": 161824551,
+   "cpu_ns": 161669000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1764740163,
+   "wall_ns": 1803969442,
+   "cpu_ns": 1803659999,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 10307050,
+   "wall_ns": 13055460,
+   "cpu_ns": 12839000,
+   "rss_bytes": 10567680
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1068491137,
+   "wall_ns": 1076233886,
+   "cpu_ns": 1076037000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 1269396490,
+   "wall_ns": 1306754761,
+   "cpu_ns": 1306452999,
+   "rss_bytes": 143171584
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 69108758,
+   "wall_ns": 71432169,
+   "cpu_ns": 71225000,
+   "rss_bytes": 38977536
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1285093560,
+   "wall_ns": 1294952104,
+   "cpu_ns": 1294682000,
+   "rss_bytes": 473493504
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 4312309,
+   "wall_ns": 5700939,
+   "cpu_ns": 5536000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 11303089,
+   "wall_ns": 13277633,
+   "cpu_ns": 14174999,
+   "rss_bytes": 6520832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 11690033,
+   "wall_ns": 13773476,
+   "cpu_ns": 14795000,
+   "rss_bytes": 6520832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 1215347459,
+   "wall_ns": 1253021386,
+   "cpu_ns": 1252557999,
+   "rss_bytes": 142839808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 15126886343,
+   "wall_ns": 15177075037,
+   "cpu_ns": 15175522000,
+   "rss_bytes": 976048128
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 253741520,
+   "wall_ns": 261015773,
+   "cpu_ns": 267291000,
+   "rss_bytes": 65110016
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 71753180,
+   "wall_ns": 74138040,
+   "cpu_ns": 73942000,
+   "rss_bytes": 38907904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 131165916,
+   "wall_ns": 138713739,
+   "cpu_ns": 138482000,
+   "rss_bytes": 69435392
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1641396651,
+   "wall_ns": 1681665658,
+   "cpu_ns": 1681291000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 10207412,
+   "wall_ns": 12815804,
+   "cpu_ns": 12639000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 2206599653,
+   "wall_ns": 2217536976,
+   "cpu_ns": 2217277000,
+   "rss_bytes": 480079872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 139065127,
+   "wall_ns": 146447051,
+   "cpu_ns": 146260000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 9234850,
+   "wall_ns": 11812977,
+   "cpu_ns": 11630000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 63476531,
+   "wall_ns": 67421310,
+   "cpu_ns": 66805000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 14909354,
+   "wall_ns": 16540132,
+   "cpu_ns": 16372999,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 98151130,
+   "wall_ns": 130732943,
+   "cpu_ns": 130531000,
+   "rss_bytes": 30199808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 107173365,
+   "wall_ns": 140288480,
+   "cpu_ns": 140092000,
+   "rss_bytes": 30629888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 3533086183,
+   "wall_ns": 3577885867,
+   "cpu_ns": 3595501999,
+   "rss_bytes": 620199936
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 202325217,
+   "wall_ns": 207921528,
+   "cpu_ns": 212874999,
+   "rss_bytes": 42041344
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 14907702180,
+   "wall_ns": 14957461096,
+   "cpu_ns": 14951537000,
+   "rss_bytes": 976289792
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 4887543,
+   "wall_ns": 6666907,
+   "cpu_ns": 6510000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 15820514017,
+   "wall_ns": 15870984982,
+   "cpu_ns": 15869506000,
+   "rss_bytes": 976789504
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 120386148,
+   "wall_ns": 124374272,
+   "cpu_ns": 124160000,
+   "rss_bytes": 72261632
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 3974769372,
+   "wall_ns": 4016772591,
+   "cpu_ns": 4042695999,
+   "rss_bytes": 506298368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 934142620,
+   "wall_ns": 941314856,
+   "cpu_ns": 941029999,
+   "rss_bytes": 297472000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 99348592,
+   "wall_ns": 132777545,
+   "cpu_ns": 132512999,
+   "rss_bytes": 30232576
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1230251614,
+   "wall_ns": 1237496089,
+   "cpu_ns": 1237226000,
+   "rss_bytes": 440147968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1734650343,
+   "wall_ns": 1774955762,
+   "cpu_ns": 1774627999,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 1187073319,
+   "wall_ns": 1224112665,
+   "cpu_ns": 1223881000,
+   "rss_bytes": 142856192
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 3502052409,
+   "wall_ns": 3547217792,
+   "cpu_ns": 3564870000,
+   "rss_bytes": 607158272
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 200297934,
+   "wall_ns": 206825888,
+   "cpu_ns": 211860999,
+   "rss_bytes": 42270720
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 126497735,
+   "wall_ns": 134220886,
+   "cpu_ns": 133985000,
+   "rss_bytes": 69505024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1242083903,
+   "wall_ns": 1249267513,
+   "cpu_ns": 1249005999,
+   "rss_bytes": 440078336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 206652103,
+   "wall_ns": 212220183,
+   "cpu_ns": 217425000,
+   "rss_bytes": 42565632
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 4603015,
+   "wall_ns": 6401890,
+   "cpu_ns": 6235000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 10276453,
+   "wall_ns": 12674260,
+   "cpu_ns": 12545000,
+   "rss_bytes": 10534912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1290192566,
+   "wall_ns": 1298912382,
+   "cpu_ns": 1298649999,
+   "rss_bytes": 473559040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 9779972,
+   "wall_ns": 12464111,
+   "cpu_ns": 12271999,
+   "rss_bytes": 10567680
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 14936798,
+   "wall_ns": 16525211,
+   "cpu_ns": 16353000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 159519719,
+   "wall_ns": 164706980,
+   "cpu_ns": 164517000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 137570052,
+   "wall_ns": 144932942,
+   "cpu_ns": 144716999,
+   "rss_bytes": 69431296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 3500381989,
+   "wall_ns": 3533726007,
+   "cpu_ns": 3558382000,
+   "rss_bytes": 319881216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 99422684,
+   "wall_ns": 132855244,
+   "cpu_ns": 132582000,
+   "rss_bytes": 30138368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 80739395,
+   "wall_ns": 83108816,
+   "cpu_ns": 82892000,
+   "rss_bytes": 38912000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 1189553647,
+   "wall_ns": 1226555024,
+   "cpu_ns": 1226315000,
+   "rss_bytes": 142864384
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1802083666,
+   "wall_ns": 1841306417,
+   "cpu_ns": 1840920000,
+   "rss_bytes": 850194432
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 63308267,
+   "wall_ns": 66908144,
+   "cpu_ns": 66707999,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1748940437,
+   "wall_ns": 1788543648,
+   "cpu_ns": 1788229000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 4562034,
+   "wall_ns": 6328266,
+   "cpu_ns": 6151999,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 118122139,
+   "wall_ns": 121837050,
+   "cpu_ns": 121682000,
+   "rss_bytes": 72204288
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 130268754,
+   "wall_ns": 137657290,
+   "cpu_ns": 137444000,
+   "rss_bytes": 69480448
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 10419872,
+   "wall_ns": 12993504,
+   "cpu_ns": 12808000,
+   "rss_bytes": 10567680
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 2209462659,
+   "wall_ns": 2220672141,
+   "cpu_ns": 2220382000,
+   "rss_bytes": 480088064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1042279874,
+   "wall_ns": 1049628850,
+   "cpu_ns": 1049388999,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 3854349571,
+   "wall_ns": 3896474014,
+   "cpu_ns": 3921368000,
+   "rss_bytes": 508002304
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 3383341609,
+   "wall_ns": 3419187552,
+   "cpu_ns": 3442646000,
+   "rss_bytes": 321880064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 1182088795,
+   "wall_ns": 1218941425,
+   "cpu_ns": 1218637000,
+   "rss_bytes": 142897152
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 1263098531,
+   "wall_ns": 1300227088,
+   "cpu_ns": 1299974000,
+   "rss_bytes": 143314944
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 11549647,
+   "wall_ns": 13744750,
+   "cpu_ns": 14453999,
+   "rss_bytes": 6258688
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 12070859,
+   "wall_ns": 14112490,
+   "cpu_ns": 14970999,
+   "rss_bytes": 6258688
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 12173304,
+   "wall_ns": 14106693,
+   "cpu_ns": 14980000,
+   "rss_bytes": 6455296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 4896507,
+   "wall_ns": 6451163,
+   "cpu_ns": 6323000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 67016675,
+   "wall_ns": 68987794,
+   "cpu_ns": 68844999,
+   "rss_bytes": 38969344
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 903720316,
+   "wall_ns": 910931645,
+   "cpu_ns": 910682999,
+   "rss_bytes": 297496576
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 4539483,
+   "wall_ns": 5936261,
+   "cpu_ns": 5761000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 99507897,
+   "wall_ns": 132268450,
+   "cpu_ns": 132087000,
+   "rss_bytes": 30212096
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 106564742,
+   "wall_ns": 139973126,
+   "cpu_ns": 139791999,
+   "rss_bytes": 30527488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 14740550124,
+   "wall_ns": 14790853965,
+   "cpu_ns": 14786681000,
+   "rss_bytes": 976199680
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 15772585999,
+   "wall_ns": 15821840070,
+   "cpu_ns": 15818757000,
+   "rss_bytes": 976441344
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 258734456,
+   "wall_ns": 265422625,
+   "cpu_ns": 272001000,
+   "rss_bytes": 65372160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1636019152,
+   "wall_ns": 1676468376,
+   "cpu_ns": 1676199000,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 14868066925,
+   "wall_ns": 14917618208,
+   "cpu_ns": 14915584999,
+   "rss_bytes": 976236544
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 192265172,
+   "wall_ns": 199068980,
+   "cpu_ns": 202670000,
+   "rss_bytes": 45023232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 12355511,
+   "wall_ns": 14642197,
+   "cpu_ns": 15392000,
+   "rss_bytes": 6946816
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 10280032,
+   "wall_ns": 12807468,
+   "cpu_ns": 12313999,
+   "rss_bytes": 10600448
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 1280848006,
+   "wall_ns": 1318280548,
+   "cpu_ns": 1318053999,
+   "rss_bytes": 143319040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1017769767,
+   "wall_ns": 1025517532,
+   "cpu_ns": 1025283000,
+   "rss_bytes": 297795584
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 1194386726,
+   "wall_ns": 1232284296,
+   "cpu_ns": 1232002000,
+   "rss_bytes": 142864384
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 131774046,
+   "wall_ns": 139247286,
+   "cpu_ns": 139048000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 892695875,
+   "wall_ns": 900283943,
+   "cpu_ns": 900003000,
+   "rss_bytes": 297472000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 4836996,
+   "wall_ns": 6751155,
+   "cpu_ns": 6585000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1278923380,
+   "wall_ns": 1288124387,
+   "cpu_ns": 1287861999,
+   "rss_bytes": 473493504
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 4509559,
+   "wall_ns": 6381655,
+   "cpu_ns": 6166000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 193863445,
+   "wall_ns": 199627751,
+   "cpu_ns": 204206000,
+   "rss_bytes": 43188224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 68085971,
+   "wall_ns": 70414729,
+   "cpu_ns": 70222000,
+   "rss_bytes": 38875136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 14905081449,
+   "wall_ns": 14952844829,
+   "cpu_ns": 14949846000,
+   "rss_bytes": 976195584
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 11972058,
+   "wall_ns": 14199168,
+   "cpu_ns": 15132000,
+   "rss_bytes": 6225920
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1748228422,
+   "wall_ns": 1788419156,
+   "cpu_ns": 1788173000,
+   "rss_bytes": 850296832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 1194869688,
+   "wall_ns": 1233726176,
+   "cpu_ns": 1233439999,
+   "rss_bytes": 142712832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 3871923373,
+   "wall_ns": 3913113947,
+   "cpu_ns": 3938137000,
+   "rss_bytes": 506560512
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 14942186521,
+   "wall_ns": 14993036165,
+   "cpu_ns": 14991679000,
+   "rss_bytes": 976302080
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 10110272,
+   "wall_ns": 12793430,
+   "cpu_ns": 12629999,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1773711731,
+   "wall_ns": 1813366424,
+   "cpu_ns": 1813122000,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 117638367,
+   "wall_ns": 121383122,
+   "cpu_ns": 121191000,
+   "rss_bytes": 72200192
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 257989692,
+   "wall_ns": 264234870,
+   "cpu_ns": 271204000,
+   "rss_bytes": 65142784
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1243611937,
+   "wall_ns": 1250954211,
+   "cpu_ns": 1250660000,
+   "rss_bytes": 439984128
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 62291206,
+   "wall_ns": 65959524,
+   "cpu_ns": 65722999,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 101855380,
+   "wall_ns": 134057299,
+   "cpu_ns": 133856000,
+   "rss_bytes": 30109696
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 179496686,
+   "wall_ns": 185295758,
+   "cpu_ns": 189387000,
+   "rss_bytes": 43745280
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 14763269,
+   "wall_ns": 16344091,
+   "cpu_ns": 16180000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 10743836,
+   "wall_ns": 12785282,
+   "cpu_ns": 13554000,
+   "rss_bytes": 6520832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 3356378221,
+   "wall_ns": 3385816991,
+   "cpu_ns": 3409340000,
+   "rss_bytes": 318210048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 4369606,
+   "wall_ns": 5753676,
+   "cpu_ns": 5588000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 70416597,
+   "wall_ns": 72586290,
+   "cpu_ns": 72436000,
+   "rss_bytes": 38907904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 132459483,
+   "wall_ns": 139841308,
+   "cpu_ns": 139642000,
+   "rss_bytes": 69472256
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 15684656742,
+   "wall_ns": 15734813521,
+   "cpu_ns": 15733550000,
+   "rss_bytes": 976539648
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 3458806098,
+   "wall_ns": 3505947203,
+   "cpu_ns": 3524670000,
+   "rss_bytes": 620167168
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 123866146,
+   "wall_ns": 131436373,
+   "cpu_ns": 131197000,
+   "rss_bytes": 69521408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 4489718,
+   "wall_ns": 6277587,
+   "cpu_ns": 6083000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 2216643169,
+   "wall_ns": 2227485294,
+   "cpu_ns": 2227181000,
+   "rss_bytes": 480075776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 158226120,
+   "wall_ns": 163496057,
+   "cpu_ns": 163279000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 105855589,
+   "wall_ns": 138650422,
+   "cpu_ns": 138139000,
+   "rss_bytes": 30642176
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 10322338,
+   "wall_ns": 12944802,
+   "cpu_ns": 12785999,
+   "rss_bytes": 10588160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 98917920,
+   "wall_ns": 132000514,
+   "cpu_ns": 131840999,
+   "rss_bytes": 30195712
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1622800026,
+   "wall_ns": 1663261625,
+   "cpu_ns": 1663007000,
+   "rss_bytes": 850280448
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 10085855,
+   "wall_ns": 12674861,
+   "cpu_ns": 12476000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 14893109202,
+   "wall_ns": 14942843173,
+   "cpu_ns": 14937328000,
+   "rss_bytes": 976269312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 102755726,
+   "wall_ns": 135543801,
+   "cpu_ns": 135363999,
+   "rss_bytes": 30117888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 1217686325,
+   "wall_ns": 1255245694,
+   "cpu_ns": 1254867000,
+   "rss_bytes": 142872576
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 2203536828,
+   "wall_ns": 2214835152,
+   "cpu_ns": 2214500000,
+   "rss_bytes": 480083968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 11863710,
+   "wall_ns": 14074270,
+   "cpu_ns": 15065000,
+   "rss_bytes": 6258688
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 4549008,
+   "wall_ns": 6586581,
+   "cpu_ns": 6031000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1732938842,
+   "wall_ns": 1773123946,
+   "cpu_ns": 1772885999,
+   "rss_bytes": 850255872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 893566425,
+   "wall_ns": 900701338,
+   "cpu_ns": 900444000,
+   "rss_bytes": 297533440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1785170259,
+   "wall_ns": 1825267346,
+   "cpu_ns": 1824976000,
+   "rss_bytes": 850259968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1633175605,
+   "wall_ns": 1673729375,
+   "cpu_ns": 1673445000,
+   "rss_bytes": 850247680
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 3393257048,
+   "wall_ns": 3421388699,
+   "cpu_ns": 3441486000,
+   "rss_bytes": 331513856
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1278599852,
+   "wall_ns": 1288340203,
+   "cpu_ns": 1288018000,
+   "rss_bytes": 473497600
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 14831931,
+   "wall_ns": 16556360,
+   "cpu_ns": 16350000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 136097644,
+   "wall_ns": 143323115,
+   "cpu_ns": 143123000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 4617879,
+   "wall_ns": 6055134,
+   "cpu_ns": 5854999,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1232948859,
+   "wall_ns": 1240057355,
+   "cpu_ns": 1239835000,
+   "rss_bytes": 440131584
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 13629370,
+   "wall_ns": 15943991,
+   "cpu_ns": 16921000,
+   "rss_bytes": 6094848
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 1180349941,
+   "wall_ns": 1217556848,
+   "cpu_ns": 1216770000,
+   "rss_bytes": 142680064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 69020623,
+   "wall_ns": 71389132,
+   "cpu_ns": 71191999,
+   "rss_bytes": 38907904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 133277532,
+   "wall_ns": 140937858,
+   "cpu_ns": 140720999,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 11948393,
+   "wall_ns": 14131322,
+   "cpu_ns": 14967999,
+   "rss_bytes": 6127616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 1257868031,
+   "wall_ns": 1295030122,
+   "cpu_ns": 1294807000,
+   "rss_bytes": 143409152
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 258849708,
+   "wall_ns": 265413362,
+   "cpu_ns": 272323000,
+   "rss_bytes": 65667072
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 196719372,
+   "wall_ns": 202975241,
+   "cpu_ns": 207209999,
+   "rss_bytes": 43843584
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 3843846519,
+   "wall_ns": 3887860906,
+   "cpu_ns": 3913455000,
+   "rss_bytes": 507346944
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 123002175,
+   "wall_ns": 130524964,
+   "cpu_ns": 130316999,
+   "rss_bytes": 69513216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 158530589,
+   "wall_ns": 163718740,
+   "cpu_ns": 163515000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 199962149,
+   "wall_ns": 205996834,
+   "cpu_ns": 210805000,
+   "rss_bytes": 43778048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 10386157,
+   "wall_ns": 13051651,
+   "cpu_ns": 12863000,
+   "rss_bytes": 10485760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 4513999,
+   "wall_ns": 6174571,
+   "cpu_ns": 6025000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1032287563,
+   "wall_ns": 1040164599,
+   "cpu_ns": 1039956999,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 118608107,
+   "wall_ns": 122506970,
+   "cpu_ns": 122294999,
+   "rss_bytes": 72110080
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 14761689894,
+   "wall_ns": 14811006226,
+   "cpu_ns": 14809636999,
+   "rss_bytes": 976060416
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 66452651,
+   "wall_ns": 69982524,
+   "cpu_ns": 69776999,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 9678768,
+   "wall_ns": 12286588,
+   "cpu_ns": 12112000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 100683046,
+   "wall_ns": 133424867,
+   "cpu_ns": 133252000,
+   "rss_bytes": 30216192
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 4810744,
+   "wall_ns": 6562413,
+   "cpu_ns": 6410000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 3450594959,
+   "wall_ns": 3498866565,
+   "cpu_ns": 3516851000,
+   "rss_bytes": 603291648
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 104403538,
+   "wall_ns": 136895478,
+   "cpu_ns": 136253000,
+   "rss_bytes": 30523392
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 71647664,
+   "wall_ns": 73995691,
+   "cpu_ns": 73799000,
+   "rss_bytes": 38977536
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 15756333209,
+   "wall_ns": 15807003597,
+   "cpu_ns": 15803131000,
+   "rss_bytes": 976617472
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 3442283163,
+   "wall_ns": 3491189159,
+   "cpu_ns": 3508682000,
+   "rss_bytes": 619511808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 15635833499,
+   "wall_ns": 15684763180,
+   "cpu_ns": 15682147000,
+   "rss_bytes": 976777216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1279532875,
+   "wall_ns": 1289069284,
+   "cpu_ns": 1288595000,
+   "rss_bytes": 473563136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 2231560185,
+   "wall_ns": 2242890489,
+   "cpu_ns": 2242512999,
+   "rss_bytes": 480047104
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 98919217,
+   "wall_ns": 131932287,
+   "cpu_ns": 131715000,
+   "rss_bytes": 30146560
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 3992180582,
+   "wall_ns": 4030913475,
+   "cpu_ns": 4056635000,
+   "rss_bytes": 506167296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 4380391,
+   "wall_ns": 5782719,
+   "cpu_ns": 5611000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 15171898367,
+   "wall_ns": 15221841361,
+   "cpu_ns": 15217887000,
+   "rss_bytes": 976297984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 264913063,
+   "wall_ns": 271324300,
+   "cpu_ns": 276545000,
+   "rss_bytes": 44302336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 4761619,
+   "wall_ns": 6642297,
+   "cpu_ns": 6442000,
+   "rss_bytes": 4509696
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 1219725134,
+   "wall_ns": 1258031988,
+   "cpu_ns": 1257842999,
+   "rss_bytes": 142827520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1251054190,
+   "wall_ns": 1258341267,
+   "cpu_ns": 1258063000,
+   "rss_bytes": 440045568
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 1214012124,
+   "wall_ns": 1252116058,
+   "cpu_ns": 1251828000,
+   "rss_bytes": 142827520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 4867864,
+   "wall_ns": 6613858,
+   "cpu_ns": 6428999,
+   "rss_bytes": 4583424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 11962237,
+   "wall_ns": 14005877,
+   "cpu_ns": 14958999,
+   "rss_bytes": 6127616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 10241871,
+   "wall_ns": 12716454,
+   "cpu_ns": 12564000,
+   "rss_bytes": 10571776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 107482555,
+   "wall_ns": 140729393,
+   "cpu_ns": 140480000,
+   "rss_bytes": 30720000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 4508976,
+   "wall_ns": 6304945,
+   "cpu_ns": 6142999,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1125567743,
+   "wall_ns": 1133196565,
+   "cpu_ns": 1132957000,
+   "rss_bytes": 297787392
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 3521365685,
+   "wall_ns": 3573298123,
+   "cpu_ns": 3591938000,
+   "rss_bytes": 619937792
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1756505874,
+   "wall_ns": 1797134853,
+   "cpu_ns": 1796830000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1793752145,
+   "wall_ns": 1832975538,
+   "cpu_ns": 1832507000,
+   "rss_bytes": 850268160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 10245919,
+   "wall_ns": 12810239,
+   "cpu_ns": 12622000,
+   "rss_bytes": 10575872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 11875852,
+   "wall_ns": 13927815,
+   "cpu_ns": 14809000,
+   "rss_bytes": 6356992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 213905885,
+   "wall_ns": 218888468,
+   "cpu_ns": 224110999,
+   "rss_bytes": 42926080
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 929912260,
+   "wall_ns": 937399059,
+   "cpu_ns": 936583000,
+   "rss_bytes": 297426944
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 69664997,
+   "wall_ns": 72007044,
+   "cpu_ns": 71813000,
+   "rss_bytes": 38912000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 15077948,
+   "wall_ns": 16677095,
+   "cpu_ns": 16485000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 1280538711,
+   "wall_ns": 1317298807,
+   "cpu_ns": 1316571000,
+   "rss_bytes": 143183872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1629287345,
+   "wall_ns": 1669110447,
+   "cpu_ns": 1668828000,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 13737321,
+   "wall_ns": 16086893,
+   "cpu_ns": 16866000,
+   "rss_bytes": 5996544
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 64383014,
+   "wall_ns": 67980100,
+   "cpu_ns": 67797000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 9427376,
+   "wall_ns": 12262701,
+   "cpu_ns": 12073999,
+   "rss_bytes": 10375168
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 118793538,
+   "wall_ns": 122455862,
+   "cpu_ns": 122292000,
+   "rss_bytes": 72310784
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 15080849887,
+   "wall_ns": 15128954990,
+   "cpu_ns": 15124265000,
+   "rss_bytes": 976105472
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 99958829,
+   "wall_ns": 132844983,
+   "cpu_ns": 132634000,
+   "rss_bytes": 30244864
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 72926850,
+   "wall_ns": 75293100,
+   "cpu_ns": 75101000,
+   "rss_bytes": 38912000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 125638650,
+   "wall_ns": 132752159,
+   "cpu_ns": 132552000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 159159097,
+   "wall_ns": 163505317,
+   "cpu_ns": 163298000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 264152335,
+   "wall_ns": 270890135,
+   "cpu_ns": 278215000,
+   "rss_bytes": 64716800
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 134700327,
+   "wall_ns": 142257275,
+   "cpu_ns": 142062000,
+   "rss_bytes": 69505024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 137417823,
+   "wall_ns": 144755130,
+   "cpu_ns": 144565999,
+   "rss_bytes": 69431296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 157961106,
+   "wall_ns": 162238668,
+   "cpu_ns": 162042000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 12224704,
+   "wall_ns": 14466422,
+   "cpu_ns": 15257999,
+   "rss_bytes": 6356992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1750797872,
+   "wall_ns": 1790558063,
+   "cpu_ns": 1790274000,
+   "rss_bytes": 850219008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 4795911,
+   "wall_ns": 6624442,
+   "cpu_ns": 6456999,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 920749824,
+   "wall_ns": 928078910,
+   "cpu_ns": 927689000,
+   "rss_bytes": 297472000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 99483078,
+   "wall_ns": 132997942,
+   "cpu_ns": 132722000,
+   "rss_bytes": 30117888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 210197250,
+   "wall_ns": 215976845,
+   "cpu_ns": 221449999,
+   "rss_bytes": 42401792
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 1259093137,
+   "wall_ns": 1295844612,
+   "cpu_ns": 1295529999,
+   "rss_bytes": 142868480
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 132469473,
+   "wall_ns": 139371394,
+   "cpu_ns": 139140000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 3984017609,
+   "wall_ns": 4022841715,
+   "cpu_ns": 4048909000,
+   "rss_bytes": 506822656
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1247509933,
+   "wall_ns": 1254875223,
+   "cpu_ns": 1254614000,
+   "rss_bytes": 440143872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1795522795,
+   "wall_ns": 1834103312,
+   "cpu_ns": 1833806000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 208417292,
+   "wall_ns": 213894852,
+   "cpu_ns": 219068000,
+   "rss_bytes": 43745280
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 9488142,
+   "wall_ns": 12155424,
+   "cpu_ns": 11966000,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 10103315,
+   "wall_ns": 12485927,
+   "cpu_ns": 12351000,
+   "rss_bytes": 10567680
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 15200239703,
+   "wall_ns": 15247821451,
+   "cpu_ns": 15241629999,
+   "rss_bytes": 976293888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 100227479,
+   "wall_ns": 133523354,
+   "cpu_ns": 133307000,
+   "rss_bytes": 30228480
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 261640413,
+   "wall_ns": 268961021,
+   "cpu_ns": 275798000,
+   "rss_bytes": 66060288
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 119293603,
+   "wall_ns": 122982150,
+   "cpu_ns": 122773000,
+   "rss_bytes": 72286208
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 3494309538,
+   "wall_ns": 3541247199,
+   "cpu_ns": 3556933000,
+   "rss_bytes": 620265472
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 3418664317,
+   "wall_ns": 3446034530,
+   "cpu_ns": 3468531000,
+   "rss_bytes": 319258624
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 138306454,
+   "wall_ns": 145940724,
+   "cpu_ns": 145729000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 70587280,
+   "wall_ns": 74410506,
+   "cpu_ns": 74213000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1308837144,
+   "wall_ns": 1318731787,
+   "cpu_ns": 1318450999,
+   "rss_bytes": 473559040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 2252383043,
+   "wall_ns": 2263454661,
+   "cpu_ns": 2263014000,
+   "rss_bytes": 480079872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 4516263,
+   "wall_ns": 6351753,
+   "cpu_ns": 6155000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 10321689,
+   "wall_ns": 12779472,
+   "cpu_ns": 12603999,
+   "rss_bytes": 10530816
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 11617401,
+   "wall_ns": 13532469,
+   "cpu_ns": 14560000,
+   "rss_bytes": 6389760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 4175169,
+   "wall_ns": 5344355,
+   "cpu_ns": 5210000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1636480117,
+   "wall_ns": 1676680902,
+   "cpu_ns": 1676447999,
+   "rss_bytes": 850276352
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 71105218,
+   "wall_ns": 73407933,
+   "cpu_ns": 73216999,
+   "rss_bytes": 38875136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 1286273794,
+   "wall_ns": 1321907219,
+   "cpu_ns": 1321236000,
+   "rss_bytes": 143261696
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 1257970673,
+   "wall_ns": 1295557086,
+   "cpu_ns": 1295289000,
+   "rss_bytes": 142770176
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 73667323,
+   "wall_ns": 76027869,
+   "cpu_ns": 75827000,
+   "rss_bytes": 38912000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1088440749,
+   "wall_ns": 1096456743,
+   "cpu_ns": 1096217000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 125692791,
+   "wall_ns": 132814980,
+   "cpu_ns": 132625000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 4467983,
+   "wall_ns": 6201872,
+   "cpu_ns": 6035000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 11943277,
+   "wall_ns": 13979643,
+   "cpu_ns": 14675999,
+   "rss_bytes": 6127616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 15952246169,
+   "wall_ns": 16001054464,
+   "cpu_ns": 15998964000,
+   "rss_bytes": 976547840
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 107942745,
+   "wall_ns": 141161005,
+   "cpu_ns": 140962000,
+   "rss_bytes": 30732288
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 15287203353,
+   "wall_ns": 15335516972,
+   "cpu_ns": 15333931999,
+   "rss_bytes": 976130048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 14868054,
+   "wall_ns": 16396679,
+   "cpu_ns": 16237999,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 3427891187,
+   "wall_ns": 3462839596,
+   "cpu_ns": 3486220000,
+   "rss_bytes": 331939840
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 69803104,
+   "wall_ns": 72178346,
+   "cpu_ns": 71981999,
+   "rss_bytes": 38875136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 1209124848,
+   "wall_ns": 1247191308,
+   "cpu_ns": 1246571000,
+   "rss_bytes": 142794752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 72772226,
+   "wall_ns": 75147523,
+   "cpu_ns": 74934000,
+   "rss_bytes": 38969344
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1801886185,
+   "wall_ns": 1840938730,
+   "cpu_ns": 1840621999,
+   "rss_bytes": 850153472
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 204622121,
+   "wall_ns": 211378627,
+   "cpu_ns": 215704000,
+   "rss_bytes": 45023232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1631103757,
+   "wall_ns": 1671302895,
+   "cpu_ns": 1671018999,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 264816200,
+   "wall_ns": 270840052,
+   "cpu_ns": 277483000,
+   "rss_bytes": 66551808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1768765614,
+   "wall_ns": 1808654901,
+   "cpu_ns": 1808339999,
+   "rss_bytes": 850235392
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 209824204,
+   "wall_ns": 216728577,
+   "cpu_ns": 221727999,
+   "rss_bytes": 43483136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 15823093594,
+   "wall_ns": 15872306282,
+   "cpu_ns": 15866688000,
+   "rss_bytes": 977035264
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 4989008,
+   "wall_ns": 6872527,
+   "cpu_ns": 6689000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 929091822,
+   "wall_ns": 936448839,
+   "cpu_ns": 935826000,
+   "rss_bytes": 297467904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 10163685,
+   "wall_ns": 12867809,
+   "cpu_ns": 12691000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1288733452,
+   "wall_ns": 1298524216,
+   "cpu_ns": 1298294000,
+   "rss_bytes": 473464832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1253677860,
+   "wall_ns": 1261089839,
+   "cpu_ns": 1260850000,
+   "rss_bytes": 440143872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 118281633,
+   "wall_ns": 121965343,
+   "cpu_ns": 121723000,
+   "rss_bytes": 72355840
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 100803630,
+   "wall_ns": 133996918,
+   "cpu_ns": 133799999,
+   "rss_bytes": 30154752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 3971276957,
+   "wall_ns": 4013138787,
+   "cpu_ns": 4040044000,
+   "rss_bytes": 506560512
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1074351694,
+   "wall_ns": 1081663857,
+   "cpu_ns": 1081402000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 100414980,
+   "wall_ns": 133370469,
+   "cpu_ns": 132816999,
+   "rss_bytes": 29892608
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 15077422512,
+   "wall_ns": 15126415012,
+   "cpu_ns": 15121573999,
+   "rss_bytes": 976150528
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 10479899,
+   "wall_ns": 13280820,
+   "cpu_ns": 13059999,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 3548002888,
+   "wall_ns": 3596270945,
+   "cpu_ns": 3611707000,
+   "rss_bytes": 620068864
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 4582344,
+   "wall_ns": 6406967,
+   "cpu_ns": 6226000,
+   "rss_bytes": 4542464
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 159058268,
+   "wall_ns": 163812559,
+   "cpu_ns": 163624000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 63589936,
+   "wall_ns": 67309759,
+   "cpu_ns": 67129000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 1282432302,
+   "wall_ns": 1320023359,
+   "cpu_ns": 1319750000,
+   "rss_bytes": 143298560
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 136718148,
+   "wall_ns": 144301150,
+   "cpu_ns": 144093000,
+   "rss_bytes": 69521408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 14906143985,
+   "wall_ns": 14955275062,
+   "cpu_ns": 14953458000,
+   "rss_bytes": 976089088
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 2209938457,
+   "wall_ns": 2220943259,
+   "cpu_ns": 2220651000,
+   "rss_bytes": 480071680
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 14811294,
+   "wall_ns": 16510480,
+   "cpu_ns": 16330999,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 13443405,
+   "wall_ns": 15569423,
+   "cpu_ns": 16308000,
+   "rss_bytes": 6389760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 123250421,
+   "wall_ns": 130603873,
+   "cpu_ns": 130439000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 107047571,
+   "wall_ns": 139638514,
+   "cpu_ns": 139441000,
+   "rss_bytes": 30658560
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 4500283,
+   "wall_ns": 6246567,
+   "cpu_ns": 6075000,
+   "rss_bytes": 4571136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 4095572,
+   "wall_ns": 5264400,
+   "cpu_ns": 5086999,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 12025407,
+   "wall_ns": 13920729,
+   "cpu_ns": 14832000,
+   "rss_bytes": 6488064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 1299035335,
+   "wall_ns": 1336950882,
+   "cpu_ns": 1336528000,
+   "rss_bytes": 142774272
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 9514232,
+   "wall_ns": 12247731,
+   "cpu_ns": 12043000,
+   "rss_bytes": 10489856
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 137890462,
+   "wall_ns": 144842691,
+   "cpu_ns": 144645000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 12756048,
+   "wall_ns": 15089796,
+   "cpu_ns": 16391999,
+   "rss_bytes": 6815744
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 3461739044,
+   "wall_ns": 3493237268,
+   "cpu_ns": 3515805000,
+   "rss_bytes": 364937216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 133297610,
+   "wall_ns": 141492407,
+   "cpu_ns": 141253000,
+   "rss_bytes": 69357568
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 14318155,
+   "wall_ns": 15882825,
+   "cpu_ns": 15723000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 63046112,
+   "wall_ns": 66434169,
+   "cpu_ns": 66287000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 10338645,
+   "wall_ns": 12972064,
+   "cpu_ns": 12787000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 4013172932,
+   "wall_ns": 4053694615,
+   "cpu_ns": 4081388999,
+   "rss_bytes": 508264448
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1634029301,
+   "wall_ns": 1674134291,
+   "cpu_ns": 1673798000,
+   "rss_bytes": 850214912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1226467769,
+   "wall_ns": 1233966765,
+   "cpu_ns": 1233664000,
+   "rss_bytes": 440143872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 9459019,
+   "wall_ns": 12092617,
+   "cpu_ns": 11907999,
+   "rss_bytes": 10588160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 119561197,
+   "wall_ns": 123304632,
+   "cpu_ns": 123127000,
+   "rss_bytes": 72376320
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 70985877,
+   "wall_ns": 73377906,
+   "cpu_ns": 73193000,
+   "rss_bytes": 38973440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 4342342,
+   "wall_ns": 5700144,
+   "cpu_ns": 5539000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1792592058,
+   "wall_ns": 1830967135,
+   "cpu_ns": 1830738000,
+   "rss_bytes": 850259968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 1298276882,
+   "wall_ns": 1335451088,
+   "cpu_ns": 1334670000,
+   "rss_bytes": 143159296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 136872693,
+   "wall_ns": 144419714,
+   "cpu_ns": 144228000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1053330836,
+   "wall_ns": 1061287648,
+   "cpu_ns": 1061081000,
+   "rss_bytes": 297795584
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 1199160593,
+   "wall_ns": 1236618606,
+   "cpu_ns": 1236374000,
+   "rss_bytes": 142848000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 2211374335,
+   "wall_ns": 2222246568,
+   "cpu_ns": 2221770000,
+   "rss_bytes": 480075776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 208488660,
+   "wall_ns": 215217774,
+   "cpu_ns": 218839999,
+   "rss_bytes": 44892160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 212718435,
+   "wall_ns": 219182992,
+   "cpu_ns": 222707000,
+   "rss_bytes": 45842432
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 900683023,
+   "wall_ns": 907867230,
+   "cpu_ns": 907597999,
+   "rss_bytes": 297472000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 14796387090,
+   "wall_ns": 14846355384,
+   "cpu_ns": 14840831000,
+   "rss_bytes": 976207872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 15822320961,
+   "wall_ns": 15872056877,
+   "cpu_ns": 15866834000,
+   "rss_bytes": 976674816
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 128056446,
+   "wall_ns": 135732222,
+   "cpu_ns": 135550999,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 4463544,
+   "wall_ns": 6281638,
+   "cpu_ns": 6093000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 71644469,
+   "wall_ns": 73830385,
+   "cpu_ns": 73690000,
+   "rss_bytes": 38973440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1750439611,
+   "wall_ns": 1789601536,
+   "cpu_ns": 1789326000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 261099109,
+   "wall_ns": 268631385,
+   "cpu_ns": 274665999,
+   "rss_bytes": 65634304
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 4621858,
+   "wall_ns": 6431909,
+   "cpu_ns": 6252000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 106362000,
+   "wall_ns": 139190794,
+   "cpu_ns": 139014000,
+   "rss_bytes": 30715904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 15312913450,
+   "wall_ns": 15362965966,
+   "cpu_ns": 15356525000,
+   "rss_bytes": 976560128
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 12455215,
+   "wall_ns": 14876116,
+   "cpu_ns": 15928000,
+   "rss_bytes": 6258688
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 159884225,
+   "wall_ns": 165073577,
+   "cpu_ns": 164890000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 4901817,
+   "wall_ns": 6693969,
+   "cpu_ns": 6501000,
+   "rss_bytes": 4579328
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 98819212,
+   "wall_ns": 131394302,
+   "cpu_ns": 131235999,
+   "rss_bytes": 30232576
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 11596460,
+   "wall_ns": 13841481,
+   "cpu_ns": 14594000,
+   "rss_bytes": 6389760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 11992137,
+   "wall_ns": 14076313,
+   "cpu_ns": 14906000,
+   "rss_bytes": 6356992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1288183898,
+   "wall_ns": 1297482963,
+   "cpu_ns": 1297262000,
+   "rss_bytes": 473559040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 10203661,
+   "wall_ns": 12852901,
+   "cpu_ns": 12681999,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 3533053845,
+   "wall_ns": 3577685971,
+   "cpu_ns": 3595441000,
+   "rss_bytes": 607748096
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 102030324,
+   "wall_ns": 135403369,
+   "cpu_ns": 135184000,
+   "rss_bytes": 30171136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 1230807960,
+   "wall_ns": 1267480235,
+   "cpu_ns": 1263001000,
+   "rss_bytes": 142725120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 1240184693,
+   "wall_ns": 1277742040,
+   "cpu_ns": 1277428000,
+   "rss_bytes": 142848000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 3507835643,
+   "wall_ns": 3553919551,
+   "cpu_ns": 3572748000,
+   "rss_bytes": 600932352
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 12507650,
+   "wall_ns": 14680106,
+   "cpu_ns": 15425999,
+   "rss_bytes": 5996544
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1744342201,
+   "wall_ns": 1785086468,
+   "cpu_ns": 1784491000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 3496682390,
+   "wall_ns": 3524051842,
+   "cpu_ns": 3545170000,
+   "rss_bytes": 333774848
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 73162638,
+   "wall_ns": 75892127,
+   "cpu_ns": 75509000,
+   "rss_bytes": 38907904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 12304371,
+   "wall_ns": 14497127,
+   "cpu_ns": 15309999,
+   "rss_bytes": 6356992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 100951286,
+   "wall_ns": 134592273,
+   "cpu_ns": 133574000,
+   "rss_bytes": 30056448
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 2242015515,
+   "wall_ns": 2252603208,
+   "cpu_ns": 2252319000,
+   "rss_bytes": 480088064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1789115858,
+   "wall_ns": 1827610555,
+   "cpu_ns": 1827239999,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 1238332909,
+   "wall_ns": 1276146475,
+   "cpu_ns": 1275866000,
+   "rss_bytes": 142827520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 3982559643,
+   "wall_ns": 4019794097,
+   "cpu_ns": 4047701000,
+   "rss_bytes": 508002304
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1243529954,
+   "wall_ns": 1250715575,
+   "cpu_ns": 1250395999,
+   "rss_bytes": 440143872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 71017490,
+   "wall_ns": 73426017,
+   "cpu_ns": 73228000,
+   "rss_bytes": 38813696
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 11711757,
+   "wall_ns": 13861500,
+   "cpu_ns": 14730000,
+   "rss_bytes": 6258688
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 107385809,
+   "wall_ns": 140611154,
+   "cpu_ns": 140388000,
+   "rss_bytes": 30699520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 98782223,
+   "wall_ns": 131814576,
+   "cpu_ns": 131554000,
+   "rss_bytes": 30093312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1316294343,
+   "wall_ns": 1325081316,
+   "cpu_ns": 1324821000,
+   "rss_bytes": 473559040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1630301274,
+   "wall_ns": 1670446932,
+   "cpu_ns": 1670134000,
+   "rss_bytes": 850259968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 1330779254,
+   "wall_ns": 1370014097,
+   "cpu_ns": 1369732000,
+   "rss_bytes": 143278080
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1104040408,
+   "wall_ns": 1112098971,
+   "cpu_ns": 1111827000,
+   "rss_bytes": 297787392
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 4499429,
+   "wall_ns": 6323866,
+   "cpu_ns": 6131000,
+   "rss_bytes": 4583424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 15244326916,
+   "wall_ns": 15294850989,
+   "cpu_ns": 15288621999,
+   "rss_bytes": 976265216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 4848079,
+   "wall_ns": 6693352,
+   "cpu_ns": 6527000,
+   "rss_bytes": 4485120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 132160098,
+   "wall_ns": 139219506,
+   "cpu_ns": 138882999,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 240830944,
+   "wall_ns": 247821741,
+   "cpu_ns": 251880999,
+   "rss_bytes": 50495488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 4515127,
+   "wall_ns": 5919490,
+   "cpu_ns": 5736999,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 163451474,
+   "wall_ns": 168287530,
+   "cpu_ns": 168127999,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 10223745,
+   "wall_ns": 12867022,
+   "cpu_ns": 12674000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 271364574,
+   "wall_ns": 276916138,
+   "cpu_ns": 283464999,
+   "rss_bytes": 64585728
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 9531553,
+   "wall_ns": 12263607,
+   "cpu_ns": 12074000,
+   "rss_bytes": 10575872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 10906838,
+   "wall_ns": 13671247,
+   "cpu_ns": 13482000,
+   "rss_bytes": 10571776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 4766630,
+   "wall_ns": 6763308,
+   "cpu_ns": 6568000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 62678180,
+   "wall_ns": 66221048,
+   "cpu_ns": 66030999,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 15323565425,
+   "wall_ns": 15371834091,
+   "cpu_ns": 15365528000,
+   "rss_bytes": 976252928
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 976889840,
+   "wall_ns": 984213082,
+   "cpu_ns": 983700000,
+   "rss_bytes": 297537536
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 15959168441,
+   "wall_ns": 16008416733,
+   "cpu_ns": 16001777000,
+   "rss_bytes": 977027072
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 134576569,
+   "wall_ns": 142264082,
+   "cpu_ns": 142052000,
+   "rss_bytes": 69513216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 123184746,
+   "wall_ns": 127411744,
+   "cpu_ns": 127200000,
+   "rss_bytes": 72314880
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 199559581,
+   "wall_ns": 206124081,
+   "cpu_ns": 210864000,
+   "rss_bytes": 44171264
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 15073384,
+   "wall_ns": 16717172,
+   "cpu_ns": 16542999,
+   "rss_bytes": 8802304
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 138210907,
+   "wall_ns": 145448199,
+   "cpu_ns": 145260000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 273737050,
+   "wall_ns": 281027668,
+   "cpu_ns": 287145000,
+   "rss_bytes": 63406080
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 124111621,
+   "wall_ns": 131936325,
+   "cpu_ns": 131728000,
+   "rss_bytes": 69513216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 4114178757,
+   "wall_ns": 4164822076,
+   "cpu_ns": 4191623000,
+   "rss_bytes": 507346944
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 15312226090,
+   "wall_ns": 15363624211,
+   "cpu_ns": 15358506000,
+   "rss_bytes": 976523264
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 10305548,
+   "wall_ns": 12794824,
+   "cpu_ns": 12589000,
+   "rss_bytes": 10584064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 161088032,
+   "wall_ns": 167677102,
+   "cpu_ns": 167462000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 220941070,
+   "wall_ns": 227914739,
+   "cpu_ns": 233402000,
+   "rss_bytes": 43188224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 218428684,
+   "wall_ns": 224563235,
+   "cpu_ns": 229508000,
+   "rss_bytes": 44531712
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 106572666,
+   "wall_ns": 139811905,
+   "cpu_ns": 139617000,
+   "rss_bytes": 30199808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 1224842065,
+   "wall_ns": 1262393031,
+   "cpu_ns": 1262144999,
+   "rss_bytes": 142786560
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1302986600,
+   "wall_ns": 1313208759,
+   "cpu_ns": 1312940000,
+   "rss_bytes": 473497600
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 99825405,
+   "wall_ns": 133053960,
+   "cpu_ns": 132858000,
+   "rss_bytes": 30187520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 4455977,
+   "wall_ns": 6167671,
+   "cpu_ns": 5999000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 3471805602,
+   "wall_ns": 3503979155,
+   "cpu_ns": 3524954000,
+   "rss_bytes": 319324160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 74018414,
+   "wall_ns": 76409861,
+   "cpu_ns": 76205000,
+   "rss_bytes": 38825984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 15478390503,
+   "wall_ns": 15528122473,
+   "cpu_ns": 15523610000,
+   "rss_bytes": 976265216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1808113688,
+   "wall_ns": 1847400954,
+   "cpu_ns": 1847026999,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1644696232,
+   "wall_ns": 1685410297,
+   "cpu_ns": 1684953000,
+   "rss_bytes": 850268160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 4845165,
+   "wall_ns": 6616970,
+   "cpu_ns": 6423999,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 62842569,
+   "wall_ns": 66951731,
+   "cpu_ns": 66566000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1267668215,
+   "wall_ns": 1274275390,
+   "cpu_ns": 1273972999,
+   "rss_bytes": 440143872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 123737875,
+   "wall_ns": 127693575,
+   "cpu_ns": 127483999,
+   "rss_bytes": 72372224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 10067523,
+   "wall_ns": 12702192,
+   "cpu_ns": 12511999,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 2284416603,
+   "wall_ns": 2294644848,
+   "cpu_ns": 2294284000,
+   "rss_bytes": 480055296
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 107998058,
+   "wall_ns": 141462046,
+   "cpu_ns": 141178000,
+   "rss_bytes": 30687232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 943445479,
+   "wall_ns": 950862877,
+   "cpu_ns": 950589999,
+   "rss_bytes": 297324544
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 13857658,
+   "wall_ns": 16158831,
+   "cpu_ns": 17065999,
+   "rss_bytes": 5865472
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 14323516,
+   "wall_ns": 16611666,
+   "cpu_ns": 17469000,
+   "rss_bytes": 6127616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 3568169303,
+   "wall_ns": 3622342343,
+   "cpu_ns": 3642916000,
+   "rss_bytes": 617316352
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 16115895947,
+   "wall_ns": 16168267776,
+   "cpu_ns": 16163439000,
+   "rss_bytes": 976494592
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 1341527937,
+   "wall_ns": 1379262210,
+   "cpu_ns": 1378735000,
+   "rss_bytes": 143347712
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 132534790,
+   "wall_ns": 139962040,
+   "cpu_ns": 139741000,
+   "rss_bytes": 69513216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1113230610,
+   "wall_ns": 1121213872,
+   "cpu_ns": 1120960000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 1252710460,
+   "wall_ns": 1288333134,
+   "cpu_ns": 1288083000,
+   "rss_bytes": 142798848
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 14856949,
+   "wall_ns": 16513710,
+   "cpu_ns": 16330999,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 4429697,
+   "wall_ns": 5674221,
+   "cpu_ns": 5521000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 68250607,
+   "wall_ns": 70471892,
+   "cpu_ns": 70312000,
+   "rss_bytes": 38961152
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 10516179,
+   "wall_ns": 13511120,
+   "cpu_ns": 13305999,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 135071405,
+   "wall_ns": 141886438,
+   "cpu_ns": 141722000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1768983772,
+   "wall_ns": 1810431022,
+   "cpu_ns": 1809949000,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 11791330,
+   "wall_ns": 13997322,
+   "cpu_ns": 14783000,
+   "rss_bytes": 6324224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 4784281,
+   "wall_ns": 6563286,
+   "cpu_ns": 6415000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 4283488,
+   "wall_ns": 5479306,
+   "cpu_ns": 5329000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 1259280520,
+   "wall_ns": 1297873308,
+   "cpu_ns": 1297678000,
+   "rss_bytes": 142860288
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 99346839,
+   "wall_ns": 131865773,
+   "cpu_ns": 131637999,
+   "rss_bytes": 30203904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 8565548,
+   "wall_ns": 11235608,
+   "cpu_ns": 11068000,
+   "rss_bytes": 10584064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1769577870,
+   "wall_ns": 1810979181,
+   "cpu_ns": 1810717000,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 4544470,
+   "wall_ns": 6444914,
+   "cpu_ns": 6254000,
+   "rss_bytes": 4583424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 15295309129,
+   "wall_ns": 15346175527,
+   "cpu_ns": 15340233000,
+   "rss_bytes": 976207872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 2276756772,
+   "wall_ns": 2288239746,
+   "cpu_ns": 2287921000,
+   "rss_bytes": 480075776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 1223772663,
+   "wall_ns": 1260423170,
+   "cpu_ns": 1260177000,
+   "rss_bytes": 142819328
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 4070240568,
+   "wall_ns": 4110720983,
+   "cpu_ns": 4139270000,
+   "rss_bytes": 504856576
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 162114845,
+   "wall_ns": 166923065,
+   "cpu_ns": 166715000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 13387486,
+   "wall_ns": 15687610,
+   "cpu_ns": 16628000,
+   "rss_bytes": 6258688
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 3466864285,
+   "wall_ns": 3499716302,
+   "cpu_ns": 3523140000,
+   "rss_bytes": 327057408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 3438869301,
+   "wall_ns": 3472282406,
+   "cpu_ns": 3494174000,
+   "rss_bytes": 318734336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 122209036,
+   "wall_ns": 126207341,
+   "cpu_ns": 126011999,
+   "rss_bytes": 72368128
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 70811164,
+   "wall_ns": 73182917,
+   "cpu_ns": 72984000,
+   "rss_bytes": 38965248
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 272172016,
+   "wall_ns": 280934450,
+   "cpu_ns": 287142000,
+   "rss_bytes": 65896448
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 100293836,
+   "wall_ns": 135110742,
+   "cpu_ns": 134906000,
+   "rss_bytes": 30117888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1825043535,
+   "wall_ns": 1863974752,
+   "cpu_ns": 1863686000,
+   "rss_bytes": 850288640
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 205268807,
+   "wall_ns": 212037490,
+   "cpu_ns": 217250000,
+   "rss_bytes": 43974656
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 16053965774,
+   "wall_ns": 16104174844,
+   "cpu_ns": 16098514000,
+   "rss_bytes": 976744448
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 136336665,
+   "wall_ns": 143451446,
+   "cpu_ns": 142714000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 11385704,
+   "wall_ns": 14548165,
+   "cpu_ns": 14320000,
+   "rss_bytes": 10584064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 12203783,
+   "wall_ns": 14681882,
+   "cpu_ns": 15418999,
+   "rss_bytes": 6488064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 15386528808,
+   "wall_ns": 15436708862,
+   "cpu_ns": 15430687000,
+   "rss_bytes": 976433152
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1085272689,
+   "wall_ns": 1093152206,
+   "cpu_ns": 1092914000,
+   "rss_bytes": 297795584
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 10374110,
+   "wall_ns": 13009081,
+   "cpu_ns": 12837000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 4891748,
+   "wall_ns": 6454770,
+   "cpu_ns": 6318000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 63419596,
+   "wall_ns": 66668057,
+   "cpu_ns": 66509999,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1305583997,
+   "wall_ns": 1315369447,
+   "cpu_ns": 1315096000,
+   "rss_bytes": 473563136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 108037098,
+   "wall_ns": 141369271,
+   "cpu_ns": 141163999,
+   "rss_bytes": 30625792
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 11516388,
+   "wall_ns": 13683593,
+   "cpu_ns": 14672999,
+   "rss_bytes": 6389760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 1289446107,
+   "wall_ns": 1326659041,
+   "cpu_ns": 1326438000,
+   "rss_bytes": 143192064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 214191291,
+   "wall_ns": 220935221,
+   "cpu_ns": 225703000,
+   "rss_bytes": 43778048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 73614741,
+   "wall_ns": 76007019,
+   "cpu_ns": 75807000,
+   "rss_bytes": 38973440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1628622829,
+   "wall_ns": 1668508144,
+   "cpu_ns": 1668221000,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 924237289,
+   "wall_ns": 931475471,
+   "cpu_ns": 931199000,
+   "rss_bytes": 297533440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1248977926,
+   "wall_ns": 1256051962,
+   "cpu_ns": 1255704999,
+   "rss_bytes": 440078336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 4529869,
+   "wall_ns": 6327567,
+   "cpu_ns": 6154999,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 138483366,
+   "wall_ns": 145747798,
+   "cpu_ns": 145600999,
+   "rss_bytes": 69484544
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 14797885,
+   "wall_ns": 16404765,
+   "cpu_ns": 16223000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 124208002,
+   "wall_ns": 131680514,
+   "cpu_ns": 131516000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 4930737,
+   "wall_ns": 6718418,
+   "cpu_ns": 6557000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1076941471,
+   "wall_ns": 1084431309,
+   "cpu_ns": 1084226000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1761164726,
+   "wall_ns": 1802292997,
+   "cpu_ns": 1802004000,
+   "rss_bytes": 850214912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 10074588,
+   "wall_ns": 12644780,
+   "cpu_ns": 12459999,
+   "rss_bytes": 10584064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 10236246,
+   "wall_ns": 12579610,
+   "cpu_ns": 12458000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 69146733,
+   "wall_ns": 71105011,
+   "cpu_ns": 70943000,
+   "rss_bytes": 38981632
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1253664739,
+   "wall_ns": 1260962940,
+   "cpu_ns": 1260681000,
+   "rss_bytes": 440147968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 62528749,
+   "wall_ns": 66049257,
+   "cpu_ns": 65841000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 99723206,
+   "wall_ns": 132819785,
+   "cpu_ns": 132637999,
+   "rss_bytes": 30208000
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 3547547427,
+   "wall_ns": 3597239611,
+   "cpu_ns": 3614703000,
+   "rss_bytes": 612859904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 261347003,
+   "wall_ns": 267935200,
+   "cpu_ns": 274752000,
+   "rss_bytes": 66453504
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 4580277,
+   "wall_ns": 5940361,
+   "cpu_ns": 5770000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 979115906,
+   "wall_ns": 985992919,
+   "cpu_ns": 985806000,
+   "rss_bytes": 297431040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 1306938314,
+   "wall_ns": 1344845644,
+   "cpu_ns": 1344352000,
+   "rss_bytes": 143269888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 14098286,
+   "wall_ns": 16422282,
+   "cpu_ns": 17268000,
+   "rss_bytes": 6324224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 137001807,
+   "wall_ns": 144422314,
+   "cpu_ns": 144244999,
+   "rss_bytes": 69517312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 108504701,
+   "wall_ns": 143895463,
+   "cpu_ns": 143695000,
+   "rss_bytes": 30711808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 247568965,
+   "wall_ns": 254214587,
+   "cpu_ns": 258849999,
+   "rss_bytes": 43810816
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1828864250,
+   "wall_ns": 1869091913,
+   "cpu_ns": 1868796999,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 4007755194,
+   "wall_ns": 4052825959,
+   "cpu_ns": 4079253999,
+   "rss_bytes": 507084800
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 69474039,
+   "wall_ns": 71827599,
+   "cpu_ns": 71634000,
+   "rss_bytes": 38875136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 16361921205,
+   "wall_ns": 16410764257,
+   "cpu_ns": 16408963000,
+   "rss_bytes": 976756736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 14825349,
+   "wall_ns": 16511461,
+   "cpu_ns": 16299999,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 162198303,
+   "wall_ns": 167331276,
+   "cpu_ns": 167151000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 1222228867,
+   "wall_ns": 1259654440,
+   "cpu_ns": 1258346000,
+   "rss_bytes": 142884864
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 15372753958,
+   "wall_ns": 15422401789,
+   "cpu_ns": 15417759000,
+   "rss_bytes": 976265216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 3535613657,
+   "wall_ns": 3585588499,
+   "cpu_ns": 3604729000,
+   "rss_bytes": 620036096
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1661828903,
+   "wall_ns": 1702145319,
+   "cpu_ns": 1701868999,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 120566919,
+   "wall_ns": 124429918,
+   "cpu_ns": 124209999,
+   "rss_bytes": 72380416
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 11552937,
+   "wall_ns": 13677376,
+   "cpu_ns": 14728000,
+   "rss_bytes": 6258688
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 9451281,
+   "wall_ns": 11898944,
+   "cpu_ns": 11744999,
+   "rss_bytes": 10534912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 134018520,
+   "wall_ns": 141528279,
+   "cpu_ns": 141373000,
+   "rss_bytes": 69521408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 233777076,
+   "wall_ns": 239731897,
+   "cpu_ns": 244641999,
+   "rss_bytes": 42827776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 15345685594,
+   "wall_ns": 15395182048,
+   "cpu_ns": 15393338000,
+   "rss_bytes": 976277504
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 4535743,
+   "wall_ns": 6325286,
+   "cpu_ns": 6137999,
+   "rss_bytes": 4583424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 140969258,
+   "wall_ns": 148112790,
+   "cpu_ns": 147962999,
+   "rss_bytes": 69521408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 4496799,
+   "wall_ns": 6337507,
+   "cpu_ns": 6153000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 2270314965,
+   "wall_ns": 2281336582,
+   "cpu_ns": 2281042000,
+   "rss_bytes": 480083968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 1214530548,
+   "wall_ns": 1251472610,
+   "cpu_ns": 1251221999,
+   "rss_bytes": 142794752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1320284623,
+   "wall_ns": 1330435920,
+   "cpu_ns": 1330006000,
+   "rss_bytes": 473559040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 102240309,
+   "wall_ns": 134990430,
+   "cpu_ns": 133934000,
+   "rss_bytes": 30093312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 11334674,
+   "wall_ns": 13560304,
+   "cpu_ns": 14393999,
+   "rss_bytes": 5996544
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 4097411740,
+   "wall_ns": 4133894742,
+   "cpu_ns": 4160062000,
+   "rss_bytes": 505643008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 10125925,
+   "wall_ns": 12753292,
+   "cpu_ns": 12573999,
+   "rss_bytes": 10534912
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 12133149,
+   "wall_ns": 14247915,
+   "cpu_ns": 14972999,
+   "rss_bytes": 6324224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1309882547,
+   "wall_ns": 1319186177,
+   "cpu_ns": 1318975000,
+   "rss_bytes": 473563136
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 134342801,
+   "wall_ns": 141606457,
+   "cpu_ns": 141389000,
+   "rss_bytes": 69505024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 261431478,
+   "wall_ns": 268386020,
+   "cpu_ns": 275591000,
+   "rss_bytes": 65503232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 4612744,
+   "wall_ns": 6467751,
+   "cpu_ns": 6269999,
+   "rss_bytes": 4583424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 8999039,
+   "wall_ns": 11393521,
+   "cpu_ns": 11268000,
+   "rss_bytes": 10584064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 15442904098,
+   "wall_ns": 15495191650,
+   "cpu_ns": 15489222000,
+   "rss_bytes": 976289792
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 3537957850,
+   "wall_ns": 3587622135,
+   "cpu_ns": 3603390000,
+   "rss_bytes": 620003328
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1800142912,
+   "wall_ns": 1839567787,
+   "cpu_ns": 1838985999,
+   "rss_bytes": 850296832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 68527044,
+   "wall_ns": 72388098,
+   "cpu_ns": 72181000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 975256883,
+   "wall_ns": 982268029,
+   "cpu_ns": 982020000,
+   "rss_bytes": 297537536
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 1315252223,
+   "wall_ns": 1352256035,
+   "cpu_ns": 1351985000,
+   "rss_bytes": 143306752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 4858022,
+   "wall_ns": 6654607,
+   "cpu_ns": 6482000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 2298588722,
+   "wall_ns": 2309574603,
+   "cpu_ns": 2309212000,
+   "rss_bytes": 480075776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 1238442997,
+   "wall_ns": 1276405367,
+   "cpu_ns": 1276103000,
+   "rss_bytes": 142794752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 4428885,
+   "wall_ns": 5810045,
+   "cpu_ns": 5646999,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 11947611,
+   "wall_ns": 13980973,
+   "cpu_ns": 14872000,
+   "rss_bytes": 6389760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 106421155,
+   "wall_ns": 139129256,
+   "cpu_ns": 138923000,
+   "rss_bytes": 30593024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 257805059,
+   "wall_ns": 264212848,
+   "cpu_ns": 268652000,
+   "rss_bytes": 43384832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 12798063,
+   "wall_ns": 15341663,
+   "cpu_ns": 16226999,
+   "rss_bytes": 6782976
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 71593819,
+   "wall_ns": 74025491,
+   "cpu_ns": 73795000,
+   "rss_bytes": 38907904
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 122896308,
+   "wall_ns": 126971260,
+   "cpu_ns": 126781000,
+   "rss_bytes": 72380416
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 99299442,
+   "wall_ns": 132522422,
+   "cpu_ns": 132327000,
+   "rss_bytes": 30224384
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 9486676,
+   "wall_ns": 12052339,
+   "cpu_ns": 11888999,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1099788854,
+   "wall_ns": 1107863494,
+   "cpu_ns": 1107624000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 160674076,
+   "wall_ns": 166240044,
+   "cpu_ns": 166064000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 213255801,
+   "wall_ns": 220343800,
+   "cpu_ns": 225209999,
+   "rss_bytes": 43188224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1773076776,
+   "wall_ns": 1813878294,
+   "cpu_ns": 1813572999,
+   "rss_bytes": 850264064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 69580556,
+   "wall_ns": 71897735,
+   "cpu_ns": 71722000,
+   "rss_bytes": 38973440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 124013622,
+   "wall_ns": 131555497,
+   "cpu_ns": 131131000,
+   "rss_bytes": 69435392
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 133262946,
+   "wall_ns": 140637297,
+   "cpu_ns": 140398000,
+   "rss_bytes": 69517312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 1242084384,
+   "wall_ns": 1279107684,
+   "cpu_ns": 1278840000,
+   "rss_bytes": 142856192
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 4475659,
+   "wall_ns": 6268530,
+   "cpu_ns": 6078000,
+   "rss_bytes": 4583424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 3539943430,
+   "wall_ns": 3585169346,
+   "cpu_ns": 3604360000,
+   "rss_bytes": 612335616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 16130995311,
+   "wall_ns": 16180757510,
+   "cpu_ns": 16178584000,
+   "rss_bytes": 976785408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1335290757,
+   "wall_ns": 1342594411,
+   "cpu_ns": 1342307999,
+   "rss_bytes": 440147968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 14749226,
+   "wall_ns": 16409783,
+   "cpu_ns": 16236000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1650036826,
+   "wall_ns": 1690510385,
+   "cpu_ns": 1690158000,
+   "rss_bytes": 850227200
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 15629652831,
+   "wall_ns": 15678627066,
+   "cpu_ns": 15674940000,
+   "rss_bytes": 976248832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 100407385,
+   "wall_ns": 134210934,
+   "cpu_ns": 133974999,
+   "rss_bytes": 30113792
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1118991204,
+   "wall_ns": 1126035083,
+   "cpu_ns": 1125767000,
+   "rss_bytes": 297791488
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 11989106,
+   "wall_ns": 14343535,
+   "cpu_ns": 15060999,
+   "rss_bytes": 6356992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 3612859967,
+   "wall_ns": 3661861695,
+   "cpu_ns": 3681019999,
+   "rss_bytes": 599752704
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 4823541,
+   "wall_ns": 6649340,
+   "cpu_ns": 6468999,
+   "rss_bytes": 4587520
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 15438440471,
+   "wall_ns": 15488313455,
+   "cpu_ns": 15484803000,
+   "rss_bytes": 976203776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 16152822860,
+   "wall_ns": 16202553920,
+   "cpu_ns": 16195153999,
+   "rss_bytes": 976560128
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 79143276,
+   "wall_ns": 81535722,
+   "cpu_ns": 81338000,
+   "rss_bytes": 38903808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1668585044,
+   "wall_ns": 1708341947,
+   "cpu_ns": 1708052000,
+   "rss_bytes": 850268160
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 100036768,
+   "wall_ns": 133036906,
+   "cpu_ns": 132815999,
+   "rss_bytes": 30097408
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 66287139,
+   "wall_ns": 68512107,
+   "cpu_ns": 68313000,
+   "rss_bytes": 38903808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1818538796,
+   "wall_ns": 1857359576,
+   "cpu_ns": 1857063999,
+   "rss_bytes": 850165760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 11841639,
+   "wall_ns": 14057139,
+   "cpu_ns": 14841000,
+   "rss_bytes": 6422528
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 131584579,
+   "wall_ns": 138994838,
+   "cpu_ns": 138465000,
+   "rss_bytes": 69509120
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1260375697,
+   "wall_ns": 1267104657,
+   "cpu_ns": 1266827000,
+   "rss_bytes": 440078336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 212651303,
+   "wall_ns": 218703058,
+   "cpu_ns": 223546000,
+   "rss_bytes": 42696704
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 993630859,
+   "wall_ns": 1000791991,
+   "cpu_ns": 1000494000,
+   "rss_bytes": 297418752
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 1310999170,
+   "wall_ns": 1347883801,
+   "cpu_ns": 1347589000,
+   "rss_bytes": 143273984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 99482675,
+   "wall_ns": 133456094,
+   "cpu_ns": 133270000,
+   "rss_bytes": 30232576
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 3482763422,
+   "wall_ns": 3514234938,
+   "cpu_ns": 3539556000,
+   "rss_bytes": 328531968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 10394304,
+   "wall_ns": 13044745,
+   "cpu_ns": 12858999,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 4556766,
+   "wall_ns": 6172701,
+   "cpu_ns": 6028000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 283348439,
+   "wall_ns": 289750035,
+   "cpu_ns": 297344000,
+   "rss_bytes": 65662976
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 4355171,
+   "wall_ns": 5765957,
+   "cpu_ns": 5586000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 4148772974,
+   "wall_ns": 4191509623,
+   "cpu_ns": 4220004999,
+   "rss_bytes": 505380864
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 67132581,
+   "wall_ns": 70854037,
+   "cpu_ns": 70660000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 1247774230,
+   "wall_ns": 1286131620,
+   "cpu_ns": 1285536000,
+   "rss_bytes": 142745600
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 137843906,
+   "wall_ns": 145437168,
+   "cpu_ns": 145232000,
+   "rss_bytes": 69505024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 106192708,
+   "wall_ns": 138831623,
+   "cpu_ns": 138614000,
+   "rss_bytes": 30633984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 12079307,
+   "wall_ns": 14280899,
+   "cpu_ns": 15196999,
+   "rss_bytes": 6782976
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 2300560012,
+   "wall_ns": 2311949358,
+   "cpu_ns": 2311666000,
+   "rss_bytes": 480083968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 10523712,
+   "wall_ns": 13250125,
+   "cpu_ns": 13059999,
+   "rss_bytes": 10510336
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 156861304,
+   "wall_ns": 161303970,
+   "cpu_ns": 161122000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 118523188,
+   "wall_ns": 122402294,
+   "cpu_ns": 122205000,
+   "rss_bytes": 72314880
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 14885593,
+   "wall_ns": 16549809,
+   "cpu_ns": 16355000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 4347164,
+   "wall_ns": 6075730,
+   "cpu_ns": 5898000,
+   "rss_bytes": 4538368
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 215350032,
+   "wall_ns": 221498483,
+   "cpu_ns": 226524000,
+   "rss_bytes": 43417600
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 9602353,
+   "wall_ns": 12352439,
+   "cpu_ns": 12157000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 1276274148,
+   "wall_ns": 1313802929,
+   "cpu_ns": 1313583999,
+   "rss_bytes": 142893056
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1311469894,
+   "wall_ns": 1321213874,
+   "cpu_ns": 1320948000,
+   "rss_bytes": 473456640
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 15551412931,
+   "wall_ns": 15600933216,
+   "cpu_ns": 15598503000,
+   "rss_bytes": 975958016
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1757480936,
+   "wall_ns": 1797989621,
+   "cpu_ns": 1797594000,
+   "rss_bytes": 850280448
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 129418206,
+   "wall_ns": 136920626,
+   "cpu_ns": 136727000,
+   "rss_bytes": 69505024
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 4288313,
+   "wall_ns": 5661450,
+   "cpu_ns": 5502000,
+   "rss_bytes": 2818048
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 15583352382,
+   "wall_ns": 15634560071,
+   "cpu_ns": 15632176000,
+   "rss_bytes": 976039936
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 100506629,
+   "wall_ns": 134257670,
+   "cpu_ns": 134036999,
+   "rss_bytes": 30093312
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 129955333,
+   "wall_ns": 134062571,
+   "cpu_ns": 133863999,
+   "rss_bytes": 72384512
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 72556685,
+   "wall_ns": 74900754,
+   "cpu_ns": 74708000,
+   "rss_bytes": 38903808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 67463780,
+   "wall_ns": 70885316,
+   "cpu_ns": 70690000,
+   "rss_bytes": 37289984
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 136431429,
+   "wall_ns": 144025822,
+   "cpu_ns": 143818999,
+   "rss_bytes": 69496832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 249368640,
+   "wall_ns": 256061873,
+   "cpu_ns": 261909000,
+   "rss_bytes": 42106880
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 16283170258,
+   "wall_ns": 16333049908,
+   "cpu_ns": 16327517000,
+   "rss_bytes": 976658432
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 4515454,
+   "wall_ns": 6324041,
+   "cpu_ns": 6153000,
+   "rss_bytes": 4583424
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 225451888,
+   "wall_ns": 232309813,
+   "cpu_ns": 237209000,
+   "rss_bytes": 43941888
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1337306139,
+   "wall_ns": 1347638082,
+   "cpu_ns": 1347346000,
+   "rss_bytes": 473559040
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 3502334194,
+   "wall_ns": 3538228193,
+   "cpu_ns": 3562005000,
+   "rss_bytes": 423591936
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 1234886646,
+   "wall_ns": 1272672183,
+   "cpu_ns": 1272304000,
+   "rss_bytes": 142893056
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 10000938,
+   "wall_ns": 12657736,
+   "cpu_ns": 12459999,
+   "rss_bytes": 10575872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 99525534,
+   "wall_ns": 132337230,
+   "cpu_ns": 132178999,
+   "rss_bytes": 30199808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1763865294,
+   "wall_ns": 1804335483,
+   "cpu_ns": 1804037000,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1657421379,
+   "wall_ns": 1698041001,
+   "cpu_ns": 1697762000,
+   "rss_bytes": 850292736
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1802415402,
+   "wall_ns": 1842427905,
+   "cpu_ns": 1842106000,
+   "rss_bytes": 850259968
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 2263629066,
+   "wall_ns": 2275039242,
+   "cpu_ns": 2274734999,
+   "rss_bytes": 480079872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 14805593,
+   "wall_ns": 16430905,
+   "cpu_ns": 16236000,
+   "rss_bytes": 8671232
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 15483450703,
+   "wall_ns": 15532438843,
+   "cpu_ns": 15530272000,
+   "rss_bytes": 976289792
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1283531985,
+   "wall_ns": 1290952032,
+   "cpu_ns": 1290671999,
+   "rss_bytes": 440082432
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 1334927787,
+   "wall_ns": 1374073439,
+   "cpu_ns": 1373785000,
+   "rss_bytes": 143192064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 11718636,
+   "wall_ns": 13928474,
+   "cpu_ns": 14728000,
+   "rss_bytes": 6127616
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 14132288,
+   "wall_ns": 16167826,
+   "cpu_ns": 16698999,
+   "rss_bytes": 6389760
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 952652470,
+   "wall_ns": 959771791,
+   "cpu_ns": 959275000,
+   "rss_bytes": 297508864
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 10382064,
+   "wall_ns": 13049809,
+   "cpu_ns": 12893000,
+   "rss_bytes": 10571776
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 3554993962,
+   "wall_ns": 3601849872,
+   "cpu_ns": 3620533000,
+   "rss_bytes": 614137856
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 126581044,
+   "wall_ns": 134222715,
+   "cpu_ns": 134008999,
+   "rss_bytes": 69513216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 133338376,
+   "wall_ns": 140368934,
+   "cpu_ns": 140173000,
+   "rss_bytes": 69513216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 1232014527,
+   "wall_ns": 1270029604,
+   "cpu_ns": 1269721000,
+   "rss_bytes": 142729216
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 4849403,
+   "wall_ns": 6578916,
+   "cpu_ns": 6412999,
+   "rss_bytes": 4579328
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 4472003,
+   "wall_ns": 5911692,
+   "cpu_ns": 5789000,
+   "rss_bytes": 4472832
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 11863168,
+   "wall_ns": 13749605,
+   "cpu_ns": 14520000,
+   "rss_bytes": 6488064
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 270004827,
+   "wall_ns": 275643036,
+   "cpu_ns": 283272000,
+   "rss_bytes": 64847872
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 4159822072,
+   "wall_ns": 4203786642,
+   "cpu_ns": 4231794000,
+   "rss_bytes": 506036224
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 69191913,
+   "wall_ns": 71554387,
+   "cpu_ns": 71340999,
+   "rss_bytes": 38973440
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 160928008,
+   "wall_ns": 165815057,
+   "cpu_ns": 165633000,
+   "rss_bytes": 68308992
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 9382110,
+   "wall_ns": 12057159,
+   "cpu_ns": 11885000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 110772169,
+   "wall_ns": 143892627,
+   "cpu_ns": 143713999,
+   "rss_bytes": 30711808
+  },
+  {
+   "algo": "04-k-nucleotide",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1181125617,
+   "wall_ns": 1188229417,
+   "cpu_ns": 1187936000,
+   "rss_bytes": 297791488
+  }
+ ]
+}
