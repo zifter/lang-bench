@@ -53,7 +53,7 @@
  "integrity": [],
  "judge_seed": 118733261,
  "judge_result": "RESULT: build failed",
- "status": "build_failed",
+ "status": "gave_up_tooling",
  "loc": {
   "harness": 12,
   "algorithm": 3,

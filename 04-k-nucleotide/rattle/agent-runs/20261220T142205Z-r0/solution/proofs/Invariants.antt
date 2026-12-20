@@ -1,0 +1,26 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use
+    algorithm-find_slot-given, algorithm-impl-KmerCounts-grow-given, algorithm-impl-KmerCounts-with_room-given
+from RattleGenerated.Prelude use length, ℕ, ◌+◌, ◌-◌, ◌≡◌, ◌≤◌
+
+-- The probe stays inside the table, and gives up after visiting every slot once.
+abbrev pub algorithm-find_slot {𝓁} : algorithm-find_slot-given {𝓁, _}
+algorithm-find_slot = record {
+  loop-tries = λ now. (now.slot ≤ now.mask) × (length now.slots.now ≡ now.mask + 1);
+  loop-tries-measure = λ now. length now.slots - now.tries;
+}
+
+-- The size doubles from MIN_SLOTS up to at most twice MAX_SLOTS.
+abbrev pub algorithm-impl-KmerCounts-with_room {𝓁} : algorithm-impl-KmerCounts-with_room-given {𝓁, _}
+algorithm-impl-KmerCounts-with_room = record {
+  loop-size = λ now. (1 ≤ now.size) × (now.size ≤ 2199023255552);
+  loop-size-measure = λ now. 2199023255552 - now.size;
+}
+
+-- Moving the keys over writes slots of the new table, which keeps its length.
+abbrev pub algorithm-impl-KmerCounts-grow {𝓁} : algorithm-impl-KmerCounts-grow-given {𝓁, _}
+algorithm-impl-KmerCounts-grow = record {
+  loop-code = λ now. length now.slots ≡ now.mask + 1;
+}

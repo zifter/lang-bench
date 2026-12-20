@@ -77,7 +77,7 @@
   "specs": 29,
   "proofs": 187
  },
- "flagged": false,
+ "flagged": true,
  "network_note": "The corpus hosts in dns_hosts were the benchmark harness downloading 07-inflate fixtures on the same VM during this run (tcpdump logs the whole VM), not the agent: the agent could only run ./check.sh, and its transcript has no such command.",
  "extra": "pilot: kept as an extra run; the network log also caught a corpus download by the benchmark harness on the same VM"
 }

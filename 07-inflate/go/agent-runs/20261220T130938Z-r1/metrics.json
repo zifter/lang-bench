@@ -1,0 +1,70 @@
+{
+ "run_id": "20261220T130938Z-r1",
+ "algo": "07-inflate",
+ "lang": "go",
+ "repeat": 1,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/inflate-go-20261220T130938Z-r1",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  2.15,
+  0.18
+ ],
+ "started": 1797772179.7347002,
+ "ended": 1797772358.9357736,
+ "wall_s": 179.2,
+ "turns": 14,
+ "tool_calls": 13,
+ "check_runs": 1,
+ "denied_tool_calls": 3,
+ "bash_attempted": [
+  "ls -la && find . -type f | head -50",
+  "cat solution/main.go check.sh; cat tools/task.json; ls tools/cxx; go version; cat tests/empty-input.out | od -c | head",
+  "go version",
+  "cd /tmp && mkdir -p fz && cd fz && go build -o inflate /home/agent/runs/inflate-go-20261220T130938Z-r1/solution/main.go && python3 -I -c \"\nimport zlib,random,subprocess\nrandom.seed(1)\nfor t in range(3"
+ ],
+ "bash_executed": [
+  "ls -la && find . -type f | head -50"
+ ],
+ "fetch_commands": [],
+ "duration_s": 178.783,
+ "duration_api_s": 178.09,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 20,
+  "output": 20429,
+  "cache_read": 278922,
+  "cache_write_5m": 0,
+  "cache_write_1h": 30523
+ },
+ "cost_usd_api_equivalent": 0.7086,
+ "cost_usd_reported": 0.7086284000000002,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 179.2,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 4,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 1045495340,
+ "judge_result": "RESULT: 23/23 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 22,
+  "algorithm": 389,
+  "contracts": 0,
+  "specs": 0,
+  "proofs": 0
+ },
+ "flagged": false
+}

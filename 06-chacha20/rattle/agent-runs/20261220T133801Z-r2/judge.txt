@@ -1,0 +1,11 @@
+  public block-plus-one           ok
+  public empty                    ok
+  public one-byte                 ok
+  public random-10k               ok
+  public rfc8439-2.4.2            ok
+  public rfc8439-a2-1             ok
+  hidden random0                  ok
+  hidden random1                  ok
+  hidden random2                  ok
+  hidden random3                  ok
+RESULT: 10/10 passed — all tests pass

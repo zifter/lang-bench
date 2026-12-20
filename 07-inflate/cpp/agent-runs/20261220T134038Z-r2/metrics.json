@@ -1,0 +1,75 @@
+{
+ "run_id": "20261220T134038Z-r2",
+ "algo": "07-inflate",
+ "lang": "cpp",
+ "repeat": 2,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/inflate-cpp-20261220T134038Z-r2",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  0.12,
+  0.07
+ ],
+ "started": 1797774040.1277971,
+ "ended": 1797774291.818795,
+ "wall_s": 251.7,
+ "turns": 19,
+ "tool_calls": 18,
+ "check_runs": 2,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "ls -la",
+  "cat check.sh; cat solution/main.cpp; ls tests tools | head -50; ls tests | wc -l",
+  "cat tools/public_check.py tools/task.json; ls -la tools/cxx",
+  "cat tools/cxx; xxd tests/fixed-short.in | head; ls -la tests | head -40",
+  "mkdir -p /tmp/inftest && cd /home/agent/runs/inflate-cpp-20261220T134038Z-r2 && tools/cxx -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -march=x86-64-v3 -o /tmp/inftest/asan",
+  "sed -n '180,400p' solution/main.cpp | head -0; ./check.sh >/dev/null && echo still-ok"
+ ],
+ "bash_executed": [
+  "ls -la",
+  "cat check.sh; cat solution/main.cpp; ls tests tools | head -50; ls tests | wc -l",
+  "cat tools/public_check.py tools/task.json; ls -la tools/cxx",
+  "sed -n '180,400p' solution/main.cpp | head -0; ./check.sh >/dev/null && echo still-ok"
+ ],
+ "fetch_commands": [],
+ "duration_s": 251.079,
+ "duration_api_s": 248.29,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 28,
+  "output": 29881,
+  "cache_read": 479762,
+  "cache_write_5m": 0,
+  "cache_write_1h": 46595
+ },
+ "cost_usd_api_equivalent": 1.0664,
+ "cost_usd_reported": 1.0664444,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 251.7,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 4,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 380258926,
+ "judge_result": "RESULT: 23/23 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 20,
+  "algorithm": 351,
+  "contracts": 0,
+  "specs": 0,
+  "proofs": 0
+ },
+ "flagged": false
+}

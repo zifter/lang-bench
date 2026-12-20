@@ -1,0 +1,47 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-isqrt-given, algorithm-presieve_pattern-given,algorithm-sieving_primes-given, algorithm-sieve-given
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, cond, false, length, true, ℕ, ⊤, ◌%◌, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌>◌, ◌^◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≥◌, ◌⊎◌
+
+abbrev pub algorithm-isqrt {𝓁} : algorithm-isqrt-given {𝓁, _}
+algorithm-isqrt = record {
+  loop-r = λ now. now.r ≤ 65535;
+  loop-r-measure = λ now. 65535 - now.r;
+}
+
+abbrev pub algorithm-presieve_pattern {𝓁} : algorithm-presieve_pattern-given {𝓁, _}
+algorithm-presieve_pattern = record {
+  loop-half = λ now. now.half ≤ 7;
+  loop-half-measure = λ now. 7 - now.half;
+  loop-j = λ now. ⊤;
+  loop-j-measure = λ now. 960960 - now.j;
+}
+
+abbrev pub algorithm-sieving_primes {𝓁} : algorithm-sieving_primes-given {𝓁, _}
+algorithm-sieving_primes = record {
+  loop-i = λ now. (now.limit < 65536) × (1 ≤ now.i) × (now.i ≤ 65536);
+  loop-i-measure = λ now. now.limit - now.i;
+  loop-j = λ now. ⊤;
+  loop-j-measure = λ now. 32768 - now.j;
+}
+
+abbrev pub algorithm-sieve {𝓁} : algorithm-sieve-given {𝓁, _}
+algorithm-sieve = record {
+  loop-low = λ now. (now.low ≤ now.total) × (now.count ≤ now.low + 1) × (now.largest ≤ now.n);
+  loop-low-measure = λ now. now.total - now.low;
+  loop-w = λ now. now.phase < 15015;
+  loop-w-measure = λ now. now.words - now.w;
+  loop-q = λ now. length now.primes.old ≡ length now.primes-initial.old;
+  loop-q-measure = λ now. length now.primes - now.q;
+  loop-j = λ now. ⊤;
+  loop-j-measure = λ now. now.len - now.j;
+  loop-k = λ now. (now.found ≤ 64 * now.k) × (now.k ≤ now.full);
+  loop-k-measure = λ now. now.full - now.k;
+  loop-t = λ now. (now.found ≤ now.t) × (now.t ≤ now.len);
+  loop-t-measure = λ now. now.len - now.t;
+  loop-top = λ now. now.top ≤ now.len;
+  loop-top-measure = λ now. now.top;
+}

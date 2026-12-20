@@ -1,0 +1,21 @@
+from RattleGenerated.Prelude use List, Some, [], ◌∷◌, inl, inr, ℕ, ◌+◌, ◌++◌, ◌<◌, ◌≡◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound, at_end, at_front
+from native.List use get_elem?, length, length-append
+from std.Path use subst, sym, ◌∙◌
+
+-- If each item of `xs` has a property at its index, and `x` has it at the index where a push puts it, then each
+-- item of `xs ++ [ x ]` has it.
+pub every-push {κ} : {A : Type 0} (P : ℕ → A → Type κ) (xs : List A) (x : A) →
+  ((i : ℕ) (r : A) → get_elem? xs i ≡ Some r → P i r) → P (length xs) x →
+  (i : ℕ) (r : A) → get_elem? (xs ++ [ x ]) i ≡ Some r → P i r
+every-push P xs x before pushed i r found =
+  let bound : i < length (xs ++ [ x ]) = at_bound (xs ++ [ x ]) i found in
+  let cases : (i < length xs) ⊎ (i ≡ length xs) = omega (bound, length-append xs [ x ]) in
+  elim cases [
+    inl lt ↦ before i r (sym (at_front xs [ x ] i lt) ∙ found)
+  | inr at ↦
+      let last : get_elem? (xs ++ [ x ]) (length xs) ≡ Some r = subst (λ k. get_elem? (xs ++ [ x ]) k ≡ Some r) at found in
+      let same : Some x ≡ Some r = sym (at_end xs x) ∙ last in
+      let item : x ≡ r = cc same in
+      subst (λ y. P i y) item (subst (λ k. P k x) (sym at) pushed)
+  ]

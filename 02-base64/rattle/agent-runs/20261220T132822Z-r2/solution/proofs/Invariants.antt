@@ -1,0 +1,16 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-decode-given
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+
+abbrev pub algorithm-decode {𝓁} : algorithm-decode-given {𝓁, _}
+algorithm-decode = record {
+  loop-i = λ now. (now.i ≤ now.n) × (now.n ≡ length now.text.now) × (now.n % 4 ≡ 0) × (now.i % 4 ≡ 0)
+    × (4 * now.o ≡ 3 * now.i) × (length now.out ≡ now.n / 4 * 3);
+  loop-i-measure = λ now. now.n - now.i;
+}

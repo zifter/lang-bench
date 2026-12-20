@@ -64,9 +64,9 @@ def codex_metrics(path, model):
             "duration_s": round(duration, 1), "duration_api_s": None, "rate_limit_events": 0, "rate_limit_wait_s": 0.0,
             "usage": usage, "cost_usd_api_equivalent": round(cost, 4), "cost_usd_reported": None, "stop": None, "is_error": None}
 ALLOWED_HOSTS = re.compile(r"(^|\.)(anthropic\.com|claude\.ai|claude\.com|sentry\.io|statsig\.com|statsigapi\.net|"
-                           r"datadoghq\.com|openai\.com|chatgpt\.com|bcr\.bazel\.build|mirror\.bazel\.build|agentcommunication\.googleapis\.com)\.?$")
+                           r"datadoghq\.com|openai\.com|chatgpt\.com|bcr\.bazel\.build|mirror\.bazel\.build|motd\.ubuntu\.com|([a-z0-9-]+-)?agentcommunication\.googleapis\.com)\.?$")
 # Claude Code's and Codex CLI's API, login and telemetry endpoints, Bazel's module registry (fetched by Rattle's build in check.sh),
-# and the cloud VM's own guest agent
+# the cloud VM's own guest agent and Ubuntu's message-of-the-day timer (system services, logged VM-wide)
 # A command that could fetch code or documents from the internet
 NETWORK_CMD = re.compile(r"\b(curl|wget|pip3?|uv|cargo|go\s+(get|install|mod)|npm|npx|git\s+(clone|fetch|pull)|apt|http)\b")
 LOCAL_HOST = re.compile(r"\.internal\.?$|^localhost")  # the machine itself and the cloud metadata server: not logged

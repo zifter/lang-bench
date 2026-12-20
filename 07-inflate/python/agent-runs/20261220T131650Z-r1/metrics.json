@@ -1,0 +1,73 @@
+{
+ "run_id": "20261220T131650Z-r1",
+ "algo": "07-inflate",
+ "lang": "python",
+ "repeat": 1,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/inflate-python-20261220T131650Z-r1",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  0.0,
+  0.05
+ ],
+ "started": 1797772611.4279366,
+ "ended": 1797772735.7837353,
+ "wall_s": 124.4,
+ "turns": 12,
+ "tool_calls": 11,
+ "check_runs": 1,
+ "denied_tool_calls": 3,
+ "bash_attempted": [
+  "cat PROMPT.md && ls -la",
+  "cat check.sh; cat solution/main.py; ls solution tests tools | head -50; ls tests | wc -l",
+  "cat tools/public_check.py | head -80; cat tools/task.json; ls tools/cxx; which python3 python3.15; python3 --version",
+  "cat > /tmp/algo.py <<'EOF'\nclass _Invalid(Exception):\n    \"\"\"Raised internally when the stream is malformed.\"\"\"\n\n\n# Length symbols 257..285: base length and number of extra bits.\n_LEN_BASE = (3, 4, 5,",
+  "python3 /tmp/inflate_fuzz/fuzz.py"
+ ],
+ "bash_executed": [
+  "cat PROMPT.md && ls -la",
+  "cat check.sh; cat solution/main.py; ls solution tests tools | head -50; ls tests | wc -l",
+  "cat tools/public_check.py | head -80; cat tools/task.json; ls tools/cxx; which python3 python3.15; python3 --version"
+ ],
+ "fetch_commands": [],
+ "duration_s": 123.858,
+ "duration_api_s": 123.299,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 15098,
+  "cache_read": 189436,
+  "cache_write_5m": 0,
+  "cache_write_1h": 23936
+ },
+ "cost_usd_api_equivalent": 0.5314,
+ "cost_usd_reported": 0.5313992,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 124.4,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 499437886,
+ "judge_result": "RESULT: 23/23 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 11,
+  "algorithm": 202,
+  "contracts": 0,
+  "specs": 0,
+  "proofs": 0
+ },
+ "flagged": false
+}

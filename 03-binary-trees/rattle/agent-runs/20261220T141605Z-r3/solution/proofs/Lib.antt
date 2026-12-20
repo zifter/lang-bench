@@ -1,0 +1,35 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod Push
+
+from Rattle.core.specs.Lemmas.Auto use auto, with_powers
+from Rattle.main.crate.needs use algorithm-run_trees-loop-depth-preserved-goal
+from Rattle.main.crate.proofs.Push use every-push
+from Rattle.main.specs use Round
+from RattleGenerated.Prelude use Some, inr, ℕ, ◌+◌, ◌*◌, ◌≡◌
+from native.List use get_elem?, length-append
+from std.Path use subst
+
+pub ruleset default_tactic = (auto, with_powers)
+
+-- A round is pushed: it is right, and it lands at the index that its depth gives.
+pub algorithm-run_trees-loop-depth-preserved {𝓁} : algorithm-run_trees-loop-depth-preserved-goal {𝓁}
+algorithm-run_trees-loop-depth-preserved known =
+  let outer = known.loop-depth.invariant in
+  let inner = known.loop-sum.invariant in
+  let pushed = known.push.ensures.value in
+  let max_depth = known.args.max_depth in
+  let min_depth = known.args.min_depth in
+  ( outer.0
+  , omega (outer.1, known.depth.is)
+  , outer.2
+  , outer.3
+  , grind (pushed, length-append, outer.4, known.depth.is)
+  , inr (omega (known.loop-depth-test.is, known.depth.is))
+  , λ i r found.
+      every-push (λ j item. (item.1 ≡ min_depth + 2 * j) × Round max_depth min_depth item.0 item.1 item.2)
+        _ _ outer.6
+        (omega (outer.4), (inner.1, inner.2, inner.7, grind (inner.8, inner.9, known.loop-sum-test.is)))
+        i r (subst (λ l. get_elem? l i ≡ Some r) pushed found)
+  )

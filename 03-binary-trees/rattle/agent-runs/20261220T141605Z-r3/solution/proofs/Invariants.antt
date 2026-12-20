@@ -1,0 +1,36 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+use Rattle.main.crate.given as given
+from Rattle.main.specs use nodes, Round
+from RattleGenerated.Prelude use Some, length, ℕ, ◌+◌, ◌-◌, ◌*◌, ◌^◌, ◌<◌, ◌≤◌, ◌≡◌, ◌⊎◌
+from native.List use get_elem?
+
+abbrev pub algorithm-bottom_up-size {𝓁} : given.algorithm-bottom_up-size-type {𝓁}
+algorithm-bottom_up-size depth = depth
+
+abbrev pub algorithm-check-size {𝓁} : given.algorithm-check-size-type {𝓁}
+algorithm-check-size tree = nodes tree.now
+
+abbrev pub algorithm-Tree-impl-Drop-drop-size {𝓁} : given.algorithm-Tree-impl-Drop-drop-size-type {𝓁}
+algorithm-Tree-impl-Drop-drop-size tree = nodes tree
+
+-- Both loops keep the finished checks, and that each round pushed so far is right.
+abbrev pub algorithm-run_trees {𝓁} : given.algorithm-run_trees-given {𝓁, _}
+algorithm-run_trees = record {
+  loop-depth = λ now.
+    (now.max_depth < 32) × (now.min_depth ≤ now.depth) ×
+    (now.stretch_check ≡ 2 ^ (now.max_depth + 2) - 1) × (nodes now.long_lived ≡ 2 ^ (now.max_depth + 1) - 1) ×
+    (length now.rounds * 2 + now.min_depth ≡ now.depth) × ((now.depth ≡ now.min_depth) ⊎ (now.depth ≤ now.max_depth + 2)) ×
+    ((i : ℕ) → (r : _) → get_elem? now.rounds i ≡ Some r →
+      (r.1 ≡ now.min_depth + 2 * i) × Round now.max_depth now.min_depth r.0 r.1 r.2);
+  loop-depth-measure = λ now. now.max_depth + 2 - now.depth;
+  loop-sum = λ now.
+    (now.max_depth < 32) × (now.min_depth ≤ now.depth) × (now.depth ≤ now.max_depth) ×
+    (now.stretch_check ≡ 2 ^ (now.max_depth + 2) - 1) × (nodes now.long_lived ≡ 2 ^ (now.max_depth + 1) - 1) ×
+    (length now.rounds * 2 + now.min_depth ≡ now.depth) ×
+    ((i : ℕ) → (r : _) → get_elem? now.rounds i ≡ Some r →
+      (r.1 ≡ now.min_depth + 2 * i) × Round now.max_depth now.min_depth r.0 r.1 r.2) ×
+    (now.iterations ≡ 2 ^ (now.max_depth - now.depth + now.min_depth)) ×
+    (now.sum ≡ now.for-counter * (2 ^ (now.depth + 1) - 1)) × (now.for-counter ≤ now.iterations);
+}

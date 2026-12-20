@@ -1,0 +1,10 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# The harness (reading the input, timing, printing) is src/main.rs in the Rust dialect, like every other language's
+# harness. The algorithm is src/algorithm.rt in plain Rattle: its contract and every index, overflow and loop
+# termination are proved when this builds.
+rattle_binary(
+    name = "main",
+    deps = ["@rattle//library/std"],
+    o3 = True,
+)
