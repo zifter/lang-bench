@@ -88,7 +88,7 @@ What `run-bench.sh` does:
 
 1. Checks every implementation on the public tests and on hidden tests from a fixed seed; stops on any failure.
 2. Builds everything once and records the SHA-256 of every source and binary.
-3. Runs 1 warm-up round and 5 measured rounds. In each round every (algorithm, implementation, size) job runs once,
+3. Runs 10 warm-up rounds and 20 measured rounds. In each round every (algorithm, implementation, size) job runs once,
    in a fresh process, in an order shuffled with a fixed seed, so slow drift of the machine spreads over all jobs.
 4. Checks the output of every run against the reference, outside the timer. A run with a wrong answer fails the
    whole benchmark: nothing is written.

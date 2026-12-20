@@ -399,6 +399,13 @@ def bench(args):
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     label = args.label or platform_tag()
     run_id = f"{stamp}-{label}"
+    # A checkpoint after every round: an interrupted run continues with --resume and loses at most one round.
+    # The same seed gives the same order of every round, so a resumed run is the run it would have been.
+    checkpoint = None
+    if args.resume:
+        checkpoint = json.loads((Path(args.resume) / "checkpoint.json").read_text())
+        run_id = checkpoint["run_id"]
+        args.seed, args.warmup, args.runs = checkpoint["seed"], checkpoint["warmup"], checkpoint["runs"]
     print(f"run {run_id}")
 
     jobs, builds, cmds = [], {}, {}
@@ -413,12 +420,17 @@ def bench(args):
     print(f"{len(jobs)} jobs, {args.warmup} warm-up + {args.runs} measured rounds, order shuffled with seed {args.seed}")
 
     rng = random.Random(args.seed)
-    obs, failures = [], []
-    steal0 = steal_ticks()
+    obs, failures = (checkpoint["observations"], []) if checkpoint else ([], [])
+    done = checkpoint["rounds_done"] if checkpoint else 0
+    steal0 = checkpoint["steal0"] if checkpoint else steal_ticks()
+    partial = ROOT / "results" / f"{run_id}.partial"
+    partial.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="bench-"))
     for rnd in range(args.warmup + args.runs):
         order = jobs[:]
         rng.shuffle(order)
+        if rnd < done:
+            continue  # done before the interruption: the shuffle above keeps the generator in step
         for a, impl, label_, size, path, exp in order:
             out = tmp / "out"
             try:
@@ -432,6 +444,11 @@ def bench(args):
             if rnd >= args.warmup:
                 obs.append({"algo": a, "impl": impl, "size": label_, "round": rnd - args.warmup, **r})
         print(f"  round {rnd + 1}/{args.warmup + args.runs} done{' (warm-up)' if rnd < args.warmup else ''}, failures so far: {len(failures)}", flush=True)
+        if failures:
+            break
+        (partial / "checkpoint.json").write_text(json.dumps({
+            "run_id": run_id, "seed": args.seed, "warmup": args.warmup, "runs": args.runs, "rounds_done": rnd + 1,
+            "steal0": steal0, "observations": obs}))
     shutil.rmtree(tmp, ignore_errors=True)
     if failures:
         print("FAILED, nothing written:\n" + "\n".join(failures[:50]))
@@ -462,10 +479,9 @@ def bench(args):
         "observations": obs,
     }
     out_dir = ROOT / "results" / run_id
-    tmpd = out_dir.with_name(out_dir.name + ".partial")
-    tmpd.mkdir(parents=True, exist_ok=True)
-    (tmpd / "results.json").write_text(json.dumps(result, indent=1) + "\n")
-    tmpd.rename(out_dir)  # atomic: a results folder exists only for a complete, fully checked run
+    (partial / "checkpoint.json").unlink(missing_ok=True)
+    (partial / "results.json").write_text(json.dumps(result, indent=1) + "\n")
+    partial.rename(out_dir)  # atomic: a results folder exists only for a complete, fully checked run
     print(f"wrote results/{run_id}/results.json")
     return 0
 
@@ -555,10 +571,15 @@ def aggregate(runs):
             obs = [o for r in same for o in r["observations"] if (o["algo"], o["impl"], o["size"]) == (a, impl, size)]
             t = sorted(o["time_ns"] / 1e6 for o in obs)
             q1, q3 = quantiles(t)
+            iqr = q3 - q1
+            inside = [x for x in t if q1 - 1.5 * iqr <= x <= q3 + 1.5 * iqr]
             meds = [p["median_ms"] for p in per_pass]
             results.setdefault(a[3:], {}).setdefault(impl, {})[size] = {
                 "median_ms": statistics.median(meds), "pass_min_ms": min(meds), "pass_max_ms": max(meds), "passes": len(meds),
                 "q1_ms": q1, "q3_ms": q3, "min_ms": t[0], "max_ms": t[-1], "n": len(t),
+                # box plot (Tukey): whiskers at the most extreme runs within 1.5 IQR of the box, the rest are outliers
+                "whisker_lo_ms": min(inside), "whisker_hi_ms": max(inside),
+                "outliers_ms": [round(x, 4) for x in t if x < q1 - 1.5 * iqr or x > q3 + 1.5 * iqr],
                 "wall_median_ms": statistics.median(o["wall_ns"] / 1e6 for o in obs),
                 "cpu_median_ms": statistics.median(o["cpu_ns"] / 1e6 for o in obs),
                 "rss_max_mib": max((o["rss_bytes"] for o in obs if o["rss_bytes"] is not None), default=0) / 2**20 or None}
@@ -661,11 +682,12 @@ def main():
     b.add_argument("--algo")
     b.add_argument("--impl")
     b.add_argument("--sizes", help="comma-separated size labels, default S,M,L")
-    b.add_argument("--runs", type=int, default=5)
-    b.add_argument("--warmup", type=int, default=1)
+    b.add_argument("--runs", type=int, default=20)
+    b.add_argument("--warmup", type=int, default=10)
     b.add_argument("--seed", type=int, default=20261220)
     b.add_argument("--label", help="machine label in the run id, e.g. c4-standard-8")
     b.add_argument("--agent", action="store_true", help="also time the code the agent wrote (passing runs)")
+    b.add_argument("--resume", metavar="DIR", help="continue an interrupted run from results/<run-id>.partial")
     e = sub.add_parser("export")
     e.add_argument("file")
     s = sub.add_parser("summary")
