@@ -20,7 +20,7 @@ cd "$PREFIX"
 export DEBIAN_FRONTEND=noninteractive
 if command -v apt-get >/dev/null; then
   apt-get update -qq
-  apt-get install -y -qq --no-install-recommends ca-certificates curl xz-utils git build-essential libstdc++-13-dev python3 >/dev/null
+  apt-get install -y -qq --no-install-recommends ca-certificates curl xz-utils git build-essential libstdc++-13-dev python3 time binutils >/dev/null
 fi
 
 fetch() {  # url sha256 file

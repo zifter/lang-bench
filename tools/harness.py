@@ -89,6 +89,8 @@ def impls(algo, only=None, agent=False):
     for lang, cfg in LANGS.items():
         if cfg.get("only_on") and platform_tag() not in cfg["only_on"]:
             continue
+        if cfg.get("requires_env") and not os.environ.get(cfg["requires_env"]):
+            continue
         cands = [lang] + [f"{lang}-{v.name}" for v in sorted((algo_dir(algo) / lang / "variants").glob("*")) if v.is_dir()]
         if agent:
             cands += agent_impls(algo, lang)
@@ -180,11 +182,18 @@ def tree_sha(d):
 
 # ── one run
 
+# Peak RSS on Linux comes from GNU time, which forks the program from its own small process. getrusage of a child
+# of this harness would not do: Linux keeps the parent's RSS high-water mark across fork and exec, so every
+# program would report at least the harness's own memory.
+GNU_TIME = "/usr/bin/time" if sys.platform.startswith("linux") and Path("/usr/bin/time").exists() else None
+
+
 def run_once(cmd, input_path, out_path, timeout=TIMEOUT_S):
     """Runs a program on one input. Returns a dict with its own algorithm time, wall time, CPU time and peak RSS."""
+    wrap = [GNU_TIME, "-f", "maxrss_kb=%M"] if GNU_TIME else []
     with open(out_path, "wb") as out:
         t0 = time.perf_counter_ns()
-        p = subprocess.Popen([*cmd, str(input_path)], stdout=out, stderr=subprocess.PIPE, env=build_env())
+        p = subprocess.Popen([*wrap, *cmd, str(input_path)], stdout=out, stderr=subprocess.PIPE, env=build_env())
         killed = threading.Event()
 
         def watchdog():
@@ -203,10 +212,13 @@ def run_once(cmd, input_path, out_path, timeout=TIMEOUT_S):
         raise RunError(f"timeout after {timeout} s")
     if p.returncode:
         raise RunError(f"exit {p.returncode}: {err.strip()[-600:]}")
+    if GNU_TIME and "maxrss_kb=" not in err:
+        raise RunError("no peak RSS from GNU time")
     m = re.search(r"time_ns=(\d+)", err)
     if not m:
         raise RunError(f"no time_ns=<n> on stderr: {err.strip()[-600:]}")
-    rss = ru.ru_maxrss * (1 if sys.platform == "darwin" else 1024)
+    m_rss = re.search(r"maxrss_kb=(\d+)", err)
+    rss = int(m_rss.group(1)) * 1024 if m_rss else ru.ru_maxrss * (1 if sys.platform == "darwin" else 1024)
     return {"time_ns": int(m.group(1)), "wall_ns": wall, "cpu_ns": int((ru.ru_utime + ru.ru_stime) * 1e9), "rss_bytes": rss}
 
 

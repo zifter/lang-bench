@@ -1,0 +1,63 @@
+{
+ "run_id": "20261220T091031Z-r1",
+ "algo": "02-base64",
+ "lang": "python",
+ "repeat": 1,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/base64-python-20261220T091031Z-r1",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "started": 1797757832.655481,
+ "ended": 1797757873.8033576,
+ "wall_s": 41.1,
+ "turns": 13,
+ "tool_calls": 12,
+ "check_runs": 1,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "ls -la /home/agent/runs/base64-python-20261220T091031Z-r1",
+  "cd /home/agent/runs/base64-python-20261220T091031Z-r1; cat solution/main.py check.sh; ls tests tools; ls solution; head -c 300 tests/* | head -50",
+  "cd /tmp && python3 -I -c \"\nimport base64, os, random, sys, time, types\nsrc = open('/home/agent/runs/base64-python-20261220T091031Z-r1/solution/main.py').read().split('# END ALGORITHM')[0]\nm = types.Mo"
+ ],
+ "bash_executed": [
+  "ls -la /home/agent/runs/base64-python-20261220T091031Z-r1"
+ ],
+ "fetch_commands": [],
+ "duration_s": 40.611,
+ "duration_api_s": 40.094,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 4268,
+  "cache_read": 160764,
+  "cache_write_5m": 0,
+  "cache_write_1h": 13058
+ },
+ "cost_usd_api_equivalent": 0.222,
+ "cost_usd_reported": 0.2220408,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 41.1,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 483397815,
+ "judge_result": "RESULT: 15/15 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 11,
+  "algorithm": 23,
+  "contracts": 0
+ },
+ "flagged": false
+}

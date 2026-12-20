@@ -1,0 +1,64 @@
+{
+ "run_id": "20261220T090836Z-r1",
+ "algo": "02-base64",
+ "lang": "cpp",
+ "repeat": 1,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/base64-cpp-20261220T090836Z-r1",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "started": 1797757717.9959652,
+ "ended": 1797757750.2421875,
+ "wall_s": 32.2,
+ "turns": 8,
+ "tool_calls": 7,
+ "check_runs": 1,
+ "denied_tool_calls": 1,
+ "bash_attempted": [
+  "cat PROMPT.md && ls -la",
+  "cat check.sh solution/main.cpp; ls tests tools; ls solution",
+  "cd /home/agent/runs/base64-cpp-20261220T090836Z-r1/tests && for f in padding rfc4648 empty newline; do echo \"== $f\"; head -c 200 $f.in | od -c | head; echo; head -c 100 $f.out; done"
+ ],
+ "bash_executed": [
+  "cat PROMPT.md && ls -la",
+  "cat check.sh solution/main.cpp; ls tests tools; ls solution"
+ ],
+ "fetch_commands": [],
+ "duration_s": 31.72,
+ "duration_api_s": 30.797,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 12,
+  "output": 2658,
+  "cache_read": 109957,
+  "cache_write_5m": 0,
+  "cache_write_1h": 10371
+ },
+ "cost_usd_api_equivalent": 0.1582,
+ "cost_usd_reported": 0.15816739999999999,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 32.2,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 265554064,
+ "judge_result": "RESULT: 15/15 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 20,
+  "algorithm": 55,
+  "contracts": 0
+ },
+ "flagged": false
+}

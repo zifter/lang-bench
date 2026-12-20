@@ -93,7 +93,7 @@ What `run-bench.sh` does:
 4. Checks the output of every run against the reference, outside the timer. A run with a wrong answer fails the
    whole benchmark: nothing is written.
 5. Writes `results/<run-id>/results.json` atomically: every observation (algorithm time, wall time, user+sys CPU
-   time, peak RSS), per-job median, quartiles, min, max and standard deviation, the toolchains, commands, machine
+   time, peak RSS measured by GNU `time`), per-job median, quartiles, min, max and standard deviation, the toolchains, commands, machine
    (CPU model, vCPUs, memory, kernel, zone and machine type on GCE), and the fixture hashes.
 
 Processes are not pinned to a core: Go's garbage collector runs on other threads, and pinning would change Go's

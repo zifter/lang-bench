@@ -1,0 +1,71 @@
+{
+ "run_id": "20261220T092009Z-r1",
+ "algo": "03-binary-trees",
+ "lang": "rust",
+ "repeat": 1,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/binary-trees-rust-20261220T092009Z-r1",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  1.05,
+  1.02
+ ],
+ "started": 1797758410.509762,
+ "ended": 1797758460.8176847,
+ "wall_s": 50.3,
+ "turns": 9,
+ "tool_calls": 8,
+ "check_runs": 1,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.rs check.sh; ls tests tools; head -50 tests/*| head -60",
+  "cat tools/task.json; sed -n 1,80p tools/public_check.py; nproc; free -g",
+  "python3 - <<'EOF'\np='solution/main.rs'\ns=open(p).read()\nold=s[s.index('/// Build, walk and free'):s.index('// END ALGORITHM')]\nnew='''/// A tree node in an arena; children are referenced by index into",
+  "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o /tmp/bt solution/main.rs && echo 24 > /tmp/n24.in && /tmp/bt /tmp/n24.in"
+ ],
+ "bash_executed": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.rs check.sh; ls tests tools; head -50 tests/*| head -60",
+  "cat tools/task.json; sed -n 1,80p tools/public_check.py; nproc; free -g"
+ ],
+ "fetch_commands": [],
+ "duration_s": 49.753,
+ "duration_api_s": 49.245,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 4675,
+  "cache_read": 169556,
+  "cache_write_5m": 0,
+  "cache_write_1h": 14436
+ },
+ "cost_usd_api_equivalent": 0.243,
+ "cost_usd_reported": 0.2429632,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 50.3,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 350085289,
+ "judge_result": "RESULT: 7/7 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 15,
+  "algorithm": 69,
+  "contracts": 0
+ },
+ "flagged": false
+}

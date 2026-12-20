@@ -1,0 +1,71 @@
+{
+ "run_id": "20261220T092229Z-r1",
+ "algo": "03-binary-trees",
+ "lang": "python",
+ "repeat": 1,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/binary-trees-python-20261220T092229Z-r1",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  1.0,
+  1.0
+ ],
+ "started": 1797758550.2400186,
+ "ended": 1797758594.1395223,
+ "wall_s": 43.9,
+ "turns": 10,
+ "tool_calls": 9,
+ "check_runs": 1,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "ls -la",
+  "cat check.sh; cat solution/main.py; ls tests tools; cat tools/* | head -50",
+  "sed -n 50,200p tools/public_check.py; cat tools/task.json; cat tests/n10.out; python3 --version",
+  "python3 - <<'EOF'\nimport re\np='solution/main.py'\ns=open(p).read()\nnew='''# BEGIN ALGORITHM\nimport gc\n\n# A node is a 2-tuple (left, right); a leaf is (None, None). Tuples are the cheapest\n# container C",
+  "python3 solution/main.py tests/n10.in"
+ ],
+ "bash_executed": [
+  "ls -la",
+  "cat check.sh; cat solution/main.py; ls tests tools; cat tools/* | head -50",
+  "sed -n 50,200p tools/public_check.py; cat tools/task.json; cat tests/n10.out; python3 --version"
+ ],
+ "fetch_commands": [],
+ "duration_s": 43.35,
+ "duration_api_s": 42.842,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 3855,
+  "cache_read": 165814,
+  "cache_write_5m": 0,
+  "cache_write_1h": 13303
+ },
+ "cost_usd_api_equivalent": 0.2168,
+ "cost_usd_reported": 0.2167508,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 43.9,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 786630655,
+ "judge_result": "RESULT: 7/7 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 15,
+  "algorithm": 32,
+  "contracts": 0
+ },
+ "flagged": false
+}

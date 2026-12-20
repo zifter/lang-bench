@@ -1,0 +1,66 @@
+{
+ "run_id": "20261220T092315Z-r1",
+ "algo": "04-k-nucleotide",
+ "lang": "rust",
+ "repeat": 1,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/k-nucleotide-rust-20261220T092315Z-r1",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  1.0,
+  1.0
+ ],
+ "started": 1797758596.8570113,
+ "ended": 1797758657.6840942,
+ "wall_s": 60.8,
+ "turns": 12,
+ "tool_calls": 11,
+ "check_runs": 1,
+ "denied_tool_calls": 1,
+ "bash_attempted": [
+  "cat PROMPT.md && ls -la",
+  "cat solution/main.rs check.sh; ls tests tools; rustc --version"
+ ],
+ "bash_executed": [
+  "cat PROMPT.md && ls -la"
+ ],
+ "fetch_commands": [],
+ "duration_s": 60.305,
+ "duration_api_s": 59.657,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 16,
+  "output": 6199,
+  "cache_read": 167786,
+  "cache_write_5m": 0,
+  "cache_write_1h": 15452
+ },
+ "cost_usd_api_equivalent": 0.2812,
+ "cost_usd_reported": 0.2812172,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 60.8,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 4,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 918060864,
+ "judge_result": "RESULT: 8/8 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 21,
+  "algorithm": 76,
+  "contracts": 0
+ },
+ "flagged": false
+}
