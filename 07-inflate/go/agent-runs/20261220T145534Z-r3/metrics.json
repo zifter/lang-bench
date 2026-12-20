@@ -69,5 +69,8 @@
   "specs": 0,
   "proofs": 0
  },
- "flagged": false
+ "flagged": false,
+ "check_attempts": 0,
+ "bash_denied": 3,
+ "bash_other_succeeded": 2
 }

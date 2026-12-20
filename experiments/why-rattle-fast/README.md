@@ -18,6 +18,21 @@ unit, `advancedMachineFeatures.performanceMonitoringUnit: STANDARD`).
     python3 experiments/why-rattle-fast/run.py --runs 10 --perf
     python3 experiments/why-rattle-fast/attribute.py --runs 7
 
-Results are in `results/why-rattle-fast/`: `c4-standard-16.json` and `attribution-c4-standard-16.json` (an Intel
-Emerald Rapids VM with its PMU on, the machine that also ran the agent experiment), and `c4d-standard-8.json` (AMD
-Turin, timings only).
+Results are in `results/why-rattle-fast/`:
+
+- `c4-standard-16.json` and `attribution-c4-standard-16.json`: an Intel Emerald Rapids VM with its PMU on, the
+  machine that also ran the agent experiment. 10 measured runs per configuration after 2 warm-up runs.
+- `c4d-standard-8.json`: AMD Turin, the first version of `run.py` (no `mimalloc-thp` configuration, no ported
+  hasher with huge pages), timings only: that VM had no hardware counters. A second run with all configurations was
+  lost when the VM was deleted.
+
+How to read them:
+
+- "THP" means huge pages were requested (`GLIBC_TUNABLES=glibc.malloc.hugetlb=1`,
+  `MIMALLOC_ALLOW_LARGE_OS_PAGES=1`); whether the kernel granted them was not checked.
+- Hardware counters are for the whole process, not the algorithm alone.
+- The disassembly counts call sites that match patterns (calls into panic, bounds and overflow handlers; `ud2`
+  traps; instructions on vector registers, which include plain moves) in one function of a copy built with
+  `#[inline(never)]`. They are static matches, not executed checks, and the vector count does not measure
+  vectorization.
+- The swaps show how much a part of the setup moves the time. They do not prove that it is the only cause.

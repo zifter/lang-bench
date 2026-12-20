@@ -19,7 +19,7 @@
  "wall_s": 803.1,
  "turns": 119,
  "tool_calls": 118,
- "check_runs": 17,
+ "check_runs": 15,
  "denied_tool_calls": 12,
  "bash_attempted": [
   "cd /home/agent/runs/inflate-rattle-20261220T125608Z-r1; ls -R | head -50; cat check.sh; echo $RATTLE_HOME; ls docs; wc -l docs/*; cat solution/src/algorithm.rt; ls solution/*",
@@ -73,5 +73,8 @@
   "specs": 0,
   "proofs": 43
  },
- "flagged": false
+ "flagged": false,
+ "check_attempts": 17,
+ "bash_denied": 9,
+ "bash_other_succeeded": 16
 }

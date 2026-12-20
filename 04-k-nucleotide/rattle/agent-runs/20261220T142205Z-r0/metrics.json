@@ -75,5 +75,8 @@
   "proofs": 22
  },
  "flagged": true,
- "note": "Extra run, not counted: during it the operator installed bubblewrap (apt, 14:22:58Z) and downloaded Codex CLI from GitHub (14:22:13Z) on the same VM; the VM-wide network log flagged those. Repeat 3 was rerun."
+ "note": "Extra run, not counted: during it the operator installed bubblewrap (apt, 14:22:58Z) and downloaded Codex CLI from GitHub (14:22:13Z) on the same VM; the VM-wide network log flagged those. Repeat 3 was rerun.",
+ "check_attempts": 8,
+ "bash_denied": 4,
+ "bash_other_succeeded": 1
 }

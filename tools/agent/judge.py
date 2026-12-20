@@ -78,6 +78,37 @@ def outside_region(text, mark):
     return re.sub(rf"{re.escape(mark)} BEGIN ALGORITHM.*?{re.escape(mark)} END ALGORITHM", "", text, flags=re.S)
 
 
+def shell_counts(path):
+    """What the shell actually did, from tool results: ./check.sh invocations that ran (alone or inside a compound
+    command), shell commands that were denied, and other shell commands that ran. The permission rules allow only
+    commands starting with ./check.sh, but Claude Code also runs some read-only commands (cat, ls) on its own."""
+    uses, ran_checks, denied, other_ok = {}, 0, 0, 0
+    for line in Path(path).read_text().splitlines():
+        if not line.strip():
+            continue
+        e = json.loads(line)["e"]
+        msg = e.get("message") if isinstance(e.get("message"), dict) else {}
+        content = msg.get("content") if isinstance(msg.get("content"), list) else []
+        if e.get("type") == "assistant":
+            for b in content:
+                if b.get("type") == "tool_use" and b.get("name") == "Bash":
+                    uses[b["id"]] = b["input"].get("command", "")
+        elif e.get("type") == "user":
+            for b in content:
+                if b.get("type") != "tool_result" or b.get("tool_use_id") not in uses:
+                    continue
+                cmd = uses[b["tool_use_id"]]
+                if "Permission to use" in json.dumps(b.get("content", "")):
+                    denied += 1
+                elif "check.sh" in cmd:
+                    ran_checks += 1
+                    if not cmd.lstrip().startswith("./check.sh") or re.search(r"&&|;|\|", cmd):
+                        other_ok += 1
+                else:
+                    other_ok += 1
+    return {"check_runs": ran_checks, "bash_denied": denied, "bash_other_succeeded": other_ok}
+
+
 def transcript_metrics(path, model):
     events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
     tool_calls, checks, denied, other_bash = 0, 0, 0, []
@@ -121,7 +152,8 @@ def transcript_metrics(path, model):
             + usage.get("cache_read_input_tokens", 0) * p["cache_read"] + (cw5 or 0) * p["cache_write_5m"]
             + (cw1 or 0) * p["cache_write_1h"]) / 1e6
     return {
-        "turns": (final or {}).get("num_turns"), "tool_calls": tool_calls, "check_runs": checks,
+        "turns": (final or {}).get("num_turns"), "tool_calls": tool_calls, "check_attempts": checks,
+        **shell_counts(path),
         "denied_tool_calls": len(denied_ids) or denied, "bash_attempted": other_bash, "bash_executed": executed,
         "fetch_commands": fetch,
         "duration_s": (final or {}).get("duration_ms", 0) / 1e3, "duration_api_s": (final or {}).get("duration_api_ms", 0) / 1e3,
@@ -172,6 +204,15 @@ def renetwork(run):
 
 
 def main():
+    if sys.argv[1] == "--recount":  # recount the shell figures of judged runs from their published transcripts
+        for d in sys.argv[2:]:
+            run = Path(d)
+            m = json.loads((run / "metrics.json").read_text())
+            if m.get("agent", "claude") == "claude":
+                m.setdefault("check_attempts", m.get("check_runs"))
+                m.update(shell_counts(run / "transcript.jsonl"))
+                (run / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
+        return
     if sys.argv[1] == "--network-only":
         for d in sys.argv[2:]:
             renetwork(Path(d).resolve())

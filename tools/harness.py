@@ -628,7 +628,7 @@ def agent_results(algo):
             keep = ("run_id", "repeat", "status", "wall_s", "wall_s_without_rate_limit", "duration_api_s", "turns",
                     "tool_calls", "check_runs", "denied_tool_calls", "usage", "cost_usd_api_equivalent", "loc",
                     "flagged", "integrity", "rate_limit_wait_s", "agent", "model", "effort", "claude_code", "agent_timed_out", "note",
-                    "benchmark_wrong_output")
+                    "benchmark_wrong_output", "check_attempts", "bash_denied", "bash_other_succeeded")
             runs.append({**{k: m.get(k) for k in keep}, "files": files})
         if runs:
             out[lang] = runs

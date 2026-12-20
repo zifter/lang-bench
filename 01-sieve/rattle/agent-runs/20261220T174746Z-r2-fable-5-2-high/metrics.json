@@ -20,7 +20,7 @@
  "wall_s": 1976.8,
  "turns": 193,
  "tool_calls": 191,
- "check_runs": 10,
+ "check_runs": 31,
  "denied_tool_calls": 10,
  "bash_attempted": [
   "cd /home/agent/runs/sieve-rattle-20261220T174746Z-r2-fable-5-2-high; ls -la; find . -path ./node_modules -prune -o -type f -print | head -200; echo $RATTLE_HOME; cat check.sh",
@@ -116,5 +116,8 @@
   "specs": 5,
   "proofs": 126
  },
- "flagged": false
+ "flagged": false,
+ "check_attempts": 10,
+ "bash_denied": 8,
+ "bash_other_succeeded": 23
 }

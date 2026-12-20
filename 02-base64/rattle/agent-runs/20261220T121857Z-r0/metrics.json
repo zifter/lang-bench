@@ -1,5 +1,5 @@
 {
- "run_id": "20261220T121857Z-r1",
+ "run_id": "20261220T121857Z-r0",
  "algo": "02-base64",
  "lang": "rattle",
  "repeat": 0,
@@ -79,5 +79,9 @@
  },
  "flagged": true,
  "network_note": "The corpus hosts in dns_hosts were the benchmark harness downloading 07-inflate fixtures on the same VM during this run (tcpdump logs the whole VM), not the agent: the agent could only run ./check.sh, and its transcript has no such command.",
- "extra": "pilot: kept as an extra run; the network log also caught a corpus download by the benchmark harness on the same VM"
+ "extra": "pilot: kept as an extra run; the network log also caught a corpus download by the benchmark harness on the same VM",
+ "check_attempts": 26,
+ "bash_denied": 4,
+ "bash_other_succeeded": 25,
+ "note": "Pilot run, not counted: during it the operator downloaded the inflate corpora on the same VM, which the network log flagged (corpus.canterbury.ac.nz, sun.aei.polsl.pl). Repeat 1 was run separately."
 }

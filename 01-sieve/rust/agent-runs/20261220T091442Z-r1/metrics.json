@@ -19,7 +19,7 @@
  "wall_s": 63.3,
  "turns": 7,
  "tool_calls": 6,
- "check_runs": 1,
+ "check_runs": 2,
  "denied_tool_calls": 1,
  "bash_attempted": [
   "ls -la && find . -type f | grep -v target | head -50",
@@ -64,5 +64,8 @@
   "algorithm": 94,
   "contracts": 0
  },
- "flagged": false
+ "flagged": false,
+ "check_attempts": 1,
+ "bash_denied": 1,
+ "bash_other_succeeded": 2
 }

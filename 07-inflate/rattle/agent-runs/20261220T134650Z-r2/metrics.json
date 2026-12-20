@@ -73,5 +73,8 @@
   "specs": 3,
   "proofs": 92
  },
- "flagged": false
+ "flagged": false,
+ "check_attempts": 24,
+ "bash_denied": 8,
+ "bash_other_succeeded": 24
 }

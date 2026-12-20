@@ -20,7 +20,7 @@
  "wall_s": 773.7,
  "turns": 98,
  "tool_calls": 97,
- "check_runs": 12,
+ "check_runs": 11,
  "denied_tool_calls": 6,
  "bash_attempted": [
   "cat PROMPT.md && ls -la",
@@ -72,5 +72,8 @@
   "proofs": 117
  },
  "flagged": true,
- "note": "Extra run, not counted: during it the operator ran Codex CLI on the same VM to check its options (15:03:00Z), and Codex checked GitHub for updates; the VM-wide network log flagged github.com. Repeat 3 was rerun."
+ "note": "Extra run, not counted: during it the operator ran Codex CLI on the same VM to check its options (15:03:00Z), and Codex checked GitHub for updates; the VM-wide network log flagged github.com. Repeat 3 was rerun.",
+ "check_attempts": 12,
+ "bash_denied": 4,
+ "bash_other_succeeded": 1
 }
