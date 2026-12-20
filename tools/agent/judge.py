@@ -22,6 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import harness  # noqa: E402
+from agent.strip import strip_event  # noqa: E402
 
 # API list prices per million tokens (USD), for the API-price equivalent of a subscription run
 PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0}}
@@ -60,7 +61,8 @@ def transcript_metrics(path, model):
             for block in e.get("message", {}).get("content", []) if isinstance(e.get("message", {}).get("content"), list) else []:
                 if block.get("type") == "tool_result" and "permission" in json.dumps(block.get("content", "")).lower():
                     denied += 1
-        if e.get("type") == "system" and e.get("subtype") in ("api_retry", "rate_limit", "retry"):
+        limited = e.get("type") == "rate_limit_event" and (e.get("rate_limit_info") or e).get("status") not in (None, "allowed")
+        if limited or (e.get("type") == "system" and e.get("subtype") in ("api_retry", "rate_limit", "retry")):
             retries += 1
             nxt = events[i + 1]["t"] if i + 1 < len(events) else ev["t"]
             retry_wait += max(0.0, nxt - ev["t"])
@@ -112,6 +114,7 @@ def sanitize(raw, out, workspace):
         e = ev["e"]
         if e.get("type") == "system" and e.get("subtype") == "init":
             e = {k: e[k] for k in ("type", "subtype", "model", "tools", "claude_code_version", "permissionMode") if k in e}
+        e = strip_event(e)
         text = json.dumps({"t": ev["t"], "e": e}, ensure_ascii=False)
         text = text.replace(workspace, "<task>").replace("/home/agent", "~")
         text = re.sub(r"/(?:home|Users)/[\w.-]+", "~", text)

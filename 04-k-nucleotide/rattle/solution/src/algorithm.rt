@@ -10,8 +10,9 @@ fn count(dna: &[u8], k: usize) -> HashMap<&[u8], u64> {
     if k == 0 || k > dna.len() {
         return counts;
     }
+    let last = dna.len() - k;
     let mut i = 0;
-    while i + k <= dna.len() {
+    while i <= last {
         let n = counts.entry(&dna[i..i + k]).or_insert(0);
         *n = n.wrapping_add(1);
         i += 1;

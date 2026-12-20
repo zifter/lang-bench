@@ -23,6 +23,8 @@ jobs:
           key: toolchains-${{ hashFiles('tools/install-toolchains.sh') }}
       - name: Install pinned toolchains
         run: sudo bash tools/install-toolchains.sh /opt/lang-bench
+      - name: Published agent transcripts carry no service metadata
+        run: python3 tools/agent/test_transcripts.py
       - name: Generated files are up to date
         run: python3 tools/gen_tasks.py --check
       - name: Fixtures match tests/SHA256SUMS
