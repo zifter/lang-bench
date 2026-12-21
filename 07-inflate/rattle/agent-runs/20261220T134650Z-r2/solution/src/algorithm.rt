@@ -1,0 +1,632 @@
+// BEGIN ALGORITHM
+/// Base lengths of the length symbols 257 to 285.
+const LEN_BASE: [u16; 29] = [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258,
+];
+/// Base distances of the distance symbols 0 to 29.
+const DIST_BASE: [u16; 30] = [
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097,
+    6145, 8193, 12289, 16385, 24577,
+];
+/// The order in which a dynamic block's header lists the code-length code's lengths.
+const CLEN_ORDER: [u8; 19] = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+
+/// The longest match.
+const MAX_MATCH: usize = 258;
+/// The room that one symbol may write in the output: the longest match, and what its last chunk may spill.
+const ROOM: usize = MAX_MATCH + 16;
+
+/// The most code lengths that a dynamic block's header may give: 288 literal/length and 32 distance codes.
+const MAX_SYMBOLS: usize = 320;
+/// Bits of the first level of the literal/length and the distance lookup tables.
+const LIT_BITS: u32 = 10;
+const DIST_BITS: u32 = 8;
+/// Sizes of those tables: the first level, and room for a subtable under each of up to 288 or 32 windows,
+/// rounded up to a power of two so that an index can be masked into range.
+const LIT_SIZE: usize = 16384;
+const DIST_SIZE: usize = 8192;
+/// Marks a table entry that links to a subtable.
+const LINK: u32 = 1 << 31;
+
+/// A little-endian bit reader over the input. `buf` holds `cnt` unread bits in its low end; the bits above
+/// them are zero or the input's next bits. Past the end of the input it reads zero bytes and counts them in
+/// `over`, so a stream that ends too soon is caught by `overran` instead of by a test on every refill.
+#[derive(Drop)]
+struct Bits {
+    buf: u64,
+    cnt: u32,
+    pos: usize,
+    over: u32,
+}
+
+impl Bits {
+    /// Tops the buffer up to at least 56 bits. Callers stop once `over` passes 8, since by then the stream
+    /// has run past its end.
+    #[total]
+    #[inline(always)]
+    fn refill(&mut self, data: &[u8])
+        requires { self.old.cnt ≤ 64 }
+        requires { self.old.pos ≤ length data.now }
+        requires { self.old.over ≤ 8 }
+        ensures { 56 ≤ self.new.cnt }
+        ensures { self.new.cnt ≤ 64 }
+        ensures { self.new.pos ≤ length data.now }
+        ensures { self.new.over ≤ 16 }
+        ensures unread {
+            specs.unread (length data.now) self.new.pos self.new.over self.new.cnt
+                ≡ specs.unread (length data.now) self.old.pos self.old.over self.old.cnt
+        }
+    {
+        if self.cnt >= 56 {
+            return;
+        }
+        let p = self.pos;
+        if data.len() - p >= 8 {
+            let w = (data[p] as u64)
+                | (data[p + 1] as u64) << 8
+                | (data[p + 2] as u64) << 16
+                | (data[p + 3] as u64) << 24
+                | (data[p + 4] as u64) << 32
+                | (data[p + 5] as u64) << 40
+                | (data[p + 6] as u64) << 48
+                | (data[p + 7] as u64) << 56;
+            self.buf |= w << self.cnt;
+            // Count only the whole bytes that fit; the rest of the next one is read again next time.
+            let whole = (63 - self.cnt) >> 3;
+            self.pos = p + whole as usize;
+            self.cnt += whole * 8;
+        } else {
+            self.refill_slow(data);
+        }
+    }
+
+    /// Refills a byte at a time near the end of the input, reading zeros past it.
+    #[total]
+    #[inline(never)]
+    fn refill_slow(&mut self, data: &[u8])
+        requires { self.old.cnt < 56 }
+        requires { self.old.pos ≤ length data.now }
+        requires { self.old.over ≤ 8 }
+        ensures { 56 ≤ self.new.cnt }
+        ensures { self.new.cnt ≤ 64 }
+        ensures { self.new.pos ≤ length data.now }
+        ensures { self.new.over ≤ 16 }
+        ensures unread {
+            specs.unread (length data.now) self.new.pos self.new.over self.new.cnt
+                ≡ specs.unread (length data.now) self.old.pos self.old.over self.old.cnt
+        }
+    {
+        'bytes: while self.cnt < 56 {
+            let mut byte = 0;
+            if self.pos < data.len() {
+                byte = data[self.pos];
+                self.pos += 1;
+            } else {
+                self.over += 1;
+            }
+            self.buf |= (byte as u64) << self.cnt;
+            self.cnt += 8;
+        }
+    }
+
+    /// Whether the bits read so far run past the end of the input.
+    #[total]
+    #[inline(always)]
+    fn overran(&self) -> bool {
+        (self.over as u64) * 8 > self.cnt as u64
+    }
+
+    /// Drops `n` bits.
+    #[total]
+    #[inline(always)]
+    fn consume(&mut self, n: u32)
+        requires { n ≤ self.old.cnt }
+        requires { n ≤ 32 }
+        requires { self.old.cnt ≤ 64 }
+        ensures { self.new.cnt ≡ self.old.cnt - n }
+        ensures { self.new.pos ≡ self.old.pos }
+        ensures { self.new.over ≡ self.old.over }
+    {
+        self.buf >>= n;
+        self.cnt -= n;
+    }
+
+    /// Reads `n` bits, least significant first.
+    #[total]
+    #[inline(always)]
+    fn bits(&mut self, n: u32) -> u32
+        requires { n ≤ 16 }
+        requires { n ≤ self.old.cnt }
+        requires { self.old.cnt ≤ 64 }
+        ensures { self.new.cnt ≡ self.old.cnt - n }
+        ensures { self.new.pos ≡ self.old.pos }
+        ensures { self.new.over ≡ self.old.over }
+        ensures { result ≤ 65535 }
+    {
+        let v = (self.buf & 0xFFFF) & !(u64::MAX << n);
+        self.consume(n);
+        v as u32
+    }
+}
+
+/// Fills a two-level lookup table for the code with these lengths. The first `1 << pbits` entries map each
+/// window of `pbits` input bits to `symbol << 4 | length` of the code that the window starts with, to 0 if
+/// none does, or, if longer codes start with it, to `LINK | offset << 8 | bits << 4`: the next `bits` input
+/// bits then index the subtable at `offset`, whose entries are like the first ones. Returns false if the
+/// lengths are over-subscribed.
+#[total]
+fn build(lens: &[u8], table: &mut [u32], pbits: u32) -> bool {
+    if lens.len() > MAX_SYMBOLS || pbits == 0 || pbits > 10 || table.len() > 65536 {
+        return false;
+    }
+    let psize = (1u32 << pbits) as usize;
+    let pmask = !(u32::MAX << pbits);
+    if table.len() < psize {
+        return false;
+    }
+    let mut count = [0u32; 16];
+    for &l in lens {
+        let i = l as usize;
+        if i > 15 {
+            return false;
+        }
+        count[i] = count[i].wrapping_add(1);
+    }
+    count[0] = 0;
+    // Each length may use at most what the shorter ones leave of the code space. `next[len]` is the first
+    // code of that length.
+    let mut left: u32 = 1;
+    let mut next = [0u32; 16];
+    let mut code: u32 = 0;
+    let mut len = 1;
+    'lengths: while len < 16 {
+        left = left << 1;
+        if count[len] > left {
+            return false;
+        }
+        left -= count[len];
+        code = code.wrapping_add(count[len - 1]) << 1;
+        next[len] = code;
+        len += 1;
+    }
+    // Each symbol's code, reversed, since codes are sent most significant bit first and the lookup window
+    // holds them from its low end.
+    let n = lens.len();
+    let mut rev = [0u32; MAX_SYMBOLS];
+    let mut i = 0;
+    'codes: while i < n {
+        let len = (lens[i] & 15) as u32;
+        if len != 0 {
+            let c = next[len as usize];
+            next[len as usize] = c.wrapping_add(1);
+            rev[i] = c.reverse_bits() >> (32 - len);
+        }
+        i += 1;
+    }
+
+    // The longest code under each primary window, which sets the size of the window's subtable.
+    let mut longest = [0u32; 1024];
+    let mut i = 0;
+    'longest: while i < n {
+        let len = (lens[i] & 15) as u32;
+        let p = (rev[i] & pmask & 1023) as usize;
+        if len > pbits && longest[p] < len {
+            longest[p] = len;
+        }
+        i += 1;
+    }
+
+    // Primary entries start empty, and those with long codes link to a fresh empty subtable.
+    for x in table[..psize].iter_mut() {
+        *x = 0;
+    }
+    let mut offset = psize;
+    let mut p = 0;
+    'links: while p < psize {
+        let m = longest[p & 1023];
+        if m > pbits {
+            let sub = (m - pbits) & 15;
+            let size = (1u32 << sub) as usize;
+            if table.len() - offset < size {
+                return false;
+            }
+            table[p] = LINK | ((offset as u32) << 8) | (sub << 4);
+            for x in table[offset..offset + size].iter_mut() {
+                *x = 0;
+            }
+            offset += size;
+        }
+        p += 1;
+    }
+
+    let mut i = 0;
+    'fill: while i < n {
+        let len = (lens[i] & 15) as u32;
+        if len != 0 {
+            let entry = ((i as u32) << 4) | len;
+            let r = rev[i] as usize;
+            if len <= pbits {
+                let step = (1u32 << len) as usize;
+                let mut j = r;
+                'primary: while j < psize {
+                    table[j] = entry;
+                    j += step;
+                }
+            } else {
+                let q = r & pmask as usize;
+                let link = if q < psize { table[q] } else { 0 };
+                if link < LINK {
+                    return false;
+                }
+                let base = ((link >> 8) & 0xFFFF) as usize;
+                let size = (1u32 << ((link >> 4) & 15)) as usize;
+                let step = (1u32 << (len - pbits)) as usize;
+                let mut j = r >> pbits;
+                'secondary: while j < size {
+                    let t = base + j;
+                    if t < table.len() {
+                        table[t] = entry;
+                    }
+                    j += step;
+                }
+            }
+        }
+        i += 1;
+    }
+    true
+}
+
+/// Copies `n` bytes from `dist` bytes back to `op`, in chunks of 16 or 8 bytes that don't overlap their
+/// source. It may write up to 15 bytes past the match, which later output overwrites.
+#[total]
+#[inline(always)]
+fn copy_match(out: &mut [u8], op: usize, dist: usize, n: usize)
+    requires { 1 ≤ dist }
+    requires { dist ≤ op }
+    requires { op + n + 15 ≤ length out.old }
+{
+    let end = op + n;
+    let mut k = op;
+    let mut d = dist;
+    if d >= 16 {
+        'chunks16: while k < end {
+            let (done, rest) = out.split_at_mut(k);
+            rest[..16].copy_from_slice(&done[k - d..k - d + 16]);
+            k += 16;
+        }
+        return;
+    }
+    if d < 8 {
+        // The match repeats its last `d` bytes. Write its first 8 one at a time; past them, the multiple of
+        // `d` that is at least 8 reaches back to the same bytes, and without overlap.
+        let first = k + 8;
+        'head: while k < first {
+            out[k] = out[k - d];
+            k += 1;
+        }
+        let mut wide = d;
+        'period: while wide < 8 {
+            wide += d;
+        }
+        d = wide;
+    }
+    'chunks8: while k < end {
+        let (done, rest) = out.split_at_mut(k);
+        rest[..8].copy_from_slice(&done[k - d..k - d + 8]);
+        k += 8;
+    }
+}
+
+/// The index in a subtable that a `link` entry and the input bits past its window pick.
+#[total]
+#[inline(always)]
+fn sub_index(link: u32, rest: u64) -> usize {
+    let bits = (link >> 4) & 15;
+    ((link >> 8) & 0xFFFF) as usize + (rest & 0x7FFF & !(u64::MAX << bits)) as usize
+}
+
+/// What `decode` stopped at.
+const BLOCK_END: u8 = 0;
+const OUT_FULL: u8 = 1;
+const MALFORMED: u8 = 2;
+
+/// Decodes a block's symbols into `out` from `*op` on, until the block ends or `out` may be too short for
+/// the next symbol. `out` must have room for one symbol at `*op`, so it stops for room only after progress.
+#[total]
+fn decode(br: &mut Bits, data: &[u8], lit: &[u32; LIT_SIZE], dist: &[u32; DIST_SIZE], out: &mut [u8], op: &mut usize) -> u8
+    requires { br.old.cnt ≤ 64 }
+    requires { br.old.pos ≤ length data.now }
+    ensures { br.new.cnt ≤ 64 }
+    ensures { br.new.pos ≤ length data.now }
+    ensures reads {
+        specs.unread (length data.now) br.new.pos br.new.over br.new.cnt
+            ≤ specs.unread (length data.now) br.old.pos br.old.over br.old.cnt
+    }
+    ensures progress {
+        result ≡ types.algorithm-OUT_FULL →
+            specs.unread (length data.now) br.new.pos br.new.over br.new.cnt
+                < specs.unread (length data.now) br.old.pos br.old.over br.old.cnt
+    }
+{
+    let mut o = *op;
+    if o > out.len() || out.len() - o < ROOM {
+        return MALFORMED;
+    }
+    'symbols: loop {
+        if br.over > 8 {
+            return MALFORMED;
+        }
+        br.refill(data);
+        let mut e = lit[(br.buf & 0x3FF) as usize];
+        if e >= LINK {
+            e = lit[sub_index(e, br.buf >> LIT_BITS) & (LIT_SIZE - 1)];
+        }
+        let len = e & 15;
+        if len == 0 {
+            return MALFORMED;
+        }
+        br.consume(len);
+        let sym = e >> 4;
+        if sym < 256 {
+            out[o] = sym as u8;
+            o += 1;
+        } else if sym == 256 {
+            *op = o;
+            return BLOCK_END;
+        } else {
+            let li = (sym - 257) as usize;
+            if li >= 29 {
+                return MALFORMED;
+            }
+            let lx = if li < 8 || li == 28 { 0 } else { ((li - 4) >> 2) as u32 };
+            let length = LEN_BASE[li] as usize + br.bits(lx) as usize;
+
+            let mut e = dist[(br.buf & 0xFF) as usize];
+            if e >= LINK {
+                e = dist[sub_index(e, br.buf >> DIST_BITS) & (DIST_SIZE - 1)];
+            }
+            let len = e & 15;
+            if len == 0 {
+                return MALFORMED;
+            }
+            br.consume(len);
+            let ds = (e >> 4) as usize;
+            if ds >= 30 {
+                return MALFORMED;
+            }
+            let dx = if ds < 4 { 0 } else { ((ds >> 1) - 1) as u32 };
+            let d = DIST_BASE[ds] as usize + br.bits(dx) as usize;
+            if d > o || d == 0 || length > MAX_MATCH {
+                return MALFORMED;
+            }
+            copy_match(out, o, d, length);
+            o += length;
+        }
+        if out.len() - o < ROOM {
+            *op = o;
+            return OUT_FULL;
+        }
+    }
+}
+
+/// Makes the output buffer at least `need` bytes long, and at least twice as long as it was.
+#[total]
+#[inline(never)]
+fn grow(out: &mut Vec<u8>, need: usize) {
+    let doubled = out.len().saturating_mul(2);
+    out.resize(if need > doubled { need } else { doubled }, 0);
+}
+
+/// Whether `out` has room for `n` bytes from `op` on.
+#[total]
+#[inline(always)]
+fn has_room(out: &Vec<u8>, op: usize, n: usize) -> bool
+    ensures { result ≡ true → op + n ≤ length out.now }
+{
+    op <= out.len() && out.len() - op >= n
+}
+
+/// Decodes one block's compressed data with the given tables into `out` from `*op` on, growing `out` as it
+/// needs. Returns false if the block is malformed.
+#[total]
+fn inflate_block(br: &mut Bits, data: &[u8], lit: &[u32; LIT_SIZE], dist: &[u32; DIST_SIZE], out: &mut Vec<u8>, op: &mut usize) -> bool
+    requires { br.old.cnt ≤ 64 }
+    requires { br.old.pos ≤ length data.now }
+    ensures { br.new.cnt ≤ 64 }
+    ensures { br.new.pos ≤ length data.now }
+    ensures reads {
+        specs.unread (length data.now) br.new.pos br.new.over br.new.cnt
+            ≤ specs.unread (length data.now) br.old.pos br.old.over br.old.cnt
+    }
+{
+    'grow: loop {
+        if !has_room(out, *op, ROOM) {
+            grow(out, op.saturating_add(ROOM));
+        }
+        let status = decode(br, data, lit, dist, out.as_mut_slice(), op);
+        if status != OUT_FULL {
+            return status == BLOCK_END;
+        }
+    }
+}
+
+/// Reads a dynamic block's header and builds its tables. Returns false if it is malformed.
+#[total]
+fn read_dynamic(br: &mut Bits, data: &[u8], lit: &mut [u32; LIT_SIZE], dist: &mut [u32; DIST_SIZE]) -> bool
+    requires { br.old.cnt ≤ 64 }
+    requires { br.old.pos ≤ length data.now }
+    ensures { br.new.cnt ≤ 64 }
+    ensures { br.new.pos ≤ length data.now }
+    ensures reads {
+        specs.unread (length data.now) br.new.pos br.new.over br.new.cnt
+            ≤ specs.unread (length data.now) br.old.pos br.old.over br.old.cnt
+    }
+{
+    if br.over > 8 {
+        return false;
+    }
+    br.refill(data);
+    let hdr = br.buf;
+    let hlit = (hdr & 31) as usize + 257;
+    let hdist = ((hdr >> 5) & 31) as usize + 1;
+    let hclen = ((hdr >> 10) & 15) as usize + 4;
+    br.consume(14);
+
+    let mut clens = [0u8; 19];
+    let mut i = 0;
+    'clens: while i < hclen && i < 19 {
+        if br.over > 8 {
+            return false;
+        }
+        br.refill(data);
+        let v = (br.buf & 7) as u8;
+        br.consume(3);
+        let o = CLEN_ORDER[i] as usize;
+        if o < 19 {
+            clens[o] = v;
+        }
+        i += 1;
+    }
+    let mut ctable = [0u32; 128];
+    if !build(&clens, &mut ctable, 7) {
+        return false;
+    }
+
+    let total = hlit + hdist;
+    let mut lens = [0u8; 320];
+    let mut i = 0;
+    'lens: while i < total {
+        if br.over > 8 {
+            return false;
+        }
+        br.refill(data);
+        let e = ctable[(br.buf & 0x7F) as usize];
+        let len = e & 15;
+        if len == 0 {
+            return false;
+        }
+        br.consume(len);
+        let sym = e >> 4;
+        if sym < 16 {
+            lens[i] = sym as u8;
+            i += 1;
+        } else {
+            let mut value = 0;
+            let rep = if sym == 16 {
+                if i == 0 {
+                    return false;
+                }
+                value = lens[i - 1];
+                3 + br.bits(2) as usize
+            } else if sym == 17 {
+                3 + br.bits(3) as usize
+            } else {
+                11 + br.bits(7) as usize
+            };
+            let end = i + rep;
+            if end > total {
+                return false;
+            }
+            for x in lens[i..end].iter_mut() {
+                *x = value;
+            }
+            i = end;
+        }
+    }
+    build(&lens[..hlit], lit, LIT_BITS) && build(&lens[hlit..total], dist, DIST_BITS)
+}
+
+/// Builds the tables of the fixed Huffman code.
+#[total]
+fn fixed_tables(lit: &mut [u32; LIT_SIZE], dist: &mut [u32; DIST_SIZE]) {
+    let mut lens = [8u8; 288];
+    for x in lens[144..256].iter_mut() {
+        *x = 9;
+    }
+    for x in lens[256..280].iter_mut() {
+        *x = 7;
+    }
+    build(&lens, lit, LIT_BITS);
+    let dlens = [5u8; 30];
+    build(&dlens, dist, DIST_BITS);
+}
+
+/// The decompressed bytes, or None if the stream is malformed.
+#[total]
+pub fn inflate(stream: &[u8]) -> Option<Vec<u8>> {
+    // The output is written into `out[..op]`; the rest is room, and goes once the stream ends. Start with
+    // room for a typical ratio, and grow by doubling.
+    let mut out: Vec<u8> = Vec::new();
+    out.resize(stream.len().saturating_mul(4).saturating_add(ROOM), 0);
+    let mut op: usize = 0;
+    let mut br = Bits { buf: 0, cnt: 0, pos: 0, over: 0 };
+    let mut lit = [0u32; LIT_SIZE];
+    let mut dist = [0u32; DIST_SIZE];
+    // Whether the tables hold the fixed code, which many small blocks in a row may share.
+    let mut fixed = false;
+    'blocks: loop {
+        if br.over > 8 {
+            return None;
+        }
+        br.refill(stream);
+        let last = br.buf & 1;
+        let kind = (br.buf >> 1) & 3;
+        br.consume(3);
+        if kind == 0 {
+            // Stored: skip to a byte boundary, then LEN, NLEN and LEN raw bytes.
+            br.consume(br.cnt & 7);
+            let len = br.bits(16);
+            let nlen = br.bits(16);
+            if len != !nlen & 0xFFFF || br.overran() {
+                return None;
+            }
+            // The buffer holds whole bytes now, the last `over` of them made up.
+            let buffered = (br.cnt / 8) as usize;
+            let fake = br.over as usize;
+            if buffered < fake || br.pos < buffered - fake {
+                return None;
+            }
+            let start = br.pos - (buffered - fake);
+            if stream.len() - start < len as usize {
+                return None;
+            }
+            let n = len as usize;
+            let end = start + n;
+            if !has_room(&out, op, n) {
+                grow(&mut out, op.saturating_add(n));
+                if !has_room(&out, op, n) {
+                    return None;
+                }
+            }
+            out[op..op + n].copy_from_slice(&stream[start..end]);
+            op += n;
+            br = Bits { buf: 0, cnt: 0, pos: end, over: 0 };
+        } else if kind == 1 {
+            if !fixed {
+                fixed_tables(&mut lit, &mut dist);
+                fixed = true;
+            }
+            if !inflate_block(&mut br, stream, &lit, &dist, &mut out, &mut op) {
+                return None;
+            }
+        } else if kind == 2 {
+            fixed = false;
+            if !read_dynamic(&mut br, stream, &mut lit, &mut dist) {
+                return None;
+            }
+            if !inflate_block(&mut br, stream, &lit, &dist, &mut out, &mut op) {
+                return None;
+            }
+        } else {
+            return None;
+        }
+        if br.overran() {
+            return None;
+        }
+        if last == 1 {
+            out.truncate(op);
+            return Some(out);
+        }
+    }
+}
+// END ALGORITHM

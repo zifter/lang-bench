@@ -1,0 +1,48 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], cond, eqb, false, length, ltb, true, ℕ,
+    ◌%◌, ◌&&◌, ◌*◌, ◌++◌, ◌+◌, ◌/◌, ◌∷◌
+from text.TextBytes use bytes
+
+-- Base64 as in RFC 4648, section 4, restricted to input without padding, line breaks or whitespace.
+
+-- The standard alphabet: the 6-bit value of a character is its position here.
+abbrev pub alphabet : List ℕ
+alphabet = bytes "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+
+-- The position of `c` in a list, or the list's length if `c` is not in it.
+abbrev pub position : ℕ → List ℕ → ℕ
+position _ [] = 0
+position c (x ∷ rest) = cond (eqb c x) 0 (suc (position c rest))
+
+-- The 6-bit value of a character of the alphabet (64 for any other byte). Proofs open it only where
+-- they must compute it, with `unfolding sextet`.
+unfoldable pub sextet : ℕ → ℕ
+sextet c = position c alphabet
+
+abbrev pub in_alphabet : ℕ → Bool
+in_alphabet c = ltb (sextet c) 64
+
+abbrev pub all_in_alphabet : List ℕ → Bool
+all_in_alphabet [] = true
+all_in_alphabet (c ∷ rest) = in_alphabet c && all_in_alphabet rest
+
+-- The 24 bits of four sextets, as three bytes, most significant first.
+abbrev pub quad_bytes : ℕ → ℕ → ℕ → ℕ → List ℕ
+quad_bytes a b c d = [ a * 4 + b / 16, (b % 16) * 16 + c / 4, (c % 4) * 64 + d ]
+
+-- The bytes that a text of whole quads stands for (any bytes left over after the last quad are ignored).
+abbrev pub decoded_bytes : List ℕ → List ℕ
+decoded_bytes [] = []
+decoded_bytes (_ ∷ []) = []
+decoded_bytes (_ ∷ _ ∷ []) = []
+decoded_bytes (_ ∷ _ ∷ _ ∷ []) = []
+decoded_bytes (a ∷ b ∷ c ∷ d ∷ rest) = quad_bytes (sextet a) (sextet b) (sextet c) (sextet d) ++ decoded_bytes rest
+
+-- The decoding of a text: `None` unless its length is a multiple of 4 and every byte is in the alphabet.
+abbrev pub decode : List ℕ → Option (List ℕ)
+decode text = cond (eqb (length text % 4) 0 && all_in_alphabet text) (Some (decoded_bytes text)) None
+
+-- What the decoding table holds for a byte: its sextet, or 255 if it is outside the alphabet.
+abbrev pub table_entry : ℕ → ℕ
+table_entry c = cond (in_alphabet c) (sextet c) 255

@@ -67,5 +67,8 @@
   "algorithm": 95,
   "contracts": 0
  },
- "flagged": false
+ "flagged": false,
+ "check_attempts": 2,
+ "bash_denied": 2,
+ "bash_other_succeeded": 3
 }

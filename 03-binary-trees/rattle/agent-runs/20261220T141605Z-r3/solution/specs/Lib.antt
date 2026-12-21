@@ -1,0 +1,17 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+from Rattle.main.types use algorithm-Tree as Tree
+
+-- The number of nodes of a tree.
+abbrev pub nodes : Tree → ℕ
+nodes Tree.Leaf = 1
+nodes (Tree.Node l r) = 1 + nodes l + nodes r
+
+-- A line of the report: `iterations` trees of depth `depth`, whose node counts add up to `sum`.
+abbrev pub Round : ℕ → ℕ → ℕ → ℕ → ℕ → Type 0
+Round max_depth min_depth iterations depth sum =
+  (min_depth ≤ depth) × (depth ≤ max_depth) × (iterations ≡ 2 ^ (max_depth - depth + min_depth)) ×
+  (sum ≡ iterations * (2 ^ (depth + 1) - 1))

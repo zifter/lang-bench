@@ -1,0 +1,86 @@
+// BEGIN ALGORITHM
+pub struct Report {
+    pub stretch_check: u64,
+    pub rounds: Vec<(u64, u32, u64)>, // (iterations, depth, summed check)
+    pub long_lived_check: u64,
+}
+
+/// A binary tree. Every node but the root lives in a heap allocation of its own.
+#[derive(Drop)]
+#[total]
+enum Tree {
+    Leaf,
+    Node(Box<Tree>, Box<Tree>),
+}
+
+/// Allocates a perfect binary tree of the given depth.
+#[total]
+fn bottom_up(depth: u32) -> Tree
+    ensures { specs.nodes result ≡ specs.full depth }
+{
+    if depth == 0 {
+        Tree::Leaf
+    } else {
+        let below = depth - 1;
+        Tree::Node(Box::new(bottom_up(below)), Box::new(bottom_up(below)))
+    }
+}
+
+/// Walks a tree and counts its nodes.
+#[total]
+fn check(tree: &Tree) -> u64
+    requires { specs.nodes tree.now < 18446744073709551616 }
+    ensures { result ≡ specs.nodes tree.now }
+{
+    match tree {
+        Tree::Leaf => 1,
+        Tree::Node(left, right) => check(left) + check(right) + 1,
+    }
+}
+
+/// Builds, walks and frees `iterations` trees of the given depth, and sums their node counts.
+#[total]
+fn sum_trees(iterations: u64, depth: u32) -> u64
+    requires bounded { iterations ≤ 16777216 }
+    requires shallow { depth ≤ 25 }
+    ensures { result ≡ iterations * specs.full depth }
+{
+    let mut sum = 0;
+    let mut i = 0;
+    while i < iterations {
+        let tree = bottom_up(depth);
+        sum += check(&tree);
+        i += 1;
+    }
+    sum
+}
+
+/// Build, walk and free the trees as described in PROMPT.md and return the numbers to print.
+/// The input is at most 24; deeper trees could not be counted in a `u64` anyway.
+pub fn run(max_depth: u32, min_depth: u32) -> Report
+    total_if { max_depth ≤ 24 }
+    panics_only_if { 24 < max_depth }
+    ensures stretch { result.stretch_check ≡ specs.full (max_depth + 1) }
+    ensures long_lived { result.long_lived_check ≡ specs.full max_depth }
+{
+    assert!(max_depth <= 24);
+
+    let stretch_check = {
+        let stretch = bottom_up(max_depth + 1);
+        check(&stretch)
+    };
+
+    let long_lived = bottom_up(max_depth);
+
+    let mut rounds = Vec::new();
+    let mut depth = min_depth;
+    while depth <= max_depth {
+        let iterations = 1u64 << (max_depth - depth + min_depth);
+        rounds.push((iterations, depth, sum_trees(iterations, depth)));
+        depth += 2;
+    }
+
+    let long_lived_check = check(&long_lived);
+    Report { stretch_check, rounds, long_lived_check }
+}
+// END ALGORITHM

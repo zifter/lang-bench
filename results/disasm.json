@@ -1,0 +1,159 @@
+[
+ {
+  "algo": "base64",
+  "machine": "c4d-standard-8",
+  "isa": "v3",
+  "impl": "cpp",
+  "function": "decode(std::basic_string_view<char, std::char_traits<char>>)",
+  "inlined_into_caller": false,
+  "instructions": 95,
+  "panic_calls": 0,
+  "traps": 0,
+  "panic_targets": [],
+  "conditional_branches": 6,
+  "vector_instructions": 0,
+  "calls": [
+   "_ZSt20__throw_length_errorPKc@plt",
+   "_ZdlPvm@plt",
+   "_Znwm@plt",
+   "memset@plt"
+  ]
+ },
+ {
+  "impl": "rust",
+  "function": "main::decode",
+  "inlined_into_caller": false,
+  "instructions": 96,
+  "panic_calls": 0,
+  "traps": 0,
+  "panic_targets": [],
+  "conditional_branches": 5,
+  "vector_instructions": 0,
+  "calls": [
+   "__rustc::__rust_alloc_zeroed",
+   "__rustc::__rust_dealloc",
+   "__rustc::__rust_no_alloc_shim_is_unstable_v2",
+   "alloc::raw_vec::handle_error"
+  ],
+  "marked_inline_never": true,
+  "algo": "base64",
+  "machine": "c4d-standard-8",
+  "isa": "v3",
+  "note": "decode kept out of line with #[inline(never)] for this count (experiments/why-rattle-fast/attribute.py); the timed build inlines it"
+ },
+ {
+  "impl": "rust-indexed",
+  "function": "main::decode",
+  "inlined_into_caller": false,
+  "instructions": 121,
+  "panic_calls": 6,
+  "traps": 0,
+  "panic_targets": [
+   "core::panicking::panic_bounds_check"
+  ],
+  "conditional_branches": 11,
+  "vector_instructions": 0,
+  "calls": [
+   "__rustc::__rust_alloc_zeroed",
+   "__rustc::__rust_dealloc",
+   "__rustc::__rust_no_alloc_shim_is_unstable_v2",
+   "alloc::raw_vec::handle_error",
+   "core::panicking::panic_bounds_check"
+  ],
+  "marked_inline_never": true,
+  "algo": "base64",
+  "machine": "c4d-standard-8",
+  "isa": "v3",
+  "note": "decode kept out of line with #[inline(never)] for this count (experiments/why-rattle-fast/attribute.py); the timed build inlines it"
+ },
+ {
+  "impl": "rust-unchecked",
+  "function": "main::decode",
+  "inlined_into_caller": false,
+  "instructions": 94,
+  "panic_calls": 0,
+  "traps": 0,
+  "panic_targets": [],
+  "conditional_branches": 5,
+  "vector_instructions": 0,
+  "calls": [
+   "__rustc::__rust_alloc_zeroed",
+   "__rustc::__rust_dealloc",
+   "__rustc::__rust_no_alloc_shim_is_unstable_v2",
+   "alloc::raw_vec::handle_error"
+  ],
+  "marked_inline_never": true,
+  "algo": "base64",
+  "machine": "c4d-standard-8",
+  "isa": "v3",
+  "note": "decode kept out of line with #[inline(never)] for this count (experiments/why-rattle-fast/attribute.py); the timed build inlines it"
+ },
+ {
+  "algo": "base64",
+  "machine": "c4d-standard-8",
+  "isa": "v3",
+  "impl": "go",
+  "function": "main.decode",
+  "inlined_into_caller": false,
+  "instructions": 139,
+  "panic_calls": 7,
+  "traps": 0,
+  "panic_targets": [
+   "runtime.panicBounds"
+  ],
+  "conditional_branches": 11,
+  "vector_instructions": 0,
+  "calls": [
+   "main.decode",
+   "runtime.makeslice",
+   "runtime.morestack_noctxt.abi0",
+   "runtime.panicBounds"
+  ]
+ },
+ {
+  "impl": "rattle",
+  "function": "main::algorithm::decode",
+  "inlined_into_caller": false,
+  "instructions": 112,
+  "panic_calls": 0,
+  "traps": 1,
+  "panic_targets": [],
+  "conditional_branches": 14,
+  "vector_instructions": 0,
+  "calls": [
+   "alloc::alloc::out_of_memory",
+   "heap::alloc::impl-Allocator-for-Heap::deallocate",
+   "heap::alloc::impl-Heaps::allocate_zeroed"
+  ],
+  "marked_inline_never": true,
+  "algo": "base64",
+  "machine": "c4d-standard-8",
+  "isa": "v3",
+  "note": "decode kept out of line with #[inline(never)] for this count (experiments/why-rattle-fast/attribute.py); the timed build inlines it"
+ },
+ {
+  "impl": "rattle-dialect",
+  "function": "main::decode",
+  "inlined_into_caller": false,
+  "instructions": 287,
+  "panic_calls": 0,
+  "traps": 1,
+  "panic_targets": [],
+  "conditional_branches": 34,
+  "vector_instructions": 20,
+  "calls": [
+   "alloc::alloc::out_of_memory",
+   "alloc::vec::buffer::resize_or_abort#860bcf57ce3e7fa5",
+   "heap::alloc::impl-Allocator-for-Heap::allocate",
+   "heap::alloc::impl-Allocator-for-Heap::deallocate",
+   "heap::alloc::impl-Heaps::allocate_zeroed",
+   "heap::alloc::kept::keep",
+   "heap::alloc::kept::take"
+  ],
+  "marked_inline_never": true,
+  "algo": "base64",
+  "machine": "c4d-standard-8",
+  "isa": "v3",
+  "note": "decode kept out of line with #[inline(never)] for this count (experiments/why-rattle-fast/attribute.py); the timed build inlines it"
+ }
+]

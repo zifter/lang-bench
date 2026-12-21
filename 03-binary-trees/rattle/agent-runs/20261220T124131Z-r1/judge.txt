@@ -1,0 +1,8 @@
+  public n0                       ok
+  public n10                      ok
+  public n4                       ok
+  public n6                       ok
+  public n7                       ok
+  hidden n9                       ok
+  hidden n12                      ok
+RESULT: 7/7 passed — all tests pass

@@ -1,0 +1,319 @@
+// BEGIN ALGORITHM
+// A segmented sieve over the odd numbers. Bit `i` of the sieve stands for the number `2 * i + 1`, and a
+// bit that is still set at the end marks a prime. The sieve is worked through a segment at a time, so
+// that the bits being crossed off stay in the first-level cache.
+
+/// The words of a segment: 32 KiB.
+const SEGMENT_WORDS: usize = 4096;
+
+/// The bits of a segment.
+const SEGMENT_BITS: usize = 64 * SEGMENT_WORDS;
+
+/// The wheels' primes, which are the odd primes up to 101, as bits of the sieve: bit `p / 2` for the
+/// prime `p`. The wheels cross these primes off with their multiples, so the first word gets them back.
+const WHEEL_PRIMES: u64 = 0x0005_129a_64b4_cb6e;
+
+/// The first prime that no wheel takes.
+const FIRST_SIEVING_PRIME: usize = 103;
+
+/// The sieving primes below this leave out their multiples by 3, 5 and 7.
+const SEVENTHS_END: usize = 300;
+
+/// The sieving primes below this leave out their multiples by 3 and 5, and the others only those by 3.
+const FIFTHS_END: usize = 2500;
+
+/// Some of a sieving prime's multiples, which are crossed off one by one: the multiples whose other
+/// factor is a given one, or that one and a multiple of twice the span that `schedule` gave the prime.
+#[derive(Clone, Copy)]
+struct Prime {
+    /// How many bits of the sieve one of the multiples is from the next: the prime times its span.
+    step: u32,
+    /// The bit of the next multiple, counted from the start of the segment that comes next.
+    next: u32,
+    ghost moves: { 0 < step },
+}
+
+/// The multiples of a few small primes, as a pattern of bits that repeats.
+#[derive(Drop)]
+struct Wheel {
+    /// As many words as the product of the primes, or enough for the whole sieve.
+    pattern: Vec<u64>,
+    ghost turns: { 0 < length pattern },
+}
+
+/// Clears the bits `first`, `first + step`, .. below `end`, and returns the first of them that isn't below it.
+#[inline(always)]
+#[total]
+fn strike(words: &mut [u64], end: usize, first: usize, step: usize) -> usize
+    requires fits { end ≤ 64 * length words.old }
+    requires moves { 0 < step }
+    requires small { (end < 2 ^ 40) × (first < 2 ^ 40) × (step < 2 ^ 40) }
+    ensures past { end ≤ result }
+    ensures near { result < max first end + step }
+{
+    let mut bit = first;
+    'fours: while bit + 3 * step < end {
+        let second = bit + step;
+        let third = second + step;
+        let fourth = third + step;
+        words[bit >> 6] &= !(1u64 << (bit & 63));
+        words[second >> 6] &= !(1u64 << (second & 63));
+        words[third >> 6] &= !(1u64 << (third & 63));
+        words[fourth >> 6] &= !(1u64 << (fourth & 63));
+        bit = fourth + step;
+    }
+    'ones: while bit < end {
+        words[bit >> 6] &= !(1u64 << (bit & 63));
+        bit += step;
+    }
+    bit
+}
+
+impl Wheel {
+    /// The wheel of `primes`, for a sieve of `words` words.
+    #[total]
+    fn new(primes: &[usize], words: usize) -> Wheel
+        requires odd { specs.SmallOdd primes.now }
+        requires some { 0 < words }
+        requires small { words < 2 ^ 26 }
+    {
+        let mut len = 1;
+        'grow: for &prime in primes {
+            if len < words {
+                len *= prime;
+            }
+        }
+        let mut pattern = vec![u64::MAX; len];
+        'cross: for &prime in primes {
+            strike(&mut pattern, 64 * len, prime / 2, prime);
+        }
+        Wheel { pattern }
+    }
+
+    /// Clears in `words`, which the sieve has from its word `first` on, the multiples of the wheel's primes.
+    #[total]
+    fn stamp(&self, words: &mut [u64], first: usize) {
+        let pattern = &self.pattern[..];
+        let mut from = first % pattern.len();
+        let mut done = 0;
+        while done < words.len() {
+            let left = words.len() - done;
+            let ahead = pattern.len() - from;
+            let run = if left < ahead { left } else { ahead };
+            for i in 0..run {
+                words[done + i] &= pattern[from + i];
+            }
+            done += run;
+            from = 0;
+        }
+    }
+}
+
+/// Adds the multiples of `prime` to `primes`, from its square on, since a smaller prime takes the
+/// smaller ones.
+///
+/// The wheels have crossed off the multiples of 3, 5 and 7, so the prime leaves out its multiples by
+/// them, which saves it up to 54 strikes in 100. Which odd factors are left repeats with a span of 3,
+/// 15 or 105 of them: 2, 8 or 48 in a span, and each of these gets an entry of its own, whose step
+/// is the span times as long as the prime's. A longer span takes more entries, and an entry costs more
+/// than it saves once it has few bits in a segment, so only the small primes get one.
+#[total]
+fn schedule(primes: &mut Vec<Prime>, prime: usize)
+    requires some { 0 < prime }
+    requires small { prime < 65536 }
+{
+    let span = if prime < SEVENTHS_END { 105 } else if prime < FIFTHS_END { 15 } else { 3 };
+    let mut factor = prime;
+    while factor < prime + 2 * span {
+        let wheeled = factor % 3 == 0 || span % 5 == 0 && factor % 5 == 0 || span % 7 == 0 && factor % 7 == 0;
+        if !wheeled {
+            prove! { prime * factor < 8589934592 };
+            primes.push(Prime { step: (span * prime) as u32, next: (prime * factor / 2) as u32 });
+        }
+        factor += 2;
+    }
+}
+
+/// The multiples to cross off for the primes from `FIRST_SIEVING_PRIME` up to the square root of `n`.
+#[total]
+fn sieving_primes(n: u32) -> Vec<Prime> {
+    let root = n.isqrt() as usize;
+    prove! { root < 65536 };
+    // One flag for each odd number up to the root.
+    let half = (root + 1) / 2;
+    let mut composite = vec![false; half];
+    let mut primes = Vec::new();
+    let mut index = 1;
+    while index < half {
+        if !composite[index] {
+            let prime = 2 * index + 1;
+            prove! { prime * prime < 4294967296 };
+            if prime >= FIRST_SIEVING_PRIME {
+                schedule(&mut primes, prime);
+            }
+            let mut multiple = prime * prime / 2;
+            while multiple < half {
+                composite[multiple] = true;
+                multiple += prime;
+            }
+        }
+        index += 1;
+    }
+    primes
+}
+
+/// Crosses off the multiples that `primes` has in a segment of `bits` bits, and moves each of them on to
+/// the next segment.
+#[total]
+fn cross_off(segment: &mut [u64], bits: usize, primes: &mut [Prime])
+    requires fits { bits ≤ 64 * length segment.old }
+    requires small { bits < 2 ^ 32 }
+{
+    for prime in primes {
+        let next = prime.next as usize;
+        prime.next = if next < bits {
+            (strike(segment, bits, next, prime.step as usize) - bits) as u32
+        } else {
+            (next - bits) as u32
+        };
+    }
+}
+
+/// How many bits are set in `words`.
+#[total]
+fn count_ones(words: &[u64]) -> usize
+    requires small { length words.now < 2 ^ 32 }
+    ensures { result ≤ 64 * length words.now }
+{
+    let mut count = 0;
+    for &word in words {
+        count += word.count_ones() as usize;
+    }
+    count
+}
+
+/// The place of the highest bit that is set in `word`, which has `bits` bits.
+#[inline]
+#[total]
+fn top_bit(word: u64, bits: usize) -> usize
+    requires set { 0 < word }
+    requires fits { word < 2 ^ bits }
+    ensures { result < bits }
+{
+    (63 - word.leading_zeros()) as usize
+}
+
+/// The place of the highest bit that is set in `words`.
+#[total]
+fn last_set(words: &[u64]) -> Option<usize>
+    requires small { length words.now < 2 ^ 32 }
+    ensures { (top : ℕ) → result ≡ Some top → top < 64 * length words.now }
+{
+    let mut index = words.len();
+    while index > 0 {
+        index -= 1;
+        let word = words[index];
+        if word != 0 {
+            return Some(64 * index + top_bit(word, 64));
+        }
+    }
+    None
+}
+
+/// The lowest `bits` bits of `word`.
+#[inline]
+#[total]
+fn low_bits(word: u64, bits: usize) -> u64
+    requires some { 0 < bits }
+    requires fits { bits ≤ 64 }
+    ensures { result < 2 ^ bits }
+{
+    word & (u64::MAX >> (64 - bits))
+}
+
+/// Sieves the segment that starts at the sieve's word `first` and has `bits` bits, the last of which may
+/// be in the middle of a word. Returns how many primes it has, and the bit of the largest.
+#[total]
+fn sieve_segment(
+    segment: &mut [u64],
+    bits: usize,
+    first: usize,
+    wheels: &[Wheel],
+    primes: &mut [Prime],
+) -> (usize, Option<usize>)
+    requires some { 0 < bits }
+    requires fits { bits ≤ 64 * length segment.old }
+    requires tight { 64 * length segment.old < bits + 64 }
+    requires small { bits < 2 ^ 32 }
+    ensures count { result.0 ≤ bits }
+    ensures top { (top : ℕ) → result.1 ≡ Some top → top < bits }
+{
+    segment.fill(u64::MAX);
+    for wheel in wheels {
+        wheel.stamp(segment, first);
+    }
+    if first == 0 {
+        // The number 1 is no prime, and the wheels' primes are.
+        segment[0] = segment[0] & !1 | WHEEL_PRIMES;
+    }
+    cross_off(segment, bits, primes);
+
+    // The last word may go beyond the segment.
+    let last = segment.len() - 1;
+    let tail_bits = bits - 64 * last;
+    let tail = low_bits(segment[last], tail_bits);
+    let ones = tail.count_ones() as usize;
+    prove! { ones ≤ tail_bits };
+    let count = count_ones(&segment[..last]) + ones;
+    if tail != 0 {
+        return (count, Some(64 * last + top_bit(tail, tail_bits)));
+    }
+    (count, last_set(&segment[..last]))
+}
+
+/// Counts the primes p <= n and finds the largest one (0 if there is none).
+#[total]
+pub fn sieve(n: u32) -> (u32, u32)
+    ensures count { result.0 ≤ n }
+    ensures largest { result.1 ≤ n }
+{
+    if n < 2 {
+        return (0, 0);
+    }
+    // The odd numbers up to `n` have a bit each.
+    let bits = (n as usize + 1) / 2;
+    let words = (bits + 63) / 64;
+    let wheels = [
+        Wheel::new(&[3, 5, 7, 11], words),
+        Wheel::new(&[13, 17, 19], words),
+        Wheel::new(&[23, 29], words),
+        Wheel::new(&[31, 37], words),
+        Wheel::new(&[41, 43], words),
+        Wheel::new(&[47, 53], words),
+        Wheel::new(&[59, 61], words),
+        Wheel::new(&[67, 71], words),
+        Wheel::new(&[73, 79], words),
+        Wheel::new(&[83, 89], words),
+        Wheel::new(&[97, 101], words),
+    ];
+    let mut primes = sieving_primes(n);
+    let segment_words = if words < SEGMENT_WORDS { words } else { SEGMENT_WORDS };
+    let mut segment = vec![0u64; segment_words];
+
+    // The prime 2 has no bit.
+    let mut count = 1;
+    let mut largest = 2;
+    let mut done = 0;
+    while done < bits {
+        let left = bits - done;
+        let here = if left < SEGMENT_BITS { left } else { SEGMENT_BITS };
+        let (found, top) = sieve_segment(&mut segment[..(here + 63) / 64], here, done / 64, &wheels, &mut primes);
+        count += found;
+        if let Some(top) = top {
+            largest = (2 * (done + top) + 1) as u32;
+        }
+        done += here;
+    }
+    (count as u32, largest)
+}
+// END ALGORITHM

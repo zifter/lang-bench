@@ -1,0 +1,107 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use
+    algorithm-isqrt-given, algorithm-large_primes-given, algorithm-strike_small-given, algorithm-tile-given,
+    algorithm-small_tiles-given, algorithm-or_into-given, algorithm-stamp-given, algorithm-roll-given,
+    algorithm-strike-given,
+    algorithm-sieve_segment-given, algorithm-count_clear-given, algorithm-last_clear-given,
+    algorithm-sieve-given
+from Rattle.main.types use algorithm-SLACK_WORDS as SLACK_WORDS
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+
+abbrev pub algorithm-isqrt {𝓁} : algorithm-isqrt-given {𝓁, _}
+algorithm-isqrt = record {
+  bits = λ now. (now.root + 2 * now.bit ≤ 65536) × (now.root < 65536);
+  bits-measure = λ now. now.bit;
+}
+
+abbrev pub algorithm-large_primes {𝓁} : algorithm-large_primes-given {𝓁, _}
+algorithm-large_primes = record {
+  primes = λ now. (length now.composite ≡ now.len) × (now.i < now.square) × (now.len ≤ 32768);
+  primes-measure = λ now. now.len - now.square;
+  multiples = λ now. (length now.composite ≡ now.len) × (now.i < now.square) × (now.square < now.len)
+      × (now.len ≤ 32768);
+  multiples-measure = λ now. now.len - now.multiple;
+  strides = λ now. (length now.composite ≡ now.len) × (now.len ≤ 32768);
+  strides-measure = λ now. now.len - now.i;
+}
+
+abbrev pub algorithm-strike_small {𝓁} : algorithm-strike_small-given {𝓁, _}
+algorithm-strike_small = record {
+  mask = λ now. ⊤;
+  mask-measure = λ now. 64 - now.bit;
+  words = λ now. (now.right < 64) × (now.left < 64);
+  words-measure = λ now. length now.words - now.i;
+}
+
+abbrev pub algorithm-tile {𝓁} : algorithm-tile-given {𝓁, _}
+algorithm-tile = record {
+  odd = λ now. 0 < length now.pattern;
+  odd-measure = λ now. 32 - now.i;
+}
+
+-- `SEGMENT_WORDS` of the source, which no clause names.
+abbrev SEGMENT_WORDS : ℕ
+SEGMENT_WORDS = 4096
+
+abbrev pub algorithm-small_tiles {𝓁} : algorithm-small_tiles-given {𝓁, _}
+algorithm-small_tiles = record {
+  odd = λ now. (0 < now.period) × (now.period ≤ SEGMENT_WORDS);
+  odd-measure = λ now. 32 - now.i;
+}
+
+abbrev pub algorithm-or_into {𝓁} : algorithm-or_into-given {𝓁, _}
+algorithm-or_into = record {
+  words = λ now. ⊤;
+  words-measure = λ now. length now.to - now.i;
+}
+
+abbrev pub algorithm-stamp {𝓁} : algorithm-stamp-given {𝓁, _}
+algorithm-stamp = record {
+  runs = λ now. now.from < length now.pattern.now;
+  runs-measure = λ now. length now.words - now.done;
+}
+
+abbrev pub algorithm-roll {𝓁} : algorithm-roll-given {𝓁, _}
+algorithm-roll = record {
+  turns = λ now. now.at < now.len + 2 ^ 32;
+  turns-measure = λ now. now.len - now.at;
+}
+
+abbrev pub algorithm-strike {𝓁} : algorithm-strike-given {𝓁, _}
+algorithm-strike = record {
+  pairs = λ now. now.at < now.len + 2 ^ 32;
+  pairs-measure = λ now. now.len - now.at;
+}
+
+abbrev pub algorithm-sieve_segment {𝓁} : algorithm-sieve_segment-given {𝓁, _}
+algorithm-sieve_segment = record {
+  loop-tile = λ now. ⊤;
+  wheels = λ now. ⊤;
+  wheels-measure = λ now. length now.wheels - now.k;
+  strides = λ now. ⊤;
+  strides-measure = λ now. length now.strides - now.k;
+}
+
+abbrev pub algorithm-count_clear {𝓁} : algorithm-count_clear-given {𝓁, _}
+algorithm-count_clear = record {
+  loop-word = λ now. now.count + 64 * length now.word-iterator ≤ 64 * length now.words.now;
+}
+
+abbrev pub algorithm-last_clear {𝓁} : algorithm-last_clear-given {𝓁, _}
+algorithm-last_clear = record {
+  bits = λ now. now.at ≤ now.len;
+  bits-measure = λ now. now.at;
+}
+
+abbrev pub algorithm-sieve {𝓁} : algorithm-sieve-given {𝓁, _}
+algorithm-sieve = record {
+  segments = λ now. (now.first ≤ now.total) × (now.count ≤ 1 + 64 * now.first) × (now.largest ≤ now.n)
+      × (length now.buffer ≡ min now.total SEGMENT_WORDS + SLACK_WORDS);
+  segments-measure = λ now. now.total - now.first;
+}

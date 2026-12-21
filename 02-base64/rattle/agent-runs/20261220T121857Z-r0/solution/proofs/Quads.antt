@@ -1,0 +1,119 @@
+from Prim.Native.Nat use suc, zero, bit_or
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌++◌,
+    ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌>◌, ◌^◌, ◌||◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≥◌, ◌⊎◌
+from Rattle.core.specs.Lemmas.Unsafe.Elements use drop_next, written_next
+from native.List use get_elem?, lengths, length-set, set
+from native.Bits use bit_laws, bit_and-eq-zero
+from std.List use append_assoc
+from std.Path use ap, subst, sym, ◌∙◌
+from Rattle.main.specs use all_in_alphabet, decoded_bytes, in_alphabet, quad_bytes, sextet, table_entry
+
+-- Facts about one step of the decoding loop, stated over plain numbers and lists.
+
+pub or-below : (x y : ℕ) → ltb (bit_or x y) 64 ≡ (ltb x 64 && ltb y 64)
+or-below x y = grind bit_laws
+
+pub or-disjoint : (k x y : ℕ) → x % 2 ^ k ≡ 0 → y < 2 ^ k → bit_or x y ≡ x + y
+or-disjoint k x y hx hy = grind (bit_laws, bit_and-eq-zero k)
+
+pub entry-below : (c : ℕ) → ltb (table_entry c) 64 ≡ in_alphabet c
+entry-below c = grind_qf
+
+pub entry-sextet : (c : ℕ) → in_alphabet c ≡ true → table_entry c ≡ sextet c
+entry-sextet c h = grind_qf
+
+pub drop-quad : (l : List ℕ) (i a b c d : ℕ)
+    → get_elem? l i ≡ Some a → get_elem? l (i + 1) ≡ Some b
+    → get_elem? l (i + 2) ≡ Some c → get_elem? l (i + 3) ≡ Some d
+    → drop i l ≡ a ∷ b ∷ c ∷ d ∷ drop (i + 4) l
+drop-quad l i a b c d ha hb hc hd =
+  grind (drop_next l i ha, drop_next l (i + 1) hb, drop_next l (i + 2) hc, drop_next l (i + 3) hd)
+
+pub take-written3 : (l : List ℕ) (j x y z : ℕ) → j + 3 ≤ length l
+    → take (j + 3) (set (set (set l j x) (j + 1) y) (j + 2) z) ≡ take j l ++ (x ∷ y ∷ z ∷ [])
+take-written3 l j x y z h =
+  let l1 = set l j x in
+  let l2 = set l1 (j + 1) y in
+  let w1 = written_next l j x (omega) in
+  let w2 = written_next l1 (j + 1) y (omega (length-set l j x)) in
+  let w3 = written_next l2 (j + 2) z (omega (length-set l j x, length-set l1 (j + 1) y)) in
+  grind (w1, w2, w3, append_assoc)
+
+pub quad-written : (a b c d : ℕ) → a < 64 → b < 64 → c < 64 → d < 64
+    → (bit_or ((a * (2 ^ 2)) % (2 ^ 8)) (b / (2 ^ 4))
+        ∷ bit_or ((b * (2 ^ 4)) % (2 ^ 8)) (c / (2 ^ 2))
+        ∷ bit_or ((c * (2 ^ 6)) % (2 ^ 8)) d ∷ []) ≡ quad_bytes a b c d
+quad-written a b c d ha hb hc hd =
+  let e0 : bit_or ((a * (2 ^ 2)) % (2 ^ 8)) (b / (2 ^ 4)) ≡ a * 4 + b / 16 =
+    or-disjoint 2 ((a * (2 ^ 2)) % (2 ^ 8)) (b / (2 ^ 4)) omega omega ∙ omega in
+  let e1 : bit_or ((b * (2 ^ 4)) % (2 ^ 8)) (c / (2 ^ 2)) ≡ (b % 16) * 16 + c / 4 =
+    or-disjoint 4 ((b * (2 ^ 4)) % (2 ^ 8)) (c / (2 ^ 2)) omega omega ∙ omega in
+  let e2 : bit_or ((c * (2 ^ 6)) % (2 ^ 8)) d ≡ (c % 4) * 64 + d =
+    or-disjoint 6 ((c * (2 ^ 6)) % (2 ^ 8)) d omega omega ∙ omega in
+  grind (e0, e1, e2)
+
+-- The OR so far tracks validity: one more quad keeps the invariant's validity part.
+pub step-valid : (text : List ℕ) (q i q' seen s ta tb tc td a b c d : ℕ)
+    → i ≡ q * 4 → q' ≡ q + 1
+    → get_elem? text i ≡ Some ta → get_elem? text (i + 1) ≡ Some tb
+    → get_elem? text (i + 2) ≡ Some tc → get_elem? text (i + 3) ≡ Some td
+    → a ≡ table_entry ta → b ≡ table_entry tb → c ≡ table_entry tc → d ≡ table_entry td
+    → s ≡ bit_or seen (bit_or (bit_or (bit_or a b) c) d)
+    → (ltb seen 64 && all_in_alphabet (drop (q * 4) text)) ≡ all_in_alphabet text
+    → (ltb s 64 && all_in_alphabet (drop (q' * 4) text)) ≡ all_in_alphabet text
+step-valid text q i q' seen s ta tb tc td a b c d hi hq ha hb hc hd ea eb ec ed hs inv =
+  let dq = drop-quad text i ta tb tc td ha hb hc hd in
+  let e1 : drop (q * 4) text ≡ drop i text = ap (λ n. drop n text) (sym hi) in
+  let e2 : drop (q' * 4) text ≡ drop (i + 4) text = ap (λ n. drop n text) omega in
+  let va : ltb a 64 ≡ in_alphabet ta = ap (λ v. ltb v 64) ea ∙ entry-below ta in
+  let vb : ltb b 64 ≡ in_alphabet tb = ap (λ v. ltb v 64) eb ∙ entry-below tb in
+  let vc : ltb c 64 ≡ in_alphabet tc = ap (λ v. ltb v 64) ec ∙ entry-below tc in
+  let vd : ltb d 64 ≡ in_alphabet td = ap (λ v. ltb v 64) ed ∙ entry-below td in
+  let os : ltb s 64 ≡ (ltb seen 64 && (((ltb a 64 && ltb b 64) && ltb c 64) && ltb d 64)) =
+    ap (λ v. ltb v 64) hs
+    ∙ grind (or-below seen (bit_or (bit_or (bit_or a b) c) d), or-below (bit_or (bit_or a b) c) d,
+             or-below (bit_or a b) c, or-below a b) in
+  let rest : all_in_alphabet (drop (q * 4) text)
+      ≡ (in_alphabet ta && (in_alphabet tb && (in_alphabet tc && (in_alphabet td && all_in_alphabet (drop (q' * 4) text))))) =
+    grind (e1, e2, dq) in
+  grind_qf (inv, os, va, vb, vc, vd, rest)
+
+-- One more quad keeps the invariant's bytes part.
+pub step-bytes : (text out : List ℕ) (q i j q' seen s ta tb tc td a b c d : ℕ)
+    → i ≡ q * 4 → j ≡ q * 3 → q' ≡ q + 1 → j + 3 ≤ length out
+    → get_elem? text i ≡ Some ta → get_elem? text (i + 1) ≡ Some tb
+    → get_elem? text (i + 2) ≡ Some tc → get_elem? text (i + 3) ≡ Some td
+    → a ≡ table_entry ta → b ≡ table_entry tb → c ≡ table_entry tc → d ≡ table_entry td
+    → s ≡ bit_or seen (bit_or (bit_or (bit_or a b) c) d)
+    → (seen < 64 → decoded_bytes text ≡ take (q * 3) out ++ decoded_bytes (drop (q * 4) text))
+    → s < 64
+    → decoded_bytes text
+      ≡ take (q' * 3)
+          (set (set (set out j (bit_or ((a * (2 ^ 2)) % (2 ^ 8)) (b / (2 ^ 4))))
+                    (j + 1) (bit_or ((b * (2 ^ 4)) % (2 ^ 8)) (c / (2 ^ 2))))
+               (j + 2) (bit_or ((c * (2 ^ 6)) % (2 ^ 8)) d))
+        ++ decoded_bytes (drop (q' * 4) text)
+step-bytes text out q i j q' seen s ta tb tc td a b c d hi hj hq hlen ha hb hc hd ea eb ec ed hs inv hsmall =
+  let os : ltb s 64 ≡ (ltb seen 64 && (((ltb a 64 && ltb b 64) && ltb c 64) && ltb d 64)) =
+    ap (λ v. ltb v 64) hs
+    ∙ grind (or-below seen (bit_or (bit_or (bit_or a b) c) d), or-below (bit_or (bit_or a b) c) d,
+             or-below (bit_or a b) c, or-below a b) in
+  let small : (seen < 64) × (a < 64) × (b < 64) × (c < 64) × (d < 64) = grind (os, hsmall) in
+  let sa : a ≡ sextet ta = ea ∙ entry-sextet ta (grind (entry-below ta, ea, small.1)) in
+  let sb : b ≡ sextet tb = eb ∙ entry-sextet tb (grind (entry-below tb, eb, small.2)) in
+  let sc : c ≡ sextet tc = ec ∙ entry-sextet tc (grind (entry-below tc, ec, small.3)) in
+  let sd : d ≡ sextet td = ed ∙ entry-sextet td (grind (entry-below td, ed, small.4)) in
+  let dq = drop-quad text i ta tb tc td ha hb hc hd in
+  let e1 : drop (q * 4) text ≡ drop i text = ap (λ n. drop n text) (sym hi) in
+  let e2 : drop (q' * 4) text ≡ drop (i + 4) text = ap (λ n. drop n text) omega in
+  let dd : decoded_bytes (drop (q * 4) text)
+      ≡ quad_bytes (sextet ta) (sextet tb) (sextet tc) (sextet td) ++ decoded_bytes (drop (q' * 4) text) =
+    grind (e1, e2, dq) in
+  let qw = quad-written a b c d small.1 small.2 small.3 small.4 in
+  let tw = take-written3 out j (bit_or ((a * (2 ^ 2)) % (2 ^ 8)) (b / (2 ^ 4)))
+    (bit_or ((b * (2 ^ 4)) % (2 ^ 8)) (c / (2 ^ 2))) (bit_or ((c * (2 ^ 6)) % (2 ^ 8)) d) hlen in
+  let tj : take (q * 3) out ≡ take j out = ap (λ n. take n out) (sym hj) in
+  let t3 : q' * 3 ≡ j + 3 = omega in
+  grind (inv small.0, dd, tw, t3, tj, qw, sa, sb, sc, sd, append_assoc)

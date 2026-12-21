@@ -1,0 +1,13 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use ℕ, ◌+◌, ◌*◌
+from Rattle.main.types use algorithm-Tree, Leaf, Node
+
+-- The number of nodes of a tree.
+abbrev pub nodes : algorithm-Tree → ℕ
+nodes Leaf = 1
+nodes (Node l r) = nodes l + nodes r + 1
+
+-- The number of nodes of a perfect binary tree of depth d.
+abbrev pub full : ℕ → ℕ
+full zero = 1
+full (suc d) = 2 * full d + 1

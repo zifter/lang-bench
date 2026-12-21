@@ -1,0 +1,48 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use
+    algorithm-codes-given, algorithm-dynamic-given, algorithm-inflate-given, algorithm-refill-given,
+    algorithm-stored-given
+from Rattle.main.types use algorithm-Bits
+from RattleGenerated.Prelude use length, ℕ, ⊤, ◌*◌, ◌+◌, ◌-◌, ◌≡◌, ◌≤◌, ◌<◌
+
+-- The bits that a reader has yet to give: those in its buffer, and those of the bytes after.
+abbrev pub unread : algorithm-Bits → ℕ
+unread b = 8 * (length b.data.now - b.pos) + b.cnt
+
+abbrev pub algorithm-refill {𝓁} : algorithm-refill-given {𝓁, _}
+algorithm-refill = record {
+  fill = λ now. unread now.bits.old ≤ unread now.args.bits.old;
+  fill-measure = λ now. length now.bits.data.now - now.bits.pos;
+}
+
+abbrev pub algorithm-stored {𝓁} : algorithm-stored-given {𝓁, _}
+algorithm-stored = record {
+  buffered = λ now. (unread now.bits.old ≤ unread now.args.bits.old) × (now.filled + now.len ≤ length now.out.old);
+  buffered-measure = λ now. now.len;
+}
+
+abbrev pub algorithm-dynamic {𝓁} : algorithm-dynamic-given {𝓁, _}
+algorithm-dynamic = record {
+  header = λ now. unread now.bits.old ≤ unread now.args.bits.old;
+  lengths = λ now. (unread now.bits.old ≤ unread now.args.bits.old) × (now.i ≤ now.total);
+  lengths-measure = λ now. now.total - now.i;
+  loop-k = λ now. ⊤;
+  loop-k-measure = λ now. now.end - now.k;
+}
+
+abbrev pub algorithm-codes {𝓁} : algorithm-codes-given {𝓁, _}
+algorithm-codes = record {
+  symbols = λ now. (unread now.bits.old ≤ unread now.args.bits.old) × (now.filled ≤ length now.out.old);
+  symbols-measure = λ now. unread now.bits;
+  copy = λ now. (now.filled + now.len ≤ length now.out.old) × (now.from ≤ now.filled);
+  chunks = λ now. (now.filled + now.len + 8 ≤ length now.out.old) × (now.from + 8 ≤ now.filled) × (now.len ≤ 258);
+  chunks-measure = λ now. now.len - now.k;
+}
+
+abbrev pub algorithm-inflate {𝓁} : algorithm-inflate-given {𝓁, _}
+algorithm-inflate = record {
+  blocks = λ now. now.filled ≤ length now.out;
+  blocks-measure = λ now. unread now.bits;
+}

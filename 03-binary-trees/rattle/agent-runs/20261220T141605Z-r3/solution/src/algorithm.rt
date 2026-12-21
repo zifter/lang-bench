@@ -1,0 +1,96 @@
+// BEGIN ALGORITHM
+ghost { from native.List use get_elem? };
+
+pub struct Report {
+    pub stretch_check: u64,
+    pub rounds: Vec<(u64, u32, u64)>, // (iterations, depth, summed check)
+    pub long_lived_check: u64,
+}
+
+/// A node of a perfect binary tree. Every node but the root lives in its own heap allocation.
+#[derive(Drop)]
+#[total]
+enum Tree {
+    Leaf,
+    Node(Box<Tree>, Box<Tree>),
+}
+
+/// Allocates a perfect binary tree of the given depth.
+#[total]
+fn bottom_up(depth: u32) -> Tree
+    ensures { specs.nodes result ≡ 2 ^ (depth + 1) - 1 }
+{
+    if depth == 0 {
+        Tree::Leaf
+    } else {
+        let left = bottom_up(depth - 1);
+        let right = bottom_up(depth - 1);
+        Tree::Node(Box::new(left), Box::new(right))
+    }
+}
+
+/// Walks a tree and counts its nodes.
+#[total]
+fn check(tree: &Tree) -> u64
+    requires { specs.nodes tree.now < 2 ^ 64 }
+    ensures { result ≡ specs.nodes tree.now }
+{
+    match tree {
+        Tree::Leaf => 1,
+        Tree::Node(left, right) => 1 + check(left) + check(right),
+    }
+}
+
+/// Build, walk and free the trees as described in PROMPT.md and return the numbers to print.
+/// Depths of 32 or more don't fit the counts in a `u64` (nor the trees in memory), so they panic.
+pub fn run(max_depth: u32, min_depth: u32) -> Report
+    total_if { max_depth < 32 }
+    panics_only_if { 32 ≤ max_depth }
+    ensures stretch { result.stretch_check ≡ 2 ^ (max_depth + 2) - 1 }
+    ensures long_lived { result.long_lived_check ≡ 2 ^ (max_depth + 1) - 1 }
+    ensures count { length result.rounds ≡ (max_depth + 2 - min_depth) / 2 }
+    ensures rounds {
+        (i : ℕ) → (r : _) → get_elem? result.rounds i ≡ Some r →
+            (r.1 ≡ min_depth + 2 * i) × specs.Round max_depth min_depth r.0 r.1 r.2
+    }
+{
+    if max_depth >= 32 {
+        panic!("binary trees: max_depth must be below 32");
+    }
+    run_trees(max_depth, min_depth)
+}
+
+#[total]
+fn run_trees(max_depth: u32, min_depth: u32) -> Report
+    requires { max_depth < 32 }
+    ensures stretch { result.stretch_check ≡ 2 ^ (max_depth + 2) - 1 }
+    ensures long_lived { result.long_lived_check ≡ 2 ^ (max_depth + 1) - 1 }
+    ensures count { length result.rounds ≡ (max_depth + 2 - min_depth) / 2 }
+    ensures rounds {
+        (i : ℕ) → (r : _) → get_elem? result.rounds i ≡ Some r →
+            (r.1 ≡ min_depth + 2 * i) × specs.Round max_depth min_depth r.0 r.1 r.2
+    }
+{
+    let stretch = bottom_up(max_depth + 1);
+    let stretch_check = check(&stretch);
+    drop(stretch);
+
+    let long_lived = bottom_up(max_depth);
+
+    let mut rounds = Vec::new();
+    let mut depth = min_depth;
+    while depth <= max_depth {
+        let iterations: u64 = 1 << (max_depth - depth + min_depth);
+        let mut sum: u64 = 0;
+        for _ in 0..iterations {
+            let tree = bottom_up(depth);
+            sum += check(&tree);
+        }
+        rounds.push((iterations, depth, sum));
+        depth += 2;
+    }
+
+    let long_lived_check = check(&long_lived);
+    Report { stretch_check, rounds, long_lived_check }
+}
+// END ALGORITHM

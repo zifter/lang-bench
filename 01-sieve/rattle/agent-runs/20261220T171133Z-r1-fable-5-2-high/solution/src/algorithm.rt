@@ -1,0 +1,382 @@
+// BEGIN ALGORITHM
+//! A segmented sieve over the odd numbers. Bit `i` of the whole sieve stands for `2 * i + 1`, and is set once that
+//! number is known to be composite. The sieve is worked a segment at a time, in a buffer that fits the first-level
+//! cache. The primes below 64 strike several bits of each word, so their multiples are laid out once in tiles
+//! that are stamped on each segment. Larger primes strike their multiples a bit at a time, and skip those that the
+//! tiles have struck: the multiples of 3, and of 5 as well for the primes that strike often.
+
+/// The words of a segment: 32 KiB, which stand for about half a million numbers. No tile is longer.
+const SEGMENT_WORDS: usize = 4096;
+
+/// Bit `i` is set if `2 * i + 1` is prime: the odd primes below 64.
+const SMALL_PRIMES: u64 = 0x64B4_CB6E;
+
+/// The multiples of some small primes in the first words of the sieve. A whole tile is as long as the product of
+/// its primes, and those words repeat from there on.
+#[derive(Drop)]
+struct Tile {
+    pattern: Vec<u64>,
+    ghost filled: { 0 < length pattern },
+}
+
+/// The primes below this strike in wheels, and the others in strides.
+const WHEEL_PRIMES: usize = 4096;
+
+/// The words after a segment that the wheels may strike, since a turn is not cut off where the segment ends: the
+/// bits of 14 times a prime. They are carried to the start of the next segment.
+const SLACK_WORDS: usize = 14 * WHEEL_PRIMES / 64;
+
+/// A prime from 67 that is below `WHEEL_PRIMES`. It strikes those of its multiples that are no multiples of 2, 3
+/// or 5, which are eight in each turn of 30 multiples.
+#[derive(Clone, Copy)]
+struct Wheel {
+    /// The bit of the first multiple of its next turn, counted from the start of the next segment to sieve.
+    next: u32,
+    prime: u32,
+    ghost small: { 0 < prime × prime < types.algorithm-WHEEL_PRIMES },
+}
+
+/// A prime of `WHEEL_PRIMES` or more, which strikes those of its multiples that are no multiples of 2 or 3.
+#[derive(Clone, Copy)]
+struct Stride {
+    /// The bit of its next multiple, counted from the start of the next segment to sieve.
+    next: u32,
+    /// How far the multiple after that is: the prime and twice the prime, in turns.
+    hop: u32,
+    /// How far the multiple after those two is: three times the prime.
+    turn: u32,
+    ghost moves: { 0 < hop × hop < turn },
+}
+
+/// The largest number whose square is at most `n`.
+#[total]
+fn isqrt(n: u32) -> u32
+    ensures { result < 65536 }
+{
+    let mut root = 0;
+    let mut bit = 1 << 15;
+    'bits: while bit > 0 {
+        let trial = root + bit;
+        if trial <= n / trial {
+            root = trial;
+        }
+        bit /= 2;
+    }
+    root
+}
+
+/// The primes from 67 whose square is at most `n`, each at its square or just before it.
+#[total]
+fn large_primes(n: u32) -> (Vec<Wheel>, Vec<Stride>) {
+    // The odd numbers up to the root have the bits below `len`.
+    let len = (isqrt(n) as usize + 1) / 2;
+    let mut composite = vec![false; len];
+    // The square of `2 * i + 1` has the bit `2 * i * (i + 1)`.
+    let (mut i, mut square) = (1, 4);
+    'primes: while square < len {
+        if !composite[i] {
+            let mut multiple = square;
+            'multiples: while multiple < len {
+                composite[multiple] = true;
+                multiple += 2 * i + 1;
+            }
+        }
+        i += 1;
+        square += 4 * i;
+    }
+    let (mut wheels, mut strides) = (Vec::new(), Vec::new());
+    let mut i = 33;
+    'strides: while i < len {
+        if !composite[i] {
+            let prime = 2 * i + 1;
+            if prime < WHEEL_PRIMES {
+                // A turn starts at the multiple by one more than a multiple of 30, which is `2 * j + 1` here. The
+                // product of `2 * i + 1` and `2 * j + 1` has the bit `2 * i * j + i + j`.
+                let j = i - i % 15;
+                wheels.push(Wheel {
+                    next: (2 * i * j + i + j) as u32,
+                    prime: prime as u32,
+                });
+            } else {
+                // The odd multiple after the square is a multiple of 3 if the prime is one more than such a
+                // multiple.
+                let hop = if prime % 3 == 1 { 2 * prime } else { prime };
+                strides.push(Stride {
+                    next: (2 * i * (i + 1)) as u32,
+                    hop: hop as u32,
+                    turn: (3 * prime) as u32,
+                });
+            }
+        }
+        i += 1;
+    }
+    (wheels, strides)
+}
+
+/// Sets the bits of the multiples of `prime`, which is below 64, in the first words of the sieve.
+#[total]
+fn strike_small(words: &mut [u64], prime: usize)
+    requires { 0 < prime × prime < 64 }
+{
+    // The first multiple is the prime itself.
+    let mut bit = prime / 2;
+    let mut mask = 0;
+    'mask: while bit < 64 {
+        mask |= 1 << bit;
+        bit += prime;
+    }
+    // The bits repeat every `prime`, so the next word has those of this one, turned by 64 within that period.
+    let right = 64 % prime;
+    let left = prime - right;
+    let mut i = 0;
+    'words: while i < words.len() {
+        words[i] |= mask;
+        mask = mask >> right | mask << left;
+        i += 1;
+    }
+}
+
+/// The tile of the primes that `primes` has the bits of, as `SMALL_PRIMES` does, whose product is `period`. It is
+/// cut off after `total` words.
+#[total]
+fn tile(primes: u64, period: usize, total: usize) -> Tile
+    requires { 0 < period × 0 < total }
+{
+    let mut pattern = vec![0; if total < period { total } else { period }];
+    let mut i = 1;
+    'odd: while i < 32 {
+        if primes >> i & 1 == 1 {
+            strike_small(&mut pattern, 2 * i + 1);
+        }
+        i += 1;
+    }
+    Tile { pattern }
+}
+
+/// Tiles for all the primes below 64, for a sieve of `total` words. A tile that is cut off is never repeated, since
+/// a sieve that is shorter than a tile has one segment.
+#[total]
+fn small_tiles(total: usize) -> Vec<Tile>
+    requires { 0 < total }
+{
+    let mut tiles = Vec::new();
+    // The primes of the next tile, and their product.
+    let (mut primes, mut period) = (0, 1);
+    let mut i = 1;
+    'odd: while i < 32 {
+        if SMALL_PRIMES >> i & 1 == 1 {
+            let prime = 2 * i + 1;
+            if period * prime > SEGMENT_WORDS {
+                tiles.push(tile(primes, period, total));
+                primes = 0;
+                period = 1;
+            }
+            primes |= 1 << i;
+            period *= prime;
+        }
+        i += 1;
+    }
+    tiles.push(tile(primes, period, total));
+    tiles
+}
+
+/// Sets each bit of `to` that is set in `from`.
+#[inline(always)]
+#[total]
+fn or_into(to: &mut [u64], from: &[u64])
+    requires { length to.old ≡ length from.now }
+{
+    let mut i = 0;
+    'words: while i < to.len() {
+        to[i] |= from[i];
+        i += 1;
+    }
+}
+
+/// Sets the bits of the tile in the words from word `first` of the whole sieve.
+#[total]
+fn stamp(words: &mut [u64], first: usize, tile: &Tile) {
+    let pattern = tile.pattern.as_slice();
+    let mut from = first % pattern.len();
+    let mut done = 0;
+    'runs: while done < words.len() {
+        let rest = words.len() - done;
+        let run = if pattern.len() - from < rest { pattern.len() - from } else { rest };
+        or_into(&mut words[done..done + run], &pattern[from..from + run]);
+        done += run;
+        from = 0;
+    }
+}
+
+/// Sets a bit.
+#[inline(always)]
+#[total]
+fn set(words: &mut [u64], bit: usize)
+    requires { bit < 64 * length words.old }
+{
+    words[bit >> 6] |= 1 << (bit & 63);
+}
+
+/// Strikes the wheel's multiples in the turns that start below bit `len`, which may end in the slack after it.
+/// Returns the wheel as it is for the next segment.
+#[inline(always)]
+#[total]
+fn roll(words: &mut [u64], len: usize, wheel: Wheel) -> Wheel
+    requires { len + 64 * types.algorithm-SLACK_WORDS ≤ 64 * length words.old × len < 2 ^ 32 }
+{
+    let prime = wheel.prime as usize;
+    let mut at = wheel.next as usize;
+    'turns: while at < len {
+        // The multiples by 1, 7, 11, 13, 17, 19, 23 and 29 more than a multiple of 30.
+        set(words, at);
+        set(words, at + 3 * prime);
+        set(words, at + 5 * prime);
+        set(words, at + 6 * prime);
+        set(words, at + 8 * prime);
+        set(words, at + 9 * prime);
+        set(words, at + 11 * prime);
+        set(words, at + 14 * prime);
+        at += 15 * prime;
+    }
+    Wheel {
+        next: (at - len) as u32,
+        prime: wheel.prime,
+    }
+}
+
+/// Strikes the multiples below bit `len` that the stride has reached, and returns it as it is for the next segment.
+#[inline(always)]
+#[total]
+fn strike(words: &mut [u64], len: usize, stride: Stride) -> Stride
+    requires { len ≤ 64 * length words.old × len < 2 ^ 32 }
+{
+    let (hop, turn) = (stride.hop as usize, stride.turn as usize);
+    let mut at = stride.next as usize;
+    'pairs: while at + hop < len {
+        set(words, at);
+        set(words, at + hop);
+        at += turn;
+    }
+    if at < len {
+        set(words, at);
+        Stride {
+            next: (at + hop - len) as u32,
+            hop: (turn - hop) as u32,
+            turn: stride.turn,
+        }
+    } else {
+        Stride {
+            next: (at - len) as u32,
+            hop: stride.hop,
+            turn: stride.turn,
+        }
+    }
+}
+
+/// Sieves the segment that starts at word `first` of the whole sieve and has `len` bits, in the first `size` words
+/// of the buffer. The bits from `len` on in its last word are set too. The buffer ends with the slack, which the
+/// segment before this one has left its own in.
+#[total]
+fn sieve_segment(
+    buffer: &mut [u64],
+    size: usize,
+    first: usize,
+    len: usize,
+    tiles: &[Tile],
+    wheels: &mut [Wheel],
+    strides: &mut [Stride],
+)
+    requires {
+        0 < len × len ≤ 64 * size × size + types.algorithm-SLACK_WORDS ≤ length buffer.old × len < 2 ^ 32
+    }
+{
+    let (words, slack) = buffer.split_at_mut(buffer.len() - SLACK_WORDS);
+    words.fill(0);
+    if SLACK_WORDS <= words.len() {
+        // What the wheels struck after the last segment is the start of this one.
+        words[..SLACK_WORDS].copy_from_slice(slack);
+    }
+    slack.fill(0);
+    for tile in tiles {
+        stamp(&mut buffer[..size], first, tile);
+    }
+    if first == 0 {
+        // The small primes have struck themselves, and nothing strikes 1.
+        buffer[0] = buffer[0] & !SMALL_PRIMES | 1;
+    }
+    let mut k = 0;
+    'wheels: while k < wheels.len() {
+        wheels[k] = roll(buffer, len, wheels[k]);
+        k += 1;
+    }
+    let mut k = 0;
+    'strides: while k < strides.len() {
+        strides[k] = strike(buffer, len, strides[k]);
+        k += 1;
+    }
+    if len % 64 != 0 {
+        buffer[len / 64] |= !0 << (len % 64);
+    }
+}
+
+/// How many bits are clear.
+#[total]
+fn count_clear(words: &[u64]) -> usize
+    requires { length words.now < 2 ^ 32 }
+    ensures { result ≤ 64 * length words.now }
+{
+    let mut count = 0;
+    for &word in words {
+        count += (!word).count_ones() as usize;
+    }
+    count
+}
+
+/// The highest clear bit below `len`.
+#[total]
+fn last_clear(words: &[u64], len: usize) -> Option<usize>
+    requires { len ≤ 64 * length words.now }
+    ensures { (at : ℕ) → result ≡ Some at → at < len }
+{
+    let mut at = len;
+    'bits: while at > 0 {
+        at -= 1;
+        if words[at >> 6] >> (at & 63) & 1 == 0 {
+            return Some(at);
+        }
+    }
+    None
+}
+
+/// Counts the primes p <= n and finds the largest one (0 if there is none).
+#[total]
+pub fn sieve(n: u32) -> (u32, u32)
+    ensures { result.1 ≤ n }
+{
+    if n < 2 {
+        return (0, 0);
+    }
+    // The odd numbers up to `n` have the bits below `bits`, in `total` words.
+    let bits = (n as usize + 1) / 2;
+    let total = (bits + 63) / 64;
+    let tiles = small_tiles(total);
+    let (mut wheels, mut strides) = large_primes(n);
+    let longest = if total < SEGMENT_WORDS { total } else { SEGMENT_WORDS };
+    let mut buffer = vec![0; longest + SLACK_WORDS];
+    // 2 is the only prime with no bit.
+    let (mut count, mut largest) = (1, 2);
+    let mut first = 0;
+    'segments: while first < total {
+        let size = if total - first < SEGMENT_WORDS { total - first } else { SEGMENT_WORDS };
+        let len = if bits < 64 * (first + size) { bits - 64 * first } else { 64 * size };
+        sieve_segment(&mut buffer, size, first, len, &tiles, &mut wheels, &mut strides);
+        let words = &buffer[..size];
+        count += count_clear(words);
+        if let Some(last) = last_clear(words, len) {
+            largest = 2 * (64 * first + last) + 1;
+        }
+        first += size;
+    }
+    (count as u32, largest as u32)
+}
+// END ALGORITHM

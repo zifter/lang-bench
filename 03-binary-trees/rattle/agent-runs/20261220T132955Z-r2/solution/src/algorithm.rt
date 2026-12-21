@@ -1,0 +1,80 @@
+// BEGIN ALGORITHM
+pub struct Report {
+    pub stretch_check: u64,
+    pub rounds: Vec<(u64, u32, u64)>, // (iterations, depth, summed check)
+    pub long_lived_check: u64,
+}
+
+/// The deepest tree that `run` builds. A tree of depth 31 already has 2^32 nodes, which no machine that runs this
+/// benchmark can hold, and the bound keeps every count and iteration number far from overflow.
+const MAX_DEPTH: u32 = 30;
+
+/// A node of a binary tree: a leaf, or a node that owns its two subtrees. Every node is its own allocation.
+#[derive(Drop)]
+#[total]
+enum Tree {
+    Leaf,
+    Node(Box<Tree>, Box<Tree>),
+}
+
+/// Allocate a perfect tree of the given depth.
+#[total]
+fn bottom_up(depth: u32) -> Box<Tree>
+    requires { depth ≤ types.algorithm-MAX_DEPTH + 1 }
+    ensures { specs.nodes result ≡ 2 ^ (depth + 1) - 1 }
+{
+    if depth == 0 {
+        Box::new(Tree::Leaf)
+    } else {
+        let left = bottom_up(depth - 1);
+        let right = bottom_up(depth - 1);
+        Box::new(Tree::Node(left, right))
+    }
+}
+
+/// Walk a tree and count its nodes.
+#[total]
+fn check(tree: &Tree) -> u64
+    requires { specs.nodes tree.now < 2 ^ 64 }
+    ensures { result ≡ specs.nodes tree.now }
+{
+    match tree {
+        Tree::Leaf => 1,
+        Tree::Node(left, right) => check(left) + check(right) + 1,
+    }
+}
+
+/// Build, walk and free the trees as described in PROMPT.md and return the numbers to print.
+/// Depths above `MAX_DEPTH` are treated as `MAX_DEPTH`.
+#[total]
+pub fn run(max_depth: u32, min_depth: u32) -> Report
+    ensures stretch { max_depth ≤ types.algorithm-MAX_DEPTH → result.stretch_check ≡ 2 ^ (max_depth + 2) - 1 }
+    ensures long_lived { max_depth ≤ types.algorithm-MAX_DEPTH → result.long_lived_check ≡ 2 ^ (max_depth + 1) - 1 }
+{
+    let top = if max_depth < MAX_DEPTH { max_depth } else { MAX_DEPTH };
+
+    let stretch = bottom_up(top + 1);
+    let stretch_check = check(&stretch);
+    drop(stretch);
+
+    let long_lived = bottom_up(top);
+
+    let mut rounds = Vec::new();
+    let mut depth = min_depth;
+    while depth <= top {
+        let iterations: u64 = 1 << (top - depth + min_depth);
+        let mut sum: u64 = 0;
+        let mut i: u64 = 0;
+        while i < iterations {
+            let tree = bottom_up(depth);
+            sum += check(&tree);
+            i += 1;
+        }
+        rounds.push((iterations, depth, sum));
+        depth += 2;
+    }
+
+    let long_lived_check = check(&long_lived);
+    Report { stretch_check, rounds, long_lived_check }
+}
+// END ALGORITHM

@@ -1,0 +1,76 @@
+{
+ "run_id": "20261220T134454Z-r2",
+ "algo": "07-inflate",
+ "lang": "python",
+ "repeat": 2,
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/inflate-python-20261220T134454Z-r2",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  0.14,
+  0.02
+ ],
+ "started": 1797774295.2678332,
+ "ended": 1797774408.377921,
+ "wall_s": 113.1,
+ "turns": 10,
+ "tool_calls": 9,
+ "check_runs": 1,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "ls -la",
+  "cat check.sh solution/main.py; ls solution tests tools | head -50; ls tests | wc -l",
+  "cat tools/task.json; sed -n 1,80p tools/public_check.py; which python3; python3 --version",
+  "cat > /tmp/algo.py <<'EOF'\n# BEGIN ALGORITHM\nclass _Malformed(Exception):\n    \"\"\"Raised internally when the DEFLATE stream is invalid.\"\"\"\n\n\n# Length symbols 257..285: base lengths and extra-bit counts",
+  "mkdir -p /tmp/inftest && cat > /tmp/inftest/fuzz.py <<'EOF'\nimport importlib.util, random, sys, time, zlib, types\nsrc = open(sys.argv[1]).read().replace(\"\\nmain()\\n\", \"\\n\")\nm = types.ModuleType(\"sol\")"
+ ],
+ "bash_executed": [
+  "ls -la",
+  "cat check.sh solution/main.py; ls solution tests tools | head -50; ls tests | wc -l",
+  "cat tools/task.json; sed -n 1,80p tools/public_check.py; which python3; python3 --version"
+ ],
+ "fetch_commands": [],
+ "duration_s": 112.557,
+ "duration_api_s": 111.868,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 18,
+  "output": 13854,
+  "cache_read": 219614,
+  "cache_write_5m": 0,
+  "cache_write_1h": 22811
+ },
+ "cost_usd_api_equivalent": 0.5036,
+ "cost_usd_reported": 0.5035628,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 113.1,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 196628322,
+ "judge_result": "RESULT: 23/23 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 11,
+  "algorithm": 209,
+  "contracts": 0,
+  "specs": 0,
+  "proofs": 0
+ },
+ "flagged": false,
+ "check_attempts": 1,
+ "bash_denied": 2,
+ "bash_other_succeeded": 3
+}

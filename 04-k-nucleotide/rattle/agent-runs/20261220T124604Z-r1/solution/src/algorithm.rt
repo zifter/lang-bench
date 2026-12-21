@@ -1,0 +1,213 @@
+// BEGIN ALGORITHM
+pub const PROBES: [&str; 5] = ["GGT", "GGTA", "GGTATT", "GGTATTTTAATT", "GGTATTTTAATTTATAGT"];
+
+/// The 2-bit code of a base, in alphabetical order: A = 0, C = 1, G = 2, T = 3.
+#[total]
+#[inline(always)]
+fn code(byte: u8) -> u64 {
+    let b = byte as u64;
+    ((b >> 1) ^ (b >> 2)) & 3
+}
+
+#[total]
+fn is_base(byte: u8) -> bool {
+    byte == b'A' || byte == b'C' || byte == b'G' || byte == b'T'
+}
+
+/// The mask that keeps the last k bases of a packed key.
+#[total]
+fn window_mask(k: usize) -> u64
+    requires low { 1 ≤ k }
+    requires high { k ≤ 32 }
+{
+    u64::MAX >> (64 - 2 * k)
+}
+
+/// The slot where the search for key starts.
+#[total]
+#[inline(always)]
+fn home(key: u64, mask: u64) -> usize
+    ensures { result ≤ mask }
+{
+    let h = key.wrapping_mul(0x9E37_79B9_7F4A_7C15);
+    ((h ^ (h >> 32)) & mask) as usize
+}
+
+/// The slot that holds key, or the empty slot where it belongs. A slot is empty when its count is 0.
+#[total]
+#[inline(always)]
+fn probe(slots: &[(u64, u64)], mask: u64, key: u64) -> usize
+    requires { length slots.now ≡ mask + 1 }
+    ensures { result < length slots.now }
+{
+    let len = slots.len();
+    let mut i = home(key, mask);
+    let mut probes = 0;
+    while probes < len {
+        let (k, c) = slots[i];
+        if c == 0 || k == key {
+            return i;
+        }
+        i = if i + 1 == len { 0 } else { i + 1 };
+        probes += 1;
+    }
+    i
+}
+
+/// An open-addressing hash map with linear probing from packed k-mers to their counts. It doubles before it is three
+/// quarters full, so probing always ends at the key or at an empty slot.
+#[derive(Drop)]
+struct Table {
+    slots: Vec<(u64, u64)>,
+    mask: u64,
+    used: usize,
+    ghost shape: { length slots ≡ mask + 1 },
+}
+
+impl Table {
+    #[total]
+    fn new() -> Table {
+        Table { slots: vec![(0u64, 0u64); 64], mask: 63, used: 0 }
+    }
+
+    /// Counts one more occurrence of key, and says whether it is new.
+    #[total]
+    #[inline(always)]
+    fn add(&mut self, key: u64) -> bool {
+        if self.used >= self.slots.len() / 4 * 3 {
+            self.grow();
+        }
+        let i = probe(&self.slots, self.mask, key);
+        let (k, c) = self.slots[i];
+        if c == 0 {
+            self.slots[i] = (key, 1);
+            self.used = self.used.wrapping_add(1);
+            true
+        } else {
+            if k == key {
+                self.slots[i] = (k, c.wrapping_add(1));
+            }
+            false
+        }
+    }
+
+    /// How many times key was added.
+    #[total]
+    fn get(&self, key: u64) -> u64 {
+        let i = probe(&self.slots, self.mask, key);
+        let (k, c) = self.slots[i];
+        if k == key { c } else { 0 }
+    }
+
+    /// Doubles the number of slots.
+    #[total]
+    #[inline(never)]
+    fn grow(&mut self) {
+        let len = self.slots.len();
+        if len > usize::MAX / 4 {
+            return;
+        }
+        let new_len = len * 2;
+        let new_mask = (new_len - 1) as u64;
+        let mut slots = vec![(0u64, 0u64); new_len];
+        for &(key, count) in &self.slots {
+            if count != 0 {
+                let i = probe(&slots, new_mask, key);
+                slots[i] = (key, count);
+            }
+        }
+        self.slots = slots;
+        self.mask = new_mask;
+    }
+}
+
+/// Counts every k-mer of dna. With keep, firsts gets each distinct k-mer with the position of its first occurrence.
+#[total]
+fn tally(dna: &[u8], k: usize, keep: bool, firsts: &mut Vec<(u64, usize)>) -> Table
+    requires low { 1 ≤ k }
+    requires high { k ≤ 32 }
+{
+    let mask = window_mask(k);
+    let mut table = Table::new();
+    let mut key = 0u64;
+    for i in 0..dna.len() {
+        key = ((key << 2) | code(dna[i])) & mask;
+        if i + 1 >= k {
+            if table.add(key) && keep {
+                firsts.push((key, i + 1 - k));
+            }
+        }
+    }
+    table
+}
+
+/// All k-mers of dna with their counts, most frequent first, then alphabetically. Use a hash map.
+#[total]
+pub fn frequencies(dna: &[u8], k: usize) -> Vec<(&[u8], u64)>
+    requires low { 1 ≤ k }
+    requires high { k ≤ 32 }
+{
+    let mut out = Vec::new();
+    if dna.len() < k {
+        return out;
+    }
+    let mut firsts = Vec::new();
+    let table = tally(dna, k, true, &mut firsts);
+    // Sorting by (u64::MAX - count, key) puts the most frequent first, and then, since codes are alphabetical, ties in
+    // alphabetical order.
+    let mut ranked = Vec::with_capacity(firsts.len());
+    for &(key, pos) in &firsts {
+        ranked.push((u64::MAX - table.get(key), key, pos));
+    }
+    ranked.sort_unstable();
+    for &(rank, _key, pos) in &ranked {
+        if pos <= dna.len() && k <= dna.len() - pos {
+            out.push((&dna[pos..pos + k], u64::MAX - rank));
+        }
+    }
+    out
+}
+
+/// How many times probe occurs in dna (overlaps count): count all k-mers of its length in a hash map.
+#[total]
+pub fn occurrences(dna: &[u8], probe: &str) -> u64 {
+    let bytes = probe.as_bytes();
+    let k = bytes.len();
+    if k == 0 {
+        return (dna.len() as u64).saturating_add(1);
+    }
+    if dna.len() < k {
+        return 0;
+    }
+    if k > 32 {
+        return count_directly(dna, bytes);
+    }
+    let mut key = 0u64;
+    for &b in bytes {
+        if !is_base(b) {
+            return 0;
+        }
+        key = (key << 2) | code(b);
+    }
+    let mut unused = Vec::new();
+    let table = tally(dna, k, false, &mut unused);
+    table.get(key)
+}
+
+/// How many times probe occurs in dna, by comparing at every position: for probes too long to pack into a key.
+#[total]
+fn count_directly(dna: &[u8], probe: &[u8]) -> u64
+    requires { 1 ≤ length probe.now }
+    requires { length probe.now ≤ length dna.now }
+{
+    let n = dna.len();
+    let k = probe.len();
+    let mut count = 0u64;
+    for start in 0..n - k + 1 {
+        if &dna[start..start + k] == probe {
+            count += 1;
+        }
+    }
+    count
+}
+// END ALGORITHM

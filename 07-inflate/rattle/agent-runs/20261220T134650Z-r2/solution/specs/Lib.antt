@@ -1,0 +1,7 @@
+from RattleGenerated.Prelude use ℕ, ◌+◌, ◌-◌, ◌*◌
+
+-- What a bit reader has left to read, in bits: the input's bytes from `pos` on, the buffered bits, and the
+-- zero bytes that it may still make up past the input's end (it makes up fewer than 64). Each step of the
+-- decoder reads at least one bit, so this bounds how long it runs.
+abbrev pub unread : ℕ → ℕ → ℕ → ℕ → ℕ
+unread len pos over cnt = 8 * (len - pos) + 8 * (64 - over) + cnt

@@ -1,0 +1,41 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-keystream-given, algorithm-keystream8-given, algorithm-xor_stream-given
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+
+abbrev pub algorithm-keystream {𝓁} : algorithm-keystream-given {𝓁, _}
+algorithm-keystream = record {
+  rounds = λ now. now.round ≤ 10;
+  rounds-measure = λ now. 10 - now.round;
+  words = λ now. now.w ≤ 16 × length now.out ≡ 64 × length now.words ≡ 16;
+  words-measure = λ now. 16 - now.w;
+}
+
+abbrev pub algorithm-keystream8 {𝓁} : algorithm-keystream8-given {𝓁, _}
+algorithm-keystream8 = record {
+  rounds8 = λ now. now.round ≤ 10;
+  rounds8-measure = λ now. 10 - now.round;
+  words8 = λ now. now.w ≤ 16 × length now.out ≡ 512 × length now.words ≡ 16;
+  words8-measure = λ now. 16 - now.w;
+  lanes8 = λ now. now.w < 16 × now.b ≤ 8 × length now.out ≡ 512 × length now.words ≡ 16 × length now.lanes ≡ 8;
+  lanes8-measure = λ now. 8 - now.b;
+}
+
+abbrev pub algorithm-xor_stream {𝓁} : algorithm-xor_stream-given {𝓁, _}
+algorithm-xor_stream = record {
+  wide = λ now. now.off ≤ now.n × now.n ≡ length now.data.old;
+  wide-measure = λ now. now.n - now.off;
+  wide_bytes = λ now. now.k ≤ 512 × now.off + 512 ≤ now.n × now.n ≡ length now.data.old × length now.ks ≡ 512;
+  wide_bytes-measure = λ now. 512 - now.k;
+  blocks = λ now. now.off ≤ now.n × now.n ≡ length now.data.old;
+  blocks-measure = λ now. now.n - now.off;
+  bytes = λ now. now.j ≤ 64 × now.off + 64 ≤ now.n × now.n ≡ length now.data.old × length now.ks ≡ 64;
+  bytes-measure = λ now. 64 - now.j;
+  tail = λ now. now.off + now.t ≤ now.n × now.n - now.off < 64 × now.n ≡ length now.data.old × length now.ks ≡ 64;
+  tail-measure = λ now. now.n - (now.off + now.t);
+}

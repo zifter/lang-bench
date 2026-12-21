@@ -1,0 +1,354 @@
+// BEGIN ALGORITHM
+// A segmented sieve of Eratosthenes over a wheel of 30.
+//
+// Only the numbers that are coprime to 30 are stored: byte `k` of the sieve has one bit for each of
+// 30k + 1, 7, 11, 13, 17, 19, 23, 29, and a set bit means "still a candidate". The multiples of a prime
+// that land on one bit are `prime` bytes apart, so crossing a prime off is eight strided walks over bytes.
+// The sieve is filled a segment at a time, so that the walks stay inside the first-level cache. The
+// primes from 7 to 53 have so many multiples that they are crossed off ahead instead, in four patterns
+// that repeat, and each segment starts as what the patterns have in common.
+
+/// The bytes that are sieved at a time: 48 KiB, which covers 1,474,560 numbers.
+const SEGMENT: usize = 49152;
+
+/// The bytes after which the multiples of 7, 11, 13 and 17 repeat: the product of the four.
+const PERIOD_7: usize = 7 * 11 * 13 * 17;
+/// The same for 19, 23 and 29.
+const PERIOD_19: usize = 19 * 23 * 29;
+/// The same for 31, 37 and 41.
+const PERIOD_31: usize = 31 * 37 * 41;
+/// The same for 43, 47 and 53.
+const PERIOD_43: usize = 43 * 47 * 53;
+
+/// What each bit of a byte adds to 30 times the byte's index.
+const RESIDUES: [u8; 8] = [1, 7, 11, 13, 17, 19, 23, 29];
+
+/// The bit of each residue modulo 30, or 8 for a residue that shares a factor with 30.
+const BIT_OF: [u8; 30] = [
+    8, 0, 8, 8, 8, 8, 8, 1, 8, 8, 8, 2, 8, 3, 8, 8, 8, 4, 8, 5, 8, 8, 8, 6, 8, 8, 8, 8, 8, 7,
+];
+
+/// For each `n % 30`, the bits of byte `n / 30` whose numbers are at most `n`.
+const KEPT: [u8; 30] = [
+    0x00, 0x01, 0x01, 0x01, 0x01, 0x01, 0x01, 0x03, 0x03, 0x03, 0x03, 0x07, 0x07, 0x0f, 0x0f, 0x0f, 0x0f, 0x1f, 0x1f,
+    0x3f, 0x3f, 0x3f, 0x3f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0x7f, 0xff,
+];
+
+/// The bytes after a segment that take the strikes that miss it, one for each bit.
+const SPARE: usize = 8;
+
+/// A prime and where its multiples continue.
+#[derive(Drop)]
+struct Wheel {
+    prime: u32,
+    /// The segment that holds the first multiple to cross off.
+    wakes: u32,
+    /// The largest multiple of `prime` that is at most a segment's length: whole turns of the wheel end
+    /// there.
+    turns: u32,
+    /// For each bit, the byte of the next multiple on that bit, counted from the start of the segment
+    /// that is sieved next (or from the start of segment `wakes`, until then).
+    next: [u32; 8],
+    ghost small: { (0 < prime) × (prime < 65536) },
+}
+
+/// Counts the primes p <= n and finds the largest one (0 if there is none).
+#[total]
+pub fn sieve(n: u32) -> (u32, u32)
+    ensures { result.1 ≤ n }
+{
+    let limit = n as usize;
+    // The wheel leaves out 2, 3 and 5.
+    let (mut count, mut largest): (usize, usize) = if limit < 2 {
+        (0, 0)
+    } else if limit < 3 {
+        (1, 2)
+    } else if limit < 5 {
+        (2, 3)
+    } else {
+        (3, 5)
+    };
+
+    let total = limit / 30 + 1;
+    let (sevens, nineteens, thirty_ones, forty_threes) = patterns(total);
+    let mut wheels = wheels(n.isqrt() as usize);
+    let mut segment = vec![0u8; (if total < SEGMENT { total } else { SEGMENT }) + SPARE];
+
+    let mut start = 0;
+    let mut index = 0;
+    while start < total {
+        let len = if total - start < SEGMENT { total - start } else { SEGMENT };
+        let (a, b, c, d) = (start % PERIOD_7, start % PERIOD_19, start % PERIOD_31, start % PERIOD_43);
+        stamp(
+            &mut segment[..len],
+            &sevens[a..a + len],
+            &nineteens[b..b + len],
+            &thirty_ones[c..c + len],
+            &forty_threes[d..d + len],
+        );
+        if start == 0 {
+            // The patterns lack their own primes. Of the numbers up to 59 only 1 and 49 are not prime.
+            segment[0] = 0xfe;
+            if len > 1 {
+                segment[1] = 0xdf;
+            }
+        }
+        cross_off_all(&mut segment[..len + SPARE], &mut wheels, index);
+        if start + len == total {
+            segment[len - 1] &= KEPT[limit % 30];
+        }
+        let bytes = &segment[..len];
+        count += ones(bytes);
+        largest = last(bytes, start, limit, largest);
+        start += len;
+        index += 1;
+    }
+    (count as u32, largest as u32)
+}
+
+/// The four patterns for a sieve of `total` bytes. Each is the start of the sieve with only the multiples
+/// of its primes crossed off.
+#[total]
+fn patterns(total: usize) -> (Vec<u8>, Vec<u8>, Vec<u8>, Vec<u8>)
+    ensures sevens { length result.0 ≡ min total 66169 + 8 }
+    ensures nineteens { length result.1 ≡ min total 61825 + 8 }
+    ensures thirty_ones { length result.2 ≡ min total 96179 + 8 }
+    ensures forty_threes { length result.3 ≡ min total 156265 + 8 }
+{
+    let mut sevens = blank(total, PERIOD_7);
+    rid(&mut sevens, 7);
+    rid(&mut sevens, 11);
+    rid(&mut sevens, 13);
+    rid(&mut sevens, 17);
+    let mut nineteens = blank(total, PERIOD_19);
+    rid(&mut nineteens, 19);
+    rid(&mut nineteens, 23);
+    rid(&mut nineteens, 29);
+    let mut thirty_ones = blank(total, PERIOD_31);
+    rid(&mut thirty_ones, 31);
+    rid(&mut thirty_ones, 37);
+    rid(&mut thirty_ones, 41);
+    let mut forty_threes = blank(total, PERIOD_43);
+    rid(&mut forty_threes, 43);
+    rid(&mut forty_threes, 47);
+    rid(&mut forty_threes, 53);
+    (sevens, nineteens, thirty_ones, forty_threes)
+}
+
+/// A pattern with nothing crossed off yet, for a sieve of `total` bytes: as many bytes as a segment may
+/// take from a pattern that repeats after `period` bytes, and then the spare bytes.
+#[total]
+fn blank(total: usize, period: usize) -> Vec<u8>
+    requires { period ≤ 2 ^ 19 }
+    ensures { length result ≡ min total (period + 49152) + 8 }
+{
+    let most = period + SEGMENT;
+    vec![0xff; (if total < most { total } else { most }) + SPARE]
+}
+
+/// Crosses off every multiple of `prime` in a pattern.
+#[total]
+fn rid(pattern: &mut [u8], prime: usize)
+    requires { (8 ≤ length pattern.old) × (length pattern.old ≤ 2 ^ 20) × (0 < prime) × (prime < 65536) }
+    ensures { length pattern.new ≡ length pattern.old }
+{
+    let len = pattern.len() - SPARE;
+    cross_off(pattern, &mut wheel(prime, 1, len));
+}
+
+/// Starts a segment as what the four patterns have in common.
+#[total]
+fn stamp(segment: &mut [u8], a: &[u8], b: &[u8], c: &[u8], d: &[u8])
+    requires {
+        (length a.now ≡ length segment.old) × (length b.now ≡ length segment.old)
+        × (length c.now ≡ length segment.old) × (length d.now ≡ length segment.old)
+    }
+    ensures { length segment.new ≡ length segment.old }
+{
+    let len = segment.len();
+    let mut i = 0;
+    while i < len {
+        segment[i] = a[i] & b[i] & c[i] & d[i];
+        i += 1;
+    }
+}
+
+/// The primes from 59 to `limit` in order, each set to cross off from its square.
+#[total]
+fn wheels(limit: usize) -> Vec<Wheel>
+    requires { limit < 65536 }
+{
+    // `composite[i]` is for the odd number 2i + 1.
+    let half = (limit + 1) / 2;
+    let mut composite = vec![false; half];
+    let mut wheels = Vec::new();
+    let mut i = 1;
+    while i < half {
+        if !composite[i] {
+            let prime = 2 * i + 1;
+            if prime >= 59 {
+                wheels.push(wheel(prime, prime, SEGMENT));
+            }
+            let mut multiple = 2 * i * (i + 1);
+            while multiple < half {
+                composite[multiple] = true;
+                multiple += prime;
+            }
+        }
+        i += 1;
+    }
+    wheels
+}
+
+/// A wheel that crosses off `prime` times each number from `first` on that is coprime to 30, in runs of
+/// `span` bytes.
+#[total]
+fn wheel(prime: usize, first: usize, span: usize) -> Wheel
+    requires { (0 < prime) × (prime < 65536) × (first < 65536) × (span ≤ 2 ^ 20) }
+{
+    let origin = prime * first;
+    let wakes = origin / 30 / SEGMENT;
+    let mut next = [0u32; 8];
+    // Thirty numbers in a row have one multiple of `prime` for each bit.
+    let mut ahead = 0;
+    while ahead < 30 {
+        let multiple = origin + prime * ahead;
+        let bit = BIT_OF[multiple % 30];
+        if bit < 8 {
+            next[bit as usize] = (multiple / 30 - wakes * SEGMENT) as u32;
+        }
+        ahead += 1;
+    }
+    Wheel { prime: prime as u32, wakes: wakes as u32, turns: (span / prime * prime) as u32, next }
+}
+
+/// Crosses off, in segment `index`, the multiples of each wheel that is awake. The segment is `bytes`
+/// without its spare bytes.
+#[total]
+fn cross_off_all(bytes: &mut [u8], wheels: &mut [Wheel], index: usize)
+    requires { (8 ≤ length bytes.old) × (length bytes.old ≤ 2 ^ 24) }
+    ensures { length bytes.new ≡ length bytes.old }
+{
+    let mut k = 0;
+    while k < wheels.len() && wheels[k].wakes as usize <= index {
+        cross_off(bytes, &mut wheels[k]);
+        k += 1;
+    }
+}
+
+/// Crosses off the multiples of one wheel's prime in `bytes` without its spare bytes, and moves the wheel
+/// on to the bytes after those.
+///
+/// A turn of the wheel is one multiple on each bit. Once a wheel has reached all eight bits, each of them
+/// is less than `prime` bytes into a segment, so the whole turns end at `turns` and leave at most one
+/// multiple on each bit. That makes the branches here easy to predict.
+#[total]
+fn cross_off(bytes: &mut [u8], wheel: &mut Wheel)
+    requires { (8 ≤ length bytes.old) × (length bytes.old ≤ 2 ^ 24) }
+    ensures { length bytes.new ≡ length bytes.old }
+{
+    let len = bytes.len() - SPARE;
+    let step = wheel.prime as usize;
+    let turns = wheel.turns as usize;
+    let stop = if turns < len { turns } else { len };
+    let mut a = wheel.next[0] as usize;
+    let mut b = wheel.next[1] as usize;
+    let mut c = wheel.next[2] as usize;
+    let mut d = wheel.next[3] as usize;
+    let mut e = wheel.next[4] as usize;
+    let mut f = wheel.next[5] as usize;
+    let mut g = wheel.next[6] as usize;
+    let mut h = wheel.next[7] as usize;
+    let mut far = a.max(b).max(c.max(d)).max(e.max(f).max(g.max(h)));
+    while far < stop {
+        bytes[a] &= 0xfe;
+        bytes[b] &= 0xfd;
+        bytes[c] &= 0xfb;
+        bytes[d] &= 0xf7;
+        bytes[e] &= 0xef;
+        bytes[f] &= 0xdf;
+        bytes[g] &= 0xbf;
+        bytes[h] &= 0x7f;
+        a += step;
+        b += step;
+        c += step;
+        d += step;
+        e += step;
+        f += step;
+        g += step;
+        h += step;
+        far += step;
+    }
+    wheel.next[0] = finish(bytes, a, step, 0);
+    wheel.next[1] = finish(bytes, b, step, 1);
+    wheel.next[2] = finish(bytes, c, step, 2);
+    wheel.next[3] = finish(bytes, d, step, 3);
+    wheel.next[4] = finish(bytes, e, step, 4);
+    wheel.next[5] = finish(bytes, f, step, 5);
+    wheel.next[6] = finish(bytes, g, step, 6);
+    wheel.next[7] = finish(bytes, h, step, 7);
+}
+
+/// Crosses off the multiples on one bit from byte `at` on, and gives how far past the segment the next
+/// one is. Mostly there is one multiple or none, so the first strike takes no branch: one that misses the
+/// segment goes to the bit's spare byte.
+#[inline(always)]
+#[total]
+fn finish(bytes: &mut [u8], at: usize, step: usize, bit: usize) -> u32
+    requires sized { (8 ≤ length bytes.old) × (length bytes.old ≤ 2 ^ 24) }
+    requires steps { (0 < step) × (step < 65536) }
+    requires near { (at < 2 ^ 32) × (bit < 8) }
+    ensures { length bytes.new ≡ length bytes.old }
+{
+    let len = bytes.len() - SPARE;
+    let keep = !(1u8 << bit);
+    // All ones if `at` is inside the segment, and otherwise zero.
+    let inside = ((at < len) as usize).wrapping_neg();
+    bytes[at.min(len + bit)] &= keep;
+    let mut next = at + (step & inside);
+    while next < len {
+        bytes[next] &= keep;
+        next += step;
+    }
+    (next - len) as u32
+}
+
+/// The number of set bits.
+#[total]
+fn ones(bytes: &[u8]) -> usize
+    requires { length bytes.now ≤ 2 ^ 24 }
+    ensures { result ≤ 8 * length bytes.now }
+{
+    let mut count = 0;
+    let mut rest = bytes;
+    'words: while let Some((word, after)) = rest.split_first_chunk::<8>() {
+        count += u64::from_le_bytes(*word).count_ones() as usize;
+        rest = after;
+    }
+    for &byte in rest {
+        count += byte.count_ones() as usize;
+    }
+    count
+}
+
+/// The number of the last set bit, where `bytes` starts at byte `start` of the sieve, or `or` if no bit is
+/// set. The caller has already cleared the bits of numbers past `limit`, so the comparison with it only
+/// shows that the result fits.
+#[total]
+fn last(bytes: &[u8], start: usize, limit: usize, or: usize) -> usize
+    requires { (start < 2 ^ 32) × (length bytes.now ≤ 2 ^ 24) × (or ≤ limit) }
+    ensures { result ≤ limit }
+{
+    let mut i = bytes.len();
+    while i > 0 {
+        i -= 1;
+        let byte = bytes[i];
+        if byte != 0 {
+            let bit = 7 - byte.leading_zeros();
+            let number = 30 * (start + i) + RESIDUES[bit as usize] as usize;
+            return if number < limit { number } else { limit };
+        }
+    }
+    or
+}
+// END ALGORITHM

@@ -1,0 +1,311 @@
+// BEGIN ALGORITHM
+// Written for this benchmark, independently of the verified zlib in Rattle's repository. Errors are None.
+// The proofs cover memory safety, every index and every arithmetic operation; there is no functional
+// specification (that the output is the decompression of the input): the tests check that. Where a value only
+// feeds an index that is checked anyway (Huffman codes, table positions), the code uses wrapping arithmetic,
+// so the proof needs no bound on it; where a range follows from a bit mask, the code reduces it explicitly.
+
+/// Reads bits least-significant first, as DEFLATE packs them.
+#[derive(Drop)]
+struct BitReader<'a> {
+    input: &'a [u8],
+    pos: usize,
+    bits: u64,
+    count: u32,
+}
+
+impl<'a> BitReader<'a> {
+    fn refill(&mut self) {
+        while self.count <= 56 && self.pos < self.input.len() {
+            self.bits = self.bits | (self.input[self.pos] as u64) << self.count;
+            self.pos += 1;
+            self.count += 8;
+        }
+    }
+
+    /// The next n bits (n below 64), without consuming them; missing bits past the end of the input are zeros.
+    fn peek(&mut self, n: u32) -> u64 {
+        if self.count < n {
+            self.refill();
+        }
+        if n == 0 || n >= 64 {
+            return 0;
+        }
+        self.bits & (u64::MAX >> (64 - n))
+    }
+
+    fn consume(&mut self, n: u32) -> Option<()> {
+        if n > self.count || n >= 64 {
+            return None; // the stream ended inside a code
+        }
+        self.bits = self.bits >> n;
+        self.count -= n;
+        Some(())
+    }
+
+    fn take(&mut self, n: u32) -> Option<u64> {
+        let value = self.peek(n);
+        self.consume(n)?;
+        Some(value)
+    }
+
+    /// Drops the bits up to the next byte boundary and returns the reader to whole bytes.
+    fn align_to_byte(&mut self) -> Option<()> {
+        self.consume(self.count % 8)?;
+        let whole = (self.count / 8) as usize;
+        if whole > self.pos {
+            return None;
+        }
+        self.pos -= whole;
+        self.bits = 0;
+        self.count = 0;
+        Some(())
+    }
+
+    /// Appends the next n whole bytes of the input to out.
+    fn copy_bytes(&mut self, n: usize, out: &mut Vec<u8>) -> Option<()> {
+        if self.pos > self.input.len() || self.input.len() - self.pos < n {
+            return None;
+        }
+        let mut i = 0;
+        while i < n {
+            out.push(self.input[self.pos + i]);
+            i += 1;
+        }
+        self.pos += n;
+        Some(())
+    }
+
+    fn byte(&mut self) -> Option<u8> {
+        if self.pos >= self.input.len() {
+            return None;
+        }
+        let b = self.input[self.pos];
+        self.pos += 1;
+        Some(b)
+    }
+}
+
+/// A canonical Huffman code as a lookup table indexed by the next `bits` input bits.
+/// Each entry is symbol * 16 + code length; 0 marks a bit pattern that is no code.
+#[derive(Drop)]
+struct Huffman {
+    bits: u32,
+    table: Vec<u16>,
+}
+
+/// The code for the given code lengths (each below 16), or None if they are over-subscribed.
+fn huffman(lengths: &[u8]) -> Option<Huffman>
+    requires { length lengths.now ≤ 320 }
+{
+    let mut count = [0u32; 16];
+    let mut s = 0;
+    while s < lengths.len() {
+        let len = lengths[s] as usize;
+        if len > 15 {
+            return None;
+        }
+        count[len] = count[len].wrapping_add(1);
+        s += 1;
+    }
+    count[0] = 0;
+    let mut left: i64 = 1;
+    let mut bits = 0u32;
+    let mut len = 1;
+    while len < 16 {
+        left = left.wrapping_mul(2).wrapping_sub(count[len] as i64);
+        if left < 0 {
+            return None; // over-subscribed (RFC 1951 3.2.2)
+        }
+        if count[len] > 0 {
+            bits = len as u32;
+        }
+        len += 1;
+    }
+    let mut next = [0u32; 16];
+    let mut code = 0u32;
+    let mut len = 1;
+    while len < 16 {
+        code = code.wrapping_add(count[len - 1]).wrapping_mul(2);
+        next[len] = code;
+        len += 1;
+    }
+    let size = 1usize << (bits % 16);
+    let mut table: Vec<u16> = Vec::zeroed(size);
+    let mut sym = 0;
+    while sym < lengths.len() {
+        let len = lengths[sym] as usize;
+        if len > 15 {
+            return None;
+        }
+        if len > 0 {
+            // the code's bits reversed: DEFLATE stores Huffman codes most-significant bit first
+            let mut c = next[len];
+            next[len] = next[len].wrapping_add(1);
+            let mut reversed = 0usize;
+            let mut k = 0;
+            while k < len {
+                reversed = reversed.wrapping_mul(2).wrapping_add((c % 2) as usize);
+                c = c / 2;
+                k += 1;
+            }
+            let entry = (sym * 16 + len) as u16;
+            let mut i = reversed;
+            while i < size {
+                table[i] = entry;
+                i = i.wrapping_add(1usize << len);
+            }
+        }
+        sym += 1;
+    }
+    Some(Huffman { bits, table })
+}
+
+impl Huffman {
+    fn decode(&self, input: &mut BitReader) -> Option<usize> {
+        let index = input.peek(self.bits) as usize;
+        if index >= self.table.len() {
+            return None;
+        }
+        let entry = self.table[index];
+        if entry == 0 {
+            return None;
+        }
+        input.consume((entry % 16) as u32)?;
+        Some((entry / 16) as usize)
+    }
+}
+
+const LENGTH_BASE: [u16; 29] = [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258,
+];
+const LENGTH_EXTRA: [u32; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+const DIST_BASE: [u16; 30] = [
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145,
+    8193, 12289, 16385, 24577,
+];
+const DIST_EXTRA: [u32; 30] = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+const CLEN_ORDER: [usize; 19] = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+
+fn inflate_block(input: &mut BitReader, out: &mut Vec<u8>, lit: &Huffman, dist: &Huffman) -> Option<()> {
+    loop {
+        let sym = lit.decode(input)?;
+        if sym < 256 {
+            out.push(sym as u8);
+        } else if sym == 256 {
+            return Some(());
+        } else if sym <= 285 {
+            let len = LENGTH_BASE[sym - 257] as usize + (input.take(LENGTH_EXTRA[sym - 257])? % 32) as usize;
+            let dsym = dist.decode(input)?;
+            if dsym > 29 {
+                return None;
+            }
+            let d = DIST_BASE[dsym] as usize + (input.take(DIST_EXTRA[dsym])? % 8192) as usize;
+            if d == 0 || d > out.len() {
+                return None;
+            }
+            let from = out.len() - d;
+            let mut i = 0;
+            while i < len {
+                let b = out[from + i]; // may be a byte this copy wrote
+                out.push(b);
+                i += 1;
+            }
+        } else {
+            return None;
+        }
+    }
+}
+
+fn dynamic_codes(input: &mut BitReader) -> Option<(Huffman, Huffman)> {
+    let nlit = (input.take(5)? % 32) as usize + 257;
+    let ndist = (input.take(5)? % 32) as usize + 1;
+    let nclen = (input.take(4)? % 16) as usize + 4;
+    let mut clen = [0u8; 19];
+    let mut i = 0;
+    while i < nclen {
+        clen[CLEN_ORDER[i]] = (input.take(3)? % 8) as u8;
+        i += 1;
+    }
+    let clcode = huffman(&clen)?;
+    let total = nlit + ndist;
+    let mut lengths: Vec<u8> = Vec::new();
+    while lengths.len() < total {
+        let sym = clcode.decode(input)?;
+        if sym < 16 {
+            lengths.push(sym as u8);
+            continue;
+        }
+        let mut value = 0u8;
+        let repeat;
+        if sym == 16 {
+            if lengths.len() == 0 {
+                return None;
+            }
+            value = lengths[lengths.len() - 1];
+            repeat = 3 + (input.take(2)? % 4) as usize;
+        } else if sym == 17 {
+            repeat = 3 + (input.take(3)? % 8) as usize;
+        } else {
+            repeat = 11 + (input.take(7)? % 128) as usize;
+        }
+        if lengths.len() + repeat > total {
+            return None;
+        }
+        let mut r = 0;
+        while r < repeat {
+            lengths.push(value);
+            r += 1;
+        }
+    }
+    let lit = huffman(&lengths[..nlit])?;
+    let dist = huffman(&lengths[nlit..])?;
+    Some((lit, dist))
+}
+
+fn fixed_codes() -> Option<(Huffman, Huffman)> {
+    let mut lit = [8u8; 288];
+    let mut i = 144;
+    while i < 256 {
+        lit[i] = 9;
+        i += 1;
+    }
+    while i < 280 {
+        lit[i] = 7;
+        i += 1;
+    }
+    let lit = huffman(&lit)?;
+    let dist = huffman(&[5u8; 30])?;
+    Some((lit, dist))
+}
+
+/// The decompressed bytes, or None if the stream is malformed.
+pub fn inflate(stream: &[u8]) -> Option<Vec<u8>> {
+    let mut input = BitReader { input: stream, pos: 0, bits: 0, count: 0 };
+    let mut out: Vec<u8> = Vec::new();
+    loop {
+        let last = input.take(1)?;
+        let kind = input.take(2)?;
+        if kind == 0 {
+            input.align_to_byte()?;
+            let len = input.byte()? as usize + (input.byte()? as usize) * 256;
+            let nlen = input.byte()? as usize + (input.byte()? as usize) * 256;
+            if len + nlen != 65535 {
+                return None;
+            }
+            input.copy_bytes(len, &mut out)?;
+        } else if kind == 1 {
+            let (lit, dist) = fixed_codes()?;
+            inflate_block(&mut input, &mut out, &lit, &dist)?;
+        } else if kind == 2 {
+            let (lit, dist) = dynamic_codes(&mut input)?;
+            inflate_block(&mut input, &mut out, &lit, &dist)?;
+        } else {
+            return None;
+        }
+        if last == 1 {
+            return Some(out);
+        }
+    }
+}
+// END ALGORITHM

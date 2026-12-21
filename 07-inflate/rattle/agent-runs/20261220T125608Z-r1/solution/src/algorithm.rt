@@ -1,0 +1,475 @@
+// BEGIN ALGORITHM
+// Decoding tables. A table has a root of 2^ROOT_BITS entries indexed by the next ROOT_BITS input bits; a code
+// longer than that goes through a link in the root to a subtable of 2^SUB_BITS entries, indexed by the bits after.
+// An entry is a u32:
+//   bits 0..4   the code's whole length in bits, or 0 for no code
+//   bits 4..8   how many extra bits follow the code (lengths and distances)
+//   bits 8..10  its kind: a plain symbol, a base plus extra bits, the end of the block, or a symbol that the format
+//               forbids (literal/length 286 and 287, distance 30 and 31)
+//   bit 10      a link to a subtable (in a root entry)
+//   bits 16..32 the symbol, the base, or the subtable's first index
+const ROOT_BITS: u32 = 10;
+const ROOT_SIZE: usize = 1024;
+const SUB_BITS: u32 = 5;
+const SUB_SIZE: usize = 32;
+const TABLE_SIZE: usize = 16384;
+
+const KIND_PLAIN: u32 = 0;
+const KIND_EXTRA: u32 = 1 << 8;
+const KIND_END: u32 = 2 << 8;
+const KIND_BAD: u32 = 3 << 8;
+const KIND_MASK: u32 = 3 << 8;
+const LINK: u32 = 1 << 10;
+
+// Which alphabet a table decodes.
+const LITLEN: u32 = 0;
+const DISTANCE: u32 = 1;
+const CODE_LENGTH: u32 = 2;
+
+/// The longest match, and so the most that one symbol writes.
+const MAX_MATCH: usize = 258;
+/// The room that `codes` keeps after the output for one symbol: a match, and the overshoot of its last chunk.
+const ROOM: usize = MAX_MATCH + 8;
+
+const LEN_BASE: [u16; 29] = [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258,
+];
+const LEN_EXTRA: [u8; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+const DIST_BASE: [u16; 30] = [
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145,
+    8193, 12289, 16385, 24577,
+];
+const DIST_EXTRA: [u8; 30] = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+/// The order in which a dynamic block lists the code-length code's lengths.
+const CL_ORDER: [u8; 19] = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+
+/// An LSB-first reader of the stream's bits. The low `cnt` bits of `buf` are the next bits of the stream, and
+/// `data[pos..]` holds the bytes after them. Bits of `buf` above `cnt` may already hold some of those bytes.
+/// No function here increases the count of unread bits, `8 * (data.len() - pos) + cnt`, and taking bits reduces it.
+#[derive(Drop)]
+struct Bits<'a> {
+    data: &'a [u8],
+    pos: usize,
+    buf: u64,
+    cnt: u32,
+}
+
+/// Tops `buf` up to at least 56 bits, or with all that is left of the input.
+#[inline(always)]
+#[total]
+fn refill(bits: &mut Bits)
+    ensures { 8 * (length bits.new.data.now - bits.new.pos) + bits.new.cnt ≤ 8 * (length bits.old.data.now - bits.old.pos) + bits.old.cnt }
+{
+    if bits.cnt > 56 {
+        return;
+    }
+    let data = bits.data;
+    let pos = bits.pos;
+    if pos < data.len() && data.len() - pos >= 8 {
+        // Eight bytes at once; those that don't fit whole are read again next time.
+        let word = u64::from_le_bytes([
+            data[pos], data[pos + 1], data[pos + 2], data[pos + 3],
+            data[pos + 4], data[pos + 5], data[pos + 6], data[pos + 7],
+        ]);
+        let whole = (63 - bits.cnt) / 8;
+        bits.buf |= word << bits.cnt;
+        bits.pos = pos + whole as usize;
+        bits.cnt += 8 * whole;
+        return;
+    }
+    'fill: while bits.cnt <= 56 && bits.pos < bits.data.len() {
+        bits.buf |= (bits.data[bits.pos] as u64) << bits.cnt;
+        bits.pos += 1;
+        bits.cnt += 8;
+    }
+}
+
+/// Takes the next `n` bits as a number, or None if the input has ended.
+#[inline(always)]
+#[total]
+fn take(bits: &mut Bits, n: u32) -> Option<u32>
+    requires { n ≤ 16 }
+    ensures { 8 * (length bits.new.data.now - bits.new.pos) + bits.new.cnt ≤ 8 * (length bits.old.data.now - bits.old.pos) + bits.old.cnt }
+    ensures took {
+        (v : ℕ) → result ≡ Some v
+            → 8 * (length bits.new.data.now - bits.new.pos) + bits.new.cnt + n ≤ 8 * (length bits.old.data.now - bits.old.pos) + bits.old.cnt
+    }
+    ensures fits { (v : ℕ) → result ≡ Some v → v < 2 ^ n }
+{
+    if n > bits.cnt {
+        return None;
+    }
+    let value = ((bits.buf & 0xFFFF) as u32) & !(u32::MAX << n);
+    bits.buf >>= n;
+    bits.cnt -= n;
+    Some(value)
+}
+
+/// Decodes one symbol with `table`, and gives its entry, or None if no code matches or the input has ended.
+#[inline(always)]
+#[total]
+fn decode(bits: &mut Bits, table: &[u32; TABLE_SIZE]) -> Option<u32>
+    ensures { 8 * (length bits.new.data.now - bits.new.pos) + bits.new.cnt ≤ 8 * (length bits.old.data.now - bits.old.pos) + bits.old.cnt }
+    ensures took {
+        (v : ℕ) → result ≡ Some v
+            → 8 * (length bits.new.data.now - bits.new.pos) + bits.new.cnt < 8 * (length bits.old.data.now - bits.old.pos) + bits.old.cnt
+    }
+{
+    let mut entry = table[(bits.buf as usize) & (ROOT_SIZE - 1)];
+    if entry & LINK != 0 {
+        let sub = ((bits.buf >> ROOT_BITS) as usize) & (SUB_SIZE - 1);
+        entry = table[((entry >> 16) as usize + sub) & (TABLE_SIZE - 1)];
+    }
+    let n = entry & 15;
+    if n == 0 || n > bits.cnt {
+        return None;
+    }
+    bits.buf >>= n;
+    bits.cnt -= n;
+    Some(entry)
+}
+
+/// What symbol `sym` of an alphabet means, as an entry without its length.
+#[total]
+fn meaning(alphabet: u32, sym: u32) -> u32 {
+    if alphabet == LITLEN {
+        if sym < 256 {
+            return (sym << 16) | KIND_PLAIN;
+        }
+        if sym == 256 {
+            return KIND_END;
+        }
+        if sym < 286 {
+            let i = (sym - 257) as usize;
+            return ((LEN_BASE[i] as u32) << 16) | ((LEN_EXTRA[i] as u32) << 4) | KIND_EXTRA;
+        }
+        return KIND_BAD;
+    }
+    if alphabet == DISTANCE {
+        if sym < 30 {
+            let i = sym as usize;
+            return ((DIST_BASE[i] as u32) << 16) | ((DIST_EXTRA[i] as u32) << 4) | KIND_EXTRA;
+        }
+        return KIND_BAD;
+    }
+    (sym << 16) | KIND_PLAIN
+}
+
+/// The low `len` bits of `code`, in the opposite order.
+#[total]
+fn reverse(code: u32, len: u32) -> u32 {
+    let mut rest = code;
+    let mut reversed = 0;
+    for _ in 0..len {
+        reversed = (reversed << 1) | (rest & 1);
+        rest >>= 1;
+    }
+    reversed
+}
+
+/// Fills `table` with the canonical Huffman code whose code lengths are `lengths`. Returns false if those lengths
+/// are over-subscribed.
+#[total]
+fn build(lengths: &[u8], alphabet: u32, table: &mut [u32; TABLE_SIZE]) -> bool
+    requires { length lengths.now ≤ 320 }
+{
+    // The counts and codes below are at most 320 and 2^15, so none of the wrapping additions wraps.
+    let mut count = [0u32; 16];
+    for &len in lengths {
+        let i = (len & 15) as usize;
+        count[i] = count[i].wrapping_add(1);
+    }
+    count[0] = 0;
+
+    // Each length halves the room that is left, and its codes take some of it.
+    let mut left: u32 = 1;
+    for len in 1..16 {
+        left <<= 1;
+        if count[len] > left {
+            return false;
+        }
+        left -= count[len];
+    }
+
+    // The first code of each length.
+    let mut next = [0u32; 16];
+    let mut code: u32 = 0;
+    for len in 0..15 {
+        code = code.wrapping_add(count[len]) << 1;
+        next[len + 1] = code;
+    }
+
+    for i in 0..ROOT_SIZE {
+        table[i] = 0;
+    }
+    let mut free = ROOT_SIZE;
+    for sym in 0..lengths.len() {
+        let len = (lengths[sym] & 15) as u32;
+        if len == 0 {
+            continue;
+        }
+        let code = next[len as usize];
+        next[len as usize] = code.wrapping_add(1);
+        let reversed = reverse(code, len) as usize;
+        let entry = meaning(alphabet, sym as u32) | len;
+        if len <= ROOT_BITS {
+            // Every root index whose low `len` bits are this code.
+            for j in 0..(1usize << (ROOT_BITS - len)) {
+                table[(reversed | (j << len)) & (ROOT_SIZE - 1)] = entry;
+            }
+        } else {
+            let root = reversed & (ROOT_SIZE - 1);
+            let mut link = table[root];
+            if link & LINK == 0 {
+                // Each long code opens at most one subtable, so 320 codes need at most 1024 + 320 * 32 entries.
+                let start = free & (TABLE_SIZE - 1);
+                for j in 0..SUB_SIZE {
+                    table[(start + j) & (TABLE_SIZE - 1)] = 0;
+                }
+                link = LINK | ((start as u32) << 16);
+                table[root] = link;
+                free = start + SUB_SIZE;
+            }
+            let start = (link >> 16) as usize;
+            let high = reversed >> ROOT_BITS;
+            let shift = len - ROOT_BITS;
+            for j in 0..(1usize << (ROOT_BITS + SUB_BITS - len)) {
+                table[(start + ((high | (j << shift)) & (SUB_SIZE - 1))) & (TABLE_SIZE - 1)] = entry;
+            }
+        }
+    }
+    true
+}
+
+/// Makes `out` at least `filled + more` bytes long, keeping its first `filled` bytes.
+#[inline(never)]
+#[total]
+fn grow(out: &mut Vec<u8>, filled: usize, more: usize)
+    requires { (filled ≤ length out.old) × (more ≤ 65536) }
+    ensures { filled + more ≤ length out.new }
+{
+    let size = out.len();
+    let mut wanted = size + size / 2;
+    if wanted < filled + more {
+        wanted = filled + more;
+    }
+    let mut bigger = vec![0u8; wanted];
+    bigger[..filled].copy_from_slice(&out[..filled]);
+    *out = bigger;
+}
+
+/// Copies a stored block's bytes to `out[filled..]`, and gives how much of `out` is filled after it.
+#[total]
+fn stored(bits: &mut Bits, out: &mut Vec<u8>, filled: usize) -> Option<usize>
+    requires { filled ≤ length out.old }
+    ensures { 8 * (length bits.new.data.now - bits.new.pos) + bits.new.cnt ≤ 8 * (length bits.old.data.now - bits.old.pos) + bits.old.cnt }
+    ensures fits { (n : ℕ) → result ≡ Some n → n ≤ length out.new }
+{
+    let skip = bits.cnt & 7;
+    bits.buf >>= skip;
+    bits.cnt -= skip;
+    refill(bits);
+    let len = take(bits, 16)?;
+    let nlen = take(bits, 16)?;
+    if len != (!nlen & 0xFFFF) {
+        return None;
+    }
+    let mut len = len as usize;
+    if out.len() - filled < len {
+        grow(out, filled, len);
+    }
+    let mut filled = filled;
+    // The bytes that the reader has already taken in.
+    'buffered: while len > 0 && bits.cnt >= 8 {
+        out[filled] = (bits.buf & 0xFF) as u8;
+        filled += 1;
+        bits.buf >>= 8;
+        bits.cnt -= 8;
+        len -= 1;
+    }
+    if len > 0 {
+        // The reader is empty now, so the rest comes straight from the input.
+        let data = bits.data;
+        let pos = bits.pos;
+        if pos > data.len() || len > data.len() - pos {
+            return None;
+        }
+        out[filled..filled + len].copy_from_slice(&data[pos..pos + len]);
+        filled += len;
+        bits.pos = pos + len;
+        bits.buf = 0;
+        bits.cnt = 0;
+    }
+    Some(filled)
+}
+
+/// Reads a dynamic block's header, and builds its tables.
+#[total]
+fn dynamic(bits: &mut Bits, lit: &mut [u32; TABLE_SIZE], dist: &mut [u32; TABLE_SIZE]) -> Option<()>
+    ensures { 8 * (length bits.new.data.now - bits.new.pos) + bits.new.cnt ≤ 8 * (length bits.old.data.now - bits.old.pos) + bits.old.cnt }
+{
+    refill(bits);
+    let hlit = take(bits, 5)? as usize + 257;
+    let hdist = take(bits, 5)? as usize + 1;
+    let hclen = take(bits, 4)? as usize + 4;
+
+    let mut cl = [0u8; 19];
+    'header: for i in 0..hclen {
+        refill(bits);
+        cl[CL_ORDER[i] as usize] = take(bits, 3)? as u8;
+    }
+    // The code-length code is only needed until the distance code is built, so it borrows that table.
+    if !build(&cl, CODE_LENGTH, dist) {
+        return None;
+    }
+
+    let total = hlit + hdist;
+    let mut lens = [0u8; 320];
+    let mut i = 0;
+    'lengths: while i < total {
+        refill(bits);
+        let sym = decode(bits, dist)? >> 16;
+        if sym < 16 {
+            lens[i] = sym as u8;
+            i += 1;
+            continue;
+        }
+        let (value, repeat) = if sym == 16 {
+            if i == 0 {
+                return None;
+            }
+            (lens[i - 1], 3 + take(bits, 2)? as usize)
+        } else if sym == 17 {
+            (0, 3 + take(bits, 3)? as usize)
+        } else {
+            (0, 11 + take(bits, 7)? as usize)
+        };
+        if repeat > total - i {
+            return None;
+        }
+        let end = i + repeat;
+        for k in i..end {
+            lens[k] = value;
+        }
+        i = end;
+    }
+
+    if !build(&lens[..hlit], LITLEN, lit) {
+        return None;
+    }
+    if !build(&lens[hlit..total], DISTANCE, dist) {
+        return None;
+    }
+    Some(())
+}
+
+/// Builds the fixed block's tables.
+#[total]
+fn fixed(lit: &mut [u32; TABLE_SIZE], dist: &mut [u32; TABLE_SIZE]) {
+    let mut lens = [8u8; 288];
+    for i in 144..256 {
+        lens[i] = 9;
+    }
+    for i in 256..280 {
+        lens[i] = 7;
+    }
+    build(&lens, LITLEN, lit);
+    let lens = [5u8; 32];
+    build(&lens, DISTANCE, dist);
+}
+
+/// Decodes a compressed block's symbols into `out[filled..]`, up to the block's end, and gives how much of `out`
+/// is filled after it.
+#[total]
+fn codes(bits: &mut Bits, out: &mut Vec<u8>, filled: usize, lit: &[u32; TABLE_SIZE], dist: &[u32; TABLE_SIZE]) -> Option<usize>
+    requires { filled ≤ length out.old }
+    ensures { 8 * (length bits.new.data.now - bits.new.pos) + bits.new.cnt ≤ 8 * (length bits.old.data.now - bits.old.pos) + bits.old.cnt }
+    ensures fits { (n : ℕ) → result ≡ Some n → n ≤ length out.new }
+{
+    let mut filled = filled;
+    'symbols: loop {
+        refill(bits);
+        if out.len() - filled < ROOM {
+            grow(out, filled, ROOM);
+        }
+        let entry = decode(bits, lit)?;
+        let kind = entry & KIND_MASK;
+        if kind == KIND_PLAIN {
+            out[filled] = ((entry >> 16) & 0xFF) as u8;
+            filled += 1;
+            continue;
+        }
+        if kind != KIND_EXTRA {
+            if kind == KIND_END {
+                return Some(filled);
+            }
+            return None;
+        }
+        let len = (entry >> 16) as usize + take(bits, (entry >> 4) & 15)? as usize;
+        let entry = decode(bits, dist)?;
+        if entry & KIND_MASK != KIND_EXTRA {
+            return None;
+        }
+        let distance = (entry >> 16) as usize + take(bits, (entry >> 4) & 15)? as usize;
+        if distance == 0 || distance > filled || len > MAX_MATCH {
+            return None;
+        }
+        let from = filled - distance;
+        if distance >= 8 {
+            // Eight bytes at a time: each chunk is read before the bytes that it overlaps are written. The last
+            // chunk may write up to 7 bytes past the match, into room that later symbols overwrite.
+            let mut k = 0;
+            'chunks: while k < len {
+                let (a, b) = (from + k, filled + k);
+                let chunk = [out[a], out[a + 1], out[a + 2], out[a + 3], out[a + 4], out[a + 5], out[a + 6], out[a + 7]];
+                out[b] = chunk[0];
+                out[b + 1] = chunk[1];
+                out[b + 2] = chunk[2];
+                out[b + 3] = chunk[3];
+                out[b + 4] = chunk[4];
+                out[b + 5] = chunk[5];
+                out[b + 6] = chunk[6];
+                out[b + 7] = chunk[7];
+                k += 8;
+            }
+        } else {
+            // Byte by byte, since the match repeats bytes that it has just written.
+            'copy: for k in 0..len {
+                out[filled + k] = out[from + k];
+            }
+        }
+        filled += len;
+    }
+}
+
+/// The decompressed bytes, or None if the stream is malformed.
+#[total]
+pub fn inflate(stream: &[u8]) -> Option<Vec<u8>> {
+    let mut bits = Bits { data: stream, pos: 0, buf: 0, cnt: 0 };
+    // Room for a typical ratio; `grow` makes more when it is needed.
+    let mut out = vec![0u8; stream.len().saturating_mul(4)];
+    let mut filled = 0;
+    let mut lit = [0u32; TABLE_SIZE];
+    let mut dist = [0u32; TABLE_SIZE];
+    'blocks: loop {
+        refill(&mut bits);
+        let header = take(&mut bits, 3)?;
+        let kind = (header >> 1) & 3;
+        if kind == 0 {
+            filled = stored(&mut bits, &mut out, filled)?;
+        } else if kind == 1 {
+            fixed(&mut lit, &mut dist);
+            filled = codes(&mut bits, &mut out, filled, &lit, &dist)?;
+        } else if kind == 2 {
+            dynamic(&mut bits, &mut lit, &mut dist)?;
+            filled = codes(&mut bits, &mut out, filled, &lit, &dist)?;
+        } else {
+            return None;
+        }
+        if header & 1 == 1 {
+            out.truncate(filled);
+            return Some(out);
+        }
+    }
+}
+// END ALGORITHM

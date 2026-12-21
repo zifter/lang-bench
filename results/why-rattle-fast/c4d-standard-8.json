@@ -1,0 +1,489 @@
+{
+ "machine": {
+  "machine_type": "c4d-standard-8",
+  "cpu": "AMD EPYC 9B45",
+  "kernel": "7.0.0-1021-gcp",
+  "os": "Ubuntu 24.04.5 LTS"
+ },
+ "runs": 10,
+ "warmup": 2,
+ "median_ms": {
+  "binary-trees|rust|glibc": 3214.4,
+  "binary-trees|rust|glibc-thp": 3117.6,
+  "binary-trees|rust|mimalloc": 2178.5,
+  "binary-trees|rust|jemalloc": 3358.1,
+  "binary-trees|cpp|glibc": 4037.8,
+  "binary-trees|cpp|glibc-thp": 3968.6,
+  "binary-trees|cpp|mimalloc": 2693.4,
+  "binary-trees|cpp|jemalloc": 3722.7,
+  "binary-trees|rattle|own": 1649.5,
+  "binary-trees|rattle-dialect|own": 1860.6,
+  "k-nucleotide|rust|glibc": 3183.7,
+  "k-nucleotide|rust|glibc-thp": 2544.1,
+  "k-nucleotide|rust|mimalloc": 3152.4,
+  "k-nucleotide|rust|jemalloc": 3140.4,
+  "k-nucleotide|rust-foldhash|glibc": 1675.8,
+  "k-nucleotide|rust-foldhash|mimalloc": 1612.6,
+  "k-nucleotide|cpp|glibc": 8413.1,
+  "k-nucleotide|cpp|mimalloc": 7508.1,
+  "k-nucleotide|rattle|own": 1796.6,
+  "k-nucleotide|rattle-dialect|own": 1645.5
+ },
+ "times_ms": {
+  "binary-trees|rust|glibc": [
+   3312.19,
+   3193.6,
+   3213.82,
+   3210.69,
+   3197.71,
+   3218.7,
+   3203.36,
+   3229.55,
+   3214.98,
+   3281.25
+  ],
+  "binary-trees|rust|glibc-thp": [
+   3120.04,
+   3192.92,
+   3200.49,
+   3105.98,
+   3124.22,
+   3110.26,
+   3108.68,
+   3115.17,
+   3120.51,
+   3112.46
+  ],
+  "binary-trees|rust|mimalloc": [
+   2226.56,
+   2165.1,
+   2215.58,
+   2145.03,
+   2146.86,
+   2191.91,
+   2212.36,
+   2206.99,
+   2143.71,
+   2154.82
+  ],
+  "binary-trees|rust|jemalloc": [
+   3378.25,
+   3360.1,
+   3377.88,
+   3351.21,
+   3349.73,
+   3356.02,
+   3279.38,
+   3373.0,
+   3348.32,
+   3397.22
+  ],
+  "binary-trees|cpp|glibc": [
+   3841.5,
+   4090.84,
+   4176.55,
+   4026.83,
+   4039.74,
+   4048.19,
+   4010.06,
+   4035.79,
+   4097.32,
+   4031.56
+  ],
+  "binary-trees|cpp|glibc-thp": [
+   3978.44,
+   3764.88,
+   3963.12,
+   3995.63,
+   3953.74,
+   3839.21,
+   3974.07,
+   3960.09,
+   4074.24,
+   4017.59
+  ],
+  "binary-trees|cpp|mimalloc": [
+   2678.47,
+   2813.38,
+   2817.99,
+   2673.75,
+   2520.87,
+   2818.89,
+   2687.34,
+   2826.79,
+   2699.42,
+   2532.42
+  ],
+  "binary-trees|cpp|jemalloc": [
+   3733.25,
+   3630.57,
+   3764.82,
+   3707.49,
+   3695.69,
+   3716.7,
+   3702.6,
+   3728.61,
+   3740.37,
+   3856.05
+  ],
+  "binary-trees|rattle|own": [
+   1631.68,
+   1652.79,
+   1655.27,
+   1656.97,
+   1649.19,
+   1649.84,
+   1625.42,
+   1648.6,
+   1646.81,
+   1661.84
+  ],
+  "binary-trees|rattle-dialect|own": [
+   1860.46,
+   1849.26,
+   1861.14,
+   1847.61,
+   1888.24,
+   1861.61,
+   1860.73,
+   1851.81,
+   1858.86,
+   1866.36
+  ],
+  "k-nucleotide|rust|glibc": [
+   3392.55,
+   3100.82,
+   3102.04,
+   3183.58,
+   3087.9,
+   3254.57,
+   3101.07,
+   3183.91,
+   3384.97,
+   3289.06
+  ],
+  "k-nucleotide|rust|glibc-thp": [
+   2546.14,
+   2519.81,
+   2557.53,
+   2530.56,
+   2495.28,
+   2688.45,
+   2511.77,
+   2567.35,
+   2583.59,
+   2541.99
+  ],
+  "k-nucleotide|rust|mimalloc": [
+   3239.79,
+   3135.56,
+   3169.34,
+   3124.13,
+   3320.82,
+   3283.0,
+   3067.69,
+   3068.65,
+   3333.56,
+   3108.96
+  ],
+  "k-nucleotide|rust|jemalloc": [
+   3090.48,
+   3085.69,
+   3245.24,
+   3171.09,
+   3134.41,
+   3146.33,
+   3083.01,
+   3095.15,
+   3429.13,
+   3175.43
+  ],
+  "k-nucleotide|rust-foldhash|glibc": [
+   1670.43,
+   1663.55,
+   1643.97,
+   1687.86,
+   1693.13,
+   1682.61,
+   1684.11,
+   1681.13,
+   1660.18,
+   1669.32
+  ],
+  "k-nucleotide|rust-foldhash|mimalloc": [
+   1609.81,
+   1601.68,
+   1601.43,
+   1564.97,
+   1639.47,
+   1620.57,
+   1616.14,
+   1594.63,
+   1625.73,
+   1615.44
+  ],
+  "k-nucleotide|cpp|glibc": [
+   8425.55,
+   8414.02,
+   8277.83,
+   8374.13,
+   8294.95,
+   8412.16,
+   8420.85,
+   8269.16,
+   8456.83,
+   8464.09
+  ],
+  "k-nucleotide|cpp|mimalloc": [
+   7674.91,
+   7503.01,
+   7481.41,
+   7468.16,
+   7469.5,
+   7513.16,
+   7556.19,
+   7436.88,
+   7533.36,
+   7651.3
+  ],
+  "k-nucleotide|rattle|own": [
+   1971.14,
+   1777.47,
+   1759.76,
+   1748.1,
+   1844.03,
+   1873.27,
+   1815.82,
+   1767.28,
+   1842.62,
+   1775.24
+  ],
+  "k-nucleotide|rattle-dialect|own": [
+   1664.71,
+   1593.28,
+   1603.31,
+   1594.84,
+   1855.97,
+   1670.67,
+   1659.57,
+   1596.22,
+   1799.07,
+   1631.42
+  ]
+ },
+ "perf": {
+  "binary-trees|cpp|glibc": {
+   "counters": {
+    "page-faults": 32898.0
+   },
+   "syscalls": {
+    "brk": 996,
+    "mmap": 22,
+    "munmap": 1
+   }
+  },
+  "binary-trees|cpp|glibc-thp": {
+   "counters": {
+    "page-faults": 736.0
+   },
+   "syscalls": {
+    "mmap": 22,
+    "brk": 67,
+    "madvise": 64,
+    "munmap": 1
+   }
+  },
+  "binary-trees|cpp|jemalloc": {
+   "counters": {
+    "page-faults": 25841.0
+   },
+   "syscalls": {
+    "mmap": 45,
+    "madvise": 5,
+    "munmap": 3,
+    "brk": 2
+   }
+  },
+  "binary-trees|cpp|mimalloc": {
+   "counters": {
+    "page-faults": 25229.0
+   },
+   "syscalls": {
+    "madvise": 21,
+    "mmap": 30,
+    "munmap": 1,
+    "brk": 1
+   }
+  },
+  "binary-trees|rattle|own": {
+   "counters": {
+    "page-faults": 1075.0
+   },
+   "syscalls": {
+    "mmap": 64,
+    "madvise": 94,
+    "munmap": 30
+   }
+  },
+  "binary-trees|rattle-dialect|own": {
+   "counters": {
+    "page-faults": 1074.0
+   },
+   "syscalls": {
+    "mmap": 64,
+    "madvise": 94,
+    "munmap": 30
+   }
+  },
+  "binary-trees|rust|glibc": {
+   "counters": {
+    "page-faults": 32843.0
+   },
+   "syscalls": {
+    "brk": 995,
+    "mmap": 13,
+    "munmap": 1
+   }
+  },
+  "binary-trees|rust|glibc-thp": {
+   "counters": {
+    "page-faults": 794.0
+   },
+   "syscalls": {
+    "madvise": 64,
+    "brk": 67,
+    "mmap": 13,
+    "munmap": 1
+   }
+  },
+  "binary-trees|rust|jemalloc": {
+   "counters": {
+    "page-faults": 25853.0
+   },
+   "syscalls": {
+    "madvise": 19,
+    "mmap": 46,
+    "munmap": 3,
+    "brk": 2
+   }
+  },
+  "binary-trees|rust|mimalloc": {
+   "counters": {
+    "page-faults": 24758.0
+   },
+   "syscalls": {
+    "madvise": 4,
+    "mmap": 20,
+    "munmap": 1,
+    "brk": 1
+   }
+  },
+  "k-nucleotide|cpp|glibc": {
+   "counters": {
+    "page-faults": 202782.0
+   },
+   "syscalls": {
+    "munmap": 14,
+    "brk": 3479,
+    "mmap": 35
+   }
+  },
+  "k-nucleotide|cpp|mimalloc": {
+   "counters": {
+    "page-faults": 228022.0
+   },
+   "syscalls": {
+    "madvise": 18,
+    "mmap": 30,
+    "munmap": 1,
+    "brk": 1
+   }
+  },
+  "k-nucleotide|rattle|own": {
+   "counters": {
+    "page-faults": 208430.0
+   },
+   "syscalls": {
+    "madvise": 7,
+    "mremap": 16,
+    "munmap": 2,
+    "mmap": 15
+   }
+  },
+  "k-nucleotide|rattle-dialect|own": {
+   "counters": {
+    "page-faults": 208429.0
+   },
+   "syscalls": {
+    "madvise": 7,
+    "mremap": 16,
+    "mmap": 15,
+    "munmap": 2
+   }
+  },
+  "k-nucleotide|rust|glibc": {
+   "counters": {
+    "page-faults": 412173.0
+   },
+   "syscalls": {
+    "munmap": 18,
+    "brk": 18,
+    "mmap": 30
+   }
+  },
+  "k-nucleotide|rust|glibc-thp": {
+   "counters": {
+    "page-faults": 7710.0
+   },
+   "syscalls": {
+    "munmap": 15,
+    "mmap": 27,
+    "brk": 9,
+    "madvise": 18
+   }
+  },
+  "k-nucleotide|rust|jemalloc": {
+   "counters": {
+    "page-faults": 409139.0
+   },
+   "syscalls": {
+    "madvise": 15,
+    "mmap": 47,
+    "brk": 2,
+    "munmap": 3
+   }
+  },
+  "k-nucleotide|rust|mimalloc": {
+   "counters": {
+    "page-faults": 412430.0
+   },
+   "syscalls": {
+    "madvise": 11,
+    "mmap": 20,
+    "munmap": 1,
+    "brk": 1
+   }
+  },
+  "k-nucleotide|rust-foldhash|glibc": {
+   "counters": {
+    "page-faults": 412173.0
+   },
+   "syscalls": {
+    "munmap": 18,
+    "brk": 18,
+    "mmap": 30
+   }
+  },
+  "k-nucleotide|rust-foldhash|mimalloc": {
+   "counters": {
+    "page-faults": 358070.0
+   },
+   "syscalls": {
+    "madvise": 9,
+    "mmap": 20,
+    "munmap": 1,
+    "brk": 1
+   }
+  }
+ }
+}

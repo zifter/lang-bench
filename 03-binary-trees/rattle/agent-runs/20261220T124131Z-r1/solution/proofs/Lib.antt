@@ -1,0 +1,9 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod Lemmas
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.main.crate.proofs.Lemmas use full-le-25, pow-le-24
+
+pub ruleset default_tactic = (auto, full-le-25, pow-le-24)

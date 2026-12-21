@@ -1,0 +1,31 @@
+build failed: nbody/rattle
+$ /home/bob/lang-bench/tools/rattle-build.sh /home/bob/lang-bench/05-nbody/rattle/agent-runs/20261220T133643Z-r2/solution /tmp/check-lgtfibol/main
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //crate:main (1 packages loaded, 0 targets configured)
+Analyzing: target //crate:main (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //crate:main (1 packages loaded, 5 targets configured).
+ERROR: /home/bob/.cache/rattle-work/crate/BUILD.bazel:6:14: Running the bodies step of //crate:main failed: (Exit 1): rattle failed: error executing RattleBodies command (from _binary rule target //crate:main) bazel-out/k8-fastbuild/bin/external/rattle+/rattle bodies --crate-name main --threads 1 --output bazel-out/k8-fastbuild/bin/crate/main.rtb --interface ... (remaining 10 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `MaybeNan<f64>` has no method `get` in scope
+   --> crate/src/algorithm.rt:150:13
+    |
+150 |     (before.get(), after.get())
+    |             ^^^
+
+error: `MaybeNan<f64>` has no method `get` in scope
+   --> crate/src/algorithm.rt:150:26
+    |
+150 |     (before.get(), after.get())
+    |                          ^^^
+
+found 2 errors
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 0.188s, Critical Path: 0.01s
+INFO: 4 processes: 3 action cache hit, 4 internal.
+ERROR: Build did NOT complete successfully
+
+RESULT: build failed

@@ -1,0 +1,39 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-huffman-given, algorithm-inflate_block-given, algorithm-dynamic_codes-given,
+    algorithm-impl-BitReader-a-copy_bytes-given
+from Prim.Native.Nat use ℕ
+from RattleGenerated.Prelude use length, ⊤, ◌+◌, ◌-◌, ◌<◌, ◌≤◌, ◌≡◌
+
+-- The table keeps the size it was made with; the code-length loop starts at 1.
+abbrev pub algorithm-huffman {𝓁} : algorithm-huffman-given {𝓁, _}
+algorithm-huffman = record {
+  loop-s = λ now. ⊤;
+  loop-len = λ now. ⊤;
+  loop-len-2 = λ now. 1 ≤ now.len;
+  loop-sym = λ now. length now.table ≡ now.size;
+  loop-k = λ now. ⊤;
+  loop-i = λ now. length now.table ≡ now.size;
+}
+
+-- A back-reference copies from `d` bytes behind the end, and the end moves on with every byte copied.
+abbrev pub algorithm-inflate_block {𝓁} : algorithm-inflate_block-given {𝓁, _}
+algorithm-inflate_block = record {
+  loop-sym = λ now. ⊤;
+  loop-i = λ now. (1 ≤ now.d) × (now.from + now.d + now.i ≡ length now.out.old);
+}
+
+-- The code lengths never run past nlit + ndist, which is at most 288 + 32.
+abbrev pub algorithm-dynamic_codes {𝓁} : algorithm-dynamic_codes-given {𝓁, _}
+algorithm-dynamic_codes = record {
+  loop-i = λ now. ⊤;
+  loop-lengths = λ now. (length now.lengths ≤ now.total) × (now.total ≤ 320) × (now.nlit ≤ now.total);
+  loop-r = λ now. (length now.lengths + now.repeat - now.r ≤ now.total) × (now.r ≤ now.repeat) × (now.total ≤ 320) × (now.nlit ≤ now.total);
+}
+
+-- The bytes being copied are all inside the input.
+abbrev pub algorithm-impl-BitReader-a-copy_bytes {𝓁} : algorithm-impl-BitReader-a-copy_bytes-given {𝓁, _}
+algorithm-impl-BitReader-a-copy_bytes = record {
+  loop-i = λ now. now.self.old.pos + now.n ≤ length now.self.old.input.now;
+}

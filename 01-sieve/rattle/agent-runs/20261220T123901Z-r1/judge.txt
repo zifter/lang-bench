@@ -1,0 +1,36 @@
+build failed: sieve/rattle
+$ /home/bob/lang-bench/tools/rattle-build.sh /home/bob/lang-bench/01-sieve/rattle/agent-runs/20261220T123901Z-r1/solution /tmp/check-qxcqiz4q/main
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: target //crate:main (1 packages loaded, 0 targets configured)
+Analyzing: target //crate:main (1 packages loaded, 0 targets configured)
+
+INFO: Analyzed target //crate:main (1 packages loaded, 5 targets configured).
+ERROR: /home/bob/.cache/rattle-work/crate/BUILD.bazel:6:14: Checking the theorem of //crate:main failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //crate:main) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name main --output bazel-out/k8-fastbuild/bin/crate/main.theorem --threads 12 --logic-hashes ... (remaining 107 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `algorithm-sieve` has goals that its tactic doesn't prove
+ --> crate/src/algorithm.rt:4:1
+  |
+4 | pub fn sieve(n: u32) -> (u32, u32) {
+  | ^
+      this-call : ThisCall
+      args : { n : ℕ; }
+      target : Target
+      target-width : address_space target ≡ 2 ^ usize_bits
+      wide_words : { pointer_size : target.pointer_size ≡ bits64; address_space : address_space target ≡ 2 ^ 64; }
+      ranges : { n : args.n < (2 ^ 32); }
+    goal todo!panic_with-ends, line 5 : (algorithm-sieve-total_if this-call args.n) → (rt-panic_with-total_if this-call (str-RefStr-make-RefStr (&algorithm-sieve-string-0)) (panicking-Location-make-At (&algorithm-file-path-0) 17179869188))
+    goal todo!panic_with-allowed, line 5 : (rt-panic_with-panics_only_if this-call (str-RefStr-make-RefStr (&algorithm-sieve-string-0)) (panicking-Location-make-At (&algorithm-file-path-0) 17179869188)) → (algorithm-sieve-panics_only_if this-call args.n)
+    `todo!` uses `panic_with`, whose contract lets it run forever or panic
+      so goal todo!panic_with-ends and 1 more like it are false, unless that code is never reached
+    to let `sieve` do that too, remove its `#[total]`
+
+found 1 error
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 1.301s, Critical Path: 1.09s
+INFO: 4 processes: 3 action cache hit, 2 internal, 2 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+
+RESULT: build failed

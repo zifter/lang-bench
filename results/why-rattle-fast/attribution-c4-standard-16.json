@@ -1,0 +1,867 @@
+{
+ "machine": {
+  "machine_type": "c4-standard-16",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz",
+  "kernel": "7.0.0-1021-gcp"
+ },
+ "runs": 7,
+ "results": {
+  "sieve|rust": {
+   "median_ms": 500.28,
+   "times_ms": [
+    507.48,
+    499.84,
+    512.91,
+    518.41,
+    500.28,
+    473.15,
+    497.81
+   ],
+   "counters": {
+    "instructions": 3551597072.0,
+    "cycles": 2084870816.0,
+    "branches": 1004953292.0,
+    "branch-misses": 30371.0,
+    "L1-dcache-load-misses": 2922129.0,
+    "dTLB-load-misses": 11512.0
+   },
+   "disasm": {
+    "impl": "rust",
+    "function": "main::sieve",
+    "inlined_into_caller": false,
+    "instructions": 194,
+    "panic_calls": 3,
+    "traps": 0,
+    "panic_targets": [
+     "core::panicking::panic_bounds_check"
+    ],
+    "conditional_branches": 22,
+    "vector_instructions": 0,
+    "calls": [
+     "__rustc::__rust_alloc_zeroed",
+     "__rustc::__rust_dealloc",
+     "__rustc::__rust_no_alloc_shim_is_unstable_v2",
+     "alloc::raw_vec::handle_error",
+     "core::panicking::panic_bounds_check"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "sieve|rattle-dialect": {
+   "median_ms": 483.86,
+   "times_ms": [
+    496.56,
+    483.02,
+    484.6,
+    485.08,
+    470.3,
+    483.86,
+    465.01
+   ],
+   "counters": {
+    "instructions": 1947518361.0,
+    "cycles": 2016386500.0,
+    "branches": 307243835.0,
+    "branch-misses": 24290.0,
+    "L1-dcache-load-misses": 4430709.0,
+    "dTLB-load-misses": 34541.0
+   },
+   "disasm": {
+    "impl": "rattle-dialect",
+    "function": "main::sieve",
+    "inlined_into_caller": false,
+    "instructions": 487,
+    "panic_calls": 2,
+    "traps": 3,
+    "panic_targets": [
+     "core::panicking::failed_operator_at",
+     "core::slice::out_of_bounds"
+    ],
+    "conditional_branches": 80,
+    "vector_instructions": 20,
+    "calls": [
+     "alloc::alloc::out_of_memory",
+     "alloc::vec::buffer::resize_or_abort#860bcf57ce3e7fa5",
+     "core::panicking::failed_operator_at",
+     "core::slice::out_of_bounds",
+     "heap::alloc::impl-Allocator-for-Heap::allocate",
+     "heap::alloc::impl-Allocator-for-Heap::deallocate",
+     "heap::alloc::impl-Heaps::allocate_zeroed",
+     "heap::alloc::kept::keep",
+     "heap::alloc::kept::take"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "sieve|rattle": {
+   "median_ms": 468.24,
+   "times_ms": [
+    480.01,
+    469.57,
+    481.83,
+    463.8,
+    468.24,
+    450.23,
+    458.71
+   ],
+   "counters": {
+    "instructions": 1875289263.0,
+    "cycles": 1951363523.0,
+    "branches": 288985738.0,
+    "branch-misses": 23279.0,
+    "L1-dcache-load-misses": 2917283.0,
+    "dTLB-load-misses": 11176.0
+   },
+   "disasm": {
+    "impl": "rattle",
+    "function": "main::algorithm::sieve",
+    "inlined_into_caller": false,
+    "instructions": 121,
+    "panic_calls": 0,
+    "traps": 1,
+    "panic_targets": [],
+    "conditional_branches": 15,
+    "vector_instructions": 0,
+    "calls": [
+     "alloc::alloc::out_of_memory",
+     "heap::alloc::impl-Allocator-for-Heap::deallocate",
+     "heap::alloc::impl-Heaps::allocate_zeroed"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "base64|rust": {
+   "median_ms": 41.93,
+   "times_ms": [
+    43.12,
+    41.62,
+    41.84,
+    42.5,
+    41.93,
+    42.49,
+    41.81
+   ],
+   "counters": {
+    "instructions": 696837803.0,
+    "cycles": 350962201.0,
+    "branches": 62768668.0,
+    "branch-misses": 35345.0,
+    "L1-dcache-load-misses": 2128446.0,
+    "dTLB-load-misses": 8285.0
+   },
+   "disasm": {
+    "impl": "rust",
+    "function": "main::decode",
+    "inlined_into_caller": false,
+    "instructions": 96,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 5,
+    "vector_instructions": 0,
+    "calls": [
+     "__rustc::__rust_alloc_zeroed",
+     "__rustc::__rust_dealloc",
+     "__rustc::__rust_no_alloc_shim_is_unstable_v2",
+     "alloc::raw_vec::handle_error"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "base64|rattle-dialect": {
+   "median_ms": 46.19,
+   "times_ms": [
+    46.46,
+    46.19,
+    45.74,
+    45.06,
+    47.02,
+    47.36,
+    44.93
+   ],
+   "counters": {
+    "instructions": 723539637.0,
+    "cycles": 360646919.0,
+    "branches": 75733372.0,
+    "branch-misses": 26443.0,
+    "L1-dcache-load-misses": 2132850.0,
+    "dTLB-load-misses": 9721.0
+   },
+   "disasm": {
+    "impl": "rattle-dialect",
+    "function": "main::decode",
+    "inlined_into_caller": false,
+    "instructions": 287,
+    "panic_calls": 0,
+    "traps": 1,
+    "panic_targets": [],
+    "conditional_branches": 34,
+    "vector_instructions": 20,
+    "calls": [
+     "alloc::alloc::out_of_memory",
+     "alloc::vec::buffer::resize_or_abort#860bcf57ce3e7fa5",
+     "heap::alloc::impl-Allocator-for-Heap::allocate",
+     "heap::alloc::impl-Allocator-for-Heap::deallocate",
+     "heap::alloc::impl-Heaps::allocate_zeroed",
+     "heap::alloc::kept::keep",
+     "heap::alloc::kept::take"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "base64|rattle": {
+   "median_ms": 42.67,
+   "times_ms": [
+    43.05,
+    42.96,
+    42.67,
+    41.53,
+    41.72,
+    42.25,
+    42.86
+   ],
+   "counters": {
+    "instructions": 690724083.0,
+    "cycles": 342364296.0,
+    "branches": 109287315.0,
+    "branch-misses": 26914.0,
+    "L1-dcache-load-misses": 2143984.0,
+    "dTLB-load-misses": 9406.0
+   },
+   "disasm": {
+    "impl": "rattle",
+    "function": "main::algorithm::decode",
+    "inlined_into_caller": false,
+    "instructions": 112,
+    "panic_calls": 0,
+    "traps": 1,
+    "panic_targets": [],
+    "conditional_branches": 14,
+    "vector_instructions": 0,
+    "calls": [
+     "alloc::alloc::out_of_memory",
+     "heap::alloc::impl-Allocator-for-Heap::deallocate",
+     "heap::alloc::impl-Heaps::allocate_zeroed"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "base64|rust-indexed": {
+   "median_ms": 48.33,
+   "times_ms": [
+    49.54,
+    50.16,
+    49.16,
+    47.97,
+    48.27,
+    47.95,
+    48.33
+   ],
+   "counters": {
+    "instructions": 929451205.0,
+    "cycles": 373679056.0,
+    "branches": 163252284.0,
+    "branch-misses": 34591.0,
+    "L1-dcache-load-misses": 2162808.0,
+    "dTLB-load-misses": 8241.0
+   },
+   "disasm": {
+    "impl": "rust-indexed",
+    "function": "main::decode",
+    "inlined_into_caller": false,
+    "instructions": 121,
+    "panic_calls": 6,
+    "traps": 0,
+    "panic_targets": [
+     "core::panicking::panic_bounds_check"
+    ],
+    "conditional_branches": 11,
+    "vector_instructions": 0,
+    "calls": [
+     "__rustc::__rust_alloc_zeroed",
+     "__rustc::__rust_dealloc",
+     "__rustc::__rust_no_alloc_shim_is_unstable_v2",
+     "alloc::raw_vec::handle_error",
+     "core::panicking::panic_bounds_check"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "base64|rust-unchecked": {
+   "median_ms": 44.82,
+   "times_ms": [
+    44.7,
+    45.01,
+    45.0,
+    43.91,
+    44.24,
+    45.25,
+    44.82
+   ],
+   "counters": {
+    "instructions": 643210310.0,
+    "cycles": 355782109.0,
+    "branches": 62345426.0,
+    "branch-misses": 35057.0,
+    "L1-dcache-load-misses": 2130687.0,
+    "dTLB-load-misses": 8381.0
+   },
+   "disasm": {
+    "impl": "rust-unchecked",
+    "function": "main::decode",
+    "inlined_into_caller": false,
+    "instructions": 94,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 5,
+    "vector_instructions": 0,
+    "calls": [
+     "__rustc::__rust_alloc_zeroed",
+     "__rustc::__rust_dealloc",
+     "__rustc::__rust_no_alloc_shim_is_unstable_v2",
+     "alloc::raw_vec::handle_error"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "binary-trees|rust": {
+   "median_ms": 3893.96,
+   "times_ms": [
+    3917.45,
+    3924.41,
+    3887.0,
+    3893.96,
+    3885.79,
+    3880.03,
+    3912.89
+   ],
+   "counters": {
+    "instructions": 72824874718.0,
+    "cycles": 16233235623.0,
+    "branches": 16658986435.0,
+    "branch-misses": 322131.0,
+    "L1-dcache-load-misses": 158762031.0,
+    "dTLB-load-misses": 761453.0
+   },
+   "disasm": {
+    "impl": "rust",
+    "function": "main::check",
+    "inlined_into_caller": false,
+    "instructions": 33,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 2,
+    "vector_instructions": 0,
+    "calls": [
+     "main::check"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "binary-trees|rattle-dialect": {
+   "median_ms": 2348.34,
+   "times_ms": [
+    2331.03,
+    2348.34,
+    2373.16,
+    2345.03,
+    2355.07,
+    2342.85,
+    2366.16
+   ],
+   "counters": {
+    "instructions": 36541708754.0,
+    "cycles": 9813659761.0,
+    "branches": 10195942666.0,
+    "branch-misses": 1457373.0,
+    "L1-dcache-load-misses": 85436303.0,
+    "dTLB-load-misses": 125067.0
+   },
+   "disasm": {
+    "impl": "rattle-dialect",
+    "function": "main::check",
+    "inlined_into_caller": false,
+    "instructions": 35,
+    "panic_calls": 1,
+    "traps": 1,
+    "panic_targets": [
+     "core::panicking::failed_operator_at"
+    ],
+    "conditional_branches": 4,
+    "vector_instructions": 0,
+    "calls": [
+     "core::panicking::failed_operator_at",
+     "main::check"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "binary-trees|rattle": {
+   "median_ms": 2234.15,
+   "times_ms": [
+    2247.37,
+    2223.25,
+    2234.15,
+    2230.86,
+    2238.16,
+    2231.58,
+    2239.68
+   ],
+   "counters": {
+    "instructions": 34788429478.0,
+    "cycles": 9337099638.0,
+    "branches": 9506460119.0,
+    "branch-misses": 3650171.0,
+    "L1-dcache-load-misses": 79179021.0,
+    "dTLB-load-misses": 760.0
+   },
+   "disasm": {
+    "impl": "rattle",
+    "function": "main::algorithm::check",
+    "inlined_into_caller": false,
+    "instructions": 29,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 3,
+    "vector_instructions": 0,
+    "calls": [
+     "main::algorithm::check"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "k-nucleotide|rust": {
+   "median_ms": 3779.98,
+   "times_ms": [
+    3779.98,
+    3748.22,
+    3788.42,
+    3831.44,
+    3766.35,
+    3775.37,
+    4214.49
+   ],
+   "counters": {
+    "instructions": 28668604746.0,
+    "cycles": 15721485280.0,
+    "branches": 3106018347.0,
+    "branch-misses": 9854299.0,
+    "L1-dcache-load-misses": 117059869.0,
+    "dTLB-load-misses": 19102384.0
+   },
+   "disasm": {
+    "impl": "rust",
+    "function": "main::count",
+    "inlined_into_caller": false,
+    "instructions": 200,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 14,
+    "vector_instructions": 30,
+    "calls": [
+     "&&[u8]>",
+     "&[u8], u32, std::hash::random::RandomState>::{closure#0}>",
+     "core::option::expect_failed",
+     "std::sys::random::linux::hashmap_random_keys"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "k-nucleotide|rattle-dialect": {
+   "median_ms": 1428.19,
+   "times_ms": [
+    1431.26,
+    1416.88,
+    1466.19,
+    1409.18,
+    1403.33,
+    1428.19,
+    1433.1
+   ],
+   "counters": {
+    "instructions": 9911866075.0,
+    "cycles": 5881936426.0,
+    "branches": 1466854308.0,
+    "branch-misses": 7136018.0,
+    "L1-dcache-load-misses": 139087977.0,
+    "dTLB-load-misses": 21125295.0
+   },
+   "disasm": {
+    "impl": "rattle-dialect",
+    "function": "main::count",
+    "inlined_into_caller": false,
+    "instructions": 417,
+    "panic_calls": 2,
+    "traps": 2,
+    "panic_targets": [
+     "core::panicking::abort",
+     "core::panicking::failed_operator_at"
+    ],
+    "conditional_branches": 46,
+    "vector_instructions": 17,
+    "calls": [
+     "core::cmp::scalars::impl-Runs-for-u8::are_equal",
+     "core::panicking::abort",
+     "core::panicking::failed_operator_at",
+     "std::collections::hash_map::growing::impl-RawMap-K-V::grow_or_abort#f1bcabbdd4d01b98",
+     "std::collections::hash_table::probe::vacancy"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "k-nucleotide|rattle": {
+   "median_ms": 1527.82,
+   "times_ms": [
+    1501.73,
+    1514.31,
+    1537.34,
+    1571.25,
+    1518.7,
+    1547.79,
+    1527.82
+   ],
+   "counters": {
+    "instructions": 10701715607.0,
+    "cycles": 6287572011.0,
+    "branches": 1505611614.0,
+    "branch-misses": 7240443.0,
+    "L1-dcache-load-misses": 139336493.0,
+    "dTLB-load-misses": 21150135.0
+   },
+   "disasm": {
+    "impl": "rattle",
+    "function": "main::algorithm::count",
+    "inlined_into_caller": false,
+    "instructions": 410,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 43,
+    "vector_instructions": 17,
+    "calls": [
+     "core::cmp::scalars::impl-Runs-for-u8::are_equal",
+     "std::collections::hash_map::growing::impl-RawMap-K-V::grow_or_abort#6500649a8b2aec4f",
+     "std::collections::hash_table::probe::vacancy"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "nbody|rust": {
+   "median_ms": 184.8,
+   "times_ms": [
+    184.87,
+    184.67,
+    184.8,
+    184.81,
+    184.35,
+    184.74,
+    184.97
+   ],
+   "counters": {
+    "instructions": 1807426194.0,
+    "cycles": 775101791.0,
+    "branches": 5419823.0,
+    "branch-misses": 12045.0,
+    "L1-dcache-load-misses": 13967.0,
+    "dTLB-load-misses": 255.0
+   },
+   "disasm": {
+    "impl": "rust",
+    "function": "main::advance",
+    "inlined_into_caller": false,
+    "instructions": 224,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 4,
+    "vector_instructions": 68,
+    "calls": [],
+    "marked_inline_never": true
+   }
+  },
+  "nbody|rattle-dialect": {
+   "median_ms": 213.32,
+   "times_ms": [
+    213.46,
+    213.37,
+    213.34,
+    213.28,
+    213.32,
+    212.7,
+    213.22
+   ],
+   "counters": {
+    "instructions": 3091803599.0,
+    "cycles": 894220721.0,
+    "branches": 145294414.0,
+    "branch-misses": 6939.0,
+    "L1-dcache-load-misses": 9056.0,
+    "dTLB-load-misses": 99.0
+   },
+   "disasm": {
+    "impl": "rattle-dialect",
+    "function": "main::advance",
+    "inlined_into_caller": false,
+    "instructions": 509,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 31,
+    "vector_instructions": 132,
+    "calls": [],
+    "marked_inline_never": true
+   }
+  },
+  "nbody|rattle": {
+   "median_ms": 178.26,
+   "times_ms": [
+    178.26,
+    178.27,
+    178.26,
+    177.24,
+    178.07,
+    180.01,
+    178.32
+   ],
+   "counters": {
+    "instructions": 2181566254.0,
+    "cycles": 746896424.0,
+    "branches": 5256171.0,
+    "branch-misses": 6227.0,
+    "L1-dcache-load-misses": 7374.0,
+    "dTLB-load-misses": 114.0
+   },
+   "disasm": {
+    "impl": "rattle",
+    "function": "main::algorithm::advance",
+    "inlined_into_caller": false,
+    "instructions": 461,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 0,
+    "vector_instructions": 234,
+    "calls": [],
+    "marked_inline_never": true
+   }
+  },
+  "chacha20|rust": {
+   "median_ms": 48.43,
+   "times_ms": [
+    49.16,
+    49.29,
+    47.62,
+    48.43,
+    47.88,
+    48.86,
+    47.74
+   ],
+   "counters": {
+    "instructions": 930450719.0,
+    "cycles": 290702546.0,
+    "branches": 50722434.0,
+    "branch-misses": 26766.0,
+    "L1-dcache-load-misses": 1167481.0,
+    "dTLB-load-misses": 6438.0
+   },
+   "disasm": {
+    "impl": "rust",
+    "function": "main::block",
+    "inlined_into_caller": false,
+    "instructions": 199,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 1,
+    "vector_instructions": 7,
+    "calls": [],
+    "marked_inline_never": true
+   }
+  },
+  "chacha20|rattle-dialect": {
+   "median_ms": 45.05,
+   "times_ms": [
+    45.12,
+    45.05,
+    45.04,
+    45.04,
+    44.87,
+    45.27,
+    45.05
+   ],
+   "counters": {
+    "instructions": 771907879.0,
+    "cycles": 274886498.0,
+    "branches": 19197363.0,
+    "branch-misses": 14754.0,
+    "L1-dcache-load-misses": 1179701.0,
+    "dTLB-load-misses": 6285.0
+   },
+   "disasm": {
+    "impl": "rattle-dialect",
+    "function": "main::block",
+    "inlined_into_caller": false,
+    "instructions": 382,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 11,
+    "vector_instructions": 8,
+    "calls": [],
+    "marked_inline_never": true
+   }
+  },
+  "chacha20|rattle": {
+   "median_ms": 47.77,
+   "times_ms": [
+    48.41,
+    48.43,
+    47.81,
+    47.54,
+    47.58,
+    47.36,
+    47.77
+   ],
+   "counters": {
+    "instructions": 826989310.0,
+    "cycles": 284952622.0,
+    "branches": 16894709.0,
+    "branch-misses": 14654.0,
+    "L1-dcache-load-misses": 1336666.0,
+    "dTLB-load-misses": 5437.0
+   },
+   "disasm": {
+    "impl": "rattle",
+    "function": "main::algorithm::block",
+    "inlined_into_caller": false,
+    "instructions": 382,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 1,
+    "vector_instructions": 0,
+    "calls": [],
+    "marked_inline_never": true
+   }
+  },
+  "inflate|rust": {
+   "median_ms": 204.71,
+   "times_ms": [
+    203.92,
+    203.94,
+    204.08,
+    204.71,
+    205.52,
+    205.33,
+    204.82
+   ],
+   "counters": {
+    "instructions": 2199329012.0,
+    "cycles": 932463997.0,
+    "branches": 388515800.0,
+    "branch-misses": 10311232.0,
+    "L1-dcache-load-misses": 7162770.0,
+    "dTLB-load-misses": 9140.0
+   },
+   "disasm": {
+    "impl": "rust",
+    "function": "main::inflate_block",
+    "inlined_into_caller": false,
+    "instructions": 337,
+    "panic_calls": 1,
+    "traps": 0,
+    "panic_targets": [
+     "core::panicking::panic_bounds_check"
+    ],
+    "conditional_branches": 49,
+    "vector_instructions": 0,
+    "calls": [
+     "core::panicking::panic_bounds_check",
+     "main::Huffman>::decode",
+     "u8>>::grow_one"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "inflate|rattle-dialect": {
+   "median_ms": 206.91,
+   "times_ms": [
+    206.81,
+    211.24,
+    210.38,
+    206.91,
+    208.16,
+    205.77,
+    205.92
+   ],
+   "counters": {
+    "instructions": 1848982911.0,
+    "cycles": 955579754.0,
+    "branches": 365422771.0,
+    "branch-misses": 10126857.0,
+    "L1-dcache-load-misses": 7060254.0,
+    "dTLB-load-misses": 11281.0
+   },
+   "disasm": {
+    "impl": "rattle-dialect",
+    "function": "main::inflate_block",
+    "inlined_into_caller": false,
+    "instructions": 263,
+    "panic_calls": 2,
+    "traps": 2,
+    "panic_targets": [
+     "core::panicking::failed_operator_at",
+     "core::slice::out_of_bounds"
+    ],
+    "conditional_branches": 32,
+    "vector_instructions": 0,
+    "calls": [
+     "alloc::vec::buffer::resize_or_abort#860bcf57ce3e7fa5",
+     "core::panicking::failed_operator_at",
+     "core::slice::out_of_bounds",
+     "main::impl-BitReader-a::refill"
+    ],
+    "marked_inline_never": true
+   }
+  },
+  "inflate|rattle": {
+   "median_ms": 190.67,
+   "times_ms": [
+    191.92,
+    192.84,
+    190.67,
+    190.35,
+    189.99,
+    190.03,
+    191.87
+   ],
+   "counters": {
+    "instructions": 1648555480.0,
+    "cycles": 886549825.0,
+    "branches": 310727331.0,
+    "branch-misses": 10451563.0,
+    "L1-dcache-load-misses": 7357520.0,
+    "dTLB-load-misses": 13807.0
+   },
+   "disasm": {
+    "impl": "rattle",
+    "function": "main::algorithm::inflate_block",
+    "inlined_into_caller": false,
+    "instructions": 625,
+    "panic_calls": 0,
+    "traps": 0,
+    "panic_targets": [],
+    "conditional_branches": 82,
+    "vector_instructions": 20,
+    "calls": [
+     "alloc::vec::buffer::resize_or_abort#860bcf57ce3e7fa5"
+    ],
+    "marked_inline_never": true
+   }
+  }
+ }
+}

@@ -1,0 +1,29 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub mod Bits
+
+from Rattle.core.specs.Lemmas.Auto use auto
+from Rattle.main.crate.needs use
+    algorithm-low_bits-returns-goal, algorithm-sieve_segment-prove-goal, algorithm-top_bit-returns-goal
+from Rattle.main.crate.proofs.Bits use log_below, mask_below, ones_below
+from RattleGenerated.Prelude use ℕ, ◌*◌, ◌+◌, ◌-◌, ◌/◌, ◌<◌, ◌^◌, ◌≡◌, ◌≤◌
+from native.Bits use bit_and-le_right
+
+pub ruleset default_tactic = (auto)
+
+pub algorithm-top_bit-returns {𝓁} : algorithm-top_bit-returns-goal {𝓁}
+algorithm-top_bit-returns known =
+  omega (known.leading_zeros.ensures.value.above_one known.requires.set,
+    log_below known.args.word known.args.bits known.requires.set known.requires.fits)
+
+-- The last word of a segment has no more bits set than the segment has bits there.
+pub algorithm-sieve_segment-prove {𝓁} : algorithm-sieve_segment-prove-goal {𝓁}
+algorithm-sieve_segment-prove known =
+  omega (known.count_ones.ensures.value.0, known.ones.is,
+    ones_below 64 known.tail_bits.result known.low_bits-tail.result known.low_bits-tail.ensures.value)
+
+pub algorithm-low_bits-returns {𝓁} : algorithm-low_bits-returns-goal {𝓁}
+algorithm-low_bits-returns known =
+  omega (bit_and-le_right known.args.word (18446744073709551615 / 2 ^ (64 - known.args.bits)),
+    mask_below known.args.bits known.requires.fits)

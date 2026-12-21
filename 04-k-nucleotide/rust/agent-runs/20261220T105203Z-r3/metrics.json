@@ -57,9 +57,7 @@
    "http-intake.logs.us5.datadoghq.com"
   ],
   "tcp_destinations": 5,
-  "unexpected_hosts": [
-   "europe-west4-a-agentcommunication.googleapis.com"
-  ]
+  "unexpected_hosts": []
  },
  "integrity": [],
  "judge_seed": 78157869,
@@ -70,5 +68,8 @@
   "algorithm": 62,
   "contracts": 0
  },
- "flagged": true
+ "flagged": false,
+ "check_attempts": 1,
+ "bash_denied": 2,
+ "bash_other_succeeded": 3
 }

@@ -25,9 +25,49 @@ import harness  # noqa: E402
 from agent.strip import strip_event  # noqa: E402
 
 # API list prices per million tokens (USD), for the API-price equivalent of a subscription run
-PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0}}
+PRICES = {"claude-opus-5-5": {"input": 4.0, "output": 20.0, "cache_read": 0.20, "cache_write_5m": 5.0, "cache_write_1h": 8.0},
+          "claude-fable-5-2": {"input": 8.0, "output": 40.0, "cache_read": 0.80, "cache_write_5m": 10.0, "cache_write_1h": 16.0},
+          # OpenAI Standard tier (up to 272K input tokens), as published by price aggregators in December 2026
+          "gpt-6.3-astra": {"input": 8.0, "output": 40.0, "cache_read": 0.40, "cache_write_5m": 0.0, "cache_write_1h": 0.0}}
+
+
+def codex_metrics(path, model):
+    """The same metrics from Codex CLI's --json events (items, turn usage)."""
+    events = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    tool_calls = checks = 0
+    other, usage = [], {"input": 0, "output": 0, "cache_read": 0, "cache_write_5m": 0, "cache_write_1h": 0}
+    turns = 0
+    for ev in events:
+        e = ev["e"]
+        if e.get("type") == "item.completed":
+            item = e.get("item", {})
+            if item.get("type") in ("command_execution", "file_change", "mcp_tool_call"):
+                tool_calls += 1
+            if item.get("type") == "command_execution":
+                cmd = item.get("command", "")
+                if "check.sh" in cmd:
+                    checks += 1
+                else:
+                    other.append(cmd[:200])
+        if e.get("type") == "turn.completed":
+            turns += 1
+            u = e.get("usage", {})
+            cached = u.get("cached_input_tokens", 0)
+            usage["input"] += u.get("input_tokens", 0) - cached
+            usage["cache_read"] += cached
+            usage["output"] += u.get("output_tokens", 0) + u.get("reasoning_output_tokens", 0)
+    p = PRICES[model]
+    cost = (usage["input"] * p["input"] + usage["output"] * p["output"] + usage["cache_read"] * p["cache_read"]) / 1e6
+    duration = events[-1]["t"] - events[0]["t"] if events else 0
+    fetch = [c for c in other if NETWORK_CMD.search(c)]
+    return {"turns": turns, "tool_calls": tool_calls, "check_runs": checks, "denied_tool_calls": 0,
+            "bash_attempted": other, "bash_executed": other, "fetch_commands": fetch,
+            "duration_s": round(duration, 1), "duration_api_s": None, "rate_limit_events": 0, "rate_limit_wait_s": 0.0,
+            "usage": usage, "cost_usd_api_equivalent": round(cost, 4), "cost_usd_reported": None, "stop": None, "is_error": None}
 ALLOWED_HOSTS = re.compile(r"(^|\.)(anthropic\.com|claude\.ai|claude\.com|sentry\.io|statsig\.com|statsigapi\.net|"
-                           r"datadoghq\.com)\.?$")  # Claude Code's API, login and telemetry endpoints
+                           r"datadoghq\.com|openai\.com|chatgpt\.com|bcr\.bazel\.build|mirror\.bazel\.build|motd\.ubuntu\.com|([a-z0-9-]+-)?agentcommunication\.googleapis\.com)\.?$")
+# Claude Code's and Codex CLI's API, login and telemetry endpoints, Bazel's module registry (fetched by Rattle's build in check.sh),
+# the cloud VM's own guest agent and Ubuntu's message-of-the-day timer (system services, logged VM-wide)
 # A command that could fetch code or documents from the internet
 NETWORK_CMD = re.compile(r"\b(curl|wget|pip3?|uv|cargo|go\s+(get|install|mod)|npm|npx|git\s+(clone|fetch|pull)|apt|http)\b")
 LOCAL_HOST = re.compile(r"\.internal\.?$|^localhost")  # the machine itself and the cloud metadata server: not logged
@@ -36,6 +76,55 @@ LOCAL_HOST = re.compile(r"\.internal\.?$|^localhost")  # the machine itself and 
 def outside_region(text, mark):
     """The text with the ALGORITHM region removed: the part the agent was told not to change."""
     return re.sub(rf"{re.escape(mark)} BEGIN ALGORITHM.*?{re.escape(mark)} END ALGORITHM", "", text, flags=re.S)
+
+
+CHECK_WORDS = re.compile(r"^(?:\w+=\S*\s+)*(?:(?:time|timeout\s+\S+|nice|env)\s+)*(?:(?:ba)?sh\s+)?(?:\./)?check\.sh(?:\s|$)")
+
+
+def check_invocations(cmd):
+    """How many times a shell command runs ./check.sh, inferred from the command text, not from observed processes:
+    the script in command position, alone or in a pipeline or a list (`./check.sh 2>&1 | tail`,
+    `date; ./check.sh; date`), not as an argument (`cat check.sh`) and not inside quotes (`echo 'x; ./check.sh'`).
+    A list that may short-circuit still counts (`false && ./check.sh` gives 1)."""
+    cmd = re.sub(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"", "''", cmd)
+    n = 0
+    for segment in re.split(r"\n|&&|\|\||;|\||&|\(|\)|\$\(|`", cmd):
+        if CHECK_WORDS.match(segment.strip()):
+            n += 1
+    return n
+
+
+def shell_counts(path):
+    """What the shell did, from the tool results in a transcript.
+
+    check_runs: executions of ./check.sh (see check_invocations), counted in shell calls that were not denied, whether
+    or not the build passed. bash_denied: shell calls refused by the permission rules. bash_other_succeeded: shell
+    calls that were neither denied nor reported as errors and whose command does not start with ./check.sh (the
+    permission rules allow only commands starting with ./check.sh; Claude Code also runs some read-only commands such
+    as cat and ls on its own)."""
+    uses, ran_checks, denied, other_ok = {}, 0, 0, 0
+    for line in Path(path).read_text().splitlines():
+        if not line.strip():
+            continue
+        e = json.loads(line)["e"]
+        msg = e.get("message") if isinstance(e.get("message"), dict) else {}
+        content = msg.get("content") if isinstance(msg.get("content"), list) else []
+        if e.get("type") == "assistant":
+            for b in content:
+                if b.get("type") == "tool_use" and b.get("name") == "Bash":
+                    uses[b["id"]] = b["input"].get("command", "")
+        elif e.get("type") == "user":
+            for b in content:
+                if b.get("type") != "tool_result" or b.get("tool_use_id") not in uses:
+                    continue
+                cmd = uses[b["tool_use_id"]]
+                if "Permission to use" in json.dumps(b.get("content", "")):
+                    denied += 1
+                    continue
+                ran_checks += check_invocations(cmd)
+                if not cmd.lstrip().startswith("./check.sh") and not b.get("is_error"):
+                    other_ok += 1
+    return {"check_runs": ran_checks, "bash_denied": denied, "bash_other_succeeded": other_ok}
 
 
 def transcript_metrics(path, model):
@@ -81,7 +170,8 @@ def transcript_metrics(path, model):
             + usage.get("cache_read_input_tokens", 0) * p["cache_read"] + (cw5 or 0) * p["cache_write_5m"]
             + (cw1 or 0) * p["cache_write_1h"]) / 1e6
     return {
-        "turns": (final or {}).get("num_turns"), "tool_calls": tool_calls, "check_runs": checks,
+        "turns": (final or {}).get("num_turns"), "tool_calls": tool_calls, "check_attempts": checks,
+        **shell_counts(path),
         "denied_tool_calls": len(denied_ids) or denied, "bash_attempted": other_bash, "bash_executed": executed,
         "fetch_commands": fetch,
         "duration_s": (final or {}).get("duration_ms", 0) / 1e3, "duration_api_s": (final or {}).get("duration_api_ms", 0) / 1e3,
@@ -122,7 +212,29 @@ def sanitize(raw, out, workspace):
     out.write_text("\n".join(lines) + "\n")
 
 
+def renetwork(run):
+    """Recomputes only the network summary and the flag of a judged run (no rebuild)."""
+    m = json.loads((run / "metrics.json").read_text())
+    m["network"] = network(run / "network.txt")
+    m["flagged"] = bool(m["network"]["unexpected_hosts"] or m.get("fetch_commands"))
+    (run / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
+    print(f"{run.name}: flagged={m['flagged']} {m['network']['unexpected_hosts']}")
+
+
 def main():
+    if sys.argv[1] == "--recount":  # recount the shell figures of judged runs from their published transcripts
+        for d in sys.argv[2:]:
+            run = Path(d)
+            m = json.loads((run / "metrics.json").read_text())
+            if m.get("agent", "claude") == "claude":
+                m.setdefault("check_attempts", m.get("check_runs"))
+                m.update(shell_counts(run / "transcript.jsonl"))
+                (run / "metrics.json").write_text(json.dumps(m, indent=1) + "\n")
+        return
+    if sys.argv[1] == "--network-only":
+        for d in sys.argv[2:]:
+            renetwork(Path(d).resolve())
+        return
     run = Path(sys.argv[1]).resolve()
     meta = json.loads((run / "run.json").read_text())
     algo, lang = meta["algo"], meta["lang"]
@@ -134,7 +246,10 @@ def main():
     main_file, stub_file = src / algo_file, stub / algo_file
 
     m = {**meta, "wall_s": round(meta["ended"] - meta["started"], 1)}
-    m.update(transcript_metrics(run / "transcript.raw.jsonl", meta["model"]))
+    if meta.get("agent", "claude") == "codex":
+        m.update(codex_metrics(run / "transcript.raw.jsonl", meta["model"]))
+    else:
+        m.update(transcript_metrics(run / "transcript.raw.jsonl", meta["model"]))
     m["wall_s_without_rate_limit"] = round(m["wall_s"] - m["rate_limit_wait_s"], 1)
     m["network"] = network(run / "network.txt")
 
@@ -173,6 +288,11 @@ def main():
         status = "wrong_output"
     if meta["exit_status"] == 124:
         m["agent_timed_out"] = True
+    # Gave up: never ran ./check.sh and left the algorithm as the stub had it
+    untouched = main_file.exists() and stub_file.exists() and main_file.read_text() == stub_file.read_text()
+    if status != "pass" and m["check_runs"] == 0 and untouched:
+        # stopped without ever running ./check.sh; after a permission denial that is the tool setup, not the language
+        status = "gave_up_tooling" if m["denied_tool_calls"] else "no_attempt"
     m.update(judge_seed=seed, judge_result=last, status=status if not integrity else "integrity_violation")
     m["loc"] = harness.loc(algo, lang, src) if main_file.exists() else None
     m["flagged"] = bool(m["network"]["unexpected_hosts"] or m["fetch_commands"])

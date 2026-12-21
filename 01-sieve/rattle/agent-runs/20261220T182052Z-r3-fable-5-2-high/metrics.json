@@ -1,0 +1,90 @@
+{
+ "run_id": "20261220T182052Z-r3-fable-5-2-high",
+ "algo": "01-sieve",
+ "lang": "rattle",
+ "repeat": 3,
+ "agent": "claude",
+ "model": "claude-fable-5-2",
+ "effort": "high",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/sieve-rattle-20261220T182052Z-r3-fable-5-2-high",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) Read(/home/bob/rattle/**) ",
+ "timeout_min": 240,
+ "exit_status": 0,
+ "load_avg": [
+  0.39,
+  0.3
+ ],
+ "started": 1797790854.151017,
+ "ended": 1797792828.2627182,
+ "wall_s": 1974.1,
+ "turns": 191,
+ "tool_calls": 189,
+ "check_runs": 22,
+ "denied_tool_calls": 10,
+ "bash_attempted": [
+  "cd /home/agent/runs/sieve-rattle-20261220T182052Z-r3-fable-5-2-high; ls -la; find . -not -path './.git/*' -type f | head -200; echo $RATTLE_HOME; cat check.sh",
+  "cd /home/agent/runs/sieve-rattle-20261220T182052Z-r3-fable-5-2-high; wc -c docs/* 2>/dev/null; cat docs/GUIDE.md",
+  "cd /home/agent/runs/sieve-rattle-20261220T182052Z-r3-fable-5-2-high; for f in check.sh tools/public_check.py tools/rattle-build.sh tools/task.json tools/cxx solution/BUILD.bazel solution/src/main.rs s",
+  "echo $RATTLE_HOME; nproc; date",
+  "printenv RATTLE_HOME",
+  "ls /home/agent",
+  "ls",
+  "date",
+  "tools/rattle-build.sh solution /tmp/sieve-main",
+  "cat tests/n100.out",
+  "cat /home/bob/rattle/rattle/library/core/README.md",
+  "ls /tmp",
+  "grep -n \"TEMPORARY HARNESS\" solution/src/algorithm.rt",
+  "cat solution/src/main.rs"
+ ],
+ "bash_executed": [
+  "cd /home/agent/runs/sieve-rattle-20261220T182052Z-r3-fable-5-2-high; wc -c docs/* 2>/dev/null; cat docs/GUIDE.md",
+  "ls",
+  "date",
+  "cat tests/n100.out",
+  "grep -n \"TEMPORARY HARNESS\" solution/src/algorithm.rt",
+  "cat solution/src/main.rs"
+ ],
+ "fetch_commands": [],
+ "duration_s": 1973.579,
+ "duration_api_s": 1800.374,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 178,
+  "output": 170708,
+  "cache_read": 17090867,
+  "cache_write_5m": 0,
+  "cache_write_1h": 390028
+ },
+ "cost_usd_api_equivalent": 26.7429,
+ "cost_usd_reported": 16.938895400000014,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 1974.1,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "europe-west4-a-agentcommunication.googleapis.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 5,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 651404432,
+ "judge_result": "RESULT: 11/11 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 12,
+  "algorithm": 237,
+  "contracts": 41,
+  "specs": 0,
+  "proofs": 86
+ },
+ "flagged": false,
+ "check_attempts": 22,
+ "bash_denied": 8,
+ "bash_other_succeeded": 6
+}

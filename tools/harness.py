@@ -61,11 +61,16 @@ def spec(algo):
 
 def impl_src(algo, impl):
     """Source folder of an implementation: <lang> is the reference solution, <lang>-<variant> a variant,
-    <lang>-agent<N> the code the agent wrote in repeat N (the passing run of that repeat)."""
+    <lang>-agent<N> the code the agent wrote in repeat N (the passing run of that repeat), <lang>-fable<N> the same
+    for the Claude Fable 5.2 series."""
     lang, _, variant = impl.partition("-")
     if lang not in LANGS:
         sys.exit(f"unknown language {lang!r} in {impl!r}; add it to langs.json")
     d = algo_dir(algo) / lang
+    m = re.fullmatch(r"fable(\d+)", variant)  # the separate exploratory series: Claude Fable 5.2, effort high
+    if m:
+        runs = sorted(d.glob(f"agent-runs/*-r{m.group(1)}-fable-5-2-high/metrics.json"))
+        return runs[-1].parent / "solution" if runs else d / "agent-runs" / "missing"
     m = re.fullmatch(r"agent(\d+)", variant)
     if m:
         runs = sorted(d.glob(f"agent-runs/*-r{m.group(1)}/metrics.json"))
@@ -78,7 +83,9 @@ def agent_impls(algo, lang):
     out = []
     for mpath in sorted((algo_dir(algo) / lang / "agent-runs").glob("*/metrics.json")):
         m = json.loads(mpath.read_text())
-        if m.get("status") == "pass" and not m.get("flagged"):
+        if m.get("status") == "pass" and not m.get("flagged") and not m.get("benchmark_wrong_output") \
+                and m.get("agent", "claude") == "claude" \
+                and m.get("model") == "claude-opus-5-5" and m.get("effort") == "medium":  # the main series only
             out.append(f"{lang}-agent{m['repeat']}")
     return sorted(set(out))
 
@@ -94,6 +101,9 @@ def impls(algo, only=None, agent=False):
         cands = [lang] + [f"{lang}-{v.name}" for v in sorted((algo_dir(algo) / lang / "variants").glob("*")) if v.is_dir()]
         if agent:
             cands += agent_impls(algo, lang)
+            cands += sorted({f"{lang}-fable{json.loads(p.read_text())['repeat']}"
+                             for p in (algo_dir(algo) / lang / "agent-runs").glob("*-fable-5-2-high/metrics.json")
+                             if json.loads(p.read_text()).get("status") == "pass"})
         for impl in cands:
             if (impl_src(algo, impl) / cfg["source"]).exists() and (not only or impl in only or lang in only):
                 out.append(impl)
@@ -107,10 +117,14 @@ def platform_tag():
 
 # ── build
 
+ISA_LEVEL = os.environ.get("LANG_BENCH_ISA", "v3")  # v4 (AVX-512) only for the labeled 07-inflate series
+
+
 def isa_flags():
     """One common instruction set on every x86 machine: x86-64-v3 (AVX2, BMI2, FMA). Elsewhere: compiler default."""
     if LINUX_X86:
-        return {"c": ["-march=x86-64-v3"], "rust": ["-C", "target-cpu=x86-64-v3"], "env": {"GOAMD64": "v3"}}
+        return {"c": [f"-march=x86-64-{ISA_LEVEL}"], "rust": ["-C", f"target-cpu=x86-64-{ISA_LEVEL}"],
+                "env": {"GOAMD64": ISA_LEVEL}}
     return {"c": [], "rust": [], "env": {}}
 
 
@@ -147,6 +161,10 @@ def build(algo, impl, src=None, out_dir=None):
     rec = {"source_sha256": tree_sha(src)}
     if cfg.get("build"):
         cmd = expand(cfg["build"], **kw)
+        extra = src / "build-flags"  # a variant that links a library: its include and library paths
+        if extra.exists():
+            libs = str(Path(os.environ.get("LANG_BENCH_LIBS", "/opt/lang-bench/libs")) / ISA_LEVEL)
+            cmd += extra.read_text().replace("{libs}", libs).split()
         t = time.perf_counter()
         r = subprocess.run(cmd, capture_output=True, text=True, env=build_env())
         rec["build_s"] = round(time.perf_counter() - t, 2)
@@ -469,7 +487,7 @@ def bench(args):
         "machine": machine_info(label),
         "toolchains": toolchain_versions(langs),
         "commands": {lang: {"build": " ".join(LANGS[lang]["build"] or []), "run": " ".join(LANGS[lang]["run"])} for lang in langs},
-        "isa": isa_flags(),
+        "isa": {"level": f"x86-64-{ISA_LEVEL}", **isa_flags()},
         "config": {"runs": args.runs, "warmup_rounds": args.warmup, "seed": args.seed, "order": "all jobs shuffled each round",
                    "sizes": {a: spec(a).SIZES for a in sel_algos}, "timeout_s": TIMEOUT_S},
         "steal_ticks": None if steal0 is None else steal1 - steal0,
@@ -547,7 +565,7 @@ def loc(algo, impl, src=None):
 # ── export for the web page
 
 LEVELS = {"sieve": "simple", "base64": "medium", "binary-trees": "medium", "k-nucleotide": "medium",
-          "nbody": "hard", "chacha20": "hard"}
+          "nbody": "hard", "chacha20": "hard", "inflate": "hard"}
 
 
 def aggregate(runs):
@@ -555,7 +573,10 @@ def aggregate(runs):
     the range of the pass medians, and quartiles of all observations pooled."""
     groups = {}
     for r in runs:
-        groups.setdefault(r["machine"].get("machine_type") or r["machine"]["label"], []).append(r)
+        key = r["machine"].get("machine_type") or r["machine"]["label"]
+        if (r.get("isa") or {}).get("level", "x86-64-v3") != "x86-64-v3":
+            key += "/" + r["isa"]["level"].rsplit("-", 1)[1]  # a separate series, e.g. c4-standard-8/v4
+        groups.setdefault(key, []).append(r)
     machines = []
     for mtype, rs in groups.items():
         rs.sort(key=lambda r: r["run_id"])
@@ -606,7 +627,8 @@ def agent_results(algo):
             files = {str(f.relative_to(src)): f.read_text() for f in sorted(src.rglob("*")) if f.is_file()}
             keep = ("run_id", "repeat", "status", "wall_s", "wall_s_without_rate_limit", "duration_api_s", "turns",
                     "tool_calls", "check_runs", "denied_tool_calls", "usage", "cost_usd_api_equivalent", "loc",
-                    "flagged", "integrity", "rate_limit_wait_s", "model", "effort", "claude_code", "agent_timed_out")
+                    "flagged", "integrity", "rate_limit_wait_s", "agent", "model", "effort", "claude_code", "agent_timed_out", "note",
+                    "benchmark_wrong_output", "check_attempts", "bash_denied", "bash_other_succeeded")
             runs.append({**{k: m.get(k) for k in keep}, "files": files})
         if runs:
             out[lang] = runs
@@ -619,6 +641,7 @@ def export(args):
     for a in algos():
         sp = spec(a)
         entry = {"id": a[3:], "dir": a, "level": LEVELS.get(a[3:]), "sizes": sp.SIZES, "doc": (sp.__doc__ or "").strip(),
+                 "output_bytes": getattr(sp, "OUTPUT_BYTES", None),
                  "impls": {}, "agent": agent_results(a)}
         measured_impls = {i for m in out["machines"] for i in m["results"].get(a[3:], {})}
         for impl in all_impls_anywhere(a):
@@ -649,6 +672,31 @@ def all_impls_anywhere(algo):
             if (impl_src(algo, impl) / cfg["source"]).exists():
                 out.append(impl)
     return out
+
+
+def inflate_summary(args):
+    """results/inflate-throughput.json: decompression throughput of every 07-inflate implementation, per machine type
+    and instruction-set series, with the ratio to libdeflate. For charts outside the page (e.g. a LinkedIn image)."""
+    runs = [json.loads(p.read_text()) for p in sorted((ROOT / "results").glob("*/results.json"))]
+    sp = spec("inflate")
+    out = {"algorithm": "07-inflate", "unit": "MB/s of decompressed output (10^6 bytes per second), median of runs",
+           "inputs": {k: {"file": v, "output_bytes": sp.OUTPUT_BYTES[k]} for k, v in sp.SIZES.items()},
+           "reference": "cpp-libdeflate (libdeflate 1.26)", "series": []}
+    for m in aggregate([r for r in runs if "07-inflate" in r["summary"]]):
+        res = m["results"].get("inflate", {})
+        series = {"machine": m["id"], "cpu": m["cpu"], "cpu_platform": m.get("cpu_platform"), "avx512": m.get("avx512"),
+                  "passes": [p["run_id"] for p in m["passes"]], "implementations": {}}
+        for impl, sizes in sorted(res.items()):
+            row = {}
+            for k, c in sizes.items():
+                mbs = sp.OUTPUT_BYTES[k] / (c["median_ms"] / 1e3) / 1e6
+                base = res.get("cpp-libdeflate", {}).get(k)
+                row[k] = {"median_ms": round(c["median_ms"], 3), "mb_per_s": round(mbs, 1), "n": c["n"],
+                          "vs_libdeflate": round(base["median_ms"] / c["median_ms"], 3) if base else None}
+            series["implementations"][impl] = row
+        out["series"].append(series)
+    (ROOT / "results" / "inflate-throughput.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(f"wrote results/inflate-throughput.json: {len(out['series'])} series")
 
 
 def summary_cmd(args):
@@ -690,6 +738,7 @@ def main():
     b.add_argument("--resume", metavar="DIR", help="continue an interrupted run from results/<run-id>.partial")
     e = sub.add_parser("export")
     e.add_argument("file")
+    sub.add_parser("inflate-summary")
     s = sub.add_parser("summary")
     s.add_argument("run", nargs="?")
     args = ap.parse_args()
@@ -701,6 +750,8 @@ def main():
         return bench(args)
     if args.cmd == "export":
         return export(args)
+    if args.cmd == "inflate-summary":
+        return inflate_summary(args)
     return summary_cmd(args)
 
 

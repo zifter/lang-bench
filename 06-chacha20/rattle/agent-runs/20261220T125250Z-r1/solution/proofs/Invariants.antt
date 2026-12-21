@@ -1,0 +1,26 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use algorithm-xor_stream-given, algorithm-xor_eight_blocks-given
+from RattleGenerated.Prelude use ℕ, ⊤, length, ◌+◌, ◌-◌, ◌<◌, ◌≡◌, ◌≤◌
+
+abbrev pub algorithm-xor_stream {𝓁} : algorithm-xor_stream-given {𝓁, _}
+algorithm-xor_stream = record {
+  wide = λ now. (now.pos ≤ now.len) × (now.len ≡ length now.data.old);
+  wide-measure = λ now. now.len - now.pos;
+  blocks = λ now. (now.pos ≤ now.len) × (now.len ≡ length now.data.old);
+  blocks-measure = λ now. now.len - now.pos;
+  loop-i = λ now. (now.pos + 64 ≤ now.len) × (now.len ≡ length now.data.old);
+  loop-t = λ now. (now.pos < now.len) × (now.len - now.pos < 64) × (now.len ≡ length now.data.old);
+}
+
+abbrev pub algorithm-xor_eight_blocks {𝓁} : algorithm-xor_eight_blocks-given {𝓁, _}
+algorithm-xor_eight_blocks = record {
+  loop-_round = λ now. ⊤;
+  loop-_round-measure = λ now. now._round-end - now._round;
+  loop-lane = λ now. ⊤;
+  loop-lane-measure = λ now. now.lane-end - now.lane;
+  loop-w = λ now. ⊤;
+  loop-w-measure = λ now. now.w-end - now.w;
+  loop-k = λ now. now.pos + 512 ≤ length now.data.old;
+}

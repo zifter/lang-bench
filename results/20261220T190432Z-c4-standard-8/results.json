@@ -1,0 +1,9094 @@
+{
+ "run_id": "20261220T190432Z-c4-standard-8",
+ "date": "20261220",
+ "machine": {
+  "platform": "linux-x86_64",
+  "label": "c4-standard-8",
+  "kernel": "7.0.0-1021-gcp",
+  "python_harness": "3.12.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz",
+  "vcpus": 8,
+  "memory_gib": 29,
+  "os": "Ubuntu 24.04.5 LTS",
+  "flags_avx512": true,
+  "threads_per_core": "2",
+  "machine_type": "c4-standard-8",
+  "zone": "europe-west4-a",
+  "cpu_platform": "Intel Emerald Rapids"
+ },
+ "toolchains": {
+  "cpp": "clang version 23.1.8 (https://github.com/llvm/llvm-project 8bd1f7f0e77138b8a5a310dd1d74e74510aa32a3)",
+  "go": "go version go1.27.5 linux/amd64",
+  "python": "Python 3.15.3",
+  "rattle": "rattle 3237c1496bb7",
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+ },
+ "commands": {
+  "cpp": {
+   "build": "{root}/tools/cxx -std=c++20 -O3 {isa_c} -o {out} {srcfile}",
+   "run": "{out}"
+  },
+  "go": {
+   "build": "go build -trimpath -o {out} {srcfile}",
+   "run": "{out}"
+  },
+  "python": {
+   "build": "",
+   "run": "{python} {srcfile}"
+  },
+  "rattle": {
+   "build": "{root}/tools/rattle-build.sh {src} {out}",
+   "run": "{out}"
+  },
+  "rust": {
+   "build": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort {isa_rust} -o {out} {srcfile}",
+   "run": "{out}"
+  }
+ },
+ "isa": {
+  "level": "x86-64-v3",
+  "c": [
+   "-march=x86-64-v3"
+  ],
+  "rust": [
+   "-C",
+   "target-cpu=x86-64-v3"
+  ],
+  "env": {
+   "GOAMD64": "v3"
+  }
+ },
+ "config": {
+  "runs": 20,
+  "warmup_rounds": 10,
+  "seed": 20261220,
+  "order": "all jobs shuffled each round",
+  "sizes": {
+   "06-chacha20": {
+    "S": 1048576,
+    "M": 8388608,
+    "L": 33554432
+   }
+  },
+  "timeout_s": 900
+ },
+ "steal_ticks": 0,
+ "builds": {
+  "06-chacha20/cpp-agent1": {
+   "source_sha256": "9b4cfb697d3957e7cfa694b8651b298743eb7c8bf393361beddd68212e564c0f",
+   "build_s": 0.71,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/06-chacha20/cpp-agent1/main 06-chacha20/cpp/agent-runs/20261220T101434Z-r1/solution/main.cpp",
+   "binary_sha256": "b7d24d4dd6be0a709d9db416d8e18c49b4a93a30cadb8ab1b972f53902ddf96e"
+  },
+  "06-chacha20/cpp-agent2": {
+   "source_sha256": "8e9768e111f88ca0ebc61d772de7ea556bd068850ee79ed3725da01a13ee6c25",
+   "build_s": 0.83,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/06-chacha20/cpp-agent2/main 06-chacha20/cpp/agent-runs/20261220T103602Z-r2/solution/main.cpp",
+   "binary_sha256": "102a0457223442e7b3db95fa1a417c6b312a3301adb461a856d449c9ff5fb2a5"
+  },
+  "06-chacha20/cpp-agent3": {
+   "source_sha256": "3dc59c844a6ad3b0319ca29a2ba544835ba8725e518fc48672d39a536e46fe84",
+   "build_s": 0.71,
+   "build_cmd": "tools/cxx -std=c++20 -O3 -march=x86-64-v3 -o .cache/build/06-chacha20/cpp-agent3/main 06-chacha20/cpp/agent-runs/20261220T110046Z-r3/solution/main.cpp",
+   "binary_sha256": "c22629cdb735a8ee0d5493f6833dd1e0f9ff616689c1cdc8a2c72f31136061cf"
+  },
+  "06-chacha20/rust-agent1": {
+   "source_sha256": "4e4a38ff3b028c836617848279ff10ca55fd90ba21a0dd0aca23966d67a85e02",
+   "build_s": 0.32,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/06-chacha20/rust-agent1/main 06-chacha20/rust/agent-runs/20261220T101342Z-r1/solution/main.rs",
+   "binary_sha256": "768833197dda9dac50981ada9263bb85e97bd27b0a2ef18edc2a613bf24c9ea6"
+  },
+  "06-chacha20/rust-agent2": {
+   "source_sha256": "e7586fe8b6a3ea72dd74f2bfa7e8056651542dda2241d00d8fa6ba6f10dc6dec",
+   "build_s": 0.44,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/06-chacha20/rust-agent2/main 06-chacha20/rust/agent-runs/20261220T103510Z-r2/solution/main.rs",
+   "binary_sha256": "8f2368837177f0bb757e46a628c6f5d2a54150db551a5e15f6515d99ec671c94"
+  },
+  "06-chacha20/rust-agent3": {
+   "source_sha256": "6e6e699ed572b1d451c321bd448fb43569880455f95bccb5e231d60544b0c281",
+   "build_s": 0.29,
+   "build_cmd": "rustc --edition 2024 -C opt-level=3 -C codegen-units=1 -C panic=abort -C target-cpu=x86-64-v3 -o .cache/build/06-chacha20/rust-agent3/main 06-chacha20/rust/agent-runs/20261220T105933Z-r3/solution/main.rs",
+   "binary_sha256": "4d1e3913757688647d9fd48ad3ad1c5516d3605df688f7decc2f7966a20cb33e"
+  },
+  "06-chacha20/go-agent1": {
+   "source_sha256": "5d75d03d8cbfc74f6c1bd914a9858003dee88f950183f2711534c96d525a42dd",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/06-chacha20/go-agent1/main 06-chacha20/go/agent-runs/20261220T101527Z-r1/solution/main.go",
+   "binary_sha256": "3a7b6c75c89f8e43e706cb3a84a3299f9d206a9d3c74f2490f54c37c23588954"
+  },
+  "06-chacha20/go-agent2": {
+   "source_sha256": "d1f4373d9ab0aec971bccf23b0abb83b78709cac593d27cfe5148340a5ef915c",
+   "build_s": 0.03,
+   "build_cmd": "go build -trimpath -o .cache/build/06-chacha20/go-agent2/main 06-chacha20/go/agent-runs/20261220T103432Z-r2/solution/main.go",
+   "binary_sha256": "0f6374965453a3dc2f32bb0d1f5cf48d111e67e4cb88b03d86592ee4bd146be0"
+  },
+  "06-chacha20/go-agent3": {
+   "source_sha256": "a4253182bc23fa37e05cff56dca3fde69d93e5d80b980bf3c1e7222dffd04011",
+   "build_s": 0.02,
+   "build_cmd": "go build -trimpath -o .cache/build/06-chacha20/go-agent3/main 06-chacha20/go/agent-runs/20261220T110018Z-r3/solution/main.go",
+   "binary_sha256": "6e926ad0bccfb8f5d187959d085c2c75a8daf0977514bb3d3ce372a42fb23177"
+  },
+  "06-chacha20/python-agent1": {
+   "source_sha256": "b6c7a4b2311a591294099edcb741718256f808a96ff2b2b8b6ef1815bba6e1fd"
+  },
+  "06-chacha20/python-agent2": {
+   "source_sha256": "2cf16ee3c55e9ef6e9ff96d1f73d31672a810bf39ea901e60d3bde1d8daeffb5"
+  },
+  "06-chacha20/python-agent3": {
+   "source_sha256": "0d1ed05b936777d4bfe06b90d04c26895b6326419984309d80a8491c47b6e42c"
+  },
+  "06-chacha20/rattle-agent1": {
+   "source_sha256": "360db1564f41858604aa774d05be1ad79b3d173768fbb4a8e8b1fd3e8691c35a",
+   "build_s": 4.69,
+   "build_cmd": "tools/rattle-build.sh 06-chacha20/rattle/agent-runs/20261220T125250Z-r1/solution .cache/build/06-chacha20/rattle-agent1/main",
+   "binary_sha256": "5eca66f5e615db67b590ec0e2b6e7928715250686a57beff86b2fc520b738691"
+  },
+  "06-chacha20/rattle-agent2": {
+   "source_sha256": "fe6488319d0ee5cb7c608c0df573badaa4f52fa35e84e7547b879c9105b93423",
+   "build_s": 4.35,
+   "build_cmd": "tools/rattle-build.sh 06-chacha20/rattle/agent-runs/20261220T133801Z-r2/solution .cache/build/06-chacha20/rattle-agent2/main",
+   "binary_sha256": "f192ff758261c068635cd6ef77a9f5e5a67dec89fe2dc26fa5c7c2de036b0639"
+  }
+ },
+ "fixtures": {
+  "06-chacha20": "a7fb048634a7e0d1c084672a8a3ab7932051c3186f569f2e52c10d662cf30318  public/rfc8439-2.4.2.in\n24daf11c996cb497b6ed7087f377a4cde496a6ea830319b9b06b9eab832bbb74  public/rfc8439-2.4.2.out\nb5fdab78d8947eacc864bfeecb4d2100780e5afe1cd8efafb124887913ac49fa  public/rfc8439-a2-1.in\n29adad25af52c72ae3ed97fcbc4b8561bf0281b40d3c7fc3cdaded3f7cc424e9  public/rfc8439-a2-1.out\na7e1a5fd63f1cccc2a43a033bbb126b3bb1399bc899254a6ec63bf4895a186e0  public/empty.in\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  public/empty.out\n5c7f238ab728565f68616b81bb1fc58ef60619fef9d1d1820bea72dbac43416e  public/one-byte.in\naaa9402664f1a41f40ebbc52c9993eb66aeb366602958fdfaa283b71e64db123  public/one-byte.out\n9977d67909a8ddcc122a69c56f3865c01f6c6f3def6265364fb132e194c783c4  public/block-plus-one.in\n24d3830111238ba9bf5b1520a6c3582d5bf3c7dc67976741be007682e4a2a105  public/block-plus-one.out\n62b17e5926ccfb6b7070bbbbee7cb137e108cc68a9f7e412fe23d91eed5e99c7  public/random-10k.in\n4d01d6daca3cbda4faf16717f0d6508b7cb0f2203b1b1a04e247f01ddeb2bf70  public/random-10k.out\n4417ecfedfd027906493641cb23e170991f90ee0ffaeb95ed89691ac34faeac9  bench/S.in  (1048576)\n13198934f66ed7eea3f1cb7b4454a99581de0cf271fddbc2ea72e309ada25387  bench/M.in  (8388608)\nd92487049e703f9ddd842df86e5803168c2535c6967f4acf0a29e1f4a28d0727  bench/L.in  (33554432)\n"
+ },
+ "summary": {
+  "06-chacha20": {
+   "cpp-agent1": {
+    "L": {
+     "n": 20,
+     "median_ms": 26.1660715,
+     "q1_ms": 26.048704750000002,
+     "q3_ms": 26.501463,
+     "min_ms": 25.647681,
+     "max_ms": 35.206036,
+     "sd_ms": 2.4320589522439597,
+     "wall_median_ms": 142.5927685,
+     "cpu_median_ms": 142.38049999999998,
+     "rss_max_mib": 67.4375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.890109,
+     "q1_ms": 0.826629,
+     "q3_ms": 0.94869625,
+     "min_ms": 0.813616,
+     "max_ms": 1.08237,
+     "sd_ms": 0.08555466806108304,
+     "wall_median_ms": 6.0061415,
+     "cpu_median_ms": 5.8725000000000005,
+     "rss_max_mib": 5.37890625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 6.6798535,
+     "q1_ms": 6.54838625,
+     "q3_ms": 7.3347565,
+     "min_ms": 6.537382,
+     "max_ms": 8.955426,
+     "sd_ms": 0.7991698049679198,
+     "wall_median_ms": 37.198907500000004,
+     "cpu_median_ms": 37.0224995,
+     "rss_max_mib": 19.43359375
+    }
+   },
+   "go-agent1": {
+    "S": {
+     "n": 20,
+     "median_ms": 1.538268,
+     "q1_ms": 1.46781275,
+     "q3_ms": 1.759684,
+     "min_ms": 1.45428,
+     "max_ms": 1.832349,
+     "sd_ms": 0.14089827583009928,
+     "wall_median_ms": 3.890958,
+     "cpu_median_ms": 4.095999,
+     "rss_max_mib": 2.96484375
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 48.44361,
+     "q1_ms": 47.875786000000005,
+     "q3_ms": 49.255478249999996,
+     "min_ms": 46.988844,
+     "max_ms": 51.446142,
+     "sd_ms": 1.137177009242282,
+     "wall_median_ms": 72.7088915,
+     "cpu_median_ms": 73.6369995,
+     "rss_max_mib": 34.33984375
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 12.9876565,
+     "q1_ms": 12.532509000000001,
+     "q3_ms": 13.341726999999999,
+     "min_ms": 11.705885,
+     "max_ms": 13.945954,
+     "sd_ms": 0.6374038173701684,
+     "wall_median_ms": 19.687706,
+     "cpu_median_ms": 20.585,
+     "rss_max_mib": 10.33984375
+    }
+   },
+   "go-agent2": {
+    "M": {
+     "n": 20,
+     "median_ms": 12.510068,
+     "q1_ms": 11.95783425,
+     "q3_ms": 13.02984775,
+     "min_ms": 11.651047,
+     "max_ms": 13.676962,
+     "sd_ms": 0.625945153007581,
+     "wall_median_ms": 19.340125,
+     "cpu_median_ms": 20.317999999999998,
+     "rss_max_mib": 10.33984375
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 49.2315465,
+     "q1_ms": 48.51543925,
+     "q3_ms": 50.32420375,
+     "min_ms": 47.471701,
+     "max_ms": 52.831127,
+     "sd_ms": 1.4200489816431376,
+     "wall_median_ms": 73.5904725,
+     "cpu_median_ms": 74.4205,
+     "rss_max_mib": 34.33984375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 1.5873325,
+     "q1_ms": 1.47929575,
+     "q3_ms": 1.689417,
+     "min_ms": 1.460067,
+     "max_ms": 1.769417,
+     "sd_ms": 0.11023898571233415,
+     "wall_median_ms": 3.9423709999999996,
+     "cpu_median_ms": 4.1254995,
+     "rss_max_mib": 2.96484375
+    }
+   },
+   "rattle-agent1": {
+    "L": {
+     "n": 20,
+     "median_ms": 12.9978655,
+     "q1_ms": 12.71102425,
+     "q3_ms": 13.560755499999999,
+     "min_ms": 12.468743,
+     "max_ms": 14.885424,
+     "sd_ms": 0.67309195850399,
+     "wall_median_ms": 37.464267,
+     "cpu_median_ms": 37.309999000000005,
+     "rss_max_mib": 32.1875
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.40657299999999996,
+     "q1_ms": 0.39996750000000003,
+     "q3_ms": 0.45057775,
+     "min_ms": 0.370619,
+     "max_ms": 0.463569,
+     "sd_ms": 0.031421038615409465,
+     "wall_median_ms": 2.032719,
+     "cpu_median_ms": 1.8984999999999999,
+     "rss_max_mib": 1.1875
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 3.425587,
+     "q1_ms": 3.1411305,
+     "q3_ms": 3.6243707499999998,
+     "min_ms": 3.121787,
+     "max_ms": 3.646483,
+     "sd_ms": 0.22695855778976595,
+     "wall_median_ms": 9.674895,
+     "cpu_median_ms": 9.5665,
+     "rss_max_mib": 8.1875
+    }
+   },
+   "cpp-agent2": {
+    "L": {
+     "n": 20,
+     "median_ms": 12.401585,
+     "q1_ms": 12.368324500000002,
+     "q3_ms": 12.51539575,
+     "min_ms": 12.106147,
+     "max_ms": 12.758923,
+     "sd_ms": 0.15622775135809863,
+     "wall_median_ms": 117.72162,
+     "cpu_median_ms": 117.465499,
+     "rss_max_mib": 67.43359375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.440693,
+     "q1_ms": 0.389855,
+     "q3_ms": 0.4458475,
+     "min_ms": 0.382425,
+     "max_ms": 0.589584,
+     "sd_ms": 0.0493564167867659,
+     "wall_median_ms": 5.2347175,
+     "cpu_median_ms": 5.114999,
+     "rss_max_mib": 5.44140625
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 3.170796,
+     "q1_ms": 3.1006595,
+     "q3_ms": 3.5219210000000003,
+     "min_ms": 3.051569,
+     "max_ms": 4.068033,
+     "sd_ms": 0.2988477330220719,
+     "wall_median_ms": 30.3375695,
+     "cpu_median_ms": 30.189999999999998,
+     "rss_max_mib": 19.43359375
+    }
+   },
+   "rust-agent1": {
+    "M": {
+     "n": 20,
+     "median_ms": 6.6160985,
+     "q1_ms": 6.354901,
+     "q3_ms": 6.867971750000001,
+     "min_ms": 6.175047,
+     "max_ms": 7.129207,
+     "sd_ms": 0.32719566188851057,
+     "wall_median_ms": 13.0732885,
+     "cpu_median_ms": 12.9319995,
+     "rss_max_mib": 10.18359375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.8828039999999999,
+     "q1_ms": 0.78001125,
+     "q3_ms": 0.89361825,
+     "min_ms": 0.766018,
+     "max_ms": 0.907399,
+     "sd_ms": 0.056218666849585965,
+     "wall_median_ms": 2.745095,
+     "cpu_median_ms": 2.624,
+     "rss_max_mib": 3.1796875
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 25.9219525,
+     "q1_ms": 25.34387975,
+     "q3_ms": 26.7439915,
+     "min_ms": 24.152335,
+     "max_ms": 27.847281,
+     "sd_ms": 1.1354784340223927,
+     "wall_median_ms": 49.210046500000004,
+     "cpu_median_ms": 49.056,
+     "rss_max_mib": 34.1796875
+    }
+   },
+   "go-agent3": {
+    "L": {
+     "n": 20,
+     "median_ms": 79.5307655,
+     "q1_ms": 78.7461715,
+     "q3_ms": 80.6714255,
+     "min_ms": 77.359133,
+     "max_ms": 84.678147,
+     "sd_ms": 1.9542593487033528,
+     "wall_median_ms": 103.47330500000001,
+     "cpu_median_ms": 104.3575,
+     "rss_max_mib": 34.3046875
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 20.580431,
+     "q1_ms": 19.88758425,
+     "q3_ms": 21.1704935,
+     "min_ms": 19.466037,
+     "max_ms": 21.786051,
+     "sd_ms": 0.7053081960223954,
+     "wall_median_ms": 26.982927,
+     "cpu_median_ms": 27.853499499999998,
+     "rss_max_mib": 10.3046875
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 2.7181189999999997,
+     "q1_ms": 2.45965525,
+     "q3_ms": 2.7982234999999998,
+     "min_ms": 2.373628,
+     "max_ms": 3.205938,
+     "sd_ms": 0.24545270855011864,
+     "wall_median_ms": 5.052064,
+     "cpu_median_ms": 5.241,
+     "rss_max_mib": 3.0546875
+    }
+   },
+   "rattle-agent2": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.5796840000000001,
+     "q1_ms": 0.5185105,
+     "q3_ms": 0.5875785,
+     "min_ms": 0.510727,
+     "max_ms": 0.61301,
+     "sd_ms": 0.035531008426999,
+     "wall_median_ms": 2.1127855,
+     "cpu_median_ms": 1.988,
+     "rss_max_mib": 1.1875
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 17.055144,
+     "q1_ms": 16.71966275,
+     "q3_ms": 17.7019095,
+     "min_ms": 16.124259,
+     "max_ms": 18.591566,
+     "sd_ms": 0.6713630615533933,
+     "wall_median_ms": 41.881733,
+     "cpu_median_ms": 41.6745,
+     "rss_max_mib": 32.1875
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 4.253146,
+     "q1_ms": 4.12874425,
+     "q3_ms": 4.55359875,
+     "min_ms": 3.915015,
+     "max_ms": 4.697545,
+     "sd_ms": 0.25849137948140555,
+     "wall_median_ms": 10.703856,
+     "cpu_median_ms": 10.586499,
+     "rss_max_mib": 8.1875
+    }
+   },
+   "cpp-agent3": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.4663875,
+     "q1_ms": 0.41477325,
+     "q3_ms": 0.47037700000000005,
+     "min_ms": 0.400802,
+     "max_ms": 0.615497,
+     "sd_ms": 0.04979222234390363,
+     "wall_median_ms": 5.4717595,
+     "cpu_median_ms": 5.3645,
+     "rss_max_mib": 5.37890625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 13.2988245,
+     "q1_ms": 13.0667575,
+     "q3_ms": 14.305435,
+     "min_ms": 12.851258,
+     "max_ms": 17.486263,
+     "sd_ms": 1.110091362926469,
+     "wall_median_ms": 132.3088735,
+     "cpu_median_ms": 131.998999,
+     "rss_max_mib": 67.4296875
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 3.2866045,
+     "q1_ms": 3.2707129999999998,
+     "q3_ms": 3.61553275,
+     "min_ms": 3.184668,
+     "max_ms": 3.769641,
+     "sd_ms": 0.21210941209531095,
+     "wall_median_ms": 34.024946,
+     "cpu_median_ms": 33.873000000000005,
+     "rss_max_mib": 19.43359375
+    }
+   },
+   "python-agent1": {
+    "M": {
+     "n": 20,
+     "median_ms": 304.929987,
+     "q1_ms": 302.94262825,
+     "q3_ms": 306.95874875000004,
+     "min_ms": 302.272497,
+     "max_ms": 321.291225,
+     "sd_ms": 4.780495792665503,
+     "wall_median_ms": 331.6577165,
+     "cpu_median_ms": 331.4534995,
+     "rss_max_mib": 69.39453125
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 39.526832,
+     "q1_ms": 38.49905025,
+     "q3_ms": 40.865899999999996,
+     "min_ms": 37.708593,
+     "max_ms": 42.841527,
+     "sd_ms": 1.5023465407179692,
+     "wall_median_ms": 55.6382685,
+     "cpu_median_ms": 55.5089995,
+     "rss_max_mib": 19.01953125
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 1220.8545869999998,
+     "q1_ms": 1219.360441,
+     "q3_ms": 1223.45927,
+     "min_ms": 1211.984812,
+     "max_ms": 1231.975725,
+     "sd_ms": 4.52968274769822,
+     "wall_median_ms": 1279.0208590000002,
+     "cpu_median_ms": 1278.7645,
+     "rss_max_mib": 242.36328125
+    }
+   },
+   "rust-agent2": {
+    "S": {
+     "n": 20,
+     "median_ms": 0.6837584999999999,
+     "q1_ms": 0.67993775,
+     "q3_ms": 0.7722052500000001,
+     "min_ms": 0.668798,
+     "max_ms": 0.890347,
+     "sd_ms": 0.060522647235211835,
+     "wall_median_ms": 2.498482,
+     "cpu_median_ms": 2.388,
+     "rss_max_mib": 3.0625
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 23.434823,
+     "q1_ms": 22.24125975,
+     "q3_ms": 23.88726875,
+     "min_ms": 21.545695,
+     "max_ms": 24.932646,
+     "sd_ms": 1.0414245422709918,
+     "wall_median_ms": 46.712343000000004,
+     "cpu_median_ms": 46.576499999999996,
+     "rss_max_mib": 34.18359375
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 5.630409,
+     "q1_ms": 5.44900075,
+     "q3_ms": 6.14755925,
+     "min_ms": 5.345677,
+     "max_ms": 6.252615,
+     "sd_ms": 0.3454089042578032,
+     "wall_median_ms": 12.180458999999999,
+     "cpu_median_ms": 12.063499499999999,
+     "rss_max_mib": 10.18359375
+    }
+   },
+   "python-agent3": {
+    "L": {
+     "n": 20,
+     "median_ms": 1217.5611525,
+     "q1_ms": 1212.8549392500001,
+     "q3_ms": 1226.43898375,
+     "min_ms": 1203.8409,
+     "max_ms": 1249.220432,
+     "sd_ms": 12.06079439444559,
+     "wall_median_ms": 1288.2114755,
+     "cpu_median_ms": 1287.9805000000001,
+     "rss_max_mib": 143.5234375
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 306.112718,
+     "q1_ms": 305.00386425,
+     "q3_ms": 308.9227845,
+     "min_ms": 298.685387,
+     "max_ms": 322.702291,
+     "sd_ms": 4.804654126366063,
+     "wall_median_ms": 344.332109,
+     "cpu_median_ms": 344.1059995,
+     "rss_max_mib": 47.7734375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 39.187492,
+     "q1_ms": 38.36561325,
+     "q3_ms": 39.64715425,
+     "min_ms": 37.564171,
+     "max_ms": 42.453117,
+     "sd_ms": 1.2915246860663314,
+     "wall_median_ms": 68.3805065,
+     "cpu_median_ms": 68.108,
+     "rss_max_mib": 19.62109375
+    }
+   },
+   "python-agent2": {
+    "L": {
+     "n": 20,
+     "median_ms": 1147.0441150000001,
+     "q1_ms": 1142.696814,
+     "q3_ms": 1152.25583425,
+     "min_ms": 1138.816656,
+     "max_ms": 1165.425837,
+     "sd_ms": 6.182214360530083,
+     "wall_median_ms": 1226.5180300000002,
+     "cpu_median_ms": 1226.225,
+     "rss_max_mib": 143.29296875
+    },
+    "M": {
+     "n": 20,
+     "median_ms": 285.9029045,
+     "q1_ms": 284.37723525,
+     "q3_ms": 286.93365600000004,
+     "min_ms": 282.290157,
+     "max_ms": 289.659961,
+     "sd_ms": 2.083311393854992,
+     "wall_median_ms": 331.6862505,
+     "cpu_median_ms": 331.4599995,
+     "rss_max_mib": 46.57421875
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 35.553861999999995,
+     "q1_ms": 35.401126250000004,
+     "q3_ms": 36.03335,
+     "min_ms": 34.748771,
+     "max_ms": 38.655475,
+     "sd_ms": 1.0315230799031059,
+     "wall_median_ms": 72.0117985,
+     "cpu_median_ms": 71.78449950000001,
+     "rss_max_mib": 18.5703125
+    }
+   },
+   "rust-agent3": {
+    "M": {
+     "n": 20,
+     "median_ms": 5.8049665,
+     "q1_ms": 5.58414975,
+     "q3_ms": 5.99921675,
+     "min_ms": 5.34939,
+     "max_ms": 6.721795,
+     "sd_ms": 0.3456979896702163,
+     "wall_median_ms": 12.144492499999998,
+     "cpu_median_ms": 12.021,
+     "rss_max_mib": 10.1796875
+    },
+    "L": {
+     "n": 20,
+     "median_ms": 22.5444175,
+     "q1_ms": 21.993292,
+     "q3_ms": 23.41974425,
+     "min_ms": 21.127204,
+     "max_ms": 25.385333,
+     "sd_ms": 1.2858050824830127,
+     "wall_median_ms": 46.3791925,
+     "cpu_median_ms": 46.2054995,
+     "rss_max_mib": 34.18359375
+    },
+    "S": {
+     "n": 20,
+     "median_ms": 0.7645705,
+     "q1_ms": 0.6854359999999999,
+     "q3_ms": 0.7897527499999999,
+     "min_ms": 0.655013,
+     "max_ms": 0.848026,
+     "sd_ms": 0.05725196755660571,
+     "wall_median_ms": 2.6842495,
+     "cpu_median_ms": 2.553,
+     "rss_max_mib": 3.1796875
+    }
+   }
+  }
+ },
+ "observations": [
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 25934536,
+   "wall_ns": 138687332,
+   "cpu_ns": 138555999,
+   "rss_bytes": 70651904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 1766089,
+   "wall_ns": 4517566,
+   "cpu_ns": 4787000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 12285737,
+   "wall_ns": 19320128,
+   "cpu_ns": 20571000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 912022,
+   "wall_ns": 6157607,
+   "cpu_ns": 6016000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 49188378,
+   "wall_ns": 70331119,
+   "cpu_ns": 71310000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 49035642,
+   "wall_ns": 74618346,
+   "cpu_ns": 75542000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 12541683,
+   "wall_ns": 38835745,
+   "cpu_ns": 38552000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 1698940,
+   "wall_ns": 4198325,
+   "cpu_ns": 4375000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 12509761,
+   "wall_ns": 113851378,
+   "cpu_ns": 113598000,
+   "rss_bytes": 70623232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 405221,
+   "wall_ns": 2087009,
+   "cpu_ns": 1941000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 6400302,
+   "wall_ns": 12743302,
+   "cpu_ns": 12631000,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 441009,
+   "wall_ns": 5317958,
+   "cpu_ns": 5197000,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 7062198,
+   "wall_ns": 37291964,
+   "cpu_ns": 37179000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 79697225,
+   "wall_ns": 103460372,
+   "cpu_ns": 104424000,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 19621489,
+   "wall_ns": 27183960,
+   "cpu_ns": 27802000,
+   "rss_bytes": 10805248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 599377,
+   "wall_ns": 2255730,
+   "cpu_ns": 2124999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 466121,
+   "wall_ns": 5589294,
+   "cpu_ns": 5478999,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 304196488,
+   "wall_ns": 329002620,
+   "cpu_ns": 328756000,
+   "rss_bytes": 72765440
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 786063,
+   "wall_ns": 2906400,
+   "cpu_ns": 2751000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 13659552,
+   "wall_ns": 20938775,
+   "cpu_ns": 21914999,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1217875980,
+   "wall_ns": 1289396422,
+   "cpu_ns": 1289203000,
+   "rss_bytes": 150339584
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 2373628,
+   "wall_ns": 4879872,
+   "cpu_ns": 5065000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 41487232,
+   "wall_ns": 58632997,
+   "cpu_ns": 58407000,
+   "rss_bytes": 19906560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1146702918,
+   "wall_ns": 1226572300,
+   "cpu_ns": 1226249000,
+   "rss_bytes": 149454848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 6106620,
+   "wall_ns": 13364888,
+   "cpu_ns": 13204000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 23391049,
+   "wall_ns": 45655568,
+   "cpu_ns": 45453999,
+   "rss_bytes": 35758080
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 0,
+   "time_ns": 3135696,
+   "wall_ns": 8895582,
+   "cpu_ns": 8775000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 284521666,
+   "wall_ns": 328864344,
+   "cpu_ns": 328552000,
+   "rss_bytes": 48812032
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 686383,
+   "wall_ns": 2689315,
+   "cpu_ns": 2519999,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 0,
+   "time_ns": 12851258,
+   "wall_ns": 130426110,
+   "cpu_ns": 130325000,
+   "rss_bytes": 70651904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 1219782843,
+   "wall_ns": 1279362628,
+   "cpu_ns": 1279061000,
+   "rss_bytes": 253976576
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 22898308,
+   "wall_ns": 47511505,
+   "cpu_ns": 47215999,
+   "rss_bytes": 35717120
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 3184668,
+   "wall_ns": 31609210,
+   "cpu_ns": 31330999,
+   "rss_bytes": 20267008
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 0,
+   "time_ns": 308897228,
+   "wall_ns": 346227622,
+   "cpu_ns": 345948000,
+   "rss_bytes": 50053120
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 0,
+   "time_ns": 40516215,
+   "wall_ns": 69209247,
+   "cpu_ns": 68882000,
+   "rss_bytes": 20545536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 3086365,
+   "wall_ns": 31370761,
+   "cpu_ns": 31129999,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 0,
+   "time_ns": 35581204,
+   "wall_ns": 70619817,
+   "cpu_ns": 70324999,
+   "rss_bytes": 19406848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 0,
+   "time_ns": 16708853,
+   "wall_ns": 41257518,
+   "cpu_ns": 41117000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 0,
+   "time_ns": 891384,
+   "wall_ns": 2898747,
+   "cpu_ns": 2763000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 4697545,
+   "wall_ns": 11728261,
+   "cpu_ns": 11602000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 0,
+   "time_ns": 26198895,
+   "wall_ns": 48874814,
+   "cpu_ns": 48639999,
+   "rss_bytes": 35594240
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 0,
+   "time_ns": 5345677,
+   "wall_ns": 11513770,
+   "cpu_ns": 11342000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 13147057,
+   "wall_ns": 19960645,
+   "cpu_ns": 20824000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 4276827,
+   "wall_ns": 11364288,
+   "cpu_ns": 11224000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 5433963,
+   "wall_ns": 12021175,
+   "cpu_ns": 11900999,
+   "rss_bytes": 10420224
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 25654015,
+   "wall_ns": 145733386,
+   "cpu_ns": 145468000,
+   "rss_bytes": 70488064
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 510934,
+   "wall_ns": 2171121,
+   "cpu_ns": 1990000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 14165767,
+   "wall_ns": 40235405,
+   "cpu_ns": 40103000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1138816656,
+   "wall_ns": 1221227750,
+   "cpu_ns": 1220908000,
+   "rss_bytes": 149454848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 17099970,
+   "wall_ns": 42763195,
+   "cpu_ns": 42440999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 3204743,
+   "wall_ns": 30045830,
+   "cpu_ns": 29900000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 12758923,
+   "wall_ns": 116016139,
+   "cpu_ns": 115758999,
+   "rss_bytes": 70651904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 13095804,
+   "wall_ns": 129878616,
+   "cpu_ns": 129546000,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 302953044,
+   "wall_ns": 328731711,
+   "cpu_ns": 328420000,
+   "rss_bytes": 72736768
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 12745556,
+   "wall_ns": 19922684,
+   "cpu_ns": 20863000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 1467659,
+   "wall_ns": 3741815,
+   "cpu_ns": 3831000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 81420077,
+   "wall_ns": 104401873,
+   "cpu_ns": 105352000,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 48550150,
+   "wall_ns": 70743020,
+   "cpu_ns": 71552999,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 813616,
+   "wall_ns": 5940665,
+   "cpu_ns": 5809000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 38404938,
+   "wall_ns": 54880034,
+   "cpu_ns": 54659000,
+   "rss_bytes": 19914752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 27806922,
+   "wall_ns": 50662775,
+   "cpu_ns": 50538000,
+   "rss_bytes": 35590144
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 682595,
+   "wall_ns": 2607086,
+   "cpu_ns": 2473999,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 682198,
+   "wall_ns": 2303188,
+   "cpu_ns": 2208000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 308339213,
+   "wall_ns": 346578698,
+   "cpu_ns": 346286000,
+   "rss_bytes": 49840128
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 38340513,
+   "wall_ns": 67984460,
+   "cpu_ns": 67836000,
+   "rss_bytes": 20512768
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 1709803,
+   "wall_ns": 3961977,
+   "cpu_ns": 4143000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 38586665,
+   "wall_ns": 73274172,
+   "cpu_ns": 72974000,
+   "rss_bytes": 19419136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 7399804,
+   "wall_ns": 39976358,
+   "cpu_ns": 39867000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1219787997,
+   "wall_ns": 1279073585,
+   "cpu_ns": 1278819000,
+   "rss_bytes": 254005248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 463569,
+   "wall_ns": 2383515,
+   "cpu_ns": 2214000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 1,
+   "time_ns": 23801047,
+   "wall_ns": 47833408,
+   "cpu_ns": 47702999,
+   "rss_bytes": 35844096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 1,
+   "time_ns": 282594338,
+   "wall_ns": 324571576,
+   "cpu_ns": 324295000,
+   "rss_bytes": 48836608
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 2461244,
+   "wall_ns": 5028661,
+   "cpu_ns": 5051999,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 1,
+   "time_ns": 47823958,
+   "wall_ns": 72729201,
+   "cpu_ns": 73612000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 25162620,
+   "wall_ns": 49548951,
+   "cpu_ns": 49406999,
+   "rss_bytes": 35643392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 1,
+   "time_ns": 881458,
+   "wall_ns": 2873309,
+   "cpu_ns": 2738999,
+   "rss_bytes": 3334144
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 3285454,
+   "wall_ns": 32638200,
+   "cpu_ns": 32525000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 3121787,
+   "wall_ns": 8566948,
+   "cpu_ns": 8444000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 1,
+   "time_ns": 382425,
+   "wall_ns": 4638011,
+   "cpu_ns": 4503000,
+   "rss_bytes": 5599232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 1,
+   "time_ns": 1205238551,
+   "wall_ns": 1275622643,
+   "cpu_ns": 1275312000,
+   "rss_bytes": 150315008
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 1,
+   "time_ns": 6217505,
+   "wall_ns": 13452152,
+   "cpu_ns": 13286000,
+   "rss_bytes": 10608640
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 5944871,
+   "wall_ns": 11202475,
+   "cpu_ns": 11075000,
+   "rss_bytes": 10661888
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 1,
+   "time_ns": 412902,
+   "wall_ns": 5170580,
+   "cpu_ns": 5062000,
+   "rss_bytes": 5627904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 1,
+   "time_ns": 19820814,
+   "wall_ns": 25868769,
+   "cpu_ns": 26810000,
+   "rss_bytes": 10645504
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 13161546,
+   "wall_ns": 20122099,
+   "cpu_ns": 21072000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 738330,
+   "wall_ns": 2385378,
+   "cpu_ns": 2275000,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 513853,
+   "wall_ns": 2003155,
+   "cpu_ns": 1895000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 3076333,
+   "wall_ns": 27367896,
+   "cpu_ns": 27262000,
+   "rss_bytes": 20287488
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 6591836,
+   "wall_ns": 12877508,
+   "cpu_ns": 12774999,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 12720213,
+   "wall_ns": 35309606,
+   "cpu_ns": 35189000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 1052968,
+   "wall_ns": 5902259,
+   "cpu_ns": 5778999,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 766845,
+   "wall_ns": 2679184,
+   "cpu_ns": 2577000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 1480462,
+   "wall_ns": 3526409,
+   "cpu_ns": 3731000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 2445828,
+   "wall_ns": 4448095,
+   "cpu_ns": 4711000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 39119853,
+   "wall_ns": 68787384,
+   "cpu_ns": 68550000,
+   "rss_bytes": 20574208
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 3241523,
+   "wall_ns": 32620529,
+   "cpu_ns": 32523999,
+   "rss_bytes": 20312064
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 48153520,
+   "wall_ns": 70922670,
+   "cpu_ns": 71820000,
+   "rss_bytes": 36007936
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 19713384,
+   "wall_ns": 26791737,
+   "cpu_ns": 27603000,
+   "rss_bytes": 10805248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 8955426,
+   "wall_ns": 41162164,
+   "cpu_ns": 41014999,
+   "rss_bytes": 20283392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 1789733,
+   "wall_ns": 4070411,
+   "cpu_ns": 4277000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 22311974,
+   "wall_ns": 46244335,
+   "cpu_ns": 46096000,
+   "rss_bytes": 35713024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 446264,
+   "wall_ns": 2241245,
+   "cpu_ns": 2107000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 306289239,
+   "wall_ns": 332347030,
+   "cpu_ns": 332057999,
+   "rss_bytes": 72736768
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 12656577,
+   "wall_ns": 19766884,
+   "cpu_ns": 20817000,
+   "rss_bytes": 10842112
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 12434230,
+   "wall_ns": 122467057,
+   "cpu_ns": 122199000,
+   "rss_bytes": 70656000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 78060095,
+   "wall_ns": 102396907,
+   "cpu_ns": 103440999,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 4153104,
+   "wall_ns": 11035304,
+   "cpu_ns": 10900000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 304260516,
+   "wall_ns": 342475646,
+   "cpu_ns": 342198000,
+   "rss_bytes": 50065408
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 18103863,
+   "wall_ns": 44509345,
+   "cpu_ns": 44369000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 285906663,
+   "wall_ns": 326973592,
+   "cpu_ns": 326828000,
+   "rss_bytes": 48787456
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 38655475,
+   "wall_ns": 75458996,
+   "cpu_ns": 75325000,
+   "rss_bytes": 19402752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1213309683,
+   "wall_ns": 1283097731,
+   "cpu_ns": 1282820000,
+   "rss_bytes": 150315008
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 48344433,
+   "wall_ns": 73481893,
+   "cpu_ns": 74371000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 2,
+   "time_ns": 497759,
+   "wall_ns": 6531037,
+   "cpu_ns": 6355000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 14018967,
+   "wall_ns": 134925685,
+   "cpu_ns": 134780999,
+   "rss_bytes": 70615040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 2,
+   "time_ns": 5431433,
+   "wall_ns": 12721387,
+   "cpu_ns": 12555000,
+   "rss_bytes": 10498048
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 27023185,
+   "wall_ns": 49789948,
+   "cpu_ns": 49532999,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1142607132,
+   "wall_ns": 1219013851,
+   "cpu_ns": 1218714000,
+   "rss_bytes": 149463040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 38782845,
+   "wall_ns": 55294718,
+   "cpu_ns": 54984999,
+   "rss_bytes": 19898368
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 26933275,
+   "wall_ns": 147868616,
+   "cpu_ns": 147580000,
+   "rss_bytes": 70594560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 2,
+   "time_ns": 384878,
+   "wall_ns": 5132342,
+   "cpu_ns": 4952000,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 2,
+   "time_ns": 5692647,
+   "wall_ns": 11434768,
+   "cpu_ns": 11314000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 2,
+   "time_ns": 1216942988,
+   "wall_ns": 1270262547,
+   "cpu_ns": 1269933000,
+   "rss_bytes": 253853696
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 2,
+   "time_ns": 25385333,
+   "wall_ns": 50016107,
+   "cpu_ns": 49705000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 2,
+   "time_ns": 901720,
+   "wall_ns": 2961585,
+   "cpu_ns": 2805000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 2,
+   "time_ns": 3517483,
+   "wall_ns": 10232724,
+   "cpu_ns": 10112000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 79364306,
+   "wall_ns": 103465153,
+   "cpu_ns": 104238000,
+   "rss_bytes": 35680256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 1469260,
+   "wall_ns": 3813321,
+   "cpu_ns": 3880000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 6881291,
+   "wall_ns": 13348175,
+   "cpu_ns": 13240000,
+   "rss_bytes": 10678272
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 302272497,
+   "wall_ns": 325284854,
+   "cpu_ns": 325171000,
+   "rss_bytes": 72704000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 13682542,
+   "wall_ns": 39075043,
+   "cpu_ns": 38942000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 3977090,
+   "wall_ns": 9728399,
+   "cpu_ns": 9593999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 38469912,
+   "wall_ns": 54116417,
+   "cpu_ns": 53850999,
+   "rss_bytes": 19939328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 5397532,
+   "wall_ns": 10655305,
+   "cpu_ns": 10553000,
+   "rss_bytes": 10481664
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1140950341,
+   "wall_ns": 1218443704,
+   "cpu_ns": 1218146000,
+   "rss_bytes": 149491712
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 13129849,
+   "wall_ns": 133507763,
+   "cpu_ns": 133214000,
+   "rss_bytes": 70586368
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 5865308,
+   "wall_ns": 13062748,
+   "cpu_ns": 12898999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 21328134,
+   "wall_ns": 43667349,
+   "cpu_ns": 43275999,
+   "rss_bytes": 35610624
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1222408075,
+   "wall_ns": 1275308667,
+   "cpu_ns": 1274980000,
+   "rss_bytes": 254001152
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 47429279,
+   "wall_ns": 71317010,
+   "cpu_ns": 72221000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 370619,
+   "wall_ns": 2011330,
+   "cpu_ns": 1877000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 21786051,
+   "wall_ns": 29488085,
+   "cpu_ns": 30593000,
+   "rss_bytes": 10514432
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 11946535,
+   "wall_ns": 18636642,
+   "cpu_ns": 19561000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 12556073,
+   "wall_ns": 119930870,
+   "cpu_ns": 119675999,
+   "rss_bytes": 70610944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 38032660,
+   "wall_ns": 68235431,
+   "cpu_ns": 67937000,
+   "rss_bytes": 20549632
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 794044,
+   "wall_ns": 2745251,
+   "cpu_ns": 2647000,
+   "rss_bytes": 3211264
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 322702291,
+   "wall_ns": 363378755,
+   "cpu_ns": 363249999,
+   "rss_bytes": 50061312
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 286889872,
+   "wall_ns": 334188044,
+   "cpu_ns": 333941999,
+   "rss_bytes": 48779264
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 468823,
+   "wall_ns": 5842064,
+   "cpu_ns": 5709000,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 440377,
+   "wall_ns": 5205670,
+   "cpu_ns": 5084999,
+   "rss_bytes": 5611520
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 36231497,
+   "wall_ns": 71538765,
+   "cpu_ns": 71420000,
+   "rss_bytes": 19439616
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 3171776,
+   "wall_ns": 9889198,
+   "cpu_ns": 9781000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 892130,
+   "wall_ns": 2640815,
+   "cpu_ns": 2525999,
+   "rss_bytes": 3264512
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 868196,
+   "wall_ns": 5709058,
+   "cpu_ns": 5605000,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 3,
+   "time_ns": 1217246325,
+   "wall_ns": 1287589031,
+   "cpu_ns": 1287434000,
+   "rss_bytes": 150335488
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 11651047,
+   "wall_ns": 18650456,
+   "cpu_ns": 19530000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 52647784,
+   "wall_ns": 76633623,
+   "cpu_ns": 77419000,
+   "rss_bytes": 36007936
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 17506955,
+   "wall_ns": 42897461,
+   "cpu_ns": 42605000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 579195,
+   "wall_ns": 2158614,
+   "cpu_ns": 2016999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 3,
+   "time_ns": 3510540,
+   "wall_ns": 33068633,
+   "cpu_ns": 32947999,
+   "rss_bytes": 20279296
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 3,
+   "time_ns": 6537382,
+   "wall_ns": 37105851,
+   "cpu_ns": 36865999,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 3,
+   "time_ns": 23225868,
+   "wall_ns": 45190397,
+   "cpu_ns": 44958000,
+   "rss_bytes": 35713024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 3,
+   "time_ns": 1832349,
+   "wall_ns": 4310902,
+   "cpu_ns": 4536999,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 3,
+   "time_ns": 2767217,
+   "wall_ns": 4976237,
+   "cpu_ns": 5247000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 25965569,
+   "wall_ns": 49020522,
+   "cpu_ns": 48890000,
+   "rss_bytes": 35741696
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 3,
+   "time_ns": 26050660,
+   "wall_ns": 142184307,
+   "cpu_ns": 142052000,
+   "rss_bytes": 70615040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 3,
+   "time_ns": 783231,
+   "wall_ns": 3000746,
+   "cpu_ns": 2853999,
+   "rss_bytes": 3178496
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 3,
+   "time_ns": 4068033,
+   "wall_ns": 30334831,
+   "cpu_ns": 30218000,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 5349390,
+   "wall_ns": 11671182,
+   "cpu_ns": 11543999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 901555,
+   "wall_ns": 2590670,
+   "cpu_ns": 2467000,
+   "rss_bytes": 3235840
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 1684566,
+   "wall_ns": 3981831,
+   "cpu_ns": 4200000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 22193902,
+   "wall_ns": 44931351,
+   "cpu_ns": 44794000,
+   "rss_bytes": 35688448
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 20294132,
+   "wall_ns": 26856228,
+   "cpu_ns": 27815000,
+   "rss_bytes": 10805248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1213074581,
+   "wall_ns": 1282574862,
+   "cpu_ns": 1282284000,
+   "rss_bytes": 150454272
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 78525724,
+   "wall_ns": 102091222,
+   "cpu_ns": 102863000,
+   "rss_bytes": 35811328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 27950858,
+   "wall_ns": 146061048,
+   "cpu_ns": 145770000,
+   "rss_bytes": 70594560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 472876,
+   "wall_ns": 5853854,
+   "cpu_ns": 5702000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 41762747,
+   "wall_ns": 59067873,
+   "cpu_ns": 58816000,
+   "rss_bytes": 19906560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 12179082,
+   "wall_ns": 117230090,
+   "cpu_ns": 116967999,
+   "rss_bytes": 70651904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 3645617,
+   "wall_ns": 10825360,
+   "cpu_ns": 10678000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 49311468,
+   "wall_ns": 71966546,
+   "cpu_ns": 72961000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 12645473,
+   "wall_ns": 38106960,
+   "cpu_ns": 37848000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 37564171,
+   "wall_ns": 66105051,
+   "cpu_ns": 65800000,
+   "rss_bytes": 20561920
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 890347,
+   "wall_ns": 2859658,
+   "cpu_ns": 2748999,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 4112803,
+   "wall_ns": 10026537,
+   "cpu_ns": 9925999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 25483487,
+   "wall_ns": 45792194,
+   "cpu_ns": 45666000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 312675832,
+   "wall_ns": 348193671,
+   "cpu_ns": 347937000,
+   "rss_bytes": 50061312
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 13458029,
+   "wall_ns": 20710742,
+   "cpu_ns": 21892000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 23964298,
+   "wall_ns": 46151916,
+   "cpu_ns": 46021999,
+   "rss_bytes": 35713024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1231975725,
+   "wall_ns": 1284552004,
+   "cpu_ns": 1284355999,
+   "rss_bytes": 253992960
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 1537637,
+   "wall_ns": 4454722,
+   "cpu_ns": 4611000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 461173,
+   "wall_ns": 2257698,
+   "cpu_ns": 2146000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 1151663672,
+   "wall_ns": 1230708894,
+   "cpu_ns": 1230408000,
+   "rss_bytes": 149446656
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 35335843,
+   "wall_ns": 71733225,
+   "cpu_ns": 71400999,
+   "rss_bytes": 19451904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 6242258,
+   "wall_ns": 12237464,
+   "cpu_ns": 12118000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 4,
+   "time_ns": 47322433,
+   "wall_ns": 70709910,
+   "cpu_ns": 71642000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 304478367,
+   "wall_ns": 326928299,
+   "cpu_ns": 326600000,
+   "rss_bytes": 72712192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 452162,
+   "wall_ns": 5605399,
+   "cpu_ns": 5467999,
+   "rss_bytes": 5640192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 4,
+   "time_ns": 3761528,
+   "wall_ns": 35588952,
+   "cpu_ns": 35472000,
+   "rss_bytes": 20271104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 2814133,
+   "wall_ns": 5345720,
+   "cpu_ns": 5512000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 7313074,
+   "wall_ns": 35540239,
+   "cpu_ns": 35308000,
+   "rss_bytes": 20258816
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 4,
+   "time_ns": 14690315,
+   "wall_ns": 133023293,
+   "cpu_ns": 132747999,
+   "rss_bytes": 70606848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 4,
+   "time_ns": 584985,
+   "wall_ns": 2439372,
+   "cpu_ns": 2277000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 4,
+   "time_ns": 16994467,
+   "wall_ns": 43132783,
+   "cpu_ns": 42898999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 3495537,
+   "wall_ns": 30295828,
+   "cpu_ns": 30154999,
+   "rss_bytes": 20283392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 7129207,
+   "wall_ns": 14242805,
+   "cpu_ns": 14121000,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 4,
+   "time_ns": 285847482,
+   "wall_ns": 332828742,
+   "cpu_ns": 332692999,
+   "rss_bytes": 48807936
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 4,
+   "time_ns": 13740441,
+   "wall_ns": 19916837,
+   "cpu_ns": 20890000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 4,
+   "time_ns": 948654,
+   "wall_ns": 6643053,
+   "cpu_ns": 5936000,
+   "rss_bytes": 5640192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 4,
+   "time_ns": 694599,
+   "wall_ns": 2536894,
+   "cpu_ns": 2424000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 6572346,
+   "wall_ns": 38056397,
+   "cpu_ns": 37953000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 1683119,
+   "wall_ns": 3832849,
+   "cpu_ns": 4040999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 683634,
+   "wall_ns": 2448225,
+   "cpu_ns": 2335000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 780350,
+   "wall_ns": 2337146,
+   "cpu_ns": 2241000,
+   "rss_bytes": 3284992
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 3622761,
+   "wall_ns": 8983137,
+   "cpu_ns": 8884000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 14027601,
+   "wall_ns": 138820802,
+   "cpu_ns": 138478000,
+   "rss_bytes": 70635520
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 407469,
+   "wall_ns": 5462706,
+   "cpu_ns": 5306999,
+   "rss_bytes": 5640192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 16688003,
+   "wall_ns": 38318521,
+   "cpu_ns": 38205000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 305808719,
+   "wall_ns": 345799175,
+   "cpu_ns": 345591000,
+   "rss_bytes": 50094080
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 6559044,
+   "wall_ns": 13725892,
+   "cpu_ns": 13604000,
+   "rss_bytes": 10440704
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 21633595,
+   "wall_ns": 43402687,
+   "cpu_ns": 43162999,
+   "rss_bytes": 35713024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 516061,
+   "wall_ns": 2122403,
+   "cpu_ns": 1986000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 2444568,
+   "wall_ns": 4857726,
+   "cpu_ns": 5098000,
+   "rss_bytes": 3043328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 1522455,
+   "wall_ns": 3714156,
+   "cpu_ns": 3885999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 309013427,
+   "wall_ns": 335793601,
+   "cpu_ns": 335661000,
+   "rss_bytes": 72757248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1219815788,
+   "wall_ns": 1278697457,
+   "cpu_ns": 1278492999,
+   "rss_bytes": 253984768
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 11975813,
+   "wall_ns": 19490304,
+   "cpu_ns": 20343000,
+   "rss_bytes": 10842112
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 5633192,
+   "wall_ns": 12498238,
+   "cpu_ns": 12375999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 3584391,
+   "wall_ns": 29138029,
+   "cpu_ns": 29015000,
+   "rss_bytes": 20287488
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 26516310,
+   "wall_ns": 139232900,
+   "cpu_ns": 138945000,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 481720,
+   "wall_ns": 5095464,
+   "cpu_ns": 4944000,
+   "rss_bytes": 5578752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 14885424,
+   "wall_ns": 39203717,
+   "cpu_ns": 39077000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 3287755,
+   "wall_ns": 35463397,
+   "cpu_ns": 35316000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 1003032,
+   "wall_ns": 5672620,
+   "cpu_ns": 5550999,
+   "rss_bytes": 5599232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 4134058,
+   "wall_ns": 9685692,
+   "cpu_ns": 9582000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 454942,
+   "wall_ns": 1822609,
+   "cpu_ns": 1715000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 5,
+   "time_ns": 35967301,
+   "wall_ns": 72284482,
+   "cpu_ns": 72156000,
+   "rss_bytes": 19435520
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 39603724,
+   "wall_ns": 66856173,
+   "cpu_ns": 66551000,
+   "rss_bytes": 20516864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 77359133,
+   "wall_ns": 102260462,
+   "cpu_ns": 102837999,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 5,
+   "time_ns": 21167777,
+   "wall_ns": 27936721,
+   "cpu_ns": 28703000,
+   "rss_bytes": 10776576
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1142161905,
+   "wall_ns": 1222112743,
+   "cpu_ns": 1221954000,
+   "rss_bytes": 149454848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 5,
+   "time_ns": 701907,
+   "wall_ns": 2980749,
+   "cpu_ns": 2799000,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 1212196014,
+   "wall_ns": 1283810295,
+   "cpu_ns": 1283514000,
+   "rss_bytes": 150491136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 6252615,
+   "wall_ns": 13367322,
+   "cpu_ns": 13198000,
+   "rss_bytes": 10629120
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 49242177,
+   "wall_ns": 74760074,
+   "cpu_ns": 75547000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 5,
+   "time_ns": 22504014,
+   "wall_ns": 46923184,
+   "cpu_ns": 46789000,
+   "rss_bytes": 35844096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 5,
+   "time_ns": 38919349,
+   "wall_ns": 55649292,
+   "cpu_ns": 55500999,
+   "rss_bytes": 19914752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 26650927,
+   "wall_ns": 46998254,
+   "cpu_ns": 46888000,
+   "rss_bytes": 35721216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 5,
+   "time_ns": 12369626,
+   "wall_ns": 116440771,
+   "cpu_ns": 116199000,
+   "rss_bytes": 70606848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 5,
+   "time_ns": 285561457,
+   "wall_ns": 330937415,
+   "cpu_ns": 330762000,
+   "rss_bytes": 48812032
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 5,
+   "time_ns": 47412100,
+   "wall_ns": 72835431,
+   "cpu_ns": 73708000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 5,
+   "time_ns": 13619494,
+   "wall_ns": 20947143,
+   "cpu_ns": 21965000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 8896842,
+   "wall_ns": 39349093,
+   "cpu_ns": 39235999,
+   "rss_bytes": 20262912
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 25878336,
+   "wall_ns": 50940369,
+   "cpu_ns": 50679000,
+   "rss_bytes": 35729408
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 21400340,
+   "wall_ns": 29323806,
+   "cpu_ns": 29918000,
+   "rss_bytes": 10514432
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 685918,
+   "wall_ns": 2513106,
+   "cpu_ns": 2388999,
+   "rss_bytes": 3211264
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 386306,
+   "wall_ns": 4948705,
+   "cpu_ns": 4846000,
+   "rss_bytes": 5697536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 23509199,
+   "wall_ns": 45682070,
+   "cpu_ns": 45575000,
+   "rss_bytes": 35713024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 916334,
+   "wall_ns": 6232457,
+   "cpu_ns": 6105999,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 402439,
+   "wall_ns": 1923879,
+   "cpu_ns": 1816999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 3637337,
+   "wall_ns": 9990421,
+   "cpu_ns": 9881999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 3766566,
+   "wall_ns": 33986645,
+   "cpu_ns": 33863000,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 48321910,
+   "wall_ns": 70298534,
+   "cpu_ns": 70925999,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 35963980,
+   "wall_ns": 70953345,
+   "cpu_ns": 70810000,
+   "rss_bytes": 19460096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 6063209,
+   "wall_ns": 12599670,
+   "cpu_ns": 12486000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 316305450,
+   "wall_ns": 342958619,
+   "cpu_ns": 342676000,
+   "rss_bytes": 72683520
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 12973930,
+   "wall_ns": 126904908,
+   "cpu_ns": 126665000,
+   "rss_bytes": 70610944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 3915015,
+   "wall_ns": 9565168,
+   "cpu_ns": 9420000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 12500078,
+   "wall_ns": 110672120,
+   "cpu_ns": 110418999,
+   "rss_bytes": 70615040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 884150,
+   "wall_ns": 2998211,
+   "cpu_ns": 2831000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 6249637,
+   "wall_ns": 13232069,
+   "cpu_ns": 13107999,
+   "rss_bytes": 10571776
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 3107475,
+   "wall_ns": 31278051,
+   "cpu_ns": 31027999,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 615497,
+   "wall_ns": 5467778,
+   "cpu_ns": 5353000,
+   "rss_bytes": 5595136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 13520160,
+   "wall_ns": 37425145,
+   "cpu_ns": 37295999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 17646783,
+   "wall_ns": 42014355,
+   "cpu_ns": 41886000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 47471701,
+   "wall_ns": 70973295,
+   "cpu_ns": 71769000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 79233071,
+   "wall_ns": 103481457,
+   "cpu_ns": 104291000,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 286619360,
+   "wall_ns": 332435086,
+   "cpu_ns": 332157999,
+   "rss_bytes": 48791552
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 6,
+   "time_ns": 298685387,
+   "wall_ns": 333632022,
+   "cpu_ns": 333361999,
+   "rss_bytes": 50089984
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 1480890,
+   "wall_ns": 3923093,
+   "cpu_ns": 4101999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 2708605,
+   "wall_ns": 5075467,
+   "cpu_ns": 5235000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 1690924,
+   "wall_ns": 3897468,
+   "cpu_ns": 4119999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 777653,
+   "wall_ns": 2657883,
+   "cpu_ns": 2539000,
+   "rss_bytes": 3198976
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 7079961,
+   "wall_ns": 12673682,
+   "cpu_ns": 12542000,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 21173153,
+   "wall_ns": 42598129,
+   "cpu_ns": 42489000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 6,
+   "time_ns": 585016,
+   "wall_ns": 2037552,
+   "cpu_ns": 1911999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 6,
+   "time_ns": 40859646,
+   "wall_ns": 58929842,
+   "cpu_ns": 58704000,
+   "rss_bytes": 19939328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 6,
+   "time_ns": 39268679,
+   "wall_ns": 67641230,
+   "cpu_ns": 67513999,
+   "rss_bytes": 20426752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1146595955,
+   "wall_ns": 1223966151,
+   "cpu_ns": 1223158000,
+   "rss_bytes": 150253568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1211532591,
+   "wall_ns": 1280289421,
+   "cpu_ns": 1280089000,
+   "rss_bytes": 150380544
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 6,
+   "time_ns": 12467753,
+   "wall_ns": 20265935,
+   "cpu_ns": 21363000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 26466988,
+   "wall_ns": 148071184,
+   "cpu_ns": 147758000,
+   "rss_bytes": 70619136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 6,
+   "time_ns": 1225278775,
+   "wall_ns": 1280012481,
+   "cpu_ns": 1279688999,
+   "rss_bytes": 254033920
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 6,
+   "time_ns": 12485052,
+   "wall_ns": 19527959,
+   "cpu_ns": 20228000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 3205938,
+   "wall_ns": 5714343,
+   "cpu_ns": 5733000,
+   "rss_bytes": 2912256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 824812,
+   "wall_ns": 5586992,
+   "cpu_ns": 5482000,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 308492585,
+   "wall_ns": 347857709,
+   "cpu_ns": 347628000,
+   "rss_bytes": 49852416
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 16723266,
+   "wall_ns": 41139308,
+   "cpu_ns": 40874999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 302459706,
+   "wall_ns": 326064171,
+   "cpu_ns": 325607999,
+   "rss_bytes": 72732672
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 3612126,
+   "wall_ns": 33975504,
+   "cpu_ns": 33711000,
+   "rss_bytes": 20275200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 21127204,
+   "wall_ns": 43560059,
+   "cpu_ns": 43261999,
+   "rss_bytes": 35643392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 655013,
+   "wall_ns": 2542688,
+   "cpu_ns": 2397000,
+   "rss_bytes": 3153920
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 22029117,
+   "wall_ns": 41051466,
+   "cpu_ns": 40939000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 893361,
+   "wall_ns": 2834136,
+   "cpu_ns": 2709999,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 12900361,
+   "wall_ns": 19912437,
+   "cpu_ns": 20902999,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 7108395,
+   "wall_ns": 13260209,
+   "cpu_ns": 13000999,
+   "rss_bytes": 10608640
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1152884367,
+   "wall_ns": 1232836388,
+   "cpu_ns": 1232556000,
+   "rss_bytes": 149450752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 1467864,
+   "wall_ns": 4291070,
+   "cpu_ns": 4408000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 12417145,
+   "wall_ns": 120965532,
+   "cpu_ns": 120714000,
+   "rss_bytes": 70627328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 282290157,
+   "wall_ns": 325118158,
+   "cpu_ns": 324844000,
+   "rss_bytes": 48803840
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 7,
+   "time_ns": 48734799,
+   "wall_ns": 74024120,
+   "cpu_ns": 74930000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1225381806,
+   "wall_ns": 1285311093,
+   "cpu_ns": 1285117000,
+   "rss_bytes": 254001152
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 444619,
+   "wall_ns": 5891738,
+   "cpu_ns": 5703999,
+   "rss_bytes": 5603328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 13101218,
+   "wall_ns": 133927872,
+   "cpu_ns": 133755999,
+   "rss_bytes": 70623232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 5441419,
+   "wall_ns": 12794858,
+   "cpu_ns": 12653000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 12246715,
+   "wall_ns": 18868284,
+   "cpu_ns": 19683000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 27847281,
+   "wall_ns": 51665807,
+   "cpu_ns": 51453000,
+   "rss_bytes": 35643392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 4035530,
+   "wall_ns": 10220800,
+   "cpu_ns": 10070000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 36915383,
+   "wall_ns": 72446757,
+   "cpu_ns": 72294000,
+   "rss_bytes": 19423232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 20750268,
+   "wall_ns": 28239519,
+   "cpu_ns": 29250000,
+   "rss_bytes": 10645504
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 448768,
+   "wall_ns": 2077179,
+   "cpu_ns": 1974999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 1695486,
+   "wall_ns": 4076920,
+   "cpu_ns": 4295000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 82483466,
+   "wall_ns": 106839356,
+   "cpu_ns": 107565000,
+   "rss_bytes": 35549184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 510727,
+   "wall_ns": 2062927,
+   "cpu_ns": 1937000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 7,
+   "time_ns": 5617355,
+   "wall_ns": 11929039,
+   "cpu_ns": 11819000,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 7,
+   "time_ns": 3101950,
+   "wall_ns": 30087291,
+   "cpu_ns": 29966000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 7,
+   "time_ns": 1246061383,
+   "wall_ns": 1318516906,
+   "cpu_ns": 1318361000,
+   "rss_bytes": 150462464
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 51446142,
+   "wall_ns": 75686614,
+   "cpu_ns": 76449000,
+   "rss_bytes": 36007936
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 6547706,
+   "wall_ns": 34035302,
+   "cpu_ns": 33789000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 7,
+   "time_ns": 679358,
+   "wall_ns": 2413051,
+   "cpu_ns": 2296000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 14477987,
+   "wall_ns": 38354693,
+   "cpu_ns": 38255000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 7,
+   "time_ns": 3130113,
+   "wall_ns": 8921038,
+   "cpu_ns": 8802999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 39112626,
+   "wall_ns": 69807364,
+   "cpu_ns": 69442999,
+   "rss_bytes": 20537344
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 7,
+   "time_ns": 469544,
+   "wall_ns": 6179573,
+   "cpu_ns": 6076999,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 7,
+   "time_ns": 40497047,
+   "wall_ns": 57398731,
+   "cpu_ns": 57166000,
+   "rss_bytes": 19853312
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 7,
+   "time_ns": 35206036,
+   "wall_ns": 151286350,
+   "cpu_ns": 151158000,
+   "rss_bytes": 70594560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 453732,
+   "wall_ns": 5691407,
+   "cpu_ns": 5549999,
+   "rss_bytes": 5603328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1151823401,
+   "wall_ns": 1224092211,
+   "cpu_ns": 1223829000,
+   "rss_bytes": 149495808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 39652370,
+   "wall_ns": 57523485,
+   "cpu_ns": 57214000,
+   "rss_bytes": 19943424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 287961918,
+   "wall_ns": 334098715,
+   "cpu_ns": 333941000,
+   "rss_bytes": 48795648
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 12683458,
+   "wall_ns": 38055261,
+   "cpu_ns": 37801000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 1460067,
+   "wall_ns": 3811442,
+   "cpu_ns": 3972000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 776444,
+   "wall_ns": 2602236,
+   "cpu_ns": 2497000,
+   "rss_bytes": 3334144
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 12373237,
+   "wall_ns": 121835947,
+   "cpu_ns": 121538000,
+   "rss_bytes": 70594560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 21653584,
+   "wall_ns": 44615537,
+   "cpu_ns": 44466000,
+   "rss_bytes": 35643392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 13384375,
+   "wall_ns": 122740359,
+   "cpu_ns": 122595999,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 26042839,
+   "wall_ns": 142073765,
+   "cpu_ns": 141795999,
+   "rss_bytes": 70615040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 49456779,
+   "wall_ns": 70347286,
+   "cpu_ns": 71186000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 23863662,
+   "wall_ns": 47300588,
+   "cpu_ns": 47147999,
+   "rss_bytes": 35778560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 462347,
+   "wall_ns": 2038329,
+   "cpu_ns": 1914000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 3282250,
+   "wall_ns": 33946104,
+   "cpu_ns": 33831000,
+   "rss_bytes": 20291584
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 586599,
+   "wall_ns": 2113943,
+   "cpu_ns": 2022999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 25318112,
+   "wall_ns": 46718686,
+   "cpu_ns": 46603999,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 1538899,
+   "wall_ns": 3838364,
+   "cpu_ns": 4052000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 306361687,
+   "wall_ns": 331679582,
+   "cpu_ns": 331432000,
+   "rss_bytes": 72712192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 6185815,
+   "wall_ns": 12955376,
+   "cpu_ns": 12827000,
+   "rss_bytes": 10444800
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 3136849,
+   "wall_ns": 29391143,
+   "cpu_ns": 29268000,
+   "rss_bytes": 20295680
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 3071807,
+   "wall_ns": 5444227,
+   "cpu_ns": 5673999,
+   "rss_bytes": 2912256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 307589952,
+   "wall_ns": 343790148,
+   "cpu_ns": 343505000,
+   "rss_bytes": 50057216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 13676962,
+   "wall_ns": 20909157,
+   "cpu_ns": 21845999,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 12157242,
+   "wall_ns": 18656053,
+   "cpu_ns": 19521999,
+   "rss_bytes": 10842112
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 50289729,
+   "wall_ns": 77659347,
+   "cpu_ns": 78671999,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 6548613,
+   "wall_ns": 37362705,
+   "cpu_ns": 37225000,
+   "rss_bytes": 20283392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 8,
+   "time_ns": 3483223,
+   "wall_ns": 9572089,
+   "cpu_ns": 9456000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 19802636,
+   "wall_ns": 25762322,
+   "cpu_ns": 26791999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 416067,
+   "wall_ns": 5284394,
+   "cpu_ns": 5180000,
+   "rss_bytes": 5632000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 674412,
+   "wall_ns": 2476118,
+   "cpu_ns": 2365000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 8,
+   "time_ns": 16757785,
+   "wall_ns": 40593823,
+   "cpu_ns": 40483000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 5992419,
+   "wall_ns": 11803706,
+   "cpu_ns": 11687000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1218093235,
+   "wall_ns": 1272310198,
+   "cpu_ns": 1272001999,
+   "rss_bytes": 254005248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 8,
+   "time_ns": 4689846,
+   "wall_ns": 11980917,
+   "cpu_ns": 11807999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 8,
+   "time_ns": 948823,
+   "wall_ns": 6460950,
+   "cpu_ns": 6324000,
+   "rss_bytes": 5599232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 8,
+   "time_ns": 36385944,
+   "wall_ns": 74278346,
+   "cpu_ns": 74150000,
+   "rss_bytes": 19410944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 804131,
+   "wall_ns": 2592237,
+   "cpu_ns": 2496000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 80054551,
+   "wall_ns": 105146491,
+   "cpu_ns": 106417000,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 8,
+   "time_ns": 39255131,
+   "wall_ns": 69031019,
+   "cpu_ns": 68771000,
+   "rss_bytes": 20496384
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 8,
+   "time_ns": 6027158,
+   "wall_ns": 12043725,
+   "cpu_ns": 11934000,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 8,
+   "time_ns": 1225699853,
+   "wall_ns": 1294982507,
+   "cpu_ns": 1294736000,
+   "rss_bytes": 150392832
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 47893062,
+   "wall_ns": 73166615,
+   "cpu_ns": 74133000,
+   "rss_bytes": 36007936
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1215033098,
+   "wall_ns": 1285247091,
+   "cpu_ns": 1285049000,
+   "rss_bytes": 150466560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 23764919,
+   "wall_ns": 47970756,
+   "cpu_ns": 47798999,
+   "rss_bytes": 35614720
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 12802066,
+   "wall_ns": 33206148,
+   "cpu_ns": 32926999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 35406998,
+   "wall_ns": 70920062,
+   "cpu_ns": 70787000,
+   "rss_bytes": 19427328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 49220916,
+   "wall_ns": 72568425,
+   "cpu_ns": 73578000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 519327,
+   "wall_ns": 2136781,
+   "cpu_ns": 1991999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1225418961,
+   "wall_ns": 1285845670,
+   "cpu_ns": 1285107000,
+   "rss_bytes": 254136320
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 21427476,
+   "wall_ns": 29541711,
+   "cpu_ns": 30465000,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 897517,
+   "wall_ns": 3049164,
+   "cpu_ns": 2915999,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 285246050,
+   "wall_ns": 333707811,
+   "cpu_ns": 333460000,
+   "rss_bytes": 48656384
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 27444783,
+   "wall_ns": 54041773,
+   "cpu_ns": 53671000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 304715034,
+   "wall_ns": 331635851,
+   "cpu_ns": 331474999,
+   "rss_bytes": 72732672
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 788743,
+   "wall_ns": 3046351,
+   "cpu_ns": 2872999,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 1551594,
+   "wall_ns": 3996450,
+   "cpu_ns": 4216000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 449533,
+   "wall_ns": 5485754,
+   "cpu_ns": 5372000,
+   "rss_bytes": 5595136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 42453117,
+   "wall_ns": 73268926,
+   "cpu_ns": 73145000,
+   "rss_bytes": 20398080
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 9,
+   "time_ns": 679409,
+   "wall_ns": 2613431,
+   "cpu_ns": 2499000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 18591566,
+   "wall_ns": 44866026,
+   "cpu_ns": 44739000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 82899990,
+   "wall_ns": 109016026,
+   "cpu_ns": 109663999,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 12373716,
+   "wall_ns": 118664820,
+   "cpu_ns": 118379000,
+   "rss_bytes": 70651904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 14265216,
+   "wall_ns": 124236873,
+   "cpu_ns": 123929999,
+   "rss_bytes": 70606848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 467629,
+   "wall_ns": 6305979,
+   "cpu_ns": 6149000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 1769848,
+   "wall_ns": 4264726,
+   "cpu_ns": 4527000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 13134279,
+   "wall_ns": 20346137,
+   "cpu_ns": 21185000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 9,
+   "time_ns": 22612542,
+   "wall_ns": 45717057,
+   "cpu_ns": 45585000,
+   "rss_bytes": 35594240
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 6640361,
+   "wall_ns": 13669374,
+   "cpu_ns": 13541999,
+   "rss_bytes": 10428416
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 449123,
+   "wall_ns": 2027109,
+   "cpu_ns": 1909000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 305496599,
+   "wall_ns": 343993226,
+   "cpu_ns": 343751000,
+   "rss_bytes": 50032640
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 9,
+   "time_ns": 26176159,
+   "wall_ns": 146360997,
+   "cpu_ns": 146106000,
+   "rss_bytes": 70594560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 9,
+   "time_ns": 2752897,
+   "wall_ns": 5311207,
+   "cpu_ns": 5513000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 4137674,
+   "wall_ns": 10919672,
+   "cpu_ns": 10794999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 822638,
+   "wall_ns": 5517157,
+   "cpu_ns": 5392000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 5497075,
+   "wall_ns": 11876619,
+   "cpu_ns": 11778000,
+   "rss_bytes": 10481664
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 9,
+   "time_ns": 1153504189,
+   "wall_ns": 1232383069,
+   "cpu_ns": 1232178000,
+   "rss_bytes": 149491712
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 9,
+   "time_ns": 37708593,
+   "wall_ns": 53948628,
+   "cpu_ns": 53652999,
+   "rss_bytes": 19935232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 5484534,
+   "wall_ns": 11187146,
+   "cpu_ns": 11052000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 7212325,
+   "wall_ns": 39041544,
+   "cpu_ns": 38918999,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 9,
+   "time_ns": 3182543,
+   "wall_ns": 9861129,
+   "cpu_ns": 9748000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 12552383,
+   "wall_ns": 19360122,
+   "cpu_ns": 20293000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 9,
+   "time_ns": 3912191,
+   "wall_ns": 30087721,
+   "cpu_ns": 29525000,
+   "rss_bytes": 20262912
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 9,
+   "time_ns": 3255012,
+   "wall_ns": 31642873,
+   "cpu_ns": 31535999,
+   "rss_bytes": 20258816
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 3583517,
+   "wall_ns": 8933847,
+   "cpu_ns": 8822000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 1464831,
+   "wall_ns": 3578647,
+   "cpu_ns": 3782000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 12532300,
+   "wall_ns": 118213150,
+   "cpu_ns": 117962999,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 681615,
+   "wall_ns": 2711847,
+   "cpu_ns": 2567000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 22074639,
+   "wall_ns": 46315755,
+   "cpu_ns": 46189999,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 35521228,
+   "wall_ns": 74006013,
+   "cpu_ns": 73867000,
+   "rss_bytes": 19451904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 12704588,
+   "wall_ns": 19847453,
+   "cpu_ns": 20796000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 307620458,
+   "wall_ns": 332935374,
+   "cpu_ns": 332621000,
+   "rss_bytes": 72765440
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 3625753,
+   "wall_ns": 35421058,
+   "cpu_ns": 35289000,
+   "rss_bytes": 20156416
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 49391049,
+   "wall_ns": 73097964,
+   "cpu_ns": 73911000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 26113152,
+   "wall_ns": 47514265,
+   "cpu_ns": 47228999,
+   "rss_bytes": 35655680
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 13515283,
+   "wall_ns": 132280668,
+   "cpu_ns": 131998999,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 21178643,
+   "wall_ns": 28710183,
+   "cpu_ns": 29580000,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 835786,
+   "wall_ns": 5783364,
+   "cpu_ns": 5635999,
+   "rss_bytes": 5578752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 391038,
+   "wall_ns": 4615149,
+   "cpu_ns": 4487000,
+   "rss_bytes": 5640192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1152110676,
+   "wall_ns": 1230192606,
+   "cpu_ns": 1229877000,
+   "rss_bytes": 149479424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 37894875,
+   "wall_ns": 55583587,
+   "cpu_ns": 55400000,
+   "rss_bytes": 19890176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 12444024,
+   "wall_ns": 18822415,
+   "cpu_ns": 19881000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 6123359,
+   "wall_ns": 13207292,
+   "cpu_ns": 13099000,
+   "rss_bytes": 10444800
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 48888653,
+   "wall_ns": 72674975,
+   "cpu_ns": 73653000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 79968226,
+   "wall_ns": 104774902,
+   "cpu_ns": 105862000,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 3096788,
+   "wall_ns": 31202730,
+   "cpu_ns": 30927000,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 4696252,
+   "wall_ns": 11722593,
+   "cpu_ns": 11608000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 21545695,
+   "wall_ns": 44086928,
+   "cpu_ns": 43979000,
+   "rss_bytes": 35713024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 12468743,
+   "wall_ns": 32103584,
+   "cpu_ns": 31862000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 773377,
+   "wall_ns": 2678653,
+   "cpu_ns": 2552999,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 416052,
+   "wall_ns": 5362597,
+   "cpu_ns": 5262999,
+   "rss_bytes": 5632000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 1467898,
+   "wall_ns": 3435307,
+   "cpu_ns": 3607000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 536577,
+   "wall_ns": 1978851,
+   "cpu_ns": 1865000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 26176649,
+   "wall_ns": 138767884,
+   "cpu_ns": 138646000,
+   "rss_bytes": 70594560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 6481962,
+   "wall_ns": 13778605,
+   "cpu_ns": 13645999,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 306416717,
+   "wall_ns": 343284632,
+   "cpu_ns": 342994999,
+   "rss_bytes": 50077696
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 10,
+   "time_ns": 285899146,
+   "wall_ns": 332873873,
+   "cpu_ns": 332723000,
+   "rss_bytes": 48779264
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 10,
+   "time_ns": 5905338,
+   "wall_ns": 12152876,
+   "cpu_ns": 12017000,
+   "rss_bytes": 10493952
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 10,
+   "time_ns": 16124259,
+   "wall_ns": 38539255,
+   "cpu_ns": 38293999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 10,
+   "time_ns": 6542157,
+   "wall_ns": 35236100,
+   "cpu_ns": 34955000,
+   "rss_bytes": 20377600
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 10,
+   "time_ns": 672074,
+   "wall_ns": 2378301,
+   "cpu_ns": 2257000,
+   "rss_bytes": 3141632
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 2795545,
+   "wall_ns": 5197071,
+   "cpu_ns": 5355000,
+   "rss_bytes": 2912256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1228928031,
+   "wall_ns": 1299518414,
+   "cpu_ns": 1299360000,
+   "rss_bytes": 150310912
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 10,
+   "time_ns": 39774091,
+   "wall_ns": 70791752,
+   "cpu_ns": 70494000,
+   "rss_bytes": 20389888
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 10,
+   "time_ns": 1223349956,
+   "wall_ns": 1282885986,
+   "cpu_ns": 1282710000,
+   "rss_bytes": 254017536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 10,
+   "time_ns": 400204,
+   "wall_ns": 2231566,
+   "cpu_ns": 2055000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 49972538,
+   "wall_ns": 73912231,
+   "cpu_ns": 74818000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 6218698,
+   "wall_ns": 13277192,
+   "cpu_ns": 13142999,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 306786125,
+   "wall_ns": 332012120,
+   "cpu_ns": 331771000,
+   "rss_bytes": 72712192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 5744625,
+   "wall_ns": 12464886,
+   "cpu_ns": 12320999,
+   "rss_bytes": 10625024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 17486263,
+   "wall_ns": 127786915,
+   "cpu_ns": 127531000,
+   "rss_bytes": 70705152
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 12944026,
+   "wall_ns": 19493276,
+   "cpu_ns": 20236999,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 26147337,
+   "wall_ns": 142656258,
+   "cpu_ns": 142402000,
+   "rss_bytes": 70651904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 12951310,
+   "wall_ns": 20254065,
+   "cpu_ns": 21128000,
+   "rss_bytes": 10448896
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 12106147,
+   "wall_ns": 115091481,
+   "cpu_ns": 114795000,
+   "rss_bytes": 70709248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 20553065,
+   "wall_ns": 27851651,
+   "cpu_ns": 28704000,
+   "rss_bytes": 10645504
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1229183587,
+   "wall_ns": 1302106130,
+   "cpu_ns": 1301800000,
+   "rss_bytes": 150253568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 793562,
+   "wall_ns": 3268016,
+   "cpu_ns": 3098999,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 21999914,
+   "wall_ns": 44947569,
+   "cpu_ns": 44809000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 383948,
+   "wall_ns": 5374739,
+   "cpu_ns": 5240999,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 24139168,
+   "wall_ns": 47605335,
+   "cpu_ns": 47346000,
+   "rss_bytes": 35549184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 24671962,
+   "wall_ns": 47857150,
+   "cpu_ns": 47617999,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 5507446,
+   "wall_ns": 11438790,
+   "cpu_ns": 11304000,
+   "rss_bytes": 10481664
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 35323629,
+   "wall_ns": 69073580,
+   "cpu_ns": 68823000,
+   "rss_bytes": 19435520
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 48276698,
+   "wall_ns": 71707886,
+   "cpu_ns": 72577999,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 16602394,
+   "wall_ns": 40662272,
+   "cpu_ns": 40402000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 38508763,
+   "wall_ns": 53913259,
+   "cpu_ns": 53738000,
+   "rss_bytes": 19914752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1221030755,
+   "wall_ns": 1280407125,
+   "cpu_ns": 1280107999,
+   "rss_bytes": 254042112
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 467018,
+   "wall_ns": 6270501,
+   "cpu_ns": 6101000,
+   "rss_bytes": 5586944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 11,
+   "time_ns": 80403614,
+   "wall_ns": 107068899,
+   "cpu_ns": 108078000,
+   "rss_bytes": 35680256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 778995,
+   "wall_ns": 2643713,
+   "cpu_ns": 2506000,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 3353226,
+   "wall_ns": 10130501,
+   "cpu_ns": 10015000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 4625811,
+   "wall_ns": 10257908,
+   "cpu_ns": 10130000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 304792533,
+   "wall_ns": 342828251,
+   "cpu_ns": 342707000,
+   "rss_bytes": 49811456
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 3576028,
+   "wall_ns": 31715817,
+   "cpu_ns": 31603999,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 11,
+   "time_ns": 1165425837,
+   "wall_ns": 1243183895,
+   "cpu_ns": 1243032000,
+   "rss_bytes": 149458944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 11,
+   "time_ns": 13043046,
+   "wall_ns": 37503389,
+   "cpu_ns": 37323999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 399669,
+   "wall_ns": 1998071,
+   "cpu_ns": 1867999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 1769417,
+   "wall_ns": 4187107,
+   "cpu_ns": 4476000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 11,
+   "time_ns": 7553868,
+   "wall_ns": 37816524,
+   "cpu_ns": 37693000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 38816337,
+   "wall_ns": 68525582,
+   "cpu_ns": 68279000,
+   "rss_bytes": 20393984
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 682346,
+   "wall_ns": 2459214,
+   "cpu_ns": 2317999,
+   "rss_bytes": 3211264
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 11,
+   "time_ns": 613010,
+   "wall_ns": 2196448,
+   "cpu_ns": 2086999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 1684513,
+   "wall_ns": 4021684,
+   "cpu_ns": 4242999,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 11,
+   "time_ns": 289235129,
+   "wall_ns": 337763329,
+   "cpu_ns": 337524999,
+   "rss_bytes": 48697344
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 11,
+   "time_ns": 821987,
+   "wall_ns": 5449091,
+   "cpu_ns": 5329000,
+   "rss_bytes": 5599232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 11,
+   "time_ns": 3272840,
+   "wall_ns": 35441421,
+   "cpu_ns": 35341000,
+   "rss_bytes": 20287488
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 11,
+   "time_ns": 2461063,
+   "wall_ns": 4671917,
+   "cpu_ns": 4888999,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 48456570,
+   "wall_ns": 72758173,
+   "cpu_ns": 73620999,
+   "rss_bytes": 36007936
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 3091745,
+   "wall_ns": 31195292,
+   "cpu_ns": 31065999,
+   "rss_bytes": 20377600
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 459290,
+   "wall_ns": 2045007,
+   "cpu_ns": 1935999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 4396377,
+   "wall_ns": 11040474,
+   "cpu_ns": 10936000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 473976,
+   "wall_ns": 5475741,
+   "cpu_ns": 5376000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 48411307,
+   "wall_ns": 72551878,
+   "cpu_ns": 73433000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 26496514,
+   "wall_ns": 147421753,
+   "cpu_ns": 147157999,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 25413342,
+   "wall_ns": 50547163,
+   "cpu_ns": 50244000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 947495,
+   "wall_ns": 6399172,
+   "cpu_ns": 6251000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 6235468,
+   "wall_ns": 12896167,
+   "cpu_ns": 12780000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 6863532,
+   "wall_ns": 12315405,
+   "cpu_ns": 12209999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 567910,
+   "wall_ns": 1995044,
+   "cpu_ns": 1870999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 12950731,
+   "wall_ns": 128639800,
+   "cpu_ns": 128339000,
+   "rss_bytes": 70598656
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 310967026,
+   "wall_ns": 352755516,
+   "cpu_ns": 352587999,
+   "rss_bytes": 49922048
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 3769641,
+   "wall_ns": 37481225,
+   "cpu_ns": 37344000,
+   "rss_bytes": 20312064
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 18143581,
+   "wall_ns": 45171933,
+   "cpu_ns": 44912999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 282473492,
+   "wall_ns": 326173989,
+   "cpu_ns": 325979000,
+   "rss_bytes": 48803840
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 13318204,
+   "wall_ns": 37884893,
+   "cpu_ns": 37746000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 13249138,
+   "wall_ns": 19487410,
+   "cpu_ns": 20330000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 21246769,
+   "wall_ns": 26630100,
+   "cpu_ns": 27757999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 25003745,
+   "wall_ns": 46511664,
+   "cpu_ns": 46392000,
+   "rss_bytes": 35704832
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1145140374,
+   "wall_ns": 1217387621,
+   "cpu_ns": 1217087000,
+   "rss_bytes": 149504000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1223514007,
+   "wall_ns": 1294751264,
+   "cpu_ns": 1294368000,
+   "rss_bytes": 150491136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 6547011,
+   "wall_ns": 36567920,
+   "cpu_ns": 36296999,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 768530,
+   "wall_ns": 2693587,
+   "cpu_ns": 2565999,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 12,
+   "time_ns": 5645650,
+   "wall_ns": 12136109,
+   "cpu_ns": 12025000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 12364420,
+   "wall_ns": 115447516,
+   "cpu_ns": 115204000,
+   "rss_bytes": 70651904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 12,
+   "time_ns": 13061200,
+   "wall_ns": 19062233,
+   "cpu_ns": 19927999,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 786906,
+   "wall_ns": 2678713,
+   "cpu_ns": 2550000,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 40873010,
+   "wall_ns": 70859569,
+   "cpu_ns": 70740000,
+   "rss_bytes": 20365312
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 12,
+   "time_ns": 1220937755,
+   "wall_ns": 1279699023,
+   "cpu_ns": 1279413000,
+   "rss_bytes": 254001152
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 2806259,
+   "wall_ns": 5709622,
+   "cpu_ns": 5950000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 3641842,
+   "wall_ns": 10583560,
+   "cpu_ns": 10456000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 12,
+   "time_ns": 757513,
+   "wall_ns": 2513077,
+   "cpu_ns": 2393000,
+   "rss_bytes": 3100672
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 34748771,
+   "wall_ns": 70789398,
+   "cpu_ns": 70642000,
+   "rss_bytes": 19435520
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 1475797,
+   "wall_ns": 3498163,
+   "cpu_ns": 3649000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 1470735,
+   "wall_ns": 3589241,
+   "cpu_ns": 3787999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 12,
+   "time_ns": 23958089,
+   "wall_ns": 47658277,
+   "cpu_ns": 47550999,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 12,
+   "time_ns": 441631,
+   "wall_ns": 5187391,
+   "cpu_ns": 5060999,
+   "rss_bytes": 5640192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 12,
+   "time_ns": 83100430,
+   "wall_ns": 107202967,
+   "cpu_ns": 108378000,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 12,
+   "time_ns": 41851239,
+   "wall_ns": 58531293,
+   "cpu_ns": 58289000,
+   "rss_bytes": 19890176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 12,
+   "time_ns": 305442398,
+   "wall_ns": 332914885,
+   "cpu_ns": 332644999,
+   "rss_bytes": 72708096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 289659961,
+   "wall_ns": 337253838,
+   "cpu_ns": 337010999,
+   "rss_bytes": 48775168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 80421875,
+   "wall_ns": 105302242,
+   "cpu_ns": 106144000,
+   "rss_bytes": 35811328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 2622054,
+   "wall_ns": 5012629,
+   "cpu_ns": 5206000,
+   "rss_bytes": 2912256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 12596239,
+   "wall_ns": 119446997,
+   "cpu_ns": 119322999,
+   "rss_bytes": 70619136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 49711251,
+   "wall_ns": 73700921,
+   "cpu_ns": 74845000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 5989903,
+   "wall_ns": 13271537,
+   "cpu_ns": 13139999,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 1531163,
+   "wall_ns": 3732728,
+   "cpu_ns": 3952000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 35581358,
+   "wall_ns": 72683783,
+   "cpu_ns": 72551999,
+   "rss_bytes": 19435520
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 13135700,
+   "wall_ns": 36342100,
+   "cpu_ns": 36228000,
+   "rss_bytes": 33619968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 14515405,
+   "wall_ns": 131590081,
+   "cpu_ns": 131437000,
+   "rss_bytes": 70606848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 302489070,
+   "wall_ns": 328604110,
+   "cpu_ns": 328274000,
+   "rss_bytes": 72728576
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 50208613,
+   "wall_ns": 76716966,
+   "cpu_ns": 77686000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 24152335,
+   "wall_ns": 49075318,
+   "cpu_ns": 48785999,
+   "rss_bytes": 35643392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 6582039,
+   "wall_ns": 12510223,
+   "cpu_ns": 12368000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 1520589,
+   "wall_ns": 3712802,
+   "cpu_ns": 3950999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 39356670,
+   "wall_ns": 67269679,
+   "cpu_ns": 67037000,
+   "rss_bytes": 20537344
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 39924892,
+   "wall_ns": 55177003,
+   "cpu_ns": 54939999,
+   "rss_bytes": 19906560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 24932646,
+   "wall_ns": 45724114,
+   "cpu_ns": 45604999,
+   "rss_bytes": 35614720
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 26155984,
+   "wall_ns": 136203014,
+   "cpu_ns": 135962000,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 312443051,
+   "wall_ns": 348399935,
+   "cpu_ns": 348195000,
+   "rss_bytes": 49913856
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 16822420,
+   "wall_ns": 43446228,
+   "cpu_ns": 43188000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 776038,
+   "wall_ns": 2612154,
+   "cpu_ns": 2456000,
+   "rss_bytes": 3334144
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1152691309,
+   "wall_ns": 1227543043,
+   "cpu_ns": 1227382000,
+   "rss_bytes": 149438464
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 792782,
+   "wall_ns": 3040360,
+   "cpu_ns": 2869000,
+   "rss_bytes": 3104768
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 8513411,
+   "wall_ns": 40257345,
+   "cpu_ns": 40128000,
+   "rss_bytes": 20271104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 13031287,
+   "wall_ns": 19399013,
+   "cpu_ns": 20374000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 589257,
+   "wall_ns": 2062296,
+   "cpu_ns": 1961999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 13,
+   "time_ns": 3129748,
+   "wall_ns": 8552973,
+   "cpu_ns": 8448999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 13,
+   "time_ns": 466654,
+   "wall_ns": 5311117,
+   "cpu_ns": 5200000,
+   "rss_bytes": 5603328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 13486631,
+   "wall_ns": 18989636,
+   "cpu_ns": 20041999,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 946627,
+   "wall_ns": 6355316,
+   "cpu_ns": 6251000,
+   "rss_bytes": 5599232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 442978,
+   "wall_ns": 5735010,
+   "cpu_ns": 5625000,
+   "rss_bytes": 5505024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 13,
+   "time_ns": 791018,
+   "wall_ns": 2493390,
+   "cpu_ns": 2379000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 4007709,
+   "wall_ns": 8861884,
+   "cpu_ns": 8756000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1221036303,
+   "wall_ns": 1277305121,
+   "cpu_ns": 1276928000,
+   "rss_bytes": 253992960
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 21973426,
+   "wall_ns": 45663121,
+   "cpu_ns": 45298000,
+   "rss_bytes": 35741696
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 13,
+   "time_ns": 1217019958,
+   "wall_ns": 1284203639,
+   "cpu_ns": 1283892000,
+   "rss_bytes": 150298624
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 3507925,
+   "wall_ns": 30340308,
+   "cpu_ns": 30162000,
+   "rss_bytes": 20271104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 13,
+   "time_ns": 5619724,
+   "wall_ns": 11397456,
+   "cpu_ns": 11262000,
+   "rss_bytes": 10612736
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 20964093,
+   "wall_ns": 26106812,
+   "cpu_ns": 26912000,
+   "rss_bytes": 10805248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 13,
+   "time_ns": 446063,
+   "wall_ns": 1935670,
+   "cpu_ns": 1811000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 13,
+   "time_ns": 3507080,
+   "wall_ns": 33254401,
+   "cpu_ns": 33139999,
+   "rss_bytes": 20283392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 11826541,
+   "wall_ns": 16630646,
+   "cpu_ns": 17480000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 6550946,
+   "wall_ns": 33225171,
+   "cpu_ns": 33122000,
+   "rss_bytes": 20279296
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 48090137,
+   "wall_ns": 71658247,
+   "cpu_ns": 72613000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1148840430,
+   "wall_ns": 1227910530,
+   "cpu_ns": 1227580000,
+   "rss_bytes": 149446656
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 477451,
+   "wall_ns": 6296693,
+   "cpu_ns": 6141000,
+   "rss_bytes": 5599232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 3629200,
+   "wall_ns": 10215572,
+   "cpu_ns": 10079999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 12548328,
+   "wall_ns": 19044433,
+   "cpu_ns": 19955000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 20053540,
+   "wall_ns": 26971013,
+   "cpu_ns": 27915000,
+   "rss_bytes": 10805248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 42841527,
+   "wall_ns": 60282249,
+   "cpu_ns": 59965000,
+   "rss_bytes": 19906560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 286223002,
+   "wall_ns": 328656132,
+   "cpu_ns": 328541000,
+   "rss_bytes": 48803840
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 23360447,
+   "wall_ns": 47632193,
+   "cpu_ns": 47323000,
+   "rss_bytes": 35844096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 35444486,
+   "wall_ns": 71491395,
+   "cpu_ns": 71190000,
+   "rss_bytes": 19431424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 683161,
+   "wall_ns": 2498114,
+   "cpu_ns": 2388000,
+   "rss_bytes": 3211264
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 50568799,
+   "wall_ns": 70717529,
+   "cpu_ns": 71684000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 5953414,
+   "wall_ns": 12606270,
+   "cpu_ns": 12483000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1220771419,
+   "wall_ns": 1278164066,
+   "cpu_ns": 1277995000,
+   "rss_bytes": 253997056
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 13126317,
+   "wall_ns": 134277563,
+   "cpu_ns": 134075000,
+   "rss_bytes": 70651904
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 26251983,
+   "wall_ns": 147794445,
+   "cpu_ns": 147618000,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 848026,
+   "wall_ns": 3139405,
+   "cpu_ns": 2975000,
+   "rss_bytes": 3153920
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 4229465,
+   "wall_ns": 10488040,
+   "cpu_ns": 10377999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 25868867,
+   "wall_ns": 49344775,
+   "cpu_ns": 49222000,
+   "rss_bytes": 35643392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 5657327,
+   "wall_ns": 12281135,
+   "cpu_ns": 12140999,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 383125,
+   "wall_ns": 5110836,
+   "cpu_ns": 4979000,
+   "rss_bytes": 5705728
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 14,
+   "time_ns": 12578364,
+   "wall_ns": 34347200,
+   "cpu_ns": 34224000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 37848868,
+   "wall_ns": 65589405,
+   "cpu_ns": 65323999,
+   "rss_bytes": 20533248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 23505830,
+   "wall_ns": 46985799,
+   "cpu_ns": 46877000,
+   "rss_bytes": 35643392
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 14,
+   "time_ns": 2453140,
+   "wall_ns": 4923570,
+   "cpu_ns": 5114000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 1463609,
+   "wall_ns": 3528613,
+   "cpu_ns": 3712000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 77913714,
+   "wall_ns": 101318647,
+   "cpu_ns": 102222000,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 14,
+   "time_ns": 1224716425,
+   "wall_ns": 1295645842,
+   "cpu_ns": 1295318000,
+   "rss_bytes": 150495232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 305475277,
+   "wall_ns": 343394597,
+   "cpu_ns": 343152000,
+   "rss_bytes": 50053120
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 14,
+   "time_ns": 3274532,
+   "wall_ns": 30807523,
+   "cpu_ns": 30559000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 17867289,
+   "wall_ns": 43337588,
+   "cpu_ns": 43212000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 302911381,
+   "wall_ns": 328236057,
+   "cpu_ns": 328099000,
+   "rss_bytes": 72761344
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 400067,
+   "wall_ns": 2002444,
+   "cpu_ns": 1860000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 14,
+   "time_ns": 513536,
+   "wall_ns": 2026924,
+   "cpu_ns": 1924999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 14,
+   "time_ns": 6745638,
+   "wall_ns": 12384503,
+   "cpu_ns": 12291000,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 827124,
+   "wall_ns": 5830302,
+   "cpu_ns": 5733000,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 14,
+   "time_ns": 3758960,
+   "wall_ns": 35468912,
+   "cpu_ns": 35369000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 14,
+   "time_ns": 12607950,
+   "wall_ns": 116781264,
+   "cpu_ns": 116515000,
+   "rss_bytes": 70705152
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 1757549,
+   "wall_ns": 4411595,
+   "cpu_ns": 4649000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 14,
+   "time_ns": 907399,
+   "wall_ns": 2710630,
+   "cpu_ns": 2585999,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 587019,
+   "wall_ns": 1930802,
+   "cpu_ns": 1810000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 307476620,
+   "wall_ns": 333427282,
+   "cpu_ns": 333301000,
+   "rss_bytes": 72732672
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 40884662,
+   "wall_ns": 58991266,
+   "cpu_ns": 58720000,
+   "rss_bytes": 19922944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 825144,
+   "wall_ns": 6073075,
+   "cpu_ns": 5958999,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 12171524,
+   "wall_ns": 120243343,
+   "cpu_ns": 119980000,
+   "rss_bytes": 70627328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 786312,
+   "wall_ns": 3071490,
+   "cpu_ns": 2888000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1146734437,
+   "wall_ns": 1228302026,
+   "cpu_ns": 1228093000,
+   "rss_bytes": 149446656
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 12952685,
+   "wall_ns": 37654859,
+   "cpu_ns": 37484000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 287771639,
+   "wall_ns": 333623517,
+   "cpu_ns": 333327000,
+   "rss_bytes": 48824320
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 50427628,
+   "wall_ns": 75159541,
+   "cpu_ns": 76018000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 3646483,
+   "wall_ns": 10558503,
+   "cpu_ns": 10421000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 1687394,
+   "wall_ns": 3954903,
+   "cpu_ns": 4284000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 46988844,
+   "wall_ns": 69794621,
+   "cpu_ns": 70626000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 78419445,
+   "wall_ns": 102395798,
+   "cpu_ns": 103326000,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 6220160,
+   "wall_ns": 13341667,
+   "cpu_ns": 13191999,
+   "rss_bytes": 10551296
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 6680045,
+   "wall_ns": 12460220,
+   "cpu_ns": 12337999,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 11903898,
+   "wall_ns": 17469305,
+   "cpu_ns": 18333000,
+   "rss_bytes": 10842112
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 35383511,
+   "wall_ns": 71949763,
+   "cpu_ns": 71719999,
+   "rss_bytes": 19443712
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 12970860,
+   "wall_ns": 132456517,
+   "cpu_ns": 132310999,
+   "rss_bytes": 70516736
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 12186754,
+   "wall_ns": 18971482,
+   "cpu_ns": 19752000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1218548742,
+   "wall_ns": 1288833920,
+   "cpu_ns": 1288527000,
+   "rss_bytes": 150310912
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 3275576,
+   "wall_ns": 34063247,
+   "cpu_ns": 33883000,
+   "rss_bytes": 20377600
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 415397,
+   "wall_ns": 5607154,
+   "cpu_ns": 5488000,
+   "rss_bytes": 5586944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 1454280,
+   "wall_ns": 3591846,
+   "cpu_ns": 3796999,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 1219837920,
+   "wall_ns": 1279130806,
+   "cpu_ns": 1278970000,
+   "rss_bytes": 254033920
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 17271681,
+   "wall_ns": 41749111,
+   "cpu_ns": 41463000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 15,
+   "time_ns": 589584,
+   "wall_ns": 5682128,
+   "cpu_ns": 5546000,
+   "rss_bytes": 5640192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 762296,
+   "wall_ns": 2610334,
+   "cpu_ns": 2493999,
+   "rss_bytes": 3334144
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 4569795,
+   "wall_ns": 10423728,
+   "cpu_ns": 10310999,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 15,
+   "time_ns": 21834437,
+   "wall_ns": 45403550,
+   "cpu_ns": 45169000,
+   "rss_bytes": 35614720
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 38095273,
+   "wall_ns": 65737791,
+   "cpu_ns": 65467000,
+   "rss_bytes": 20553728
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 15,
+   "time_ns": 2794450,
+   "wall_ns": 5199408,
+   "cpu_ns": 5497999,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 308999454,
+   "wall_ns": 348084432,
+   "cpu_ns": 347843000,
+   "rss_bytes": 50049024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 20783065,
+   "wall_ns": 27067443,
+   "cpu_ns": 28039000,
+   "rss_bytes": 10805248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 15,
+   "time_ns": 5436511,
+   "wall_ns": 12069386,
+   "cpu_ns": 11945999,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 25647681,
+   "wall_ns": 136396159,
+   "cpu_ns": 136276000,
+   "rss_bytes": 70610944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 15,
+   "time_ns": 22572291,
+   "wall_ns": 46887720,
+   "cpu_ns": 46620999,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 15,
+   "time_ns": 24234626,
+   "wall_ns": 43830964,
+   "cpu_ns": 43517000,
+   "rss_bytes": 35659776
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 892408,
+   "wall_ns": 2834004,
+   "cpu_ns": 2692000,
+   "rss_bytes": 3219456
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 15,
+   "time_ns": 3248877,
+   "wall_ns": 30973930,
+   "cpu_ns": 30850000,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 15,
+   "time_ns": 387235,
+   "wall_ns": 1693195,
+   "cpu_ns": 1586999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 15,
+   "time_ns": 6554203,
+   "wall_ns": 34617924,
+   "cpu_ns": 34519999,
+   "rss_bytes": 20271104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 675771,
+   "wall_ns": 2481276,
+   "cpu_ns": 2389999,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 16477580,
+   "wall_ns": 38705379,
+   "cpu_ns": 38595000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 12344927,
+   "wall_ns": 116576584,
+   "cpu_ns": 116446000,
+   "rss_bytes": 70615040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 395376,
+   "wall_ns": 5623061,
+   "cpu_ns": 5469000,
+   "rss_bytes": 5640192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 416078,
+   "wall_ns": 5231289,
+   "cpu_ns": 5112999,
+   "rss_bytes": 5636096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 5357025,
+   "wall_ns": 12091243,
+   "cpu_ns": 11980000,
+   "rss_bytes": 10539008
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 26434774,
+   "wall_ns": 49670049,
+   "cpu_ns": 49428000,
+   "rss_bytes": 35815424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 4548200,
+   "wall_ns": 11375776,
+   "cpu_ns": 11237000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 35733085,
+   "wall_ns": 72393783,
+   "cpu_ns": 72123000,
+   "rss_bytes": 19472384
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 78819654,
+   "wall_ns": 103300318,
+   "cpu_ns": 104084999,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 11729201,
+   "wall_ns": 19160677,
+   "cpu_ns": 19880000,
+   "rss_bytes": 10842112
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 590477,
+   "wall_ns": 2111628,
+   "cpu_ns": 2001999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 24093417,
+   "wall_ns": 48316768,
+   "cpu_ns": 48198000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 303844550,
+   "wall_ns": 344333243,
+   "cpu_ns": 344170999,
+   "rss_bytes": 49987584
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 1792943,
+   "wall_ns": 4422096,
+   "cpu_ns": 4671999,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 3563909,
+   "wall_ns": 33529774,
+   "cpu_ns": 33387000,
+   "rss_bytes": 20324352
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 38373980,
+   "wall_ns": 69651548,
+   "cpu_ns": 69409000,
+   "rss_bytes": 20537344
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 13945954,
+   "wall_ns": 20759083,
+   "cpu_ns": 21876000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 13213274,
+   "wall_ns": 139586918,
+   "cpu_ns": 139456000,
+   "rss_bytes": 70610944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 52831127,
+   "wall_ns": 78576775,
+   "cpu_ns": 79542000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 6175047,
+   "wall_ns": 13106987,
+   "cpu_ns": 12961999,
+   "rss_bytes": 10477568
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1228656376,
+   "wall_ns": 1300090396,
+   "cpu_ns": 1299787000,
+   "rss_bytes": 150310912
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 407925,
+   "wall_ns": 2376396,
+   "cpu_ns": 2209999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 3367951,
+   "wall_ns": 9505251,
+   "cpu_ns": 9399000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 321291225,
+   "wall_ns": 348649468,
+   "cpu_ns": 348394000,
+   "rss_bytes": 72589312
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1153048723,
+   "wall_ns": 1229063529,
+   "cpu_ns": 1228732000,
+   "rss_bytes": 149495808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 48886960,
+   "wall_ns": 72688582,
+   "cpu_ns": 73770999,
+   "rss_bytes": 36007936
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 32553776,
+   "wall_ns": 152365109,
+   "cpu_ns": 152026000,
+   "rss_bytes": 70610944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 5568134,
+   "wall_ns": 12766069,
+   "cpu_ns": 12608000,
+   "rss_bytes": 10678272
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 16,
+   "time_ns": 3128285,
+   "wall_ns": 5639287,
+   "cpu_ns": 6040000,
+   "rss_bytes": 2912256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 1010219,
+   "wall_ns": 6693880,
+   "cpu_ns": 6565000,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 16,
+   "time_ns": 7128279,
+   "wall_ns": 36325331,
+   "cpu_ns": 36220999,
+   "rss_bytes": 20262912
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 20607797,
+   "wall_ns": 25941007,
+   "cpu_ns": 26945000,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 1211984812,
+   "wall_ns": 1269441479,
+   "cpu_ns": 1269156999,
+   "rss_bytes": 254038016
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 683883,
+   "wall_ns": 2849911,
+   "cpu_ns": 2678000,
+   "rss_bytes": 3158016
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 16,
+   "time_ns": 3494156,
+   "wall_ns": 34917961,
+   "cpu_ns": 34790000,
+   "rss_bytes": 20262912
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 854288,
+   "wall_ns": 2759316,
+   "cpu_ns": 2625000,
+   "rss_bytes": 3137536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 16,
+   "time_ns": 13325686,
+   "wall_ns": 37077919,
+   "cpu_ns": 36972000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 16,
+   "time_ns": 283779485,
+   "wall_ns": 328441814,
+   "cpu_ns": 328190000,
+   "rss_bytes": 48828416
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 16,
+   "time_ns": 21633351,
+   "wall_ns": 44053995,
+   "cpu_ns": 43925999,
+   "rss_bytes": 35762176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 16,
+   "time_ns": 40086493,
+   "wall_ns": 56726208,
+   "cpu_ns": 56454000,
+   "rss_bytes": 19906560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 16,
+   "time_ns": 1686062,
+   "wall_ns": 4064316,
+   "cpu_ns": 4307999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 50458406,
+   "wall_ns": 73156825,
+   "cpu_ns": 73902000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 396067,
+   "wall_ns": 5073531,
+   "cpu_ns": 4957000,
+   "rss_bytes": 5640192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 1511382,
+   "wall_ns": 3742027,
+   "cpu_ns": 3974000,
+   "rss_bytes": 2977792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 23511302,
+   "wall_ns": 47180351,
+   "cpu_ns": 47057000,
+   "rss_bytes": 35500032
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 3264332,
+   "wall_ns": 35710850,
+   "cpu_ns": 35445000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 13190588,
+   "wall_ns": 20086075,
+   "cpu_ns": 21144999,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 894390,
+   "wall_ns": 2746973,
+   "cpu_ns": 2637999,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 828878,
+   "wall_ns": 5488529,
+   "cpu_ns": 5377000,
+   "rss_bytes": 5632000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1217490529,
+   "wall_ns": 1275217315,
+   "cpu_ns": 1274939000,
+   "rss_bytes": 253992960
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 48430650,
+   "wall_ns": 74792666,
+   "cpu_ns": 75660999,
+   "rss_bytes": 36007936
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 14426092,
+   "wall_ns": 132337079,
+   "cpu_ns": 131998999,
+   "rss_bytes": 70647808
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 4288627,
+   "wall_ns": 11568842,
+   "cpu_ns": 11418000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 23048565,
+   "wall_ns": 46623992,
+   "cpu_ns": 46481999,
+   "rss_bytes": 35471360
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 305365744,
+   "wall_ns": 343606415,
+   "cpu_ns": 343484000,
+   "rss_bytes": 50065408
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 665548,
+   "wall_ns": 2544165,
+   "cpu_ns": 2415999,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 13709204,
+   "wall_ns": 36746924,
+   "cpu_ns": 36635000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 302334921,
+   "wall_ns": 327028334,
+   "cpu_ns": 326774000,
+   "rss_bytes": 72708096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 592610,
+   "wall_ns": 2283903,
+   "cpu_ns": 2156000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 1675359,
+   "wall_ns": 3956970,
+   "cpu_ns": 4163000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 39604842,
+   "wall_ns": 66958656,
+   "cpu_ns": 66707999,
+   "rss_bytes": 20545536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 19909841,
+   "wall_ns": 26994841,
+   "cpu_ns": 27891999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 2455432,
+   "wall_ns": 4381444,
+   "cpu_ns": 4585000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 17,
+   "time_ns": 6721795,
+   "wall_ns": 12756175,
+   "cpu_ns": 12657000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 5722893,
+   "wall_ns": 12123454,
+   "cpu_ns": 12008999,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 39401294,
+   "wall_ns": 55627245,
+   "cpu_ns": 55517000,
+   "rss_bytes": 19922944
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 17,
+   "time_ns": 400802,
+   "wall_ns": 4888448,
+   "cpu_ns": 4794000,
+   "rss_bytes": 5578752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 17464419,
+   "wall_ns": 40555408,
+   "cpu_ns": 40445999,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 3142942,
+   "wall_ns": 9255722,
+   "cpu_ns": 9141000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 12636110,
+   "wall_ns": 17793592,
+   "cpu_ns": 18761000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 12404367,
+   "wall_ns": 114811313,
+   "cpu_ns": 114680999,
+   "rss_bytes": 70557696
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 6703009,
+   "wall_ns": 13197046,
+   "cpu_ns": 13052999,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 17,
+   "time_ns": 6787361,
+   "wall_ns": 36680564,
+   "cpu_ns": 36548000,
+   "rss_bytes": 20287488
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 3051569,
+   "wall_ns": 27127247,
+   "cpu_ns": 27013000,
+   "rss_bytes": 20324352
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 17,
+   "time_ns": 283943943,
+   "wall_ns": 328362529,
+   "cpu_ns": 328231000,
+   "rss_bytes": 48783360
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 668798,
+   "wall_ns": 2701839,
+   "cpu_ns": 2569000,
+   "rss_bytes": 3207168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 78905405,
+   "wall_ns": 102319294,
+   "cpu_ns": 103477000,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1249220432,
+   "wall_ns": 1320740386,
+   "cpu_ns": 1320546000,
+   "rss_bytes": 150437888
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 25352469,
+   "wall_ns": 50058740,
+   "cpu_ns": 49878999,
+   "rss_bytes": 35721216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 17,
+   "time_ns": 390387,
+   "wall_ns": 2045309,
+   "cpu_ns": 1888000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 17,
+   "time_ns": 26114447,
+   "wall_ns": 141976244,
+   "cpu_ns": 141730000,
+   "rss_bytes": 70713344
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 17,
+   "time_ns": 1141913369,
+   "wall_ns": 1221238667,
+   "cpu_ns": 1221031000,
+   "rss_bytes": 149454848
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 17,
+   "time_ns": 35090550,
+   "wall_ns": 72517354,
+   "cpu_ns": 72230999,
+   "rss_bytes": 19423232
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 18170985,
+   "wall_ns": 43593171,
+   "cpu_ns": 43365000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 1465423,
+   "wall_ns": 3884448,
+   "cpu_ns": 3917999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 84678147,
+   "wall_ns": 108665309,
+   "cpu_ns": 109350999,
+   "rss_bytes": 35811328
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 784020,
+   "wall_ns": 2845594,
+   "cpu_ns": 2706000,
+   "rss_bytes": 3153920
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1147353793,
+   "wall_ns": 1226463760,
+   "cpu_ns": 1226201000,
+   "rss_bytes": 149422080
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1203840900,
+   "wall_ns": 1275181359,
+   "cpu_ns": 1274809000,
+   "rss_bytes": 150462464
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 6298852,
+   "wall_ns": 13676548,
+   "cpu_ns": 13503000,
+   "rss_bytes": 10543104
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 25955178,
+   "wall_ns": 141280408,
+   "cpu_ns": 141013999,
+   "rss_bytes": 70602752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 35460043,
+   "wall_ns": 71663062,
+   "cpu_ns": 71232000,
+   "rss_bytes": 19439616
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 7065863,
+   "wall_ns": 13039590,
+   "cpu_ns": 12902000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 15090305,
+   "wall_ns": 140605157,
+   "cpu_ns": 140347999,
+   "rss_bytes": 70660096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 1713473,
+   "wall_ns": 4660669,
+   "cpu_ns": 4646000,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 3277443,
+   "wall_ns": 34713892,
+   "cpu_ns": 34594000,
+   "rss_bytes": 20316160
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 27394542,
+   "wall_ns": 50001633,
+   "cpu_ns": 49692000,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 19466037,
+   "wall_ns": 26192815,
+   "cpu_ns": 26980999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 18,
+   "time_ns": 23378792,
+   "wall_ns": 46442630,
+   "cpu_ns": 46221000,
+   "rss_bytes": 35840000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 18,
+   "time_ns": 305040648,
+   "wall_ns": 344330975,
+   "cpu_ns": 344041000,
+   "rss_bytes": 49909760
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 39028191,
+   "wall_ns": 55020394,
+   "cpu_ns": 54634000,
+   "rss_bytes": 19914752
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 48517790,
+   "wall_ns": 73389939,
+   "cpu_ns": 74443000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 407148,
+   "wall_ns": 5310248,
+   "cpu_ns": 5173000,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 863329,
+   "wall_ns": 2743217,
+   "cpu_ns": 2623000,
+   "rss_bytes": 3194880
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 11886678,
+   "wall_ns": 18518517,
+   "cpu_ns": 19433000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 570236,
+   "wall_ns": 2085768,
+   "cpu_ns": 1961999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 49103970,
+   "wall_ns": 74109529,
+   "cpu_ns": 75081000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 4134232,
+   "wall_ns": 11198699,
+   "cpu_ns": 11049000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 286396213,
+   "wall_ns": 330248599,
+   "cpu_ns": 330097000,
+   "rss_bytes": 48775168
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 3105816,
+   "wall_ns": 30889280,
+   "cpu_ns": 30604000,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 41966569,
+   "wall_ns": 71562920,
+   "cpu_ns": 71312999,
+   "rss_bytes": 20545536
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 18,
+   "time_ns": 2496210,
+   "wall_ns": 4723212,
+   "cpu_ns": 4932000,
+   "rss_bytes": 2912256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 12889967,
+   "wall_ns": 36194354,
+   "cpu_ns": 36084000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 441327,
+   "wall_ns": 5263765,
+   "cpu_ns": 5144999,
+   "rss_bytes": 5607424
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 3622625,
+   "wall_ns": 9777701,
+   "cpu_ns": 9677000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 18,
+   "time_ns": 5451528,
+   "wall_ns": 12041914,
+   "cpu_ns": 11923000,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 386093,
+   "wall_ns": 1745280,
+   "cpu_ns": 1635000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 18,
+   "time_ns": 705652,
+   "wall_ns": 2459933,
+   "cpu_ns": 2360000,
+   "rss_bytes": 3104768
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 11705885,
+   "wall_ns": 18264260,
+   "cpu_ns": 19266000,
+   "rss_bytes": 10711040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 18,
+   "time_ns": 836497,
+   "wall_ns": 6071618,
+   "cpu_ns": 5951000,
+   "rss_bytes": 5595136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 305023045,
+   "wall_ns": 331942148,
+   "cpu_ns": 331694999,
+   "rss_bytes": 72687616
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 24653225,
+   "wall_ns": 48167040,
+   "cpu_ns": 47864000,
+   "rss_bytes": 35614720
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 18,
+   "time_ns": 1223787212,
+   "wall_ns": 1278968133,
+   "cpu_ns": 1278710000,
+   "rss_bytes": 253956096
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 18,
+   "time_ns": 12373727,
+   "wall_ns": 118351964,
+   "cpu_ns": 118029000,
+   "rss_bytes": 70656000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 18,
+   "time_ns": 6559696,
+   "wall_ns": 34826427,
+   "cpu_ns": 34645000,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 580173,
+   "wall_ns": 2204868,
+   "cpu_ns": 2053999,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1142726708,
+   "wall_ns": 1222615495,
+   "cpu_ns": 1222454000,
+   "rss_bytes": 149483520
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 37813790,
+   "wall_ns": 53675614,
+   "cpu_ns": 53500000,
+   "rss_bytes": 19906560
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 5641094,
+   "wall_ns": 11392610,
+   "cpu_ns": 11283999,
+   "rss_bytes": 10547200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 5433420,
+   "wall_ns": 11874754,
+   "cpu_ns": 11750000,
+   "rss_bytes": 10625024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 4335362,
+   "wall_ns": 9737494,
+   "cpu_ns": 9618000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 3107650,
+   "wall_ns": 28797219,
+   "cpu_ns": 28672999,
+   "rss_bytes": 20324352
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 19947494,
+   "wall_ns": 25536433,
+   "cpu_ns": 26527000,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1206750989,
+   "wall_ns": 1277901512,
+   "cpu_ns": 1277109000,
+   "rss_bytes": 150441984
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 766018,
+   "wall_ns": 3154034,
+   "cpu_ns": 2975000,
+   "rss_bytes": 3268608
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 13749267,
+   "wall_ns": 20566859,
+   "cpu_ns": 21460000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 22576736,
+   "wall_ns": 47980393,
+   "cpu_ns": 47837000,
+   "rss_bytes": 35713024
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 79146759,
+   "wall_ns": 100329066,
+   "cpu_ns": 101394000,
+   "rss_bytes": 35971072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 287065008,
+   "wall_ns": 335645796,
+   "cpu_ns": 335369000,
+   "rss_bytes": 48799744
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 391622,
+   "wall_ns": 5160298,
+   "cpu_ns": 5030000,
+   "rss_bytes": 5644288
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 35526520,
+   "wall_ns": 72073834,
+   "cpu_ns": 71849000,
+   "rss_bytes": 19468288
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 12398803,
+   "wall_ns": 120334842,
+   "cpu_ns": 120216999,
+   "rss_bytes": 70619136
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 26155913,
+   "wall_ns": 142529279,
+   "cpu_ns": 142359000,
+   "rss_bytes": 70705152
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 12979618,
+   "wall_ns": 123467996,
+   "cpu_ns": 123298999,
+   "rss_bytes": 70586368
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 12910268,
+   "wall_ns": 36604994,
+   "cpu_ns": 36336000,
+   "rss_bytes": 33751040
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 404127,
+   "wall_ns": 2000040,
+   "cpu_ns": 1875000,
+   "rss_bytes": 1245184
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 1212449921,
+   "wall_ns": 1266992327,
+   "cpu_ns": 1266510000,
+   "rss_bytes": 253984768
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 24498023,
+   "wall_ns": 48404351,
+   "cpu_ns": 48117000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 304893513,
+   "wall_ns": 343168441,
+   "cpu_ns": 343014999,
+   "rss_bytes": 49897472
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 1623071,
+   "wall_ns": 3929839,
+   "cpu_ns": 4107999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 2727633,
+   "wall_ns": 5262725,
+   "cpu_ns": 5532000,
+   "rss_bytes": 3203072
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "L",
+   "round": 19,
+   "time_ns": 22516544,
+   "wall_ns": 47426922,
+   "cpu_ns": 47170000,
+   "rss_bytes": 35708928
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 408616,
+   "wall_ns": 5373906,
+   "cpu_ns": 5233999,
+   "rss_bytes": 5632000
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "L",
+   "round": 19,
+   "time_ns": 48428515,
+   "wall_ns": 71773841,
+   "cpu_ns": 72501000,
+   "rss_bytes": 35745792
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 6547640,
+   "wall_ns": 38176753,
+   "cpu_ns": 37752999,
+   "rss_bytes": 20275200
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent3",
+   "size": "M",
+   "round": 19,
+   "time_ns": 3251588,
+   "wall_ns": 31770311,
+   "cpu_ns": 31527000,
+   "rss_bytes": 20320256
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 304836929,
+   "wall_ns": 328361082,
+   "cpu_ns": 328065000,
+   "rss_bytes": 72712192
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 772345,
+   "wall_ns": 2775569,
+   "cpu_ns": 2649000,
+   "rss_bytes": 3088384
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent2",
+   "size": "S",
+   "round": 19,
+   "time_ns": 680114,
+   "wall_ns": 2498850,
+   "cpu_ns": 2388000,
+   "rss_bytes": 3141632
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 1466140,
+   "wall_ns": 3860514,
+   "cpu_ns": 4071999,
+   "rss_bytes": 3108864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "M",
+   "round": 19,
+   "time_ns": 13019397,
+   "wall_ns": 19815864,
+   "cpu_ns": 20898000,
+   "rss_bytes": 10579968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "go-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 50834126,
+   "wall_ns": 75657903,
+   "cpu_ns": 76610000,
+   "rss_bytes": 35876864
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rust-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 6184963,
+   "wall_ns": 12829731,
+   "cpu_ns": 12684999,
+   "rss_bytes": 10674176
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent1",
+   "size": "M",
+   "round": 19,
+   "time_ns": 3125296,
+   "wall_ns": 8088761,
+   "cpu_ns": 7958000,
+   "rss_bytes": 8585216
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "cpp-agent1",
+   "size": "S",
+   "round": 19,
+   "time_ns": 1082370,
+   "wall_ns": 6551220,
+   "cpu_ns": 6437999,
+   "rss_bytes": 5459968
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "python-agent3",
+   "size": "S",
+   "round": 19,
+   "time_ns": 39042771,
+   "wall_ns": 67826702,
+   "cpu_ns": 67601000,
+   "rss_bytes": 20533248
+  },
+  {
+   "algo": "06-chacha20",
+   "impl": "rattle-agent2",
+   "size": "L",
+   "round": 19,
+   "time_ns": 17010318,
+   "wall_ns": 38688007,
+   "cpu_ns": 38587000,
+   "rss_bytes": 33751040
+  }
+ ]
+}

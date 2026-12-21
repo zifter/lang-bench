@@ -8,7 +8,7 @@
 # lang-bench
 
 **Rattle vs C++, Rust, Go and Python: the same algorithms, idiomatic code side by side, checked against
-independent references, timed on cloud x86, and written again from scratch by Claude Code.**
+task references, timed on cloud x86, and written again from scratch by Claude Code.**
 
 [![check](https://github.com/zifter/lang-bench/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/zifter/lang-bench/actions/workflows/check.yml)
 [![links](https://github.com/zifter/lang-bench/actions/workflows/links.yml/badge.svg?branch=main)](https://github.com/zifter/lang-bench/actions/workflows/links.yml)
@@ -20,12 +20,11 @@ independent references, timed on cloud x86, and written again from scratch by Cl
 ![Rattle research preview](https://img.shields.io/badge/Rattle-research%20preview-e3241b)
 
 The same algorithms in C++, Rust, Go, Python and [Rattle](https://github.com/anthropics/rattle), each written
-the way that language's developers would write it, checked against independent references and timed on several
+the way that language's developers would write it, checked against task references and timed on several
 x86 cloud machines. A second experiment has an AI agent (Claude Code) write each algorithm in each language from
 the same stub, and measures how long it takes, how many tokens it uses and whether the result is correct.
 
-<!-- TODO(article): link the write-up with interactive charts here, in CITATION.cff and as the
-     repository homepage once it is published. Until then it is unlisted: do not link it. -->
+The write-up with interactive charts: [zifter.dev/posts/lang-bench](https://zifter.dev/posts/lang-bench/).
 
 **Rattle is a research preview**: Anthropic publishes it as unmaintained and not security audited, and builds only
 for x86-64 Linux. Read [What Rattle proves here](#what-rattle-proves-here) before drawing conclusions from it.
@@ -36,25 +35,31 @@ for x86-64 Linux. Read [What Rattle proves here](#what-rattle-proves-here) befor
 
 ## What we found
 
-> [!NOTE]
-> **Preliminary.** Four passes on three Google Cloud machine types (c4-standard-8 twice, c4d-standard-8,
-> c3-standard-8), 20 December 2026: the median of 5 runs at the largest size, as ratios to the fastest
-> implementation in the same pass. Rattle and the agent experiment are not in these numbers yet. This section
-> will be replaced by the final results; the raw data is in [`results/`](results/).
+Three Google Cloud machine types (c4-standard-8, c4d-standard-8, c3-standard-8), 20 December 2026: 10 warm-up and
+20 measured runs per implementation and size, the median at the largest size, ranges over the three machines.
+[`results/CLAIMS.md`](results/CLAIMS.md) lists every number with the file it comes from.
 
+- **Proved Rattle ran at about the speed of Rust.** Rattle's time relative to Rust's: sieve 0.91–0.97, Base64
+  1.02–1.03, n-body 0.93–1.17, ChaCha20 0.98–1.01, inflate 0.87–0.96. On binary trees and k-nucleotide it is
+  0.42–0.58. Most of the gap is already present when Rattle compiles the original Rust source, without contracts;
+  the experiments do not isolate the effect of proofs. Single swaps in Rust move it most of the way: substituting
+  mimalloc, an allocator of similar design to Rattle's, closes 81% of
+  the binary-trees gap on Intel and 66% on AMD; a port of Rattle's default hash function (not resistant to hash
+  flooding) closes 82% of the k-nucleotide gap on Intel and overtakes Rattle on AMD
+  ([experiments/why-rattle-fast](experiments/why-rattle-fast)). What the proofs contribute to speed is not measured.
+- **Anthropic's verified inflate was 1.34–1.78× faster than libdeflate** in this harness, on three files and three
+  CPUs, and 1.30–1.62× in Anthropic's own benchmark, rerun once per machine type on their tuning files
+  ([results/anthropic-zlib-benchmark](results/anthropic-zlib-benchmark)).
 - **Python spans three orders of magnitude.** From 1.1–1.3× the fastest on the sieve, where slice assignment
-  runs in C, to 610–740× on ChaCha20, where every 32-bit operation goes through the interpreter. The same sieve
-  with plain loops is 7.5–24×.
-- **The idiomatic C++ k-nucleotide is the outlier among compiled languages.** With `std::unordered_map` it is
-  2.2–2.7× behind Rust and Go, and Python's `Counter` is only 1.2–1.3× behind it.
-- **Bounds checks cost something, but not much.** The Rust Base64 decoder with plain indices is 21–25% slower
-  than the same code with `get_unchecked`; the idiomatic Rust solution is 2–8% behind it.
-- **Rust is fastest on floating point.** On n-body, C++ is 1.3–1.4× and Go 1.6–1.9× behind it. On binary
-  trees Rust and Go are level and C++ is 1.2–1.3× behind.
-- **Rattle:** _TODO after the Rattle runs: runtime against the others, and what the proofs cost in code and
-  build time._
-- **Claude Code writing each one:** _TODO after the agent runs: pass rate, time and tokens per language,
-  and how the agent's code compares with the hand-written solutions._
+  runs in C, to 610–740× on ChaCha20, where every 32-bit operation goes through the interpreter.
+- **The idiomatic C++ k-nucleotide is the outlier among compiled languages.** C++ using `std::unordered_map`
+  takes 2.1–2.7× Rust's time.
+- **Claude Code (Opus 5.5, effort medium) passed the judge in 84 of 84 C++, Rust, Go and Python runs and 17 of
+  21 Rattle runs.** In all four failed Rattle runs the agent had met a denied shell command and said the shell was
+  blocked; the cause was not isolated. A passing Rattle run took a median 3.5× the time and 4.2× the cost
+  (API-equivalent) of the same task in Rust. One passing Go run was still wrong on the larger benchmark files,
+  which the per-run output check caught. A follow-up with Claude Fable 5.2 at effort high on the Rattle sieve
+  passed 3 of 3, at about 35 minutes and $26 (API-equivalent) per run.
 
 ## Quick start
 
@@ -147,7 +152,8 @@ the shared harness, the same in spirit in every language.
 | Rattle | commit `3237c1496bb7` of github.com/anthropics/rattle | `rattle_binary(o3 = True)`, proofs checked |
 
 All x86 runs use one common instruction set, x86-64-v3 (AVX2, BMI2, FMA), so the same binary would run on every
-machine type; no `-march=native`.
+machine type; no `-march=native`. One extra series rebuilds C, C++, Go and Rust for x86-64-v4 (AVX-512) for
+07-inflate only (`LANG_BENCH_ISA=v4`); Rattle and Python binaries do not change with it.
 
 ## Run the benchmark
 
@@ -184,8 +190,10 @@ behaviour. CPU time (user + sys) is recorded next to wall time, so work on other
 
 `./run-agent.sh ALGO LANG [REPEAT]` copies the language folder's stub, `PROMPT.md`, the public tests and a checker
 into a fresh task folder, runs Claude Code headless there (`claude -p`, fixed model and effort, tools limited to
-reading and editing files in the folder and running `./check.sh`, no web tools), logs every DNS query and TCP
-connection, then judges the result from a pristine copy: public and hidden tests with a fresh random seed, a clean
+reading and editing files in the folder and running `./check.sh` by configuration, no web tools; Claude Code still runs some read-only shell commands such
+as `cat` and `ls` on its own, and `metrics.json` counts them), captures outgoing TCP SYN packets and UDP port 53
+(DNS) traffic on the VM (flags for unexpected DNS names and network-fetch command patterns; not complete network
+monitoring), then judges the result from a pristine copy: public and hidden tests with a fresh random seed, a clean
 rebuild, proofs for Rattle, and a check that only the `ALGORITHM` region changed. The run folder gets the solution,
 a sanitized transcript and `metrics.json` (status, wall time, turns, tool calls, `check.sh` runs, tokens, the
 API-price equivalent, rate-limit waits, network summary).
@@ -196,8 +204,16 @@ toolchains, the checks and the judge.
 
 ## What Rattle proves here
 
-TODO after the Rattle runs: per algorithm, the contract of each function, what the proofs cover (memory safety,
-no overflow, no out-of-bounds index, termination, functional correctness against a spec) and what they don't.
+| Algorithm | Memory safety, no UB (whole executable) | Algorithm function terminates without panicking | Functional correctness |
+|---|---|---|---|
+| sieve, base64, nbody | yes | yes, `#[total]`, under its preconditions | no |
+| chacha20 | yes | yes, `#[total]`; the cipher's 32-bit additions are written as wrapping additions | no |
+| binary-trees | yes | no (an `assert` limits the depth; counters wrap) | no |
+| k-nucleotide | yes | no | no |
+| inflate (ours) | yes | no (malformed input returns `None`, but the code is not total) | no |
+| inflate (`rattle-anthropic`, Anthropic's) | yes | yes, `#![total]` | yes, within the model: what a reference decoder written from the RFCs returns, when the output fits the caller's buffer |
+
+The `main` of each program reads files and may stop with an error; "total" covers the algorithm functions.
 The trusted base is Rattle's own list: the front end that lowers source to MIR, AnTT, the x86 and Linux model
 (tested against real machines, not proved), and the toolchain binary itself. See the Rattle repository's
 README and `rattle/docs/THREAT_MODEL.md`.
@@ -208,23 +224,30 @@ In short; the details are in [Run the benchmark](#run-the-benchmark) and
 [Run the agent experiment](#run-the-agent-experiment).
 
 - **Correct first.** Every implementation must pass the public tests and hidden tests from a fixed seed before
-  anything is timed, and every timed run's output is checked against an independent reference. A wrong answer
-  fails the whole benchmark.
+  anything is timed, and every timed run's output is checked against the task's reference, byte for byte except
+  n-body (two energies to an absolute tolerance of 1e-8). The inflate reference and the `python-stdlib` variant
+  both use CPython's `zlib`. A wrong answer fails the whole benchmark.
 - **Time the algorithm, not the I/O.** Each program measures only the call between `BEGIN ALGORITHM` and
   `END ALGORITHM` and reports it as `time_ns`. Wall time, CPU time and peak RSS are recorded next to it.
 - **Fresh processes, shuffled order.** Warm-up rounds, then measured rounds; in each round every job runs once
   in a fresh process, in an order shuffled with a fixed seed, so drift of the machine spreads over all jobs.
 - **One instruction set everywhere.** x86-64-v3 for every compiled language, no `-march=native`, so the same
-  binary runs on every machine type.
+  binary runs on every machine type; the only exception is the labelled x86-64-v4 series for 07-inflate.
 - **The agent gets the same task in every language.** The same stub and prompt template for every language,
-  file access only inside its task folder, only `./check.sh` to run, no web; then a judge reruns the tests with a
-  fresh seed on a pristine copy and checks that only the algorithm region changed.
+  permissions configured for file access inside its task folder and `./check.sh` as the only shell command (Claude
+  Code also ran some read-only commands on its own), no web tools, outgoing TCP SYN and DNS traffic captured on the
+  VM (flags for unexpected DNS names and network-fetch command patterns; not complete network monitoring); then a judge reruns the tests with a fresh seed
+  on a pristine copy and checks that only the algorithm region changed.
 
 ## Reproducibility
 
-- **Pinned toolchains.** [`tools/install-toolchains.sh`](tools/install-toolchains.sh) installs exact versions and
-  checks every download against its SHA-256; the [`Dockerfile`](Dockerfile) wraps it. Rattle is built from a
-  pinned commit by [`tools/install-rattle.sh`](tools/install-rattle.sh).
+- **Pinned toolchains.** [`tools/install-toolchains.sh`](tools/install-toolchains.sh) installs exact versions. It
+  checks the LLVM, Go and uv downloads and the libdeflate, zlib and zlib-ng archives against pinned SHA-256 sums;
+  it fetches rustup without such a check and leaves installing Rust and CPython to rustup and uv. The
+  [`Dockerfile`](Dockerfile) wraps it. Rattle is built from a
+  pinned commit by [`tools/install-rattle.sh`](tools/install-rattle.sh), which also fetches Bazelisk and rustup
+  without a hash check; set `RATTLE_HOME` (for example `export RATTLE_HOME="$HOME/rattle"`) or the harness skips
+  Rattle.
 - **Pinned inputs.** Inputs are generated from fixed seeds and every fixture's SHA-256 is in
   `<algo>/tests/SHA256SUMS`, so a change in a generator, or in Python's `random`, is caught instead of
   silently changing the benchmark.

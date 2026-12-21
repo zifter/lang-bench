@@ -1,0 +1,152 @@
+// BEGIN ALGORITHM
+// Initial conditions (Benchmarks Game): x, y, z in AU; vx, vy, vz in AU/day (multiply by DAYS_PER_YEAR);
+// mass in solar masses (multiply by SOLAR_MASS). The Sun is at rest at the origin with mass 1.
+const SOLAR_MASS: f64 = 4.0 * 3.141592653589793 * 3.141592653589793;
+const DAYS_PER_YEAR: f64 = 365.24;
+const PLANETS: [[f64; 7]; 4] = [
+    [4.84143144246472090e+00, -1.16032004402742839e+00, -1.03622044471123109e-01, 1.66007664274403694e-03, 7.69901118419740425e-03, -6.90460016972063023e-05, 9.54791938424326609e-04], // Jupiter
+    [8.34336671824457987e+00, 4.12479856412430479e+00, -4.03523417114321381e-01, -2.76742510726862411e-03, 4.99852801234917238e-03, 2.30417297573763929e-05, 2.85885980666130812e-04], // Saturn
+    [1.28943695621391310e+01, -1.51111514016986312e+01, -2.23307578892655734e-01, 2.96460137564761618e-03, 2.37847173959480950e-03, -2.96589568540237556e-05, 4.36624404335156298e-05], // Uranus
+    [1.53796971148509165e+01, -2.59193146099879641e+01, 1.79258772950371181e-01, 2.68067772490389322e-03, 1.62824170038242295e-03, -9.51592254519715870e-05, 5.15138902046611451e-05], // Neptune
+];
+
+// Arithmetic is done in `MaybeNan<f64>`: its operators carry no "result isn't NaN" goal, which could not be
+// proved for an arbitrary number of steps (the arithmetic is the same IEEE binary64 arithmetic as on `f64`).
+use std::num::MaybeNan;
+
+type F = MaybeNan<f64>;
+
+#[derive(Drop)]
+struct Body {
+    x: F,
+    y: F,
+    z: F,
+    vx: F,
+    vy: F,
+    vz: F,
+    m: F,
+}
+
+#[total]
+fn planet(p: [f64; 7]) -> Body {
+    let [x, y, z, vx, vy, vz, m] = p;
+    let dpy = MaybeNan::new(DAYS_PER_YEAR);
+    Body {
+        x: MaybeNan::new(x),
+        y: MaybeNan::new(y),
+        z: MaybeNan::new(z),
+        vx: MaybeNan::new(vx) * dpy,
+        vy: MaybeNan::new(vy) * dpy,
+        vz: MaybeNan::new(vz) * dpy,
+        m: MaybeNan::new(m) * MaybeNan::new(SOLAR_MASS),
+    }
+}
+
+/// Kinetic energy of one body.
+#[total]
+#[inline(always)]
+fn kinetic(b: &Body) -> F {
+    MaybeNan::new(0.5) * b.m * (b.vx * b.vx + b.vy * b.vy + b.vz * b.vz)
+}
+
+/// Potential energy of one pair (positive; subtracted by the caller).
+#[total]
+#[inline(always)]
+fn potential(a: &Body, b: &Body) -> F {
+    let dx = a.x - b.x;
+    let dy = a.y - b.y;
+    let dz = a.z - b.z;
+    a.m * b.m / (dx * dx + dy * dy + dz * dz).sqrt()
+}
+
+#[total]
+fn energy(s: &Body, j: &Body, t: &Body, u: &Body, n: &Body) -> F {
+    let k = kinetic(s) + kinetic(j) + kinetic(t) + kinetic(u) + kinetic(n);
+    let p = potential(s, j) + potential(s, t) + potential(s, u) + potential(s, n)
+        + potential(j, t) + potential(j, u) + potential(j, n)
+        + potential(t, u) + potential(t, n)
+        + potential(u, n);
+    k - p
+}
+
+/// Velocity update for one pair, with dt = 0.01.
+#[total]
+#[inline(always)]
+fn interact(a: &mut Body, b: &mut Body) {
+    let dx = a.x - b.x;
+    let dy = a.y - b.y;
+    let dz = a.z - b.z;
+    let d2 = dx * dx + dy * dy + dz * dz;
+    let mag = MaybeNan::new(0.01) / (d2 * d2.sqrt());
+    let bm = b.m * mag;
+    let am = a.m * mag;
+    a.vx = a.vx - dx * bm;
+    a.vy = a.vy - dy * bm;
+    a.vz = a.vz - dz * bm;
+    b.vx = b.vx + dx * am;
+    b.vy = b.vy + dy * am;
+    b.vz = b.vz + dz * am;
+}
+
+/// Position update for one body, with dt = 0.01.
+#[total]
+#[inline(always)]
+fn drift(b: &mut Body) {
+    let dt = MaybeNan::new(0.01);
+    b.x = b.x + dt * b.vx;
+    b.y = b.y + dt * b.vy;
+    b.z = b.z + dt * b.vz;
+}
+
+#[total]
+fn advance(s: &mut Body, j: &mut Body, t: &mut Body, u: &mut Body, n: &mut Body, steps: u64) {
+    for _ in 0..steps {
+        interact(s, j);
+        interact(s, t);
+        interact(s, u);
+        interact(s, n);
+        interact(j, t);
+        interact(j, u);
+        interact(j, n);
+        interact(t, u);
+        interact(t, n);
+        interact(u, n);
+        drift(s);
+        drift(j);
+        drift(t);
+        drift(u);
+        drift(n);
+    }
+}
+
+/// Set up the system, offset the Sun's momentum, and return the energy before and after `steps` steps of dt = 0.01.
+#[total]
+pub fn simulate(steps: u64) -> (f64, f64) {
+    let [pj, pt, pu, pn] = PLANETS;
+    let mut j = planet(pj);
+    let mut t = planet(pt);
+    let mut u = planet(pu);
+    let mut n = planet(pn);
+
+    // Offset the Sun's momentum so that the total momentum is zero.
+    let px = j.vx * j.m + t.vx * t.m + u.vx * u.m + n.vx * n.m;
+    let py = j.vy * j.m + t.vy * t.m + u.vy * u.m + n.vy * n.m;
+    let pz = j.vz * j.m + t.vz * t.m + u.vz * u.m + n.vz * n.m;
+    let sm = MaybeNan::new(SOLAR_MASS);
+    let zero = MaybeNan::new(0.0);
+    let mut s = Body {
+        x: zero,
+        y: zero,
+        z: zero,
+        vx: zero - px / sm,
+        vy: zero - py / sm,
+        vz: zero - pz / sm,
+        m: sm,
+    };
+
+    let before = energy(&s, &j, &t, &u, &n);
+    advance(&mut s, &mut j, &mut t, &mut u, &mut n, steps);
+    let after = energy(&s, &j, &t, &u, &n);
+    (before.get(), after.get())
+}
+// END ALGORITHM

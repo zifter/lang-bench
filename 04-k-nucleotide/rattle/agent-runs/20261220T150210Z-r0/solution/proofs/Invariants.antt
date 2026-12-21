@@ -1,0 +1,32 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use
+    algorithm-count-given, algorithm-impl-Counts-add-given, algorithm-impl-Counts-get-given,
+    algorithm-impl-Counts-with_room-given
+from RattleGenerated.Prelude use length, ℕ, ◌+◌, ◌-◌, ◌<◌, ◌^◌, ◌≡◌, ◌≤◌
+
+abbrev pub algorithm-impl-Counts-with_room {𝓁} : algorithm-impl-Counts-with_room-given {𝓁, _}
+algorithm-impl-Counts-with_room = record {
+  loop-bits = λ now. (1 ≤ now.bits) × (now.bits ≤ 63);
+  loop-bits-measure = λ now. 63 - now.bits;
+}
+
+abbrev pub algorithm-impl-Counts-add {𝓁} : algorithm-impl-Counts-add-given {𝓁, _}
+algorithm-impl-Counts-add = record {
+  probe = λ now.
+    (now.self.old.slots ≡ now.args.self.old.slots) × (now.self.old.mask ≡ now.args.self.old.mask)
+    × (now.self.old.direct ≡ now.args.self.old.direct)
+    × (now.self.old.added ≡ now.args.self.old.added + 1)
+    × (now.mask ≡ now.args.self.old.mask) × (now.i ≤ now.mask);
+}
+
+abbrev pub algorithm-impl-Counts-get {𝓁} : algorithm-impl-Counts-get-given {𝓁, _}
+algorithm-impl-Counts-get = record {
+  probe = λ now. now.i ≤ now.self.now.mask;
+}
+
+abbrev pub algorithm-count {𝓁} : algorithm-count-given {𝓁, _}
+algorithm-count = record {
+  loop-i = λ now. (now.i-end ≡ length now.dna.now) × (now.table.added ≤ now.i);
+}

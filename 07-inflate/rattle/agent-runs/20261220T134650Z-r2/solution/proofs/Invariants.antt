@@ -1,0 +1,96 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.main.crate.given use
+    algorithm-impl-Bits-refill_slow-given, algorithm-build-given, algorithm-copy_match-given,
+    algorithm-decode-given, algorithm-inflate_block-given, algorithm-read_dynamic-given,
+    algorithm-fixed_tables-given, algorithm-inflate-given
+from Rattle.main.specs use unread
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use
+    Bool, Err, List, None, Ok, Option, Result, Some, [], bit_and, bit_or, bit_xor, cond, drop, eqb, false,
+    inl, inr, leb, length, ltb, max, min, not, pos, refl, take, true, ℕ, ℤ, ⊤, ◌%◌, ◌&&◌, ◌*◌, ◌*ℤ◌, ◌++◌,
+    ◌+◌, ◌+ℤ◌, ◌-◌, ◌-ℤ◌, ◌/◌, ◌<◌, ◌<ℤ◌, ◌>◌, ◌^◌, ◌||◌, ◌↔◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≤ℤ◌, ◌≥◌, ◌⊎◌
+
+abbrev pub algorithm-impl-Bits-refill_slow {𝓁} : algorithm-impl-Bits-refill_slow-given {𝓁, _}
+algorithm-impl-Bits-refill_slow = record {
+  bytes = λ now. (now.self.old.cnt ≤ 63) × (now.self.old.pos ≤ length now.data.now)
+    × (now.args.self.old.over ≤ 8)
+    × (8 * now.self.old.over + now.args.self.old.cnt ≤ 8 * now.args.self.old.over + now.self.old.cnt)
+    × (unread (length now.data.now) now.self.old.pos now.self.old.over now.self.old.cnt
+        ≡ unread (length now.data.now) now.args.self.old.pos now.args.self.old.over now.args.self.old.cnt);
+  bytes-measure = λ now. 56 - now.self.cnt;
+}
+
+abbrev pub algorithm-build {𝓁} : algorithm-build-given {𝓁, _}
+algorithm-build = record {
+  loop-l = λ now. ⊤;
+  lengths = λ now. (1 ≤ now.len) × (now.len ≤ 16);
+  codes = λ now. (now.n ≡ length now.lens.now) × (now.n ≤ 320);
+  longest = λ now. (now.n ≡ length now.lens.now) × (now.n ≤ 320);
+  loop-x = λ now. ⊤;
+  links = λ now. (now.psize ≤ now.offset) × (now.offset ≤ length now.table.old) × (length now.table.old ≤ 65536)
+    × (now.psize ≤ length now.table.old);
+  loop-x-then-m-pbits = λ now. ⊤;
+  fill = λ now. (now.n ≡ length now.lens.now) × (now.n ≤ 320) × (now.psize ≤ length now.table.old) × (1 ≤ now.pbits);
+  primary = λ now. (1 ≤ now.step) × (now.step < 2 ^ 32) × (now.psize ≤ length now.table.old);
+  secondary = λ now. (1 ≤ now.step) × (now.step < 2 ^ 32) × (now.size < 2 ^ 32) × (now.base < 2 ^ 32);
+  lengths-measure = λ now. 16 - now.len;
+  codes-measure = λ now. now.n - now.i;
+  longest-measure = λ now. now.n - now.i;
+  links-measure = λ now. now.psize - now.p;
+  fill-measure = λ now. now.n - now.i;
+  primary-measure = λ now. now.psize - now.j;
+  secondary-measure = λ now. now.size - now.j;
+}
+
+abbrev pub algorithm-copy_match {𝓁} : algorithm-copy_match-given {𝓁, _}
+algorithm-copy_match = record {
+  chunks16 = λ now. (now.end + 15 ≤ length now.out.old) × (16 ≤ now.d) × (now.d ≤ now.k);
+  head = λ now. (now.end + 15 ≤ length now.out.old) × (now.first ≡ now.op + 8) × (now.k ≤ now.first) × (now.op + 8 ≤ now.end + 15)
+    × (1 ≤ now.d) × (now.d ≤ now.k) × (now.d ≤ now.op) × (now.op ≤ now.k) × (now.d < 8);
+  period = λ now. (now.end + 15 ≤ length now.out.old) × (now.k ≡ now.op + 8) × (now.d ≤ now.op)
+    × (1 ≤ now.d) × (now.d ≤ now.wide) × (now.wide < now.d + 8);
+  chunks8 = λ now. (now.end + 15 ≤ length now.out.old) × (8 ≤ now.d) × (now.d ≤ now.k);
+  chunks16-measure = λ now. now.end - now.k;
+  head-measure = λ now. now.first - now.k;
+  period-measure = λ now. 8 - now.wide;
+  chunks8-measure = λ now. now.end - now.k;
+}
+
+abbrev pub algorithm-decode {𝓁} : algorithm-decode-given {𝓁, _}
+algorithm-decode = record {
+  symbols = λ now. (now.br.old.cnt ≤ 64) × (now.br.old.pos ≤ length now.data.now)
+    × (now.o + 274 ≤ length now.out.old)
+    × (unread (length now.data.now) now.br.old.pos now.br.old.over now.br.old.cnt
+        ≤ unread (length now.data.now) now.args.br.old.pos now.args.br.old.over now.args.br.old.cnt);
+  symbols-measure = λ now. unread (length now.data) now.br.pos now.br.over now.br.cnt;
+}
+
+abbrev pub algorithm-inflate_block {𝓁} : algorithm-inflate_block-given {𝓁, _}
+algorithm-inflate_block = record {
+  grow = λ now. (now.br.old.cnt ≤ 64) × (now.br.old.pos ≤ length now.data.now)
+    × (unread (length now.data.now) now.br.old.pos now.br.old.over now.br.old.cnt
+        ≤ unread (length now.data.now) now.args.br.old.pos now.args.br.old.over now.args.br.old.cnt);
+  grow-measure = λ now. unread (length now.data) now.br.pos now.br.over now.br.cnt;
+}
+
+abbrev pub algorithm-read_dynamic {𝓁} : algorithm-read_dynamic-given {𝓁, _}
+algorithm-read_dynamic = record {
+  clens = λ now. (now.br.old.cnt ≤ 64) × (now.br.old.pos ≤ length now.data.now) × (now.i ≤ 19)
+    × (unread (length now.data.now) now.br.old.pos now.br.old.over now.br.old.cnt
+        ≤ unread (length now.data.now) now.args.br.old.pos now.args.br.old.over now.args.br.old.cnt);
+  clens-measure = λ now. 19 - now.i;
+  lens = λ now. (now.br.old.cnt ≤ 64) × (now.br.old.pos ≤ length now.data.now) × (now.i ≤ now.total)
+    × (now.hlit ≤ now.total) × (now.total ≤ 320)
+    × (unread (length now.data.now) now.br.old.pos now.br.old.over now.br.old.cnt
+        ≤ unread (length now.data.now) now.args.br.old.pos now.args.br.old.over now.args.br.old.cnt);
+  lens-measure = λ now. now.total - now.i;
+  loop-x = λ now. ⊤;
+}
+
+abbrev pub algorithm-inflate {𝓁} : algorithm-inflate-given {𝓁, _}
+algorithm-inflate = record {
+  blocks = λ now. (now.br.cnt ≤ 64) × (now.br.pos ≤ length now.stream.now);
+  blocks-measure = λ now. unread (length now.stream) now.br.pos now.br.over now.br.cnt;
+}

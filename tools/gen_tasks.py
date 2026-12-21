@@ -14,9 +14,10 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = {k: v for k, v in json.loads((ROOT / "langs.json").read_text()).items() if not k.startswith("_")}
 
 TITLES = {"sieve": "Sieve of Eratosthenes", "base64": "Base64 decoding", "binary-trees": "Binary trees",
-          "k-nucleotide": "k-nucleotide", "nbody": "N-body simulation", "chacha20": "ChaCha20"}
+          "k-nucleotide": "k-nucleotide", "nbody": "N-body simulation", "chacha20": "ChaCha20",
+          "inflate": "Inflate (DEFLATE decompression)"}
 LEVELS = {"sieve": "simple", "base64": "medium", "binary-trees": "medium", "k-nucleotide": "medium",
-          "nbody": "hard", "chacha20": "hard"}
+          "nbody": "hard", "chacha20": "hard", "inflate": "hard"}
 
 IDIOM = {
     "cpp": "modern C++20 with the standard library",
@@ -39,10 +40,10 @@ PROMPT = """# {title} in {lang_name}
 
 ## Your job
 
-`solution/{source}` is a complete program except for the part marked TODO between `BEGIN ALGORITHM` and
-`END ALGORITHM`. It already reads the input file, times the algorithm, prints the result and reports the time.
+{what} is a complete program except for the part marked TODO between `BEGIN ALGORITHM` and
+`END ALGORITHM`{where}. It already reads the input file, times the algorithm, prints the result and reports the time.
 Implement the marked functions there. You may add helper functions and types inside that region. Do not change
-the code outside it, `check.sh` or `tests/`.
+the code outside it, `check.sh` or `tests/`.{own_files}
 
 - Write the code the way an experienced {lang_name} developer would write it for production: {idiom}.
 - Single-threaded. No third-party libraries. No hand-written SIMD intrinsics or assembly.
@@ -65,6 +66,9 @@ and examples. The build fails unless every proof checks.
 
 - Write the algorithm in plain Rattle (not the Rust dialect), so that the compiler proves memory safety and
   the absence of overflow and out-of-bounds indexing: no runtime bounds checks.
+- Loop invariants go in `solution/proofs/Invariants.antt`, lemmas and answers to goals in other files of
+  `solution/proofs/`, definitions for contracts in `solution/specs/`. The Rattle checkout, with the standard
+  library's sources and contracts, is readable at the path in `$RATTLE_HOME`.
 - Give the main algorithm function a contract: `#[total]` or `#[never_panics]` where it holds, and the
   `requires`/`ensures` clauses the proofs need. Do not weaken the contracts that `solution/` already has,
   and do not add `proved = False`, `--unproved` or axioms.
@@ -114,14 +118,18 @@ def files():
         algo = d.name[3:]
         sp = spec(d)
         doc = (sp.__doc__ or "").strip()
-        sizes = "\n".join(f"| {k} | {v:,} |" for k, v in sp.SIZES.items())
+        sizes = "\n".join(f"| {k} | {v:,} |" if isinstance(v, int) else f"| {k} | {v} |" for k, v in sp.SIZES.items())
         out[d / "README.md"] = README.format(num=d.name[:2], title=TITLES[algo], level=LEVELS[algo], doc=doc,
                                              sizes=sizes, algo=algo, lang_example=f"{d.name}/cpp")
         for lang, cfg in LANGS.items():
             if not (d / lang).exists():
                 continue
             out[d / lang / "PROMPT.md"] = PROMPT.format(
-                title=TITLES[algo], lang_name=cfg["name"], doc=doc, source=cfg["source"], idiom=IDIOM[lang],
+                title=TITLES[algo], lang_name=cfg["name"], doc=doc, source=cfg.get("algorithm_source", cfg["source"]),
+                what="The Rattle crate in `solution/`" if lang == "rattle" else f"`solution/{cfg['source']}`",
+                where=" in `solution/src/algorithm.rt`" if lang == "rattle" else "",
+                own_files=" Your proofs and specifications go in `solution/proofs/` and `solution/specs/`." if lang == "rattle" else "",
+                idiom=IDIOM[lang],
                 build=BUILD[lang], extra=RATTLE_EXTRA if lang == "rattle" else "")
             out[d / lang / "check.sh"] = CHECK_SH.format(algo=algo, lang=lang)
     return out

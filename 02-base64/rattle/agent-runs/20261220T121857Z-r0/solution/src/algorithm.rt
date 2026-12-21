@@ -1,0 +1,79 @@
+// BEGIN ALGORITHM
+/// Marks a byte outside the Base64 alphabet in `DECODE`. Every valid sextet is below 64, so the high
+/// bits of the OR of all looked-up values tell whether any input byte was invalid.
+const BAD: u8 = 0xFF;
+
+/// Maps each byte to its 6-bit value in the standard Base64 alphabet, or to `BAD`.
+const DECODE: [u8; 256] = [
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, 62, BAD, BAD, BAD, 63,
+    52, 53, 54, 55, 56, 57, 58, 59, 60, 61, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, BAD, BAD, BAD, BAD, BAD,
+    BAD, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+    41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+    BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD, BAD,
+];
+
+/// The sextet of `c`, or `BAD` if `c` is outside the alphabet.
+#[total]
+#[inline(always)]
+fn sextet(c: u8) -> u8
+    ensures { result ≡ specs.table_entry c }
+{
+    DECODE[c as usize]
+}
+
+/// Decodes each quad of `text` into three bytes of `out`, whatever the bytes of `text` are.
+/// Returns the OR of all looked-up values, which is below 64 exactly when every byte of `text` is
+/// in the alphabet; checking it once at the end keeps the loop free of branches.
+#[total]
+fn decode_quads(text: &[u8], out: &mut [u8]) -> u8
+    requires { length out.old * 4 ≡ length text.now * 3 }
+    ensures valid { ltb result 64 ≡ specs.all_in_alphabet text.now }
+    ensures bytes { result < 64 → out.new ≡ specs.decoded_bytes text.now }
+{
+    let quads = text.len() / 4;
+    let mut seen: u8 = 0;
+    let mut q: usize = 0;
+    while q < quads {
+        let i = q * 4;
+        let a = sextet(text[i]);
+        let b = sextet(text[i + 1]);
+        let c = sextet(text[i + 2]);
+        let d = sextet(text[i + 3]);
+        seen |= a | b | c | d;
+        let j = q * 3;
+        out[j] = (a << 2) | (b >> 4);
+        out[j + 1] = (b << 4) | (c >> 2);
+        out[j + 2] = (c << 6) | d;
+        q += 1;
+    }
+    seen
+}
+
+/// Decodes Base64 (standard alphabet, no padding, no whitespace).
+/// Returns None if the text is not valid in this format.
+#[total]
+pub fn decode(text: &[u8]) -> Option<Vec<u8>>
+    ensures { result ≡ specs.decode text.now }
+{
+    let n = text.len();
+    if n % 4 != 0 {
+        return None;
+    }
+    let mut out = vec![0u8; n / 4 * 3];
+    if decode_quads(text, &mut out) >= 64 {
+        return None;
+    }
+    Some(out)
+}
+// END ALGORITHM

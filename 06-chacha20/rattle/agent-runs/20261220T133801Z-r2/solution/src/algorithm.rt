@@ -1,0 +1,189 @@
+// BEGIN ALGORITHM
+/// One ChaCha quarter round (RFC 8439, section 2.1) on the words `a`, `b`, `c` and `d`.
+#[total]
+#[inline(always)]
+fn quarter_round(a: u32, b: u32, c: u32, d: u32) -> (u32, u32, u32, u32) {
+    let a = a.wrapping_add(b);
+    let d = (d ^ a).rotate_left(16);
+    let c = c.wrapping_add(d);
+    let b = (b ^ c).rotate_left(12);
+    let a = a.wrapping_add(b);
+    let d = (d ^ a).rotate_left(8);
+    let c = c.wrapping_add(d);
+    let b = (b ^ c).rotate_left(7);
+    (a, b, c, d)
+}
+
+/// A column round followed by a diagonal round (RFC 8439, section 2.3).
+#[total]
+#[inline(always)]
+fn double_round(s: [u32; 16]) -> [u32; 16] {
+    let (x0, x4, x8, x12) = quarter_round(s[0], s[4], s[8], s[12]);
+    let (x1, x5, x9, x13) = quarter_round(s[1], s[5], s[9], s[13]);
+    let (x2, x6, x10, x14) = quarter_round(s[2], s[6], s[10], s[14]);
+    let (x3, x7, x11, x15) = quarter_round(s[3], s[7], s[11], s[15]);
+    let (y0, y5, y10, y15) = quarter_round(x0, x5, x10, x15);
+    let (y1, y6, y11, y12) = quarter_round(x1, x6, x11, x12);
+    let (y2, y7, y8, y13) = quarter_round(x2, x7, x8, x13);
+    let (y3, y4, y9, y14) = quarter_round(x3, x4, x9, x14);
+    [y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11, y12, y13, y14, y15]
+}
+
+/// The ChaCha20 block function (RFC 8439, section 2.3): 20 rounds, then the input state added word by word.
+#[total]
+#[inline(always)]
+fn block(input: &[u32; 16]) -> [u32; 16] {
+    let mut x = *input;
+    for round in 0..10 {
+        x = double_round(x);
+    }
+    let mut out = [0u32; 16];
+    for i in 0..16 {
+        out[i] = x[i].wrapping_add(input[i]);
+    }
+    out
+}
+
+/// Eight ChaCha states side by side: lane `b` of every vector belongs to block `b`.
+type Lanes = std::simd::Simd<u32, 8>;
+
+/// Rotates every lane left by `l` bits, where `r` is `32 - l`.
+#[total]
+#[inline(always)]
+fn rotl8(x: Lanes, l: u32, r: u32) -> Lanes {
+    (x << Lanes::splat(l)) | (x >> Lanes::splat(r))
+}
+
+/// `quarter_round` in each of eight lanes.
+#[total]
+#[inline(always)]
+fn quarter_round8(a: Lanes, b: Lanes, c: Lanes, d: Lanes) -> (Lanes, Lanes, Lanes, Lanes) {
+    let a = a + b;
+    let d = rotl8(d ^ a, 16, 16);
+    let c = c + d;
+    let b = rotl8(b ^ c, 12, 20);
+    let a = a + b;
+    let d = rotl8(d ^ a, 8, 24);
+    let c = c + d;
+    let b = rotl8(b ^ c, 7, 25);
+    (a, b, c, d)
+}
+
+/// `double_round` in each of eight lanes.
+#[total]
+#[inline(always)]
+fn double_round8(s: [Lanes; 16]) -> [Lanes; 16] {
+    let (x0, x4, x8, x12) = quarter_round8(s[0], s[4], s[8], s[12]);
+    let (x1, x5, x9, x13) = quarter_round8(s[1], s[5], s[9], s[13]);
+    let (x2, x6, x10, x14) = quarter_round8(s[2], s[6], s[10], s[14]);
+    let (x3, x7, x11, x15) = quarter_round8(s[3], s[7], s[11], s[15]);
+    let (y0, y5, y10, y15) = quarter_round8(x0, x5, x10, x15);
+    let (y1, y6, y11, y12) = quarter_round8(x1, x6, x11, x12);
+    let (y2, y7, y8, y13) = quarter_round8(x2, x7, x8, x13);
+    let (y3, y4, y9, y14) = quarter_round8(x3, x4, x9, x14);
+    [y0, y1, y2, y3, y4, y5, y6, y7, y8, y9, y10, y11, y12, y13, y14, y15]
+}
+
+/// The keystream blocks for the counters `state[12]`, `state[12] + 1`, ... `state[12] + 7` (wrapping), with
+/// block `b` in `result[b]`.
+#[total]
+#[inline(always)]
+fn blocks8(state: &[u32; 16]) -> [[u32; 16]; 8] {
+    let mut init = [Lanes::splat(0); 16];
+    for w in 0..16 {
+        init[w] = Lanes::splat(state[w]);
+    }
+    init[12] = init[12] + Lanes::from_array([0, 1, 2, 3, 4, 5, 6, 7]);
+    let mut x = init;
+    for round in 0..10 {
+        x = double_round8(x);
+    }
+    let mut out = [[0u32; 16]; 8];
+    for w in 0..16 {
+        let lanes = (x[w] + init[w]).to_array();
+        for b in 0..8 {
+            out[b][w] = lanes[b];
+        }
+    }
+    out
+}
+
+/// The little-endian word at `bytes[at..at + 4]`.
+#[total]
+#[inline(always)]
+fn word_at(bytes: &[u8], at: usize) -> u32
+    requires { at + 4 ≤ length bytes.now }
+{
+    u32::from_le_bytes([bytes[at], bytes[at + 1], bytes[at + 2], bytes[at + 3]])
+}
+
+/// XORs one 64-byte keystream block into `data[at..at + 64]`.
+#[total]
+#[inline(always)]
+fn xor_block(data: &mut [u8], at: usize, ks: &[u32; 16])
+    requires { at + 64 ≤ length data.old }
+{
+    for i in 0..16 {
+        let j = at + 4 * i;
+        let w = (word_at(data, j) ^ ks[i]).to_le_bytes();
+        data[j] = w[0];
+        data[j + 1] = w[1];
+        data[j + 2] = w[2];
+        data[j + 3] = w[3];
+    }
+}
+
+/// Encrypt (or decrypt) data in place with ChaCha20 (RFC 8439, section 2.4): the keystream blocks for
+/// counter, counter + 1, ... XORed into the data.
+#[total]
+pub fn xor_stream(key: &[u8; 32], counter: u32, nonce: &[u8; 12], data: &mut [u8]) {
+    let mut state: [u32; 16] = [
+        0x61707865,
+        0x3320646e,
+        0x79622d32,
+        0x6b206574,
+        word_at(key, 0),
+        word_at(key, 4),
+        word_at(key, 8),
+        word_at(key, 12),
+        word_at(key, 16),
+        word_at(key, 20),
+        word_at(key, 24),
+        word_at(key, 28),
+        counter,
+        word_at(nonce, 0),
+        word_at(nonce, 4),
+        word_at(nonce, 8),
+    ];
+    let len = data.len();
+    let mut pos: usize = 0;
+    'wide: while len - pos >= 512 {
+        let ks = blocks8(&state);
+        for b in 0..8 {
+            xor_block(data, pos + 64 * b, &ks[b]);
+        }
+        state[12] = state[12].wrapping_add(8);
+        pos += 512;
+    }
+    'single: while len - pos >= 64 {
+        let ks = block(&state);
+        xor_block(data, pos, &ks);
+        state[12] = state[12].wrapping_add(1);
+        pos += 64;
+    }
+    if pos < len {
+        let ks = block(&state);
+        let mut bytes = [0u8; 64];
+        for i in 0..16 {
+            let w = ks[i].to_le_bytes();
+            bytes[4 * i] = w[0];
+            bytes[4 * i + 1] = w[1];
+            bytes[4 * i + 2] = w[2];
+            bytes[4 * i + 3] = w[3];
+        }
+        for k in 0..len - pos {
+            data[pos + k] ^= bytes[k];
+        }
+    }
+}
+// END ALGORITHM

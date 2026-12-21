@@ -1,0 +1,13 @@
+from RattleGenerated.Prelude use List, Some, cond, length, refl, ℕ, ◌<◌, ◌≡◌
+from native.List use get_elem?, get_elem?-eq-get_or, get_or
+from Rattle.core.specs.Lemmas.Unsafe.Elements use at_bound
+from Rattle.main.specs use table_entry
+
+-- An entry of a table that holds `table_entry x` at every byte `x`. The answer for `sextet` gives
+-- `entries` by computing all 256 entries of `DECODE`.
+pub table-entry : {tbl : List ℕ} {c v : ℕ}
+    → get_elem? tbl c ≡ Some v → c < 256
+    → ((x : ℕ) → x < 256 → get_or tbl x 0 ≡ table_entry x)
+    → v ≡ table_entry c
+table-entry {tbl} {c} {v} at h entries =
+  grind (at, get_elem?-eq-get_or tbl 0 {n = c} (at_bound tbl c at), entries c h)

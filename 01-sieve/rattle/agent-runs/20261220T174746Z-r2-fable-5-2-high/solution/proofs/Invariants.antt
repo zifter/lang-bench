@@ -1,0 +1,93 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Prim.Native.Nat use suc, zero
+from Rattle.main.crate.given use
+    algorithm-count_ones-given, algorithm-cross_off-given, algorithm-impl-Wheel-new-given,
+    algorithm-impl-Wheel-stamp-given, algorithm-last_set-given, algorithm-schedule-given,
+    algorithm-sieve-given, algorithm-sieve_segment-given, algorithm-sieving_primes-given,
+    algorithm-strike-given
+from Rattle.main.specs use SmallOdd
+from RattleGenerated.Prelude use
+    Bool, List, None, Option, Some, [], false, length, max, min, true, ℕ, ⊤, ◌%◌, ◌*◌, ◌++◌, ◌+◌, ◌-◌,
+    ◌/◌, ◌<◌, ◌>◌, ◌^◌, ◌∷◌, ◌≡◌, ◌≢◌, ◌≤◌, ◌≥◌, ◌⊎◌
+
+-- The bit to clear next is at most a step beyond the end, and the words stay as many.
+abbrev pub algorithm-strike {𝓁} : algorithm-strike-given {𝓁, _}
+algorithm-strike = record {
+  fours = λ now.
+    (now.bit < max now.first now.end + now.step)
+    × (length now.words.old ≡ length now.args.words.old);
+  fours-measure = λ now. now.end - now.bit;
+  ones = λ now.
+    (now.bit < max now.first now.end + now.step)
+    × (length now.words.old ≡ length now.args.words.old);
+  ones-measure = λ now. now.end - now.bit;
+}
+
+-- The pattern is as long as it was made, and the primes that are left are still small and odd.
+abbrev pub algorithm-impl-Wheel-new {𝓁} : algorithm-impl-Wheel-new-given {𝓁, _}
+algorithm-impl-Wheel-new = record {
+  grow = λ now. (0 < now.len) × (now.len ≤ 128 * now.words) × SmallOdd now.grow-iterator;
+  cross = λ now. (length now.pattern ≡ now.len) × SmallOdd now.cross-iterator;
+}
+
+-- A run of the pattern starts inside it, and ends inside the words.
+abbrev pub algorithm-impl-Wheel-stamp {𝓁} : algorithm-impl-Wheel-stamp-given {𝓁, _}
+algorithm-impl-Wheel-stamp = record {
+  loop-done = λ now.
+    (now.from < length now.pattern.now)
+    × (now.done ≤ length now.words.old)
+    × (length now.words.old ≡ length now.args.words.old);
+  loop-done-measure = λ now. length now.words - now.done;
+  loop-i = λ now. length now.words.old ≡ length now.args.words.old;
+}
+
+abbrev pub algorithm-schedule {𝓁} : algorithm-schedule-given {𝓁, _}
+algorithm-schedule = record {
+  loop-factor = λ now. ⊤;
+  loop-factor-measure = λ now. now.prime + 2 * now.span - now.factor;
+}
+
+-- There is a flag for each odd number up to the root.
+abbrev pub algorithm-sieving_primes {𝓁} : algorithm-sieving_primes-given {𝓁, _}
+algorithm-sieving_primes = record {
+  loop-index = λ now. length now.composite ≡ now.half;
+  loop-index-measure = λ now. now.half - now.index;
+  loop-multiple = λ now. length now.composite ≡ now.half;
+  loop-multiple-measure = λ now. now.half - now.multiple;
+}
+
+abbrev pub algorithm-cross_off {𝓁} : algorithm-cross_off-given {𝓁, _}
+algorithm-cross_off = record {
+  loop-prime = λ now. length now.segment.old ≡ length now.args.segment.old;
+}
+
+-- Each word that is left can add 64 to the count.
+abbrev pub algorithm-count_ones {𝓁} : algorithm-count_ones-given {𝓁, _}
+algorithm-count_ones = record {
+  loop-word = λ now. now.count + 64 * length now.word-iterator ≤ 64 * length now.words.now;
+}
+
+abbrev pub algorithm-last_set {𝓁} : algorithm-last_set-given {𝓁, _}
+algorithm-last_set = record {
+  loop-index = λ now. now.index ≤ length now.words.now;
+  loop-index-measure = λ now. now.index;
+}
+
+abbrev pub algorithm-sieve_segment {𝓁} : algorithm-sieve_segment-given {𝓁, _}
+algorithm-sieve_segment = record {
+  loop-wheel = λ now. length now.segment.old ≡ length now.args.segment.old;
+}
+
+-- The count is at most one for the prime 2 and one for each bit that is done, and the largest prime so
+-- far is no more than `n`.
+abbrev pub algorithm-sieve {𝓁} : algorithm-sieve-given {𝓁, _}
+algorithm-sieve = record {
+  loop-done = λ now.
+    (now.done ≤ now.bits)
+    × (now.count ≤ 1 + now.done)
+    × (now.largest ≤ now.n)
+    × (length now.segment ≡ now.segment_words);
+  loop-done-measure = λ now. now.bits - now.done;
+}

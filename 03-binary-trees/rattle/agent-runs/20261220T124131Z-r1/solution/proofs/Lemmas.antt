@@ -1,0 +1,15 @@
+from Prim.Native.Nat use suc, zero
+from RattleGenerated.Prelude use ℕ, ◌+◌, ◌-◌, ◌*◌, ◌^◌, ◌≤◌, ◌<◌, ◌≡◌, refl
+from Rattle.main.specs use full
+from Rattle.core.specs.Lemmas.Auto use with_powers
+
+-- Trees of depth at most 25 have fewer than 2 ^ 26 nodes.
+full-bound : (d k : ℕ) → d + k ≡ 25 → full d ≤ 67108863
+full-bound d zero e = let at : d ≡ 25 = omega in rw (at) omega
+full-bound d (suc k) e = omega (full-bound (suc d) k omega)
+
+pub full-le-25 : (d : ℕ) → d ≤ 25 → full d ≤ 67108863
+full-le-25 d le = full-bound d (25 - d) omega
+
+pub pow-le-24 : (k : ℕ) → k ≤ 24 → 2 ^ k ≤ 16777216
+pow-le-24 k le = grind (with_powers)
