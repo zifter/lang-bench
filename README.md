@@ -19,10 +19,12 @@ task references, timed on cloud x86, and written again from scratch by Claude Co
 ![Python 3.15](https://img.shields.io/badge/Python-3.15-3776AB?logo=python&logoColor=white)
 ![Rattle research preview](https://img.shields.io/badge/Rattle-research%20preview-e3241b)
 
-The same algorithms in C++, Rust, Go, Python and [Rattle](https://github.com/anthropics/rattle), each written
+Six algorithms in C++, Rust, Go, Python and [Rattle](https://github.com/anthropics/rattle), each written
 the way that language's developers would write it, checked against task references and timed on several
 x86 cloud machines. A second experiment has an AI agent (Claude Code) write each algorithm in each language from
 the same stub, and measures how long it takes, how many tokens it uses and whether the result is correct.
+A seventh task, [07-inflate](07-inflate/), is not part of the language comparison: it only checks Anthropic's claim
+that its verified zlib decompresses about 1.5× faster than libdeflate (see [Inflate](#inflate-a-claim-check)).
 
 The write-up with interactive charts: [zifter.dev/posts/lang-bench](https://zifter.dev/posts/lang-bench/).
 
@@ -39,9 +41,9 @@ Three Google Cloud machine types (c4-standard-8, c4d-standard-8, c3-standard-8),
 20 measured runs per implementation and size, the median at the largest size, ranges over the three machines.
 [`results/CLAIMS.md`](results/CLAIMS.md) lists every number with the file it comes from.
 
-- **Proved Rattle ran at about the speed of Rust.** Rattle's time relative to Rust's: sieve 0.91–0.97, Base64
-  1.02–1.03, n-body 0.93–1.17, ChaCha20 0.98–1.01, inflate 0.87–0.96. On binary trees and k-nucleotide it is
-  0.42–0.58. Most of the gap is already present when Rattle compiles the original Rust source, without contracts;
+- **Proved Rattle ran at about the speed of Rust** on the six algorithms of the comparison, and faster than Rust
+  on all three machines on three of them. Rattle's time relative to Rust's: sieve 0.91–0.97, Base64 1.02–1.03,
+  n-body 0.93–1.17, ChaCha20 0.98–1.01. On binary trees and k-nucleotide it is 0.42–0.58. Most of the gap is already present when Rattle compiles the original Rust source, without contracts;
   the experiments do not isolate the effect of proofs. Single swaps in Rust move it most of the way: substituting
   mimalloc, an allocator of similar design to Rattle's, closes 81% of
   the binary-trees gap on Intel and 66% on AMD; a port of Rattle's default hash function (not resistant to hash
@@ -54,12 +56,22 @@ Three Google Cloud machine types (c4-standard-8, c4d-standard-8, c3-standard-8),
   runs in C, to 610–740× on ChaCha20, where every 32-bit operation goes through the interpreter.
 - **The idiomatic C++ k-nucleotide is the outlier among compiled languages.** C++ using `std::unordered_map`
   takes 2.1–2.7× Rust's time.
-- **Claude Code (Opus 5.5, effort medium) passed the judge in 84 of 84 C++, Rust, Go and Python runs and 17 of
-  21 Rattle runs.** In all four failed Rattle runs the agent had met a denied shell command and said the shell was
-  blocked; the cause was not isolated. A passing Rattle run took a median 3.5× the time and 4.2× the cost
-  (API-equivalent) of the same task in Rust. One passing Go run was still wrong on the larger benchmark files,
-  which the per-run output check caught. A follow-up with Claude Fable 5.2 at effort high on the Rattle sieve
-  passed 3 of 3, at about 35 minutes and $26 (API-equivalent) per run.
+- **Claude Code (Opus 5.5, effort medium) passed the judge in 72 of 72 C++, Rust, Go and Python runs and 14 of
+  18 Rattle runs** on the six algorithms. In all four failed Rattle runs the agent had met a denied shell command
+  and said the shell was blocked; the cause was not isolated. A passing Rattle run took a median 3.3× the time and
+  4.1× the cost (API-equivalent) of the same task in Rust. A follow-up with Claude Fable 5.2 at effort high on the
+  Rattle sieve passed 3 of 3, at about 35 minutes and $26 (API-equivalent) per run.
+
+## Inflate: a claim check
+
+[07-inflate](07-inflate/) (DEFLATE decompression, RFC 1951) is here for one question: does Anthropic's verified
+zlib decoder, built from the pinned Rattle commit (`rattle-anthropic`), decompress faster than libdeflate, as
+Anthropic says? It is timed against libdeflate 1.26, zlib-ng 2.3.3 and zlib 1.4 (`cpp-libdeflate`, `cpp-zlibng`,
+`cpp-zlib`), on the same files and machines. Decompression is a library's job: nobody ships a hand-written
+inflate, so a race between hand-written decoders in five languages would say little about the languages. The
+folder still has hand-written solutions, stubs and agent runs in every language; they are the task's test
+scaffolding (they keep the tests, the fixtures and the agent setup honest) and are not part of any comparison,
+chart or summary number.
 
 ## Quick start
 
@@ -84,7 +96,8 @@ Have Claude Code write one algorithm in one language and judge the result (Linux
 
 ## The matrix
 
-The algorithms, from simple to hard, each in five languages. Every cell is a folder with the hand-written
+The six compared algorithms, from simple to hard, each in five languages (07-inflate, the claim check, is
+described [above](#inflate-a-claim-check)). Every cell is a folder with the hand-written
 solution, the stub the agent starts from, the exact prompt and the agent's runs.
 
 | | what it stresses | C++ | Rust | Go | Python | Rattle |
@@ -105,6 +118,7 @@ solution, the stub the agent starts from, the exact prompt and the agent's runs.
 04-k-nucleotide/     medium   hash maps
 05-nbody/            hard     floating-point physics
 06-chacha20/         hard     the RFC 8439 stream cipher
+07-inflate/          check    DEFLATE decompression: Anthropic's verified zlib against libdeflate, zlib-ng, zlib
   README.md          the task: input, output, sizes (generated from tests/spec.py)
   tests/spec.py      input generator with fixed seeds, the reference implementation, hidden cases
   tests/public/      public inputs and expected outputs; tests/SHA256SUMS has the hash of every fixture
@@ -210,7 +224,6 @@ toolchains, the checks and the judge.
 | chacha20 | yes | yes, `#[total]`; the cipher's 32-bit additions are written as wrapping additions | no |
 | binary-trees | yes | no (an `assert` limits the depth; counters wrap) | no |
 | k-nucleotide | yes | no | no |
-| inflate (ours) | yes | no (malformed input returns `None`, but the code is not total) | no |
 | inflate (`rattle-anthropic`, Anthropic's) | yes | yes, `#![total]` | yes, within the model: what a reference decoder written from the RFCs returns, when the output fits the caller's buffer |
 
 The `main` of each program reads files and may stop with an error; "total" covers the algorithm functions.
@@ -225,8 +238,8 @@ In short; the details are in [Run the benchmark](#run-the-benchmark) and
 
 - **Correct first.** Every implementation must pass the public tests and hidden tests from a fixed seed before
   anything is timed, and every timed run's output is checked against the task's reference, byte for byte except
-  n-body (two energies to an absolute tolerance of 1e-8). The inflate reference and the `python-stdlib` variant
-  both use CPython's `zlib`. A wrong answer fails the whole benchmark.
+  n-body (two energies to an absolute tolerance of 1e-8). The inflate reference uses CPython's `zlib`, so the
+  check of the `cpp-zlib` driver is not independent. A wrong answer fails the whole benchmark.
 - **Time the algorithm, not the I/O.** Each program measures only the call between `BEGIN ALGORITHM` and
   `END ALGORITHM` and reports it as `time_ns`. Wall time, CPU time and peak RSS are recorded next to it.
 - **Fresh processes, shuffled order.** Warm-up rounds, then measured rounds; in each round every job runs once
