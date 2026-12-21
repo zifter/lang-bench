@@ -24,10 +24,13 @@ from pathlib import Path
 SIZES = {"S": "cantrbry/alice29.txt", "M": "silesia/dickens", "L": "silesia/mozilla"}
 OUTPUT_BYTES = {"S": 152089, "M": 10192446, "L": 51220480}  # decompressed sizes, for throughput
 INVALID = b"invalid input\n"
+# The official download first, then the Internet Archive's copy of the same file (the university servers sometimes
+# answer 403 or 503). Either way the archive must match the pinned SHA-256.
+WAYBACK = "https://web.archive.org/web/{stamp}id_/{url}"
 CORPORA = {
-    "cantrbry": ("https://corpus.canterbury.ac.nz/resources/cantrbry.tar.gz",
+    "cantrbry": ("https://corpus.canterbury.ac.nz/resources/cantrbry.tar.gz", "20261208120527",
                  "f140e8a5b73d3f53198555a63bfb827889394a42f20825df33c810c3d5e3f8fb"),
-    "silesia": ("https://sun.aei.polsl.pl/~sdeor/corpus/silesia.zip",
+    "silesia": ("https://sun.aei.polsl.pl/~sdeor/corpus/silesia.zip", "20261118141201",
                 "0626e25f45c0ffb5dc801f13b7c82a3b75743ba07e3a71835a41e3d9f63c77af"),
 }
 CACHE = Path(__file__).resolve().parents[2] / ".cache" / "corpus"
@@ -36,27 +39,39 @@ CACHE = Path(__file__).resolve().parents[2] / ".cache" / "corpus"
 def corpus_file(name):
     """One file of a corpus, downloaded once into .cache/corpus and checked against the pinned SHA-256."""
     corpus, member = name.split("/", 1)
-    url, sha = CORPORA[corpus]
+    url, stamp, sha = CORPORA[corpus]
     archive = CACHE / url.rsplit("/", 1)[1]
     if not archive.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
-        req = urllib.request.Request(url, headers={"User-Agent": "lang-bench-fixtures/1.0"})  # one site refuses Python's default agent
-        for attempt in range(6):  # the corpus servers are university machines that sometimes answer 503
-            try:
-                data = urllib.request.urlopen(req, timeout=300).read()
+        errors = []
+        for src in (url, WAYBACK.format(stamp=stamp, url=url)):
+            data = _download(src, errors)
+            if data is None:
+                continue
+            if hashlib.sha256(data).hexdigest() == sha:
                 break
-            except (urllib.error.URLError, TimeoutError) as e:
-                if attempt == 5:
-                    raise SystemExit(f"{url}: {e}")
-                time.sleep(15 * 2 ** attempt)
-        if hashlib.sha256(data).hexdigest() != sha:
-            raise SystemExit(f"{url}: SHA-256 differs from the pinned one")
+            errors.append(f"{src}: SHA-256 differs from the pinned one")
+        else:
+            raise SystemExit("cannot download " + corpus + ":\n  " + "\n  ".join(errors))
         archive.write_bytes(data)
     if archive.suffix == ".zip":
         with zipfile.ZipFile(archive) as z:
             return z.read(member)
     with tarfile.open(archive) as t:
         return t.extractfile(member).read()
+
+
+def _download(url, errors, attempts=3):
+    """The bytes at url, or None (with the reason appended to errors) after a few tries."""
+    req = urllib.request.Request(url, headers={"User-Agent": "lang-bench-fixtures/1.0"})  # one site refuses Python's default agent
+    for attempt in range(attempts):
+        try:
+            return urllib.request.urlopen(req, timeout=300).read()
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt == attempts - 1:
+                errors.append(f"{url}: {e}")
+                return None
+            time.sleep(15 * 2 ** attempt)
 
 
 def deflate(data, level=6):

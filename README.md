@@ -24,8 +24,7 @@ the way that language's developers would write it, checked against task referenc
 x86 cloud machines. A second experiment has an AI agent (Claude Code) write each algorithm in each language from
 the same stub, and measures how long it takes, how many tokens it uses and whether the result is correct.
 
-<!-- TODO(article): link the write-up with interactive charts here, in CITATION.cff and as the
-     repository homepage once it is published. Until then it is unlisted: do not link it. -->
+The write-up with interactive charts: [zifter.dev/posts/lang-bench](https://zifter.dev/posts/lang-bench/).
 
 **Rattle is a research preview**: Anthropic publishes it as unmaintained and not security audited, and builds only
 for x86-64 Linux. Read [What Rattle proves here](#what-rattle-proves-here) before drawing conclusions from it.
