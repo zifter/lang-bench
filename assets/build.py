@@ -30,6 +30,7 @@ THEMES = {
     "cover.png": ("#f7f7f4", "#efeee9", "#141414", "#6b6b66", "#e2e1db", "#e3241b"),
     "cover-dark.png": ("#0f0f10", "#19191b", "#ededea", "#8f8f8a", "#262628", "#ff3b30"),
 }
+CLAIM_CHECK = {"07-inflate"}  # checks Anthropic's zlib claim against C libraries; not part of the language comparison
 HIGHLIGHT = "rattle"  # the column in the accent colour
 
 
@@ -40,7 +41,8 @@ def font(name, size):
 def matrix():
     """(algorithms, languages, has_solution) from the folders and langs.json."""
     langs = {k: v["name"] for k, v in json.loads((ROOT / "langs.json").read_text()).items() if not k.startswith("_")}
-    algos = sorted(p for p in ROOT.iterdir() if p.is_dir() and re.fullmatch(r"\d\d-[a-z0-9-]+", p.name))
+    algos = sorted(p for p in ROOT.iterdir() if p.is_dir() and re.fullmatch(r"\d\d-[a-z0-9-]+", p.name)
+                   and p.name not in CLAIM_CHECK)
     has = {(a.name, lang): (a / lang / "solution").is_dir() for a in algos for lang in langs}
     return [a.name for a in algos], langs, has
 

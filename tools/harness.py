@@ -566,6 +566,10 @@ def loc(algo, impl, src=None):
 
 LEVELS = {"sieve": "simple", "base64": "medium", "binary-trees": "medium", "k-nucleotide": "medium",
           "nbody": "hard", "chacha20": "hard", "inflate": "hard"}
+# 07-inflate is not part of the language comparison: decompression is a library's job, so the task only checks
+# Anthropic's claim about its verified zlib against the C libraries. The hand-written solutions and the agent runs
+# of 07-inflate stay in the repository as the task's test scaffolding; the export (the web page) leaves them out.
+CLAIM_CHECK = {"inflate": {"rattle-anthropic", "cpp-libdeflate", "cpp-zlibng", "cpp-zlib"}}
 
 
 def aggregate(runs):
@@ -638,13 +642,19 @@ def agent_results(algo):
 def export(args):
     runs = [json.loads(p.read_text()) for p in sorted((ROOT / "results").glob("*/results.json"))]
     out = {"langs": {k: {"name": v["name"]} for k, v in LANGS.items()}, "algos": [], "machines": aggregate(runs)}
+    for m in out["machines"]:
+        for a, keep in CLAIM_CHECK.items():
+            if a in m["results"]:
+                m["results"][a] = {i: v for i, v in m["results"][a].items() if i in keep}
     for a in algos():
         sp = spec(a)
         entry = {"id": a[3:], "dir": a, "level": LEVELS.get(a[3:]), "sizes": sp.SIZES, "doc": (sp.__doc__ or "").strip(),
                  "output_bytes": getattr(sp, "OUTPUT_BYTES", None),
-                 "impls": {}, "agent": agent_results(a)}
+                 "impls": {}, "agent": {} if a[3:] in CLAIM_CHECK else agent_results(a), "claim_check": a[3:] in CLAIM_CHECK}
         measured_impls = {i for m in out["machines"] for i in m["results"].get(a[3:], {})}
         for impl in all_impls_anywhere(a):
+            if a[3:] in CLAIM_CHECK and impl not in CLAIM_CHECK[a[3:]]:
+                continue
             lang = impl.split("-")[0]
             if lang == "rattle" and impl not in measured_impls:
                 continue  # a Rattle crate is shown once it has been built, proved and measured
