@@ -1,0 +1,15 @@
+/// Upstream issue 3996: an out-of-bounds index goes unnoticed when a later operand fails.
+/// Want: `v[5]` on a one-item Vec stops the program (exit 101). Bad: prints "unnoticed 99", exit 0.
+namespace app
+
+struct Bad {}
+
+fn fails() -> u64 fails { Bad } { fail Bad {} }
+
+fn direct(v: Vec<u64>, i: u64) -> u64 fails { Bad } { v[i] + fails()? }
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let got = direct([1], 5) ?? 99
+    std.sys.Stdio.eprintln("unnoticed $got")
+    0
+}

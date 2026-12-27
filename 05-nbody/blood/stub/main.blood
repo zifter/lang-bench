@@ -4,8 +4,7 @@ namespace app
 // BEGIN ALGORITHM
 /// Initial conditions (Benchmarks Game): x, y, z in AU; vx, vy, vz in AU/day (multiply by DAYS_PER_YEAR);
 /// mass in solar masses (multiply by SOLAR_MASS). The Sun is at rest at the origin with mass 1.
-const PI: f64 = 3.141592653589793
-const SOLAR_MASS: f64 = 4.0 * PI * PI
+const SOLAR_MASS: f64 = 4.0 * std.f64.PI * std.f64.PI
 const DAYS_PER_YEAR: f64 = 365.24
 const PLANETS: [[f64; 7]; 4] = [
     [4.84143144246472090e+00, -1.16032004402742839e+00, -1.03622044471123109e-01, 1.66007664274403694e-03, 7.69901118419740425e-03, -6.90460016972063023e-05, 9.54791938424326609e-04], // Jupiter

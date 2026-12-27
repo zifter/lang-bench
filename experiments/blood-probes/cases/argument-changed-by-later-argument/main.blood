@@ -1,0 +1,17 @@
+/// Upstream issue 917: a borrowed argument is changed by a later argument of the same call.
+/// Want: refused by the checker, or "0". Bad: accepted and prints "1".
+namespace app
+
+fn add(mut v: Vec<u64>) -> u64 {
+    v.push(7)
+    v.len()
+}
+
+fn length(v: Vec<u64>, _added: u64) -> u64 { v.len() }
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let v: Vec<u64> = []
+    let n = length(v, add(mut v))
+    std.sys.Stdio.eprintln("$n")
+    0
+}

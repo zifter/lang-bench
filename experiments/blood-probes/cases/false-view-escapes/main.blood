@@ -1,0 +1,15 @@
+/// Upstream issue 1955: a correct program refused with `view_escapes`. Want: accepted, prints "ok".
+namespace app
+
+pub fn constant(mut x: bool) -> str { "ok" }
+
+pub fn f() -> str {
+    let x = true
+    let g: fn(mut bool) -> str = constant
+    g(mut x)
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.eprintln(f())
+    0
+}
