@@ -12,7 +12,11 @@ Per algorithm and language, wall time of:
   rebuild  the release build again after a one-line edit, with the caches of the build before it.
   check    the check without a binary after a one-line edit: `rustc --emit=metadata`, `blood check`. Rattle has no
            separate command in this setup: its build is where the proofs are checked, so it has no value here.
-  noop     the release build again with no edit (Rust has no cache, so it builds again).
+  noop     the release build again with no edit (Rust is called as plain rustc, with no Cargo and no incremental
+           cache, so it builds again).
+
+Every tool runs in place, in one project folder, the way a developer would call it, not through tools/*-build.sh: those
+copy the source and delete the old binary first, which makes Blood repeat work it would otherwise skip.
 
 The edit adds one statement to main, just before the line that prints time_ns, and prints a number that is new in
 every run, so no cache has seen the source. The algorithm's own code does not change: tools that work per function may
@@ -40,6 +44,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 import harness  # noqa: E402
 
+RATTLE_WORK = Path(os.environ.get("RATTLE_WORK", Path.home() / ".cache" / "rattle-work"))
 EDIT = {"rust": 'eprintln!("edit={n}");', "rattle": 'eprintln!("edit={n}");', "blood": 'std.sys.Stdio.eprintln("edit={n}")'}
 
 
@@ -63,36 +68,45 @@ def timed(cmd, env, cwd=None):
     return round(s, 4)
 
 
-def build_cmd(lang, src, out):
-    cfg = harness.LANGS[lang]
-    return harness.expand(cfg["build"], src=src, srcfile=src / cfg["source"], out=out, outdir=out.parent, root=ROOT, python="")
-
-
 def one(algo, lang, tmp, counter):
     """All four measurements of one program, in the order a developer meets them."""
-    src, out = tmp / "src", tmp / "main"
-    shutil.rmtree(src, ignore_errors=True)
-    shutil.copytree(harness.impl_src(algo, lang), src)
     env = harness.build_env()
     cache = None
-    if lang == "blood":
+    src, out = tmp / "project", tmp / "main"
+    if lang == "rattle":
+        # the Bazel module that tools/rattle-build.sh made: it has to exist already (one is run first in main)
+        src = RATTLE_WORK / "crate"
+    shutil.rmtree(src, ignore_errors=True)
+    out.unlink(missing_ok=True)
+    shutil.copytree(harness.impl_src(algo, lang), src)
+    if lang == "rust":
+        build, cwd = harness.expand(harness.LANGS[lang]["build"], src=src, srcfile=src / "main.rs", out=out,
+                                    outdir=tmp, root=ROOT, python=""), src
+        check = ["rustc", "--edition", "2024", "--emit=metadata", "-o", str(tmp / "main.rmeta"), str(src / "main.rs")]
+    elif lang == "blood":
         cache = Path(tempfile.mkdtemp(prefix="blood-cache-"))
-        env.update(BLOOD_CACHE_DIR=str(cache), BLOOD_WORK=str(tmp / "blood-work"))
+        env.update(BLOOD_CACHE_DIR=str(cache), BLOOD_TOOLCHAIN="local", BLOOD_OFFLINE="1", BLOOD_CPU="x86-64-v3",
+                   BLOOD_CC=re.sub(r"\+\+$", "", os.environ["CXX"]))
+        blood = os.environ["LANG_BENCH_BLOOD"] + "/blood"
+        build, cwd = [blood, "build", "app.main", "--release", "--opt", "3", "-o", str(out)], src
+        check = [blood, "check"]
+    else:
+        build, cwd, check = ["bazel", "build", "--color=no", "--curses=no", "--show_result=0", "//crate:main"], RATTLE_WORK, None
     res = {}
     edit(src, lang, next(counter))
-    res["clean"] = timed(build_cmd(lang, src, out), env)
-    res["noop"] = timed(build_cmd(lang, src, out), env)
-    edit(src, lang, next(counter))
-    res["rebuild"] = timed(build_cmd(lang, src, out), env)
-    edit(src, lang, next(counter))
-    if lang == "rust":
-        res["check"] = timed(["rustc", "--edition", "2024", "--emit=metadata", "-o", str(tmp / "main.rmeta"),
-                              str(src / "main.rs")], env)
-    if lang == "blood":
-        # the same project folder as the build, so its cache is warm
-        shutil.copy2(src / "main.blood", tmp / "blood-work" / "app" / "main.blood")
-        env.update(BLOOD_TOOLCHAIN="local", BLOOD_OFFLINE="1", BLOOD_CPU="x86-64-v3")
-        res["check"] = timed([os.environ["LANG_BENCH_BLOOD"] + "/blood", "check"], env, cwd=tmp / "blood-work" / "app")
+    res["clean"] = timed(build, env, cwd)
+    res["noop"] = timed(build, env, cwd)
+    n = next(counter)
+    edit(src, lang, n)
+    res["rebuild"] = timed(build, env, cwd)
+    # the binary must be the edited program
+    binary = RATTLE_WORK / "bazel-bin/crate/main" if lang == "rattle" else out
+    fixture = sorted((harness.algo_dir(algo) / "tests" / "public").glob("*.in"))[0]
+    ran = subprocess.run([str(binary), str(fixture)], capture_output=True)
+    assert f"edit={n}".encode() in ran.stderr, f"{algo} {lang}: the rebuilt binary does not have the edit"
+    if check:
+        edit(src, lang, next(counter))
+        res["check"] = timed(check, env, cwd)
     if cache:
         shutil.rmtree(cache, ignore_errors=True)
     return res
@@ -112,6 +126,9 @@ def main():
     rng = random.Random(20261227)
     obs = []
     tmp = Path(tempfile.mkdtemp(prefix="build-time-"))
+    if "rattle" in langs:  # not measured: makes the Bazel module and proves the standard library if needed
+        subprocess.run([str(ROOT / "tools" / "rattle-build.sh"), str(harness.impl_src(algos[0], "rattle")), str(tmp / "main")],
+                       check=True, capture_output=True)
     for lang in langs:  # not measured: starts Bazel's server, fills the file cache
         one(algos[0], lang, tmp, counter)
     for rnd in range(args.runs):
