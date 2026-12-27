@@ -1,0 +1,29 @@
+/// Upstream issue 5452: `?` inside `try` returns from the function instead of reaching its `catch`.
+/// Want: "caught 99". Bad: accepted and prints "escaped".
+namespace app
+
+pub struct ErrA {}
+
+fn might_fail(boom: bool) -> u64 fails { ErrA } {
+    if boom { fail ErrA {} }
+    10
+}
+
+fn bypass(r: Result<u64, ErrA>) -> Result<u64, ErrA> {
+    let v = try {
+        let a = r?
+        let b = might_fail(false)?
+        a + b
+    } catch {
+        ErrA {} => 99
+    }
+    .Ok(v)
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    match bypass(.Err(ErrA {})) {
+        .Ok(v) => std.sys.Stdio.eprintln("caught $v")
+        .Err(_) => std.sys.Stdio.eprintln("escaped")
+    }
+    0
+}

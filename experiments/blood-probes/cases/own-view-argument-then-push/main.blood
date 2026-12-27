@@ -1,0 +1,16 @@
+/// Ours, after upstream issue 917: a view of an element is an argument, and a later argument of the call grows the Vec.
+/// Want: refused by the checker, or the original text. Bad: accepted, and the view points at freed memory.
+namespace app
+
+fn grow(mut v: Vec<str>) -> u64 {
+    for i in 0..1000 { v.push("another string that is longer than the inline limit $i") }
+    v.len()
+}
+
+fn show(s: str, n: u64) needs { std.sys.Stdio } { std.sys.Stdio.eprintln("$n: $s") }
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let v: Vec<str> = ["the first string, which is longer than the inline limit"]
+    show(v[0], grow(mut v))
+    0
+}
