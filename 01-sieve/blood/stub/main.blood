@@ -1,0 +1,23 @@
+/// Sieve of Eratosthenes: count the primes up to N and find the largest one.
+namespace app
+
+// BEGIN ALGORITHM
+/// Count the primes p <= n and find the largest one. Returns (count, largest).
+fn sieve(n: u64) -> (u64, u64) {
+    // TODO: implement
+    (0, 0)
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let text = std.sys.Fs.read_text(std.os.args()[0])?
+    let n = std.num.parse_u64(text.trim())?
+
+    let start = std.perf.now_ns()
+    let (count, largest) = sieve(n)
+    let elapsed = std.perf.now_ns() - start
+
+    std.sys.Stdio.write_out("$count $largest\n")?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

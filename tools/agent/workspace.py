@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assembles a fresh task folder for one agent run: PROMPT.md, solution/ (a copy of the stub), the public tests,
-check.sh and the public checker; for Rattle also the language docs. Nothing else from the repository.
+check.sh and the public checker; for Rattle and Blood also the language docs. Nothing else from the repository.
 
     python3 tools/agent/workspace.py ALGO LANG DEST
 """
@@ -21,9 +21,20 @@ cd "$(dirname "$0")" && exec "${PYTHON_HARNESS:-python3}" tools/public_check.py
 RATTLE_DOCS = {"rattle/docs/GUIDE.md": "GUIDE.md", "rattle/docs/REFERENCE.md": "REFERENCE.md",
                "skills/rattle/SKILL.md": "SKILL.md", "skills/rattle/references": "skill-references",
                "skills/antt/SKILL.md": "ANTT-SKILL.md", "antt/docs/primer.md": "ANTT-PRIMER.md"}
+# The same for Blood, from the checkout at the pinned commit: the agent skill it ships, its references and examples,
+# and the guide
+BLOOD_DOCS = {"skills/blood/SKILL.md": "SKILL.md", "skills/blood/references": "references",
+              "skills/blood/examples": "examples", "docs/guide": "guide"}
 
 
-def build(algo, lang, dest, rattle_home=None):
+def copy_docs(checkout, docs, dest):
+    dest.mkdir()
+    for src, name in docs.items():
+        p = Path(checkout) / src
+        (shutil.copytree if p.is_dir() else shutil.copy2)(p, dest / name)
+
+
+def build(algo, lang, dest, rattle_home=None, blood_dir=None):
     d = harness.algo_dir(algo)
     dest = Path(dest)
     if dest.exists():
@@ -41,11 +52,10 @@ def build(algo, lang, dest, rattle_home=None):
     cfg = dict(harness.LANGS[lang])
     if lang == "rattle":
         shutil.copy2(ROOT / "tools" / "rattle-build.sh", dest / "tools" / "rattle-build.sh")
-        docs = dest / "docs"
-        docs.mkdir()
-        for src, name in RATTLE_DOCS.items():
-            p = Path(rattle_home) / src
-            (shutil.copytree if p.is_dir() else shutil.copy2)(p, docs / name)
+        copy_docs(rattle_home, RATTLE_DOCS, dest / "docs")
+    if lang == "blood":
+        shutil.copy2(ROOT / "tools" / "blood-build.sh", dest / "tools" / "blood-build.sh")
+        copy_docs(Path(blood_dir) / "src", BLOOD_DOCS, dest / "docs")
     (dest / "tools" / "task.json").write_text(json.dumps({
         "algo": d.name, "lang": lang, "lang_config": cfg, "isa": harness.isa_flags(),
         "compare": "float" if d.name.endswith("nbody") else "exact"}, indent=1))
@@ -54,4 +64,4 @@ def build(algo, lang, dest, rattle_home=None):
 
 if __name__ == "__main__":
     import os
-    build(sys.argv[1], sys.argv[2], sys.argv[3], os.environ.get("RATTLE_HOME"))
+    build(sys.argv[1], sys.argv[2], sys.argv[3], os.environ.get("RATTLE_HOME"), os.environ.get("LANG_BENCH_BLOOD"))

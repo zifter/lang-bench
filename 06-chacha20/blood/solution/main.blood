@@ -1,0 +1,77 @@
+/// ChaCha20 (RFC 8439): encrypt a message. A benchmark, not production crypto: use a vetted library for that.
+namespace app
+
+// BEGIN ALGORITHM
+fn quarter_round(mut s: [u32; 16], a: u64, b: u64, c: u64, d: u64) {
+    s[a] = s[a].wrapping_add(s[b])
+    s[d] = (s[d] ^ s[a]).rotate_left(16)
+    s[c] = s[c].wrapping_add(s[d])
+    s[b] = (s[b] ^ s[c]).rotate_left(12)
+    s[a] = s[a].wrapping_add(s[b])
+    s[d] = (s[d] ^ s[a]).rotate_left(8)
+    s[c] = s[c].wrapping_add(s[d])
+    s[b] = (s[b] ^ s[c]).rotate_left(7)
+}
+
+/// The cipher's input state for one counter value (RFC 8439, section 2.3).
+fn initial_state(key: [u8], counter: u32, nonce: [u8]) -> [u32; 16] {
+    let init: [u32; 16] = [0; 16]
+    init[0] = 0x61707865
+    init[1] = 0x3320646e
+    init[2] = 0x79622d32
+    init[3] = 0x6b206574
+    for i in 0..8 {
+        init[4 + i] = std.bytes.load_u32_le(key, 4 * i)
+    }
+    init[12] = counter
+    for i in 0..3 {
+        init[13 + i] = std.bytes.load_u32_le(nonce, 4 * i)
+    }
+    init
+}
+
+/// The 64-byte keystream block for one input state.
+fn block(init: [u32; 16]) -> [u8; 64] {
+    let s = init
+    for _ in 0..10 {
+        quarter_round(mut s, 0, 4, 8, 12)
+        quarter_round(mut s, 1, 5, 9, 13)
+        quarter_round(mut s, 2, 6, 10, 14)
+        quarter_round(mut s, 3, 7, 11, 15)
+        quarter_round(mut s, 0, 5, 10, 15)
+        quarter_round(mut s, 1, 6, 11, 12)
+        quarter_round(mut s, 2, 7, 8, 13)
+        quarter_round(mut s, 3, 4, 9, 14)
+    }
+    let out: [u8; 64] = [0; 64]
+    for i in 0..16 {
+        std.bytes.store_u32_le_slice(mut out, 4 * i, s[i].wrapping_add(init[i]))
+    }
+    out
+}
+
+/// Encrypts (or decrypts) data in place (RFC 8439, section 2.4).
+fn xor_stream(key: [u8], counter: u32, nonce: [u8], mut data: [u8]) {
+    std.slice.chunks_mut_each(mut data, 64) { i, mut chunk =>
+        let keystream = block(initial_state(key, counter.wrapping_add(i.to_u32()), nonce))
+        for j in 0..chunk.len() {
+            chunk[j] ^= keystream[j]
+        }
+    }
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let input = std.sys.Fs.read(std.os.args()[0])?
+    let header = input.view_of()[..48].to_vec()
+    let counter = std.bytes.load_u32_le(header, 44)
+    let data = input.view_of()[48..].to_vec()
+
+    let start = std.perf.now_ns()
+    xor_stream(header.view_of()[..32], counter, header.view_of()[32..44], mut data)
+    let elapsed = std.perf.now_ns() - start
+
+    std.sys.Stdio.write_out(data)?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

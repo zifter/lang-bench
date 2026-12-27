@@ -1,0 +1,55 @@
+/// Base64 decoding (RFC 4648, standard alphabet, no padding, no whitespace).
+namespace app
+
+// BEGIN ALGORITHM
+const ALPHABET: [u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+const INVALID: u8 = 0xFF
+const TABLE: [u8; 256] = build_table()
+
+/// The value of every alphabet byte, `INVALID` for the others. Runs at compile time.
+fn build_table() -> [u8; 256] {
+    let table: [u8; 256] = [INVALID; 256]
+    for i in 0..ALPHABET.len() {
+        table[ALPHABET[i].to_u64()] = i.to_u8()
+    }
+    table
+}
+
+/// The decoded bytes, or `.None` if the text is not valid Base64.
+fn decode(text: [u8]) -> Option<Vec<u8>> {
+    if text.len() % 4 != 0 {
+        return .None
+    }
+    let out: Vec<u8> = Vec.filled(text.len() / 4 * 3, 0)
+    for i in 0..text.len() / 4 {
+        let quad = text[4 * i..4 * i + 4]
+        let a = TABLE[quad[0].to_u64()].to_u32()
+        let b = TABLE[quad[1].to_u64()].to_u32()
+        let c = TABLE[quad[2].to_u64()].to_u32()
+        let d = TABLE[quad[3].to_u64()].to_u32()
+        if (a | b | c | d) & 0xC0 != 0 {
+            return .None // valid sextets are below 64
+        }
+        let word = a << 18 | b << 12 | c << 6 | d
+        out[3 * i] = (word >> 16).to_u8()
+        out[3 * i + 1] = (word >> 8).to_u8()
+        out[3 * i + 2] = word.to_u8()
+    }
+    .Some(out)
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let text = std.sys.Fs.read(std.os.args()[0])?
+
+    let start = std.perf.now_ns()
+    let out = decode(text)
+    let elapsed = std.perf.now_ns() - start
+
+    match out {
+        .Some(bytes) => std.sys.Stdio.write_out(bytes)?
+        .None => std.sys.Stdio.write_out("invalid input\n")?
+    }
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

@@ -25,6 +25,7 @@ IDIOM = {
     "go": "idiomatic Go with the standard library",
     "python": "idiomatic Python 3 with the standard library",
     "rattle": "Rattle with the standard library that ships with it",
+    "blood": "safe, idiomatic Blood with the standard library that ships with it",
 }
 BUILD = {
     "cpp": "clang++ -std=c++20 -O3",
@@ -32,6 +33,7 @@ BUILD = {
     "go": "go build (no modules beyond the standard library)",
     "python": "CPython 3.15, no third-party packages",
     "rattle": "the Rattle compiler with proofs checked (`rattle_binary` with `o3 = True`)",
+    "blood": "the Blood compiler (`blood build --release --opt 3`)",
 }
 
 PROMPT = """# {title} in {lang_name}
@@ -73,6 +75,18 @@ and examples. The build fails unless every proof checks.
   `requires`/`ensures` clauses the proofs need. Do not weaken the contracts that `solution/` already has,
   and do not add `proved = False`, `--unproved` or axioms.
 """
+
+BLOOD_EXTRA = """
+## Blood
+
+Blood is a new compiled language. Read `docs/SKILL.md` first, then `docs/guide/language.md` and
+`docs/guide/ownership.md`; `docs/` has the rest of the guide, the reference and examples.
+
+- The compiler checks types and ownership. Integer overflow, indexing and contracts (`requires`, `ensures`) are
+  checked while the program runs: a failed check stops the program.
+- The Blood checkout, with the standard library's sources, is readable at `$LANG_BENCH_BLOOD/src`.
+"""
+EXTRA = {"rattle": RATTLE_EXTRA, "blood": BLOOD_EXTRA}
 
 CHECK_SH = """#!/bin/sh
 # Builds the solution in this folder and runs the public tests of ../tests through the shared checker.
@@ -130,7 +144,7 @@ def files():
                 where=" in `solution/src/algorithm.rt`" if lang == "rattle" else "",
                 own_files=" Your proofs and specifications go in `solution/proofs/` and `solution/specs/`." if lang == "rattle" else "",
                 idiom=IDIOM[lang],
-                build=BUILD[lang], extra=RATTLE_EXTRA if lang == "rattle" else "")
+                build=BUILD[lang], extra=EXTRA.get(lang, ""))
             out[d / lang / "check.sh"] = CHECK_SH.format(algo=algo, lang=lang)
     return out
 

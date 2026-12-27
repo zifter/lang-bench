@@ -1,0 +1,76 @@
+/// Binary trees: allocate, walk and free many perfect binary trees (an allocator stress test).
+namespace app
+
+// BEGIN ALGORITHM
+struct Node {
+    left: Option<Box<Node>>
+    right: Option<Box<Node>>
+}
+
+fn make(depth: u64) -> Box<Node> {
+    if depth == 0 {
+        return Box.new(Node { left: .None, right: .None })
+    }
+    let left = make(depth - 1)
+    let right = make(depth - 1)
+    Box.new(Node { left: .Some(move left), right: .Some(move right) })
+}
+
+fn check(node: Node) -> u64 {
+    let left = if node.left is .Some(l) { check(l.view()) } else { 0 }
+    let right = if node.right is .Some(r) { check(r.view()) } else { 0 }
+    1 + left + right
+}
+
+struct Round { iterations: u64, depth: u64, sum: u64 }
+
+struct Report {
+    stretch_check: u64
+    rounds: Vec<Round>
+    long_lived_check: u64
+}
+
+/// Builds one tree, counts its nodes and frees it.
+fn build_and_check(depth: u64) -> u64 {
+    let tree = make(depth)
+    check(tree.view())
+}
+
+fn run(max_depth: u64, min_depth: u64) -> Report {
+    let stretch_check = build_and_check(max_depth + 1)
+    let long_lived = make(max_depth)
+    let rounds: Vec<Round> = []
+    let depth = min_depth
+    while depth <= max_depth {
+        let iterations = 1u64 << (max_depth - depth + min_depth)
+        let sum: u64 = 0
+        for _ in 0..iterations {
+            sum += build_and_check(depth)
+        }
+        rounds.push(Round { iterations, depth, sum })
+        depth += 2
+    }
+    Report { stretch_check, rounds, long_lived_check: check(long_lived.view()) }
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let text = std.sys.Fs.read_text(std.os.args()[0])?
+    let n = std.num.parse_u64(text.trim())?
+    let min_depth: u64 = 4
+    let max_depth = std.num.max(n, min_depth + 2)
+
+    let start = std.perf.now_ns()
+    let r = run(max_depth, min_depth)
+    let elapsed = std.perf.now_ns() - start
+
+    let out = ""
+    out.push("stretch tree of depth ${max_depth + 1}\t check: ${r.stretch_check}\n")
+    for round in r.rounds {
+        out.push("${round.iterations}\t trees of depth ${round.depth}\t check: ${round.sum}\n")
+    }
+    out.push("long lived tree of depth $max_depth\t check: ${r.long_lived_check}\n")
+    std.sys.Stdio.write_out(out)?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

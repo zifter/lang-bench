@@ -32,10 +32,11 @@ sudo tcpdump -i any -nn -l -tttt '(tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags
 tcpdump_pid=$!
 sleep 1
 
-# Tools: read and edit files only inside the task folder, run only ./check.sh. For Rattle also read its checkout
+# Tools: read and edit files only inside the task folder, run only ./check.sh. For Rattle and Blood also read its checkout
 # (library sources and specs: the documentation of a language the model may not know).
 tools=("Read(./**)" "Edit(./**)" "Write(./**)" Glob Grep "Bash(./check.sh)" "Bash(./check.sh *)")
 [ "$LANG_" = rattle ] && tools+=("Read(${RATTLE_HOME:?}/**)")
+[ "$LANG_" = blood ] && tools+=("Read(${LANG_BENCH_BLOOD:?}/src/**)")
 printf -v tools_q "'%s' " "${tools[@]}"
 
 if [ "$AGENT_CLI" = codex ]; then
@@ -48,7 +49,7 @@ started=$(date +%s.%N)
 set +e
 sudo -u "$AGENT_USER" -H env -i HOME=/home/$AGENT_USER PATH="$PATH:/home/$AGENT_USER/.local/bin" TERM=dumb \
   RUSTUP_HOME="$RUSTUP_HOME" CARGO_HOME="$CARGO_HOME" GOTOOLCHAIN=local CXX="$CXX" PYTHON="$PYTHON" \
-  PYTHON_HARNESS="$PYTHON" RATTLE_HOME="${RATTLE_HOME:-}" DISABLE_AUTOUPDATER=1 \
+  PYTHON_HARNESS="$PYTHON" RATTLE_HOME="${RATTLE_HOME:-}" LANG_BENCH_BLOOD="${LANG_BENCH_BLOOD:-}" DISABLE_AUTOUPDATER=1 \
   bash -c "cd '$ws' && if [ '$AGENT_CLI' = codex ]; then
     # Codex has no per-command allowlist: its sandbox lets it write only inside the task folder and the build
     # cache; network inside the sandbox is on (Bazel's server needs loopback), and the VM-wide log records it.

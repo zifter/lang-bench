@@ -1,0 +1,25 @@
+/// ChaCha20 (RFC 8439): encrypt a message. A benchmark, not production crypto: use a vetted library for that.
+namespace app
+
+// BEGIN ALGORITHM
+/// Encrypt (or decrypt) data in place with ChaCha20 (RFC 8439, section 2.4): the keystream blocks for
+/// counter, counter + 1, ... XORed into the data. The key is 32 bytes, the nonce 12.
+fn xor_stream(key: [u8], counter: u32, nonce: [u8], mut data: [u8]) {
+    // TODO: implement
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let input = std.sys.Fs.read(std.os.args()[0])?
+    let header = input.view_of()[..48].to_vec()
+    let counter = std.bytes.load_u32_le(header, 44)
+    let data = input.view_of()[48..].to_vec()
+
+    let start = std.perf.now_ns()
+    xor_stream(header.view_of()[..32], counter, header.view_of()[32..44], mut data)
+    let elapsed = std.perf.now_ns() - start
+
+    std.sys.Stdio.write_out(data)?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}
