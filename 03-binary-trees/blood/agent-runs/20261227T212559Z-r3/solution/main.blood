@@ -1,0 +1,85 @@
+/// Binary trees: allocate, walk and free many perfect binary trees (an allocator stress test).
+namespace app
+
+// BEGIN ALGORITHM
+struct Round { iterations: u64, depth: u64, sum: u64 } // sum: the summed node counts
+
+struct Report {
+    stretch_check: u64
+    rounds: Vec<Round>
+    long_lived_check: u64
+}
+
+/// A binary tree. Every node is its own heap-allocated, uniquely owned `Node` cell; `Empty` marks a
+/// missing child, so a depth-0 tree is one `Node` with two `Empty` children. Dropping a tree frees every node.
+enum Tree {
+    Empty
+    Node { left: Tree, right: Tree }
+}
+
+/// Allocates a perfect tree of the given depth.
+fn Tree.build(depth: u64) -> Tree {
+    if depth == 0 {
+        return .Node { left: .Empty, right: .Empty }
+    }
+    let left = Tree.build(depth - 1)
+    let right = Tree.build(depth - 1)
+    .Node { left, right }
+}
+
+/// Walks the tree and counts its nodes.
+fn Tree.check(t: Tree) -> u64 {
+    match t {
+        .Empty => 0
+        .Node { left, right } => 1 + left.check() + right.check()
+    }
+}
+
+/// Builds, counts and frees one tree of `depth`.
+fn build_and_check(depth: u64) -> u64 {
+    let t = Tree.build(depth)
+    t.check()
+}
+
+/// Build, walk and free the trees as described in PROMPT.md and return the numbers to print.
+fn run(max_depth: u64, min_depth: u64) -> Report {
+    let stretch_check = build_and_check(max_depth + 1)
+
+    let long_lived = Tree.build(max_depth)
+
+    let rounds: Vec<Round> = []
+    let depth = min_depth
+    while depth <= max_depth {
+        let iterations: u64 = 1 << (max_depth - depth + min_depth)
+        let sum: u64 = 0
+        for _ in 0..iterations {
+            sum += build_and_check(depth)
+        }
+        rounds.push(Round { iterations, depth, sum })
+        depth += 2
+    }
+
+    Report { stretch_check, rounds, long_lived_check: long_lived.check() }
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let text = std.sys.Fs.read_text(std.os.args()[0])?
+    let n = std.num.parse_u64(text.trim())?
+    let min_depth: u64 = 4
+    let max_depth = std.num.max(n, min_depth + 2)
+
+    let start = std.perf.now_ns()
+    let r = run(max_depth, min_depth)
+    let elapsed = std.perf.now_ns() - start
+
+    let out = ""
+    out.push("stretch tree of depth ${max_depth + 1}\t check: ${r.stretch_check}\n")
+    for round in r.rounds {
+        out.push("${round.iterations}\t trees of depth ${round.depth}\t check: ${round.sum}\n")
+    }
+    out.push("long lived tree of depth $max_depth\t check: ${r.long_lived_check}\n")
+    std.sys.Stdio.write_out(out)?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

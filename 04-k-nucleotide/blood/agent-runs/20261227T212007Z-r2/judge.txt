@@ -1,0 +1,9 @@
+  public empty                    ok
+  public one                      ok
+  public probe-overlap            ok
+  public random-1k                ok
+  public random-50k               ok
+  public tiny                     ok
+  hidden random-a                 ok
+  hidden random-b                 ok
+RESULT: 8/8 passed — all tests pass

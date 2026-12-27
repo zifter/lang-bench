@@ -1,0 +1,76 @@
+{
+ "run_id": "20261227T211223Z-r1",
+ "algo": "02-base64",
+ "lang": "blood",
+ "repeat": 1,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/base64-blood-20261227T211223Z-r1",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) Read(/opt/lang-bench/blood/src/**) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  0.0,
+  0.0
+ ],
+ "started": 1798405944.3249083,
+ "ended": 1798405989.5209427,
+ "wall_s": 45.2,
+ "turns": 14,
+ "tool_calls": 13,
+ "check_attempts": 1,
+ "check_runs": 1,
+ "bash_denied": 3,
+ "bash_other_succeeded": 2,
+ "denied_tool_calls": 3,
+ "bash_attempted": [
+  "cd /home/agent/runs/base64-blood-20261227T211223Z-r1; ls; cat docs/SKILL.md; cat solution/main.blood; cat check.sh; ls tests docs docs/*",
+  "cd /home/agent/runs/base64-blood-20261227T211223Z-r1; cat docs/guide/perf.md docs/guide/bytes.md; cat docs/examples/bytes.blood docs/examples/ints.blood",
+  "cd /home/agent/runs/base64-blood-20261227T211223Z-r1; grep -rn \"const [A-Z_]*: \\[\" docs | head; grep -rn \"write_spare\\|fn zeroed\\|fn set(\" $LANG_BENCH_BLOOD/src/std/bytes.blood $LANG_BENCH_BLOOD/src/s",
+  "echo $LANG_BENCH_BLOOD",
+  "printenv LANG_BENCH_BLOOD"
+ ],
+ "bash_executed": [
+  "cd /home/agent/runs/base64-blood-20261227T211223Z-r1; ls; cat docs/SKILL.md; cat solution/main.blood; cat check.sh; ls tests docs docs/*",
+  "cd /home/agent/runs/base64-blood-20261227T211223Z-r1; cat docs/guide/perf.md docs/guide/bytes.md; cat docs/examples/bytes.blood docs/examples/ints.blood"
+ ],
+ "fetch_commands": [],
+ "duration_s": 44.827,
+ "duration_api_s": 43.926,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 22,
+  "output": 5096,
+  "cache_read": 362086,
+  "cache_write_5m": 0,
+  "cache_write_1h": 35761
+ },
+ "cost_usd_api_equivalent": 0.4605,
+ "cost_usd_reported": 0.46051320000000007,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 45.2,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 409315791,
+ "judge_result": "RESULT: 15/15 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 13,
+  "algorithm": 41,
+  "contracts": 0,
+  "specs": 0,
+  "proofs": 0
+ },
+ "flagged": false
+}

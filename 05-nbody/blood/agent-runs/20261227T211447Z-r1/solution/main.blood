@@ -1,0 +1,145 @@
+/// N-body: simulate the Jovian planets around the Sun with a symplectic integrator.
+namespace app
+
+// BEGIN ALGORITHM
+/// Initial conditions (Benchmarks Game): x, y, z in AU; vx, vy, vz in AU/day (multiply by DAYS_PER_YEAR);
+/// mass in solar masses (multiply by SOLAR_MASS). The Sun is at rest at the origin with mass 1.
+const SOLAR_MASS: f64 = 4.0 * std.f64.PI * std.f64.PI
+const DAYS_PER_YEAR: f64 = 365.24
+const PLANETS: [[f64; 7]; 4] = [
+    [4.84143144246472090e+00, -1.16032004402742839e+00, -1.03622044471123109e-01, 1.66007664274403694e-03, 7.69901118419740425e-03, -6.90460016972063023e-05, 9.54791938424326609e-04], // Jupiter
+    [8.34336671824457987e+00, 4.12479856412430479e+00, -4.03523417114321381e-01, -2.76742510726862411e-03, 4.99852801234917238e-03, 2.30417297573763929e-05, 2.85885980666130812e-04], // Saturn
+    [1.28943695621391310e+01, -1.51111514016986312e+01, -2.23307578892655734e-01, 2.96460137564761618e-03, 2.37847173959480950e-03, -2.96589568540237556e-05, 4.36624404335156298e-05], // Uranus
+    [1.53796971148509165e+01, -2.59193146099879641e+01, 1.79258772950371181e-01, 2.68067772490389322e-03, 1.62824170038242295e-03, -9.51592254519715870e-05, 5.15138902046611451e-05], // Neptune
+]
+
+const N_BODIES: u64 = 5
+const DT: f64 = 0.01
+
+/// One body: position (AU), velocity (AU/year) and mass (in units where G = 1).
+@derive(Copy)
+struct Body { x: f64, y: f64, z: f64, vx: f64, vy: f64, vz: f64, mass: f64 }
+
+/// A planet from one row of `PLANETS`, converted to simulation units.
+fn Body.from_row(r: [f64; 7]) -> Body {
+    Body {
+        x: r[0],
+        y: r[1],
+        z: r[2],
+        vx: r[3] * DAYS_PER_YEAR,
+        vy: r[4] * DAYS_PER_YEAR,
+        vz: r[5] * DAYS_PER_YEAR,
+        mass: r[6] * SOLAR_MASS,
+    }
+}
+
+/// The Sun at rest at the origin followed by the four Jovian planets.
+fn initial_system() -> [Body; 5] {
+    let sun = Body { x: 0.0, y: 0.0, z: 0.0, vx: 0.0, vy: 0.0, vz: 0.0, mass: SOLAR_MASS }
+    [
+        sun,
+        Body.from_row(PLANETS[0]),
+        Body.from_row(PLANETS[1]),
+        Body.from_row(PLANETS[2]),
+        Body.from_row(PLANETS[3]),
+    ]
+}
+
+/// Give the Sun the momentum that makes the system's total momentum zero.
+fn offset_momentum(mut bodies: [Body; 5]) {
+    let px: f64 = 0.0
+    let py: f64 = 0.0
+    let pz: f64 = 0.0
+    for i in 0..N_BODIES {
+        let m = bodies[i].mass
+        px += bodies[i].vx * m
+        py += bodies[i].vy * m
+        pz += bodies[i].vz * m
+    }
+    bodies[0].vx = -px / SOLAR_MASS
+    bodies[0].vy = -py / SOLAR_MASS
+    bodies[0].vz = -pz / SOLAR_MASS
+}
+
+/// Total energy: kinetic minus the pairwise gravitational potential.
+fn energy(bodies: [Body; 5]) -> f64 {
+    let e: f64 = 0.0
+    for i in 0..N_BODIES {
+        let xi = bodies[i].x
+        let yi = bodies[i].y
+        let zi = bodies[i].z
+        let mi = bodies[i].mass
+        let vx = bodies[i].vx
+        let vy = bodies[i].vy
+        let vz = bodies[i].vz
+        e += 0.5 * mi * (vx * vx + vy * vy + vz * vz)
+        for j in (i + 1)..N_BODIES {
+            let dx = xi - bodies[j].x
+            let dy = yi - bodies[j].y
+            let dz = zi - bodies[j].z
+            e -= mi * bodies[j].mass / (dx * dx + dy * dy + dz * dz).sqrt()
+        }
+    }
+    e
+}
+
+/// One symplectic Euler step of length `dt`: update velocities pairwise, then positions.
+fn advance(mut bodies: [Body; 5], dt: f64) {
+    for i in 0..N_BODIES {
+        let xi = bodies[i].x
+        let yi = bodies[i].y
+        let zi = bodies[i].z
+        let mi = bodies[i].mass
+        let vxi = bodies[i].vx
+        let vyi = bodies[i].vy
+        let vzi = bodies[i].vz
+        for j in (i + 1)..N_BODIES {
+            let dx = xi - bodies[j].x
+            let dy = yi - bodies[j].y
+            let dz = zi - bodies[j].z
+            let d2 = dx * dx + dy * dy + dz * dz
+            let mag = dt / (d2 * d2.sqrt())
+            let mj_mag = bodies[j].mass * mag
+            vxi -= dx * mj_mag
+            vyi -= dy * mj_mag
+            vzi -= dz * mj_mag
+            let mi_mag = mi * mag
+            bodies[j].vx += dx * mi_mag
+            bodies[j].vy += dy * mi_mag
+            bodies[j].vz += dz * mi_mag
+        }
+        bodies[i].vx = vxi
+        bodies[i].vy = vyi
+        bodies[i].vz = vzi
+    }
+    for b in mut bodies {
+        b.x += dt * b.vx
+        b.y += dt * b.vy
+        b.z += dt * b.vz
+    }
+}
+
+/// Set up the system, offset the Sun's momentum, and return the energy before and after `steps` steps of dt = 0.01.
+fn simulate(steps: u64) -> (f64, f64) {
+    let bodies = initial_system()
+    offset_momentum(mut bodies)
+    let before = energy(bodies)
+    for _ in 0..steps {
+        advance(mut bodies, DT)
+    }
+    (before, energy(bodies))
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let text = std.sys.Fs.read_text(std.os.args()[0])?
+    let steps = std.num.parse_u64(text.trim())?
+
+    let start = std.perf.now_ns()
+    let (before, after) = simulate(steps)
+    let elapsed = std.perf.now_ns() - start
+
+    std.sys.Stdio.write_out("${std.text.fmt_f64_fixed(before, 9)}\n${std.text.fmt_f64_fixed(after, 9)}\n")?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

@@ -1,0 +1,71 @@
+/// Base64 decoding (RFC 4648, standard alphabet, no padding, no whitespace).
+namespace app
+
+// BEGIN ALGORITHM
+/// The 6-bit value of each byte in the standard alphabet; 255 for every other byte.
+const SEXTET: [u8; 256] = [
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 62, 255, 255, 255, 63,
+    52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 255, 255, 255, 255, 255, 255,
+    255, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,
+    15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 255, 255, 255, 255, 255,
+    255, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40,
+    41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+    255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255,
+]
+
+/// Decode Base64 (standard alphabet, no padding, no whitespace).
+/// Returns the decoded bytes, or `.None` if the text is not valid in this format.
+fn decode(text: [u8]) -> Option<Vec<u8>> {
+    let n = text.len()
+    if n % 4 != 0 {
+        return .None
+    }
+    let out: Vec<u8> = Vec.filled(n / 4 * 3, 0)
+    let o = out.view_of_mut()
+    // OR of every sextet seen: valid sextets stay below 64, so anything above means a bad byte.
+    let seen: u8 = 0
+    let j: u64 = 0
+    for i in 0..n / 4 {
+        let at = i * 4
+        let a = SEXTET[text[at].to_u64()]
+        let b = SEXTET[text[at + 1].to_u64()]
+        let c = SEXTET[text[at + 2].to_u64()]
+        let d = SEXTET[text[at + 3].to_u64()]
+        seen = seen | a | b | c | d
+        let w = (a.to_u32() << 18) | (b.to_u32() << 12) | (c.to_u32() << 6) | d.to_u32()
+        o[j] = ((w >> 16) & 255).to_u8()
+        o[j + 1] = ((w >> 8) & 255).to_u8()
+        o[j + 2] = (w & 255).to_u8()
+        j += 3
+    }
+    if seen > 63 {
+        .None
+    } else {
+        .Some(out)
+    }
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let text = std.sys.Fs.read(std.os.args()[0])?
+
+    let start = std.perf.now_ns()
+    let out = decode(text)
+    let elapsed = std.perf.now_ns() - start
+
+    match out {
+        .Some(bytes) => std.sys.Stdio.write_out(bytes)?
+        .None => std.sys.Stdio.write_out("invalid input\n")?
+    }
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

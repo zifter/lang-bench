@@ -1,0 +1,12 @@
+  public n10                      ok
+  public n100                     ok
+  public n1000000                 ok
+  public n2                       ok
+  public n3                       ok
+  public n7919                    ok
+  hidden hidden0                  ok
+  hidden hidden1                  ok
+  hidden hidden2                  ok
+  hidden hidden3                  ok
+  hidden hidden4                  ok
+RESULT: 11/11 passed — all tests pass

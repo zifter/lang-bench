@@ -1,0 +1,167 @@
+/// ChaCha20 (RFC 8439): encrypt a message. A benchmark, not production crypto: use a vetted library for that.
+namespace app
+
+// BEGIN ALGORITHM
+/// Encrypt (or decrypt) data in place with ChaCha20 (RFC 8439, section 2.4): the keystream blocks for
+/// counter, counter + 1, ... XORed into the data. The key is 32 bytes, the nonce 12.
+fn xor_stream(key: [u8], counter: u32, nonce: [u8], mut data: [u8]) {
+    let init: [u32; 16] = [
+        0x61707865, 0x3320646e, 0x79622d32, 0x6b206574,
+        std.bytes.load_u32_le(key, 0), std.bytes.load_u32_le(key, 4),
+        std.bytes.load_u32_le(key, 8), std.bytes.load_u32_le(key, 12),
+        std.bytes.load_u32_le(key, 16), std.bytes.load_u32_le(key, 20),
+        std.bytes.load_u32_le(key, 24), std.bytes.load_u32_le(key, 28),
+        counter, std.bytes.load_u32_le(nonce, 0),
+        std.bytes.load_u32_le(nonce, 4), std.bytes.load_u32_le(nonce, 8),
+    ]
+    let ks: [u32; 16] = init
+    let n = data.len()
+    let off: u64 = 0
+    while off < n {
+        block(init, mut ks)
+        let take = std.num.min(n - off, 64)
+        if take == 64 {
+            for i in 0..16 {
+                let p = off + i * 4
+                let w = std.bytes.load_u32_le(data, p) ^ ks[i]
+                std.bytes.store_u32_le_slice(mut data, p, w)
+            }
+        } else {
+            for j in 0..take {
+                data[off + j] ^= (ks[j / 4] >> ((j % 4) * 8).to_u32()).to_u8()
+            }
+        }
+        // The block counter is 32 bits wide and wraps (RFC 8439, section 2.4).
+        init[12] = init[12].wrapping_add(1)
+        off += take
+    }
+}
+
+/// One ChaCha20 block function (RFC 8439, section 2.3): 20 rounds over `init`, plus `init`, into `out`.
+@inline(always)
+@overflow(wrap)
+fn block(init: [u32; 16], mut out: [u32; 16]) {
+    let x0 = init[0]
+    let x1 = init[1]
+    let x2 = init[2]
+    let x3 = init[3]
+    let x4 = init[4]
+    let x5 = init[5]
+    let x6 = init[6]
+    let x7 = init[7]
+    let x8 = init[8]
+    let x9 = init[9]
+    let x10 = init[10]
+    let x11 = init[11]
+    let x12 = init[12]
+    let x13 = init[13]
+    let x14 = init[14]
+    let x15 = init[15]
+    for _r in 0..10 {
+        // Column rounds.
+        x0 += x4
+        x12 = (x12 ^ x0).rotate_left(16)
+        x8 += x12
+        x4 = (x4 ^ x8).rotate_left(12)
+        x0 += x4
+        x12 = (x12 ^ x0).rotate_left(8)
+        x8 += x12
+        x4 = (x4 ^ x8).rotate_left(7)
+
+        x1 += x5
+        x13 = (x13 ^ x1).rotate_left(16)
+        x9 += x13
+        x5 = (x5 ^ x9).rotate_left(12)
+        x1 += x5
+        x13 = (x13 ^ x1).rotate_left(8)
+        x9 += x13
+        x5 = (x5 ^ x9).rotate_left(7)
+
+        x2 += x6
+        x14 = (x14 ^ x2).rotate_left(16)
+        x10 += x14
+        x6 = (x6 ^ x10).rotate_left(12)
+        x2 += x6
+        x14 = (x14 ^ x2).rotate_left(8)
+        x10 += x14
+        x6 = (x6 ^ x10).rotate_left(7)
+
+        x3 += x7
+        x15 = (x15 ^ x3).rotate_left(16)
+        x11 += x15
+        x7 = (x7 ^ x11).rotate_left(12)
+        x3 += x7
+        x15 = (x15 ^ x3).rotate_left(8)
+        x11 += x15
+        x7 = (x7 ^ x11).rotate_left(7)
+
+        // Diagonal rounds.
+        x0 += x5
+        x15 = (x15 ^ x0).rotate_left(16)
+        x10 += x15
+        x5 = (x5 ^ x10).rotate_left(12)
+        x0 += x5
+        x15 = (x15 ^ x0).rotate_left(8)
+        x10 += x15
+        x5 = (x5 ^ x10).rotate_left(7)
+
+        x1 += x6
+        x12 = (x12 ^ x1).rotate_left(16)
+        x11 += x12
+        x6 = (x6 ^ x11).rotate_left(12)
+        x1 += x6
+        x12 = (x12 ^ x1).rotate_left(8)
+        x11 += x12
+        x6 = (x6 ^ x11).rotate_left(7)
+
+        x2 += x7
+        x13 = (x13 ^ x2).rotate_left(16)
+        x8 += x13
+        x7 = (x7 ^ x8).rotate_left(12)
+        x2 += x7
+        x13 = (x13 ^ x2).rotate_left(8)
+        x8 += x13
+        x7 = (x7 ^ x8).rotate_left(7)
+
+        x3 += x4
+        x14 = (x14 ^ x3).rotate_left(16)
+        x9 += x14
+        x4 = (x4 ^ x9).rotate_left(12)
+        x3 += x4
+        x14 = (x14 ^ x3).rotate_left(8)
+        x9 += x14
+        x4 = (x4 ^ x9).rotate_left(7)
+    }
+    out[0] = x0 + init[0]
+    out[1] = x1 + init[1]
+    out[2] = x2 + init[2]
+    out[3] = x3 + init[3]
+    out[4] = x4 + init[4]
+    out[5] = x5 + init[5]
+    out[6] = x6 + init[6]
+    out[7] = x7 + init[7]
+    out[8] = x8 + init[8]
+    out[9] = x9 + init[9]
+    out[10] = x10 + init[10]
+    out[11] = x11 + init[11]
+    out[12] = x12 + init[12]
+    out[13] = x13 + init[13]
+    out[14] = x14 + init[14]
+    out[15] = x15 + init[15]
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let input = std.sys.Fs.read(std.os.args()[0])?
+    let header = input.view_of()[..48].to_vec()
+    let counter = std.bytes.load_u32_le(header, 44)
+    let data = input.view_of()[48..].to_vec()
+
+    let start = std.perf.now_ns()
+    xor_stream(header.view_of()[..32], counter, header.view_of()[32..44], mut data)
+    let elapsed = std.perf.now_ns() - start
+
+    std.sys.Stdio.write_out(data)?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

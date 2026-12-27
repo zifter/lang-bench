@@ -1,0 +1,75 @@
+{
+ "run_id": "20261227T211834Z-r2",
+ "algo": "02-base64",
+ "lang": "blood",
+ "repeat": 2,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/base64-blood-20261227T211834Z-r2",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) Read(/opt/lang-bench/blood/src/**) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  0.1,
+  0.28
+ ],
+ "started": 1798406315.4742305,
+ "ended": 1798406354.4729147,
+ "wall_s": 39.0,
+ "turns": 16,
+ "tool_calls": 15,
+ "check_attempts": 3,
+ "check_runs": 3,
+ "bash_denied": 2,
+ "bash_other_succeeded": 2,
+ "denied_tool_calls": 2,
+ "bash_attempted": [
+  "cd /home/agent/runs/base64-blood-20261227T211834Z-r2; ls -R | head -50; cat solution/main.blood; cat check.sh; cat docs/SKILL.md",
+  "cd /home/agent/runs/base64-blood-20261227T211834Z-r2; cat docs/guide/perf.md; cat docs/guide/bytes.md | head -150; cat docs/examples/bytes.blood | head -80; ls tests | head",
+  "cd /home/agent/runs/base64-blood-20261227T211834Z-r2; grep -n -i \"const\\b.*\\[\\|\\[u8; \\|static\\|Vec.filled\\|set(\" docs/guide/language.md docs/references/*.md | head -40; grep -rn \"write_spare\\|Vec.fill",
+  "sed -i 's/let o: mut \\[u8\\] = out.view_of_mut()/let o = out.view_of_mut()/; s/let tm: mut \\[u32\\] = table.view_of_mut()/let tm = table.view_of_mut()/' solution/main.blood && ./check.sh 2>&1 | tail -30"
+ ],
+ "bash_executed": [
+  "cd /home/agent/runs/base64-blood-20261227T211834Z-r2; ls -R | head -50; cat solution/main.blood; cat check.sh; cat docs/SKILL.md",
+  "cd /home/agent/runs/base64-blood-20261227T211834Z-r2; cat docs/guide/perf.md; cat docs/guide/bytes.md | head -150; cat docs/examples/bytes.blood | head -80; ls tests | head"
+ ],
+ "fetch_commands": [],
+ "duration_s": 38.683,
+ "duration_api_s": 36.678,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 26,
+  "output": 4071,
+  "cache_read": 411763,
+  "cache_write_5m": 0,
+  "cache_write_1h": 29371
+ },
+ "cost_usd_api_equivalent": 0.3988,
+ "cost_usd_reported": 0.3988446,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 39.0,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 2,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 1049449259,
+ "judge_result": "RESULT: 15/15 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 13,
+  "algorithm": 40,
+  "contracts": 0,
+  "specs": 0,
+  "proofs": 0
+ },
+ "flagged": false
+}

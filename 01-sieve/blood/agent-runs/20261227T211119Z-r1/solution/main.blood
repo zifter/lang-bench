@@ -1,0 +1,97 @@
+/// Sieve of Eratosthenes: count the primes up to N and find the largest one.
+namespace app
+
+// BEGIN ALGORITHM
+/// Odd numbers covered by one segment: 32 KiB of flags fits in L1 data cache.
+const SEGMENT: u64 = 32768
+
+/// Largest r with r * r <= n.
+fn isqrt(n: u64) -> u64 {
+    let r = std.num.min(n.to_f64().sqrt().to_u64(), 4294967295u64)
+    while r * r > n { r -= 1 }
+    while (r + 1) * (r + 1) <= n { r += 1 }
+    r
+}
+
+/// Odd primes p with 3 <= p <= limit, by a plain sieve over the odd numbers.
+fn odd_primes_up_to(limit: u64) -> Vec<u64> {
+    let primes: Vec<u64> = []
+    if limit < 3 { return primes }
+    // Index i stands for the odd number 2i + 1.
+    let half = (limit - 1) / 2 + 1
+    let composite: Vec<u8> = Vec.filled(half, 0u8)
+    for i in 1..half {
+        if composite[i] == 0 {
+            let p = 2 * i + 1
+            primes.push(p)
+            let j = (p * p - 1) / 2
+            while j < half {
+                composite[j] = 1
+                j += p
+            }
+        }
+    }
+    primes
+}
+
+/// Count the primes p <= n and find the largest one. Returns (count, largest).
+fn sieve(n: u64) -> (u64, u64) {
+    if n < 2 { return (0, 0) }
+    if n < 3 { return (1, 2) }
+
+    let base = odd_primes_up_to(isqrt(n))
+    // Next odd index each base prime still has to cross off; starts at p * p.
+    let next: Vec<u64> = Vec.with_capacity(base.len())
+    for p in base { next.push((p * p - 1) / 2) }
+
+    // Odd index i stands for 2i + 1; sieve the indices 1..end, i.e. the odd numbers 3..=n.
+    let end = (n - 1) / 2 + 1
+    let seg: Vec<u8> = Vec.filled(SEGMENT, 0u8)
+    let count: u64 = 1
+    let largest: u64 = 2
+    let active: u64 = 0
+    let lo: u64 = 1
+    while lo < end {
+        let hi = std.num.min(lo + SEGMENT, end)
+        let len = hi - lo
+        for k in 0..len { seg[k] = 0 }
+
+        // Base primes whose square lies below hi take part in this segment.
+        while active < base.len() && next[active] < hi { active += 1 }
+        for b in 0..active {
+            let p = base[b]
+            let j = next[b] - lo
+            while j < len {
+                seg[j] = 1
+                j += p
+            }
+            next[b] = j + lo
+        }
+
+        let marked: u64 = 0
+        for k in 0..len { marked += seg[k].to_u64() }
+        let primes_here = len - marked
+        if primes_here > 0 {
+            count += primes_here
+            let k = len
+            while seg[k - 1] != 0 { k -= 1 }
+            largest = 2 * (lo + k - 1) + 1
+        }
+        lo = hi
+    }
+    (count, largest)
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    let text = std.sys.Fs.read_text(std.os.args()[0])?
+    let n = std.num.parse_u64(text.trim())?
+
+    let start = std.perf.now_ns()
+    let (count, largest) = sieve(n)
+    let elapsed = std.perf.now_ns() - start
+
+    std.sys.Stdio.write_out("$count $largest\n")?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}

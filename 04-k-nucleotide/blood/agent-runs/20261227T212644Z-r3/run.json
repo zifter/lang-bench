@@ -1,0 +1,3 @@
+{"run_id": "20261227T212644Z-r3", "algo": "04-k-nucleotide", "lang": "blood", "repeat": 3, "agent": "claude", "model": "claude-opus-5-5", "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)", "workspace": "/home/agent/runs/k-nucleotide-blood-20261227T212644Z-r3", "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) Read(/opt/lang-bench/blood/src/**) ", "timeout_min": 90, "exit_status": 0, "load_avg": [0.00, 0.06],
+ "started": 1798406805.599089205, "ended": 1798406876.453950686}
