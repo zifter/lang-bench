@@ -1,0 +1,13 @@
+/// Ours: a view of an Option's payload is used after the Option was set to None. Want: refused by the checker, or the
+/// old payload still alive: "1 7".
+namespace app
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let o: Option<Vec<u64>> = .Some([1, 2, 3])
+    if o is .Some(xs) {
+        o = .None
+        let other: Vec<u64> = [7, 8, 9]
+        std.sys.Stdio.eprintln("${xs[0]} ${other[0]}")
+    }
+    0
+}

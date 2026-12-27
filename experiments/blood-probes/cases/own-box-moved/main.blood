@@ -1,0 +1,14 @@
+/// Ours: a view into a Box is used after the Box was moved away and freed. Want: refused by the checker.
+namespace app
+
+struct Item { name: str }
+
+fn drop_it(move b: Box<Item>) {}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let b = Box.new(Item { name: "a name that is longer than the inline limit of a string" })
+    let seen = b.view()
+    drop_it(move b)
+    std.sys.Stdio.eprintln(seen.name)
+    0
+}

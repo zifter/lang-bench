@@ -73,6 +73,15 @@ folder still has hand-written solutions, stubs and agent runs in every language;
 scaffolding (they keep the tests, the fixtures and the agent setup honest) and are not part of any comparison,
 chart or summary number.
 
+## Blood
+
+[Blood](https://github.com/anomalyco/blood) 0.0.25, an early pre-alpha language, was added on 27 December 2026 and
+timed in the same session as Rust and Rattle, on the same three machine types. Its time relative to Rust's: sieve
+0.93–0.99, Base64 1.01–1.09, binary trees 0.48–0.65, k-nucleotide 0.92–1.12, n-body 1.00–1.11, ChaCha20 1.03–1.13.
+Claude Code passed the judge in 16 of 18 Blood runs. Unlike Rattle, Blood proves nothing, and this release still
+compiles some wrong programs without a warning. The numbers, build times, compiler problems and caveats are in
+[`results/BLOOD.md`](results/BLOOD.md).
+
 ## Quick start
 
 Check one implementation against its public and hidden tests (any OS with the toolchain installed):
@@ -311,6 +320,8 @@ In short; the details are in [Run the benchmark](#run-the-benchmark) and
 - The agent experiment uses one model at one effort setting, a few repeats per cell, and the agent's own
   stochasticity. Rattle is new, so a model has seen far less Rattle than C++ or Python; the agent gets read
   access to Rattle's documentation for that reason.
+- Blood was measured a week after the other languages, next to Rust and Rattle only. Compare it with those two from
+  the same session, not with the December numbers of C++, Go and Python.
 - Benchmark implementations, not production code. Do not use the ChaCha20 here for anything: use a vetted library.
 
 ## How to cite

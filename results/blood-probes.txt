@@ -1,0 +1,221 @@
+blood 0.0.25 (store vintage #e480e909)
+
+== argument-changed-by-later-argument: Upstream issue 917: a borrowed argument is changed by a later argument of the same call.
+ok: check
+check: exit 0, 0.21 s, 107376 KB
+1
+run (BLOOD_RT_SCRUB=0): exit 0
+1
+run (BLOOD_RT_SCRUB=1): exit 0
+
+== catch-bypassed: Upstream issue 5452: `?` inside `try` returns from the function instead of reaching its `catch`.
+ok: check
+check: exit 0, 0.20 s, 108624 KB
+escaped
+run (BLOOD_RT_SCRUB=0): exit 0
+escaped
+run (BLOOD_RT_SCRUB=1): exit 0
+
+== check-memory-doubles: Upstream issue 2439: memory of the check doubles with each line. Want: about 0.1 GB. Bad: over 1 GB.
+ok: check
+check: exit 0, 1.74 s, 1571896 KB
+run (BLOOD_RT_SCRUB=0): exit 0
+run (BLOOD_RT_SCRUB=1): exit 0
+
+== false-view-escapes: Upstream issue 1955: a correct program refused with `view_escapes`. Want: accepted, prints "ok".
+[access] rejected view_escapes: borrowed view (borrowed at expr 4) (app:app.f) at main.blood:9:5 (expr 4)
+ --> main.blood:9:5
+  |
+9 |     g(mut x)
+ at main.blood:9:5 (expr 4): borrows `x` here
+ --> main.blood:9:5
+  |
+9 |     g(mut x)
+  hint: the view borrows local `x` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `x` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns
+error: 1 definition(s) refused
+Command exited with non-zero status 1
+check: exit 1, 0.14 s, 89020 KB
+build: failed
+  |
+9 |     g(mut x)
+ at main.blood:9:5 (expr 4): borrows `x` here
+ --> main.blood:9:5
+  |
+9 |     g(mut x)
+  hint: the view borrows local `x` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `x` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns
+error: 1 definition(s) refused
+
+== own-box-moved: Ours: a view into a Box is used after the Box was moved away and freed. Want: refused by the checker.
+[access] rejected live_view: cannot mutate or move `b` while view `seen` borrows it (borrowed at expr 5) — finish using `seen` first or `.clone()` it (app:app.main) at main.blood:11:18 (expr 9)
+  --> main.blood:11:18
+   |
+11 |     drop_it(move b)
+ at main.blood:10:16 (expr 5): `seen` borrows `b` here
+  --> main.blood:10:16
+   |
+10 |     let seen = b.view()
+error: 1 definition(s) refused
+Command exited with non-zero status 1
+check: exit 1, 0.13 s, 88400 KB
+build: failed
+  --> main.blood:11:18
+   |
+11 |     drop_it(move b)
+ at main.blood:10:16 (expr 5): `seen` borrows `b` here
+  --> main.blood:10:16
+   |
+10 |     let seen = b.view()
+error: 1 definition(s) refused
+
+== own-closure-push: Ours: a callback grows the Vec whose chunks are being visited. Want: refused by the checker.
+7 |     std.slice.chunks_mut_each(mut v, 64) { i, mut chunk =>
+ at main.blood:7:42 (expr 11): borrows `v` here
+  --> main.blood:7:42
+   |
+ 7 |     std.slice.chunks_mut_each(mut v, 64) { i, mut chunk =>
+ 8 |         for _ in 0..100000 { v.push(9) }
+ 9 |         sum += chunk[0].to_u64() + i
+10 |     }
+ at main.blood:7:35 (expr 8): mutably borrows `v` here
+ --> main.blood:7:35
+  |
+7 |     std.slice.chunks_mut_each(mut v, 64) { i, mut chunk =>
+error: 1 definition(s) refused
+Command exited with non-zero status 1
+check: exit 1, 0.14 s, 99596 KB
+build: failed
+ 8 |         for _ in 0..100000 { v.push(9) }
+ 9 |         sum += chunk[0].to_u64() + i
+10 |     }
+ at main.blood:7:35 (expr 8): mutably borrows `v` here
+ --> main.blood:7:35
+  |
+7 |     std.slice.chunks_mut_each(mut v, 64) { i, mut chunk =>
+error: 1 definition(s) refused
+
+== own-loop-push: Ours: a Vec grows while a loop walks views of its elements. Want: refused by the checker.
+[access] rejected aliased_loop_source: cannot mutate `v` while iterating over it (borrowed at expr 8) — collect edits or iterate over a `.clone()` (app:app.main) at main.blood:8:23 (expr 15)
+ --> main.blood:8:23
+  |
+8 |         if n < 1000 { v.push("another string that is longer than the inline limit") }
+ at main.blood:7:14 (expr 8): borrows `v` here
+ --> main.blood:7:14
+  |
+7 |     for s in v.view_of() {
+error: 1 definition(s) refused
+Command exited with non-zero status 1
+check: exit 1, 0.14 s, 98400 KB
+build: failed
+ --> main.blood:8:23
+  |
+8 |         if n < 1000 { v.push("another string that is longer than the inline limit") }
+ at main.blood:7:14 (expr 8): borrows `v` here
+ --> main.blood:7:14
+  |
+7 |     for s in v.view_of() {
+error: 1 definition(s) refused
+
+== own-option-payload: Ours: a view of an Option's payload is used after the Option was set to None. Want: refused by the checker, or the
+ok: check
+check: exit 0, 0.19 s, 106772 KB
+1 7
+run (BLOOD_RT_SCRUB=0): exit 0
+1 7
+run (BLOOD_RT_SCRUB=1): exit 0
+
+== own-returned-local-view: Ours: a view of a local returned from its block. Want: refused by the checker (`view_escapes`).
+[access] rejected view_escapes: borrowed view (borrowed at expr 4) (app:app.dangling) at main.blood:6:5 (expr 4)
+ --> main.blood:6:5
+  |
+6 |     v.view_of()
+ at main.blood:6:5 (expr 4): borrows `v` here
+ --> main.blood:6:5
+  |
+6 |     v.view_of()
+  hint: the view borrows local `v` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `v` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns
+error: 1 definition(s) refused
+Command exited with non-zero status 1
+check: exit 1, 0.14 s, 99844 KB
+build: failed
+  |
+6 |     v.view_of()
+ at main.blood:6:5 (expr 4): borrows `v` here
+ --> main.blood:6:5
+  |
+6 |     v.view_of()
+  hint: the view borrows local `v` past its scope: write `.clone()` where the view is kept (a local cannot escape via `from`), or `move` `v` if it is owned, or declare `from {}` on the service or trait op when its result owns what it returns
+error: 1 definition(s) refused
+
+== own-view-after-push: Ours: a view of an element used after the Vec grew. Want: refused by the checker (`live_view`).
+[access] rejected live_view: cannot mutate or move `v` while view `first` borrows it (borrowed at expr 4) — finish using `first` first or `.clone()` it (app:app.main) at main.blood:8:9 (expr 11)
+ --> main.blood:8:9
+  |
+8 |         v.push("another string that is longer than the inline limit")
+ at main.blood:6:17 (expr 4): `first` borrows `v` here
+ --> main.blood:6:17
+  |
+6 |     let first = v[0]
+error: 1 definition(s) refused
+Command exited with non-zero status 1
+check: exit 1, 0.13 s, 86680 KB
+build: failed
+ --> main.blood:8:9
+  |
+8 |         v.push("another string that is longer than the inline limit")
+ at main.blood:6:17 (expr 4): `first` borrows `v` here
+ --> main.blood:6:17
+  |
+6 |     let first = v[0]
+error: 1 definition(s) refused
+
+== own-view-argument-then-push: Ours, after upstream issue 917: a view of an element is an argument, and a later argument of the call grows the Vec.
+[access] rejected live_view: cannot mutate or move `v` while a view of it is still live — finish the view or `.clone()` it (app:app.main) at main.blood:14:16 (expr 8)
+  --> main.blood:14:16
+   |
+14 |     show(v[0], grow(mut v))
+ at main.blood:14:10 (expr 5): borrowed here
+  --> main.blood:14:10
+   |
+14 |     show(v[0], grow(mut v))
+error: 1 definition(s) refused
+Command exited with non-zero status 1
+check: exit 1, 0.13 s, 101660 KB
+build: failed
+  --> main.blood:14:16
+   |
+14 |     show(v[0], grow(mut v))
+ at main.blood:14:10 (expr 5): borrowed here
+  --> main.blood:14:10
+   |
+14 |     show(v[0], grow(mut v))
+error: 1 definition(s) refused
+
+== own-view-through-struct: Ours: a struct that holds a view outlives a change to the lender made through another struct's method.
+[access] rejected live_view: cannot mutate or move `s` while view `c` borrows it (borrowed at expr 6) — finish using `c` first or `.clone()` it (app:app.main) at main.blood:16:5 (expr 9)
+  --> main.blood:16:5
+   |
+16 |     s.grow()
+ at main.blood:15:13 (expr 6): `c` borrows `s` here
+  --> main.blood:15:13
+   |
+15 |     let c = s.cursor()
+error: 1 definition(s) refused
+Command exited with non-zero status 1
+check: exit 1, 0.13 s, 102232 KB
+build: failed
+  --> main.blood:16:5
+   |
+16 |     s.grow()
+ at main.blood:15:13 (expr 6): `c` borrows `s` here
+  --> main.blood:15:13
+   |
+15 |     let c = s.cursor()
+error: 1 definition(s) refused
+
+== skipped-bounds-check: Upstream issue 3996: an out-of-bounds index goes unnoticed when a later operand fails.
+ok: check
+check: exit 0, 0.19 s, 108688 KB
+unnoticed 99
+run (BLOOD_RT_SCRUB=0): exit 0
+unnoticed 99
+run (BLOOD_RT_SCRUB=1): exit 0

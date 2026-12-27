@@ -1,0 +1,13 @@
+/// Ours: a callback grows the Vec whose chunks are being visited. Want: refused by the checker.
+namespace app
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let v: Vec<u8> = Vec.filled(256, 1)
+    let sum: u64 = 0
+    std.slice.chunks_mut_each(mut v, 64) { i, mut chunk =>
+        for _ in 0..100000 { v.push(9) }
+        sum += chunk[0].to_u64() + i
+    }
+    std.sys.Stdio.eprintln("$sum")
+    0
+}
