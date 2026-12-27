@@ -1,0 +1,124 @@
+/// k-nucleotide: count the k-mers of a DNA string with a hash map.
+namespace app
+
+// BEGIN ALGORITHM
+const PROBES: [str; 5] = ["GGT", "GGTA", "GGTATT", "GGTATTTTAATT", "GGTATTTTAATTTATAGT"]
+
+/// Longest k-mer a packed u64 key holds (2 bits per base) with room to shift in one more base.
+const MAX_K: u64 = 31
+
+/// The 2-bit code of a base: A=0, C=1, G=2, T=3, so packed keys of one length sort like their text.
+@inline(always)
+fn base_code(b: u8) -> u64 {
+    (((b >> 1) ^ (b >> 2)) & 3).to_u64()
+}
+
+/// The base a 2-bit code stands for.
+fn code_base(c: u64) -> u8 {
+    match c {
+        0 => 'A',
+        1 => 'C',
+        2 => 'G',
+        _ => 'T',
+    }
+}
+
+/// The packed key of the k-mer text (k = its length).
+fn pack(kmer: [u8]) -> u64 {
+    let key: u64 = 0
+    for b in kmer {
+        key = (key << 2) | base_code(b)
+    }
+    key
+}
+
+/// The text of a packed key of length k.
+fn unpack(key: u64, k: u64) -> Vec<u8> {
+    let out: Vec<u8> = Vec.with_capacity(k)
+    for i in 0..k {
+        out.push(code_base((key >> (2 * (k - 1 - i))) & 3))
+    }
+    out
+}
+
+/// Counts every k-mer of dna in a hash map keyed by its packed 2-bit code.
+fn count_kmers(dna: [u8], k: u64) -> Map<u64, u32> requires k >= 1 && k <= MAX_K {
+    let counts: Map<u64, u32> = Map.new()
+    let n = dna.len()
+    if n < k {
+        return counts
+    }
+    let mask: u64 = (1 << (2 * k)) - 1
+    let key: u64 = 0
+    for i in 0..k - 1 {
+        key = (key << 2) | base_code(dna[i])
+    }
+    for i in k - 1..n {
+        key = ((key << 2) | base_code(dna[i])) & mask
+        if counts.index_of_opt(key) is .Some(idx) {
+            counts.with_value_mut(idx) { mut c => c += 1 }
+        } else {
+            counts.insert(key, 1)
+        }
+    }
+    counts
+}
+
+/// All k-mers of dna with their counts, most frequent first, then alphabetically. Use a hash map.
+fn frequencies(dna: [u8], k: u64) -> Vec<(Vec<u8>, u32)> {
+    let counts = count_kmers(dna, k)
+    let entries: Vec<(u64, u32)> = Vec.with_capacity(counts.len())
+    counts.for_each { key, c => entries.push((key, c)) }
+    entries.sort_by { a, b =>
+        match b.1.cmp(a.1) {
+            .Equal => a.0.cmp(b.0),
+            o => o,
+        }
+    }
+    let out: Vec<(Vec<u8>, u32)> = Vec.with_capacity(entries.len())
+    for e in entries {
+        out.push((unpack(e.0, k), e.1))
+    }
+    out
+}
+
+/// How many times probe occurs in dna (overlaps count): count all k-mers of its length in a hash map.
+fn occurrences(dna: [u8], probe: str) -> u32 {
+    let text: [u8] = probe
+    let counts = count_kmers(dna, text.len())
+    counts.lookup(pack(text)) ?? 0
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let dna = std.sys.Fs.read(std.os.args()[0])?
+
+    let start = std.perf.now_ns()
+    let ones = frequencies(dna, 1)
+    let twos = frequencies(dna, 2)
+    let found: Vec<u32> = []
+    for probe in PROBES {
+        found.push(occurrences(dna, probe))
+    }
+    let elapsed = std.perf.now_ns() - start
+
+    let out = std.bytes.Bytes.new()
+    push_block(mut out, ones, dna.len().to_f64())
+    push_block(mut out, twos, dna.len().to_f64() - 1.0)
+    for i in 0..PROBES.len() {
+        out.push_str("${found[i]}\t${PROBES[i]}\n")
+    }
+    std.sys.Stdio.write_out(out)?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}
+
+fn push_block(mut out: std.bytes.Bytes, block: Vec<(Vec<u8>, u32)>, total: f64) {
+    for entry in block {
+        out.push_bytes(entry.0)
+        out.push_byte(' ')
+        out.push_str(std.text.fmt_f64_fixed(100.0 * entry.1.to_f64() / total, 3))
+        out.push_byte('\n')
+    }
+    out.push_byte('\n')
+}

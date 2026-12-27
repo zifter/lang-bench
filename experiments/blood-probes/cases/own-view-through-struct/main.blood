@@ -1,0 +1,19 @@
+/// Ours: a struct that holds a view outlives a change to the lender made through another struct's method.
+/// Want: refused by the checker. Bad: accepted; run under BLOOD_RT_SCRUB=1 it reads freed memory.
+namespace app
+
+struct Store { items: Vec<u64> }
+struct Cursor { data: [u64], at: u64 }
+
+fn Store.cursor(s: Store) -> Cursor { Cursor { data: s.items.view_of(), at: 0 } }
+fn Store.grow(mut s: Store) {
+    for i in 0..100000 { s.items.push(i) }
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let s = Store { items: [41, 42] }
+    let c = s.cursor()
+    s.grow()
+    std.sys.Stdio.eprintln("${c.data[c.at]}")
+    0
+}

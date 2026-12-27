@@ -73,6 +73,15 @@ folder still has hand-written solutions, stubs and agent runs in every language;
 scaffolding (they keep the tests, the fixtures and the agent setup honest) and are not part of any comparison,
 chart or summary number.
 
+## Blood
+
+[Blood](https://github.com/anomalyco/blood) 0.0.25, an early pre-alpha language, was added on 27 December 2026 and
+timed in the same session as Rust and Rattle, on the same three machine types. Its time relative to Rust's: sieve
+0.93–0.99, Base64 1.01–1.09, binary trees 0.48–0.65, k-nucleotide 0.92–1.12, n-body 1.00–1.11, ChaCha20 1.03–1.13.
+Claude Code passed the judge in 16 of 18 Blood runs. Unlike Rattle, Blood proves nothing, and this release still
+compiles some wrong programs without a warning. The numbers, build times, compiler problems and caveats are in
+[`results/BLOOD.md`](results/BLOOD.md).
+
 ## Quick start
 
 Check one implementation against its public and hidden tests (any OS with the toolchain installed):
@@ -96,18 +105,18 @@ Have Claude Code write one algorithm in one language and judge the result (Linux
 
 ## The matrix
 
-The six compared algorithms, from simple to hard, each in five languages (07-inflate, the claim check, is
+The six compared algorithms, from simple to hard, each in six languages (07-inflate, the claim check, is
 described [above](#inflate-a-claim-check)). Every cell is a folder with the hand-written
 solution, the stub the agent starts from, the exact prompt and the agent's runs.
 
-| | what it stresses | C++ | Rust | Go | Python | Rattle |
-|---|---|:-:|:-:|:-:|:-:|:-:|
-| [01 sieve](01-sieve/) · simple | loops and arrays | [cpp](01-sieve/cpp/) | [rust](01-sieve/rust/) | [go](01-sieve/go/) | [python](01-sieve/python/) | [rattle](01-sieve/rattle/) |
-| [02 base64](02-base64/) · medium | byte loops with indices: bounds checks | [cpp](02-base64/cpp/) | [rust](02-base64/rust/) | [go](02-base64/go/) | [python](02-base64/python/) | [rattle](02-base64/rattle/) |
-| [03 binary-trees](03-binary-trees/) · medium | millions of small heap objects | [cpp](03-binary-trees/cpp/) | [rust](03-binary-trees/rust/) | [go](03-binary-trees/go/) | [python](03-binary-trees/python/) | [rattle](03-binary-trees/rattle/) |
-| [04 k-nucleotide](04-k-nucleotide/) · medium | hash maps | [cpp](04-k-nucleotide/cpp/) | [rust](04-k-nucleotide/rust/) | [go](04-k-nucleotide/go/) | [python](04-k-nucleotide/python/) | [rattle](04-k-nucleotide/rattle/) |
-| [05 nbody](05-nbody/) · hard | floating-point physics | [cpp](05-nbody/cpp/) | [rust](05-nbody/rust/) | [go](05-nbody/go/) | [python](05-nbody/python/) | [rattle](05-nbody/rattle/) |
-| [06 chacha20](06-chacha20/) · hard | the RFC 8439 stream cipher: 32-bit arithmetic | [cpp](06-chacha20/cpp/) | [rust](06-chacha20/rust/) | [go](06-chacha20/go/) | [python](06-chacha20/python/) | [rattle](06-chacha20/rattle/) |
+| | what it stresses | C++ | Rust | Go | Python | Rattle | Blood |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|
+| [01 sieve](01-sieve/) · simple | loops and arrays | [cpp](01-sieve/cpp/) | [rust](01-sieve/rust/) | [go](01-sieve/go/) | [python](01-sieve/python/) | [rattle](01-sieve/rattle/) | [blood](01-sieve/blood/) |
+| [02 base64](02-base64/) · medium | byte loops with indices: bounds checks | [cpp](02-base64/cpp/) | [rust](02-base64/rust/) | [go](02-base64/go/) | [python](02-base64/python/) | [rattle](02-base64/rattle/) | [blood](02-base64/blood/) |
+| [03 binary-trees](03-binary-trees/) · medium | millions of small heap objects | [cpp](03-binary-trees/cpp/) | [rust](03-binary-trees/rust/) | [go](03-binary-trees/go/) | [python](03-binary-trees/python/) | [rattle](03-binary-trees/rattle/) | [blood](03-binary-trees/blood/) |
+| [04 k-nucleotide](04-k-nucleotide/) · medium | hash maps | [cpp](04-k-nucleotide/cpp/) | [rust](04-k-nucleotide/rust/) | [go](04-k-nucleotide/go/) | [python](04-k-nucleotide/python/) | [rattle](04-k-nucleotide/rattle/) | [blood](04-k-nucleotide/blood/) |
+| [05 nbody](05-nbody/) · hard | floating-point physics | [cpp](05-nbody/cpp/) | [rust](05-nbody/rust/) | [go](05-nbody/go/) | [python](05-nbody/python/) | [rattle](05-nbody/rattle/) | [blood](05-nbody/blood/) |
+| [06 chacha20](06-chacha20/) · hard | the RFC 8439 stream cipher: 32-bit arithmetic | [cpp](06-chacha20/cpp/) | [rust](06-chacha20/rust/) | [go](06-chacha20/go/) | [python](06-chacha20/python/) | [rattle](06-chacha20/rattle/) | [blood](06-chacha20/blood/) |
 
 ## Layout
 
@@ -134,6 +143,8 @@ tools/
   install-toolchains.sh   pinned C++, Rust, Go and Python toolchains, checked by SHA-256
   install-rattle.sh  builds Rattle from a pinned commit (hours)
   rattle-build.sh    builds one Rattle crate, with proofs
+  install-blood.sh   the pinned Blood release (toolchains.env), checked by SHA-256
+  blood-build.sh     builds one Blood package
   agent/             the agent experiment: task folder, runner helpers, judge
 langs.json           how each language is built and run; a new language is an entry here plus a folder per algorithm
 run-bench.sh         the runtime benchmark
@@ -153,6 +164,7 @@ the shared harness, the same in spirit in every language.
 | `01-sieve/python/variants/loops` | the sieve with plain loops instead of slice assignment: Python without its C fast paths |
 | `02-base64/rust/variants/indexed` | the decoder with plain indices `text[i]`, like the C++ and Go versions: bounds-checked |
 | `02-base64/rust/variants/unchecked` | the same with `get_unchecked`: no checks, the argument for safety is a comment |
+| `04-k-nucleotide/blood/variants/securemap` | `std.SecureMap`, a keyed hash with a random seed like Rust's default, instead of `std.Map` |
 | `02-base64/python/variants/stdlib` | `binascii`: what you would really use in Python, in C |
 
 ## Toolchains
@@ -164,6 +176,7 @@ the shared harness, the same in spirit in every language.
 | Go | 1.27.5 | `go build`, `GOAMD64=v3`, default GC settings |
 | Python | CPython 3.15.3 (python-build-standalone via uv 0.14.0) | |
 | Rattle | commit `3237c1496bb7` of github.com/anthropics/rattle | `rattle_binary(o3 = True)`, proofs checked |
+| Blood | 0.0.25, commit `427981f4d5a5` of github.com/anomalyco/blood | `blood build --release --opt 3`, `BLOOD_CPU=x86-64-v3`, through the clang above |
 
 All x86 runs use one common instruction set, x86-64-v3 (AVX2, BMI2, FMA), so the same binary would run on every
 machine type; no `-march=native`. One extra series rebuilds C, C++, Go and Rust for x86-64-v4 (AVX-512) for
@@ -184,6 +197,9 @@ Or in Docker: `docker build -t lang-bench . && docker run --rm -v "$PWD:/bench" 
 
 With Rattle: build it first (`tools/install-rattle.sh`, 4 to 8 hours on 16 vCPUs and ~32 GB of memory, x86-64 Linux
 with AVX2 only), then `RATTLE_HOME=~/rattle ./run-bench.sh`.
+
+With Blood: `sudo tools/install-blood.sh`, then `LANG_BENCH_BLOOD=/opt/lang-bench/blood ./run-bench.sh`. Blood is
+unaudited pre-alpha software: run it only on a throwaway machine. CI and the Docker image skip it for that reason.
 
 What `run-bench.sh` does:
 
@@ -230,6 +246,24 @@ The `main` of each program reads files and may stop with an error; "total" cover
 The trusted base is Rattle's own list: the front end that lowers source to MIR, AnTT, the x86 and Linux model
 (tested against real machines, not proved), and the toolchain binary itself. See the Rattle repository's
 README and `rattle/docs/THREAT_MODEL.md`.
+
+## What Blood checks here
+
+Blood 0.0.25 proves nothing about these programs. Its ownership checker refuses many unsafe programs, and its own
+security policy says that it still accepts some. `requires` and `ensures` are checks at run time. Array bounds and
+integer overflow are checked in release builds too, while a Rust release build checks only the bounds.
+
+Two choices matter for speed:
+
+- **Map.** `std.Map`, a SwissTable with a fixed, predictable hash; not for untrusted keys. Rust's default `HashMap`
+  uses SipHash with a random seed. The `securemap` variant uses `std.SecureMap`, SipHash-1-3 with a random key. Rust
+  and Rattle use slices of the input as keys. Blood's checker refused that in the forms we tried, so the Blood
+  version copies each new k-mer into a key.
+- **Allocator.** Blood's own runtime allocator: a cache per thread for blocks up to 4 KiB, glibc above that. Rust uses
+  glibc for everything.
+
+[`experiments/blood-probes`](experiments/blood-probes/) has small programs that show what the checker and the
+compiler get wrong in this release.
 
 ## Methodology
 
@@ -286,6 +320,8 @@ In short; the details are in [Run the benchmark](#run-the-benchmark) and
 - The agent experiment uses one model at one effort setting, a few repeats per cell, and the agent's own
   stochasticity. Rattle is new, so a model has seen far less Rattle than C++ or Python; the agent gets read
   access to Rattle's documentation for that reason.
+- Blood was measured a week after the other languages, next to Rust and Rattle only. Compare it with those two from
+  the same session, not with the December numbers of C++, Go and Python.
 - Benchmark implementations, not production code. Do not use the ChaCha20 here for anything: use a vetted library.
 
 ## How to cite

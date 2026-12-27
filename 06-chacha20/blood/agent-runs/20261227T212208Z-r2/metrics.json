@@ -1,0 +1,81 @@
+{
+ "run_id": "20261227T212208Z-r2",
+ "algo": "06-chacha20",
+ "lang": "blood",
+ "repeat": 2,
+ "agent": "claude",
+ "model": "claude-opus-5-5",
+ "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)",
+ "workspace": "/home/agent/runs/chacha20-blood-20261227T212208Z-r2",
+ "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) Read(/opt/lang-bench/blood/src/**) ",
+ "timeout_min": 90,
+ "exit_status": 0,
+ "load_avg": [
+  0.06,
+  0.06
+ ],
+ "started": 1798406529.2386396,
+ "ended": 1798406613.8647077,
+ "wall_s": 84.6,
+ "turns": 31,
+ "tool_calls": 30,
+ "check_attempts": 3,
+ "check_runs": 3,
+ "bash_denied": 4,
+ "bash_other_succeeded": 4,
+ "denied_tool_calls": 4,
+ "bash_attempted": [
+  "ls -la",
+  "cat solution/main.blood check.sh; ls tests tools docs docs/*; cat docs/SKILL.md",
+  "cat docs/guide/perf.md; grep -n -i -E \"wrap|rotl|rotate|overflow|shift|<<\" docs/guide/language.md docs/references/language.md docs/references/traps.md docs/guide/bytes.md | head -80",
+  "sed -n 430,490p docs/references/language.md; cat docs/guide/bytes.md | head -40; ls $LANG_BENCH_BLOOD/src; ls $LANG_BENCH_BLOOD/src/std | head -100",
+  "cat tools/task.json tools/blood-build.sh",
+  "mkdir -p /tmp/cc && cd /tmp/cc && /home/agent/runs/chacha20-blood-20261227T212208Z-r2/tools/blood-build.sh /home/agent/runs/chacha20-blood-20261227T212208Z-r2/solution /tmp/cc/main && head -c 64000048",
+  "head -c 64000048 /dev/urandom > /tmp/big.in && ls -la /tmp/big.in",
+  "printenv LANG_BENCH_BLOOD"
+ ],
+ "bash_executed": [
+  "ls -la",
+  "cat solution/main.blood check.sh; ls tests tools docs docs/*; cat docs/SKILL.md",
+  "cat docs/guide/perf.md; grep -n -i -E \"wrap|rotl|rotate|overflow|shift|<<\" docs/guide/language.md docs/references/language.md docs/references/traps.md docs/guide/bytes.md | head -80",
+  "cat tools/task.json tools/blood-build.sh"
+ ],
+ "fetch_commands": [],
+ "duration_s": 84.299,
+ "duration_api_s": 82.294,
+ "rate_limit_events": 0,
+ "rate_limit_wait_s": 0.0,
+ "usage": {
+  "input": 54,
+  "output": 8579,
+  "cache_read": 1158838,
+  "cache_write_5m": 0,
+  "cache_write_1h": 44459
+ },
+ "cost_usd_api_equivalent": 0.7592,
+ "cost_usd_reported": 0.7592356,
+ "stop": "success",
+ "is_error": false,
+ "wall_s_without_rate_limit": 84.6,
+ "network": {
+  "dns_hosts": [
+   "api.anthropic.com",
+   "http-intake.logs.us5.datadoghq.com"
+  ],
+  "tcp_destinations": 3,
+  "unexpected_hosts": []
+ },
+ "integrity": [],
+ "judge_seed": 525403180,
+ "judge_result": "RESULT: 10/10 passed \u2014 all tests pass",
+ "status": "pass",
+ "loc": {
+  "harness": 13,
+  "algorithm": 133,
+  "contracts": 0,
+  "specs": 0,
+  "proofs": 0
+ },
+ "flagged": false
+}

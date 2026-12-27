@@ -1,0 +1,13 @@
+/// Ours: a view of a local returned from its block. Want: refused by the checker (`view_escapes`).
+namespace app
+
+fn dangling() -> [u8] {
+    let v: Vec<u8> = Vec.filled(100000, 'x')
+    v.view_of()
+}
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let d = dangling()
+    std.sys.Stdio.eprintln("${d[0]}")
+    0
+}

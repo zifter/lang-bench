@@ -106,5 +106,27 @@
     ],
     "algorithm_source": "src/algorithm.rt",
     "requires_env": "RATTLE_HOME"
+  },
+  "blood": {
+    "name": "Blood",
+    "source": "main.blood",
+    "comments": "c",
+    "only_on": [
+      "linux-x86_64"
+    ],
+    "build": [
+      "{root}/tools/blood-build.sh",
+      "{src}",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "version": [
+      "sh",
+      "-c",
+      "echo $(BLOOD_TOOLCHAIN=local \"$LANG_BENCH_BLOOD/blood\" --version) source $(git -C \"$LANG_BENCH_BLOOD/src\" rev-parse --short=12 HEAD)"
+    ],
+    "requires_env": "LANG_BENCH_BLOOD"
   }
 }

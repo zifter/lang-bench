@@ -1,0 +1,5092 @@
+{
+ "date": "20261227",
+ "runs": 10,
+ "machine": {
+  "platform": "linux-x86_64",
+  "label": "c4-standard-16",
+  "kernel": "7.0.0-1022-gcp",
+  "python_harness": "3.12.3",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8581C CPU @ 2.30GHz",
+  "vcpus": 16,
+  "memory_gib": 59,
+  "os": "Ubuntu 24.04.5 LTS",
+  "flags_avx512": true,
+  "threads_per_core": "2",
+  "machine_type": "c4-standard-16",
+  "zone": "europe-west4-a",
+  "cpu_platform": "Intel Emerald Rapids"
+ },
+ "toolchains": {
+  "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+  "rattle": "rattle 3237c1496bb7",
+  "blood": "blood 0.0.25 (store vintage #e480e909) source"
+ },
+ "summary": {
+  "sieve": {
+   "rust": {
+    "clean": {
+     "median_s": 0.10519999999999999,
+     "min_s": 0.0988,
+     "max_s": 0.1082,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.10014999999999999,
+     "min_s": 0.0989,
+     "max_s": 0.1073,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.09935,
+     "min_s": 0.0966,
+     "max_s": 0.1045,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.0166,
+     "min_s": 0.0155,
+     "max_s": 0.0173,
+     "n": 10
+    }
+   },
+   "rattle": {
+    "clean": {
+     "median_s": 3.3278499999999998,
+     "min_s": 3.2663,
+     "max_s": 3.4063,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.11295,
+     "min_s": 0.1019,
+     "max_s": 0.1354,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 3.3346,
+     "min_s": 3.2363,
+     "max_s": 3.3701,
+     "n": 10
+    }
+   },
+   "blood": {
+    "clean": {
+     "median_s": 0.61975,
+     "min_s": 0.608,
+     "max_s": 0.6369,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.0038,
+     "min_s": 0.0037,
+     "max_s": 0.004,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.20905,
+     "min_s": 0.2055,
+     "max_s": 0.2143,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.16444999999999999,
+     "min_s": 0.1536,
+     "max_s": 0.1673,
+     "n": 10
+    }
+   }
+  },
+  "k-nucleotide": {
+   "rust": {
+    "clean": {
+     "median_s": 0.27349999999999997,
+     "min_s": 0.2681,
+     "max_s": 0.283,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.2696,
+     "min_s": 0.2674,
+     "max_s": 0.2736,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.2702,
+     "min_s": 0.2646,
+     "max_s": 0.2789,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.0206,
+     "min_s": 0.0186,
+     "max_s": 0.0233,
+     "n": 10
+    }
+   },
+   "rattle": {
+    "clean": {
+     "median_s": 4.0157,
+     "min_s": 3.9122,
+     "max_s": 4.0677,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.11810000000000001,
+     "min_s": 0.1013,
+     "max_s": 0.1449,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 3.9388,
+     "min_s": 3.9151,
+     "max_s": 4.0047,
+     "n": 10
+    }
+   },
+   "blood": {
+    "clean": {
+     "median_s": 1.1130499999999999,
+     "min_s": 1.1061,
+     "max_s": 1.1325,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.00395,
+     "min_s": 0.0037,
+     "max_s": 0.0041,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.7360500000000001,
+     "min_s": 0.7303,
+     "max_s": 0.7443,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.16720000000000002,
+     "min_s": 0.1599,
+     "max_s": 0.1699,
+     "n": 10
+    }
+   }
+  },
+  "binary-trees": {
+   "blood": {
+    "clean": {
+     "median_s": 0.62985,
+     "min_s": 0.6169,
+     "max_s": 0.664,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.0038,
+     "min_s": 0.0037,
+     "max_s": 0.0043,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.23975,
+     "min_s": 0.235,
+     "max_s": 0.2659,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.16925,
+     "min_s": 0.1685,
+     "max_s": 0.172,
+     "n": 10
+    }
+   },
+   "rattle": {
+    "clean": {
+     "median_s": 3.42935,
+     "min_s": 3.3875,
+     "max_s": 3.4797,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.11175,
+     "min_s": 0.0988,
+     "max_s": 0.1267,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 3.3935,
+     "min_s": 3.3522,
+     "max_s": 3.5166,
+     "n": 10
+    }
+   },
+   "rust": {
+    "clean": {
+     "median_s": 0.11979999999999999,
+     "min_s": 0.1159,
+     "max_s": 0.1241,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.1193,
+     "min_s": 0.1145,
+     "max_s": 0.1231,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.11760000000000001,
+     "min_s": 0.116,
+     "max_s": 0.1212,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.017849999999999998,
+     "min_s": 0.0166,
+     "max_s": 0.0191,
+     "n": 10
+    }
+   }
+  },
+  "chacha20": {
+   "rattle": {
+    "clean": {
+     "median_s": 3.4044,
+     "min_s": 3.3448,
+     "max_s": 3.4433,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.1149,
+     "min_s": 0.1088,
+     "max_s": 0.1291,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 3.37405,
+     "min_s": 3.2706,
+     "max_s": 3.3979,
+     "n": 10
+    }
+   },
+   "rust": {
+    "clean": {
+     "median_s": 0.10275000000000001,
+     "min_s": 0.0952,
+     "max_s": 0.1058,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.0984,
+     "min_s": 0.095,
+     "max_s": 0.1015,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.09709999999999999,
+     "min_s": 0.0941,
+     "max_s": 0.1015,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.02015,
+     "min_s": 0.0185,
+     "max_s": 0.0216,
+     "n": 10
+    }
+   },
+   "blood": {
+    "clean": {
+     "median_s": 0.6252500000000001,
+     "min_s": 0.616,
+     "max_s": 0.6488,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.0038,
+     "min_s": 0.0036,
+     "max_s": 0.0042,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.21745,
+     "min_s": 0.2125,
+     "max_s": 0.2267,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.16494999999999999,
+     "min_s": 0.1558,
+     "max_s": 0.1693,
+     "n": 10
+    }
+   }
+  },
+  "base64": {
+   "blood": {
+    "clean": {
+     "median_s": 0.62235,
+     "min_s": 0.6097,
+     "max_s": 0.6508,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.0038,
+     "min_s": 0.0036,
+     "max_s": 0.0044,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.18785000000000002,
+     "min_s": 0.1842,
+     "max_s": 0.1904,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.1642,
+     "min_s": 0.1619,
+     "max_s": 0.1717,
+     "n": 10
+    }
+   },
+   "rattle": {
+    "clean": {
+     "median_s": 3.3276,
+     "min_s": 3.2751,
+     "max_s": 3.349,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.1095,
+     "min_s": 0.104,
+     "max_s": 0.1227,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 3.34915,
+     "min_s": 3.2514,
+     "max_s": 3.4305,
+     "n": 10
+    }
+   },
+   "rust": {
+    "clean": {
+     "median_s": 0.07650000000000001,
+     "min_s": 0.0711,
+     "max_s": 0.0808,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.07200000000000001,
+     "min_s": 0.0708,
+     "max_s": 0.0735,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.07050000000000001,
+     "min_s": 0.0694,
+     "max_s": 0.0736,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.0182,
+     "min_s": 0.0173,
+     "max_s": 0.0192,
+     "n": 10
+    }
+   }
+  },
+  "nbody": {
+   "rust": {
+    "clean": {
+     "median_s": 0.12695,
+     "min_s": 0.124,
+     "max_s": 0.1284,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.12204999999999999,
+     "min_s": 0.1193,
+     "max_s": 0.1264,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.12125,
+     "min_s": 0.1177,
+     "max_s": 0.1272,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.0227,
+     "min_s": 0.0209,
+     "max_s": 0.0229,
+     "n": 10
+    }
+   },
+   "blood": {
+    "clean": {
+     "median_s": 0.6468,
+     "min_s": 0.6401,
+     "max_s": 0.6506,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.0038,
+     "min_s": 0.0038,
+     "max_s": 0.0041,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 0.25034999999999996,
+     "min_s": 0.2466,
+     "max_s": 0.2593,
+     "n": 10
+    },
+    "check": {
+     "median_s": 0.169,
+     "min_s": 0.1595,
+     "max_s": 0.1715,
+     "n": 10
+    }
+   },
+   "rattle": {
+    "clean": {
+     "median_s": 3.4669,
+     "min_s": 3.4146,
+     "max_s": 3.5483,
+     "n": 10
+    },
+    "noop": {
+     "median_s": 0.1043,
+     "min_s": 0.1033,
+     "max_s": 0.1247,
+     "n": 10
+    },
+    "rebuild": {
+     "median_s": 3.39045,
+     "min_s": 3.3539,
+     "max_s": 3.4939,
+     "n": 10
+    }
+   }
+  }
+ },
+ "observations": [
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.1056
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1073
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.099
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 0,
+   "s": 0.0168
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.2728
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.2684
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.2701
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 0,
+   "s": 0.0233
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 0,
+   "s": 4.0097
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1208
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 3.9403
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.6192
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.0038
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.2386
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 0,
+   "s": 0.1688
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 0,
+   "s": 3.4133
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1015
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 3.4535
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 0,
+   "s": 3.371
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1209
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 3.3821
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.6132
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.0038
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.1842
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 0,
+   "s": 0.1717
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.1273
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1264
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.1219
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 0,
+   "s": 0.0228
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.6413
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.252
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 0,
+   "s": 0.169
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.1037
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.0989
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.0972
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 0,
+   "s": 0.0198
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.1162
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1188
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.1162
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 0,
+   "s": 0.0166
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 0,
+   "s": 3.3449
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1058
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 3.2514
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.6174
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.0036
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.2155
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 0,
+   "s": 0.1649
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 0,
+   "s": 3.4146
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1036
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 3.3864
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 0,
+   "s": 3.3395
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.1195
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 3.3347
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 0,
+   "s": 1.1113
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.0037
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.7312
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 0,
+   "s": 0.1687
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.6197
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.0037
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.2079
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 0,
+   "s": 0.1652
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 0,
+   "s": 0.0762
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 0,
+   "s": 0.0724
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 0,
+   "s": 0.0694
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 0,
+   "s": 0.0192
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 1,
+   "s": 3.4094
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.1097
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 3.3358
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 1,
+   "s": 3.4603
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.1247
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 3.3655
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.6471
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.2482
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 1,
+   "s": 0.163
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.2751
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.2697
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.2789
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 1,
+   "s": 0.02
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.6236
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.0038
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.2151
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 1,
+   "s": 0.1558
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.105
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.0992
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.0966
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 1,
+   "s": 0.0173
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 1,
+   "s": 3.2751
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.1069
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 3.3672
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 1,
+   "s": 3.9122
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.1101
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 3.9606
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 1,
+   "s": 3.3105
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.1261
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 3.2704
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.6123
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.0038
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.2055
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 1,
+   "s": 0.1655
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 1,
+   "s": 1.1129
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.0039
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.7303
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 1,
+   "s": 0.1688
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 1,
+   "s": 3.3995
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.1107
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 3.368
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.126
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.1251
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.1197
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 1,
+   "s": 0.0228
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.6127
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.0038
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.1893
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 1,
+   "s": 0.163
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.1058
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.0985
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.098
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 1,
+   "s": 0.0216
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.1171
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.1167
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.116
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 1,
+   "s": 0.0178
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.6347
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.0037
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.235
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 1,
+   "s": 0.172
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 1,
+   "s": 0.0768
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 1,
+   "s": 0.071
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 1,
+   "s": 0.0706
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 1,
+   "s": 0.0177
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.1166
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1165
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.1171
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 2,
+   "s": 0.0172
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.6484
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.2485
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 2,
+   "s": 0.1715
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.2727
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.2692
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.2703
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 2,
+   "s": 0.0197
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 2,
+   "s": 3.2779
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1071
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 3.2438
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.1047
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1001
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.0992
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 2,
+   "s": 0.0167
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 2,
+   "s": 3.3027
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.108
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 3.3483
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.1265
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1209
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.1193
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 2,
+   "s": 0.0216
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.6198
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.0037
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.2187
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 2,
+   "s": 0.1621
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 2,
+   "s": 1.1199
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.0038
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.7339
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 2,
+   "s": 0.1675
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 2,
+   "s": 3.9594
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1194
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 3.9151
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.6122
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.0036
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.1904
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 2,
+   "s": 0.1639
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.0762
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.0724
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.071
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 2,
+   "s": 0.0182
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.608
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.0038
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.2076
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 2,
+   "s": 0.1536
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 2,
+   "s": 3.4433
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1202
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 3.3965
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.1024
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1015
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.097
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 2,
+   "s": 0.0203
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 2,
+   "s": 3.4791
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1034
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 3.3613
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 2,
+   "s": 0.6169
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.0038
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 0.2483
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 2,
+   "s": 0.1693
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 2,
+   "s": 3.4371
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 2,
+   "s": 0.1115
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 2,
+   "s": 3.3589
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.1054
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.1002
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.0985
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 3,
+   "s": 0.0173
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.0976
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.0965
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.0955
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 3,
+   "s": 0.0203
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 3,
+   "s": 3.439
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.1055
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 3.3539
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 3,
+   "s": 3.3448
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.1291
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 3.2706
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.0763
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.0715
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.0708
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 3,
+   "s": 0.0185
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.2681
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.2674
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.2646
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 3,
+   "s": 0.0186
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 3,
+   "s": 4.0431
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.116
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 3.9415
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 3,
+   "s": 3.422
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.112
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 3.3874
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.6269
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.0039
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.217
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 3,
+   "s": 0.1585
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.6208
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.0038
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.2122
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 3,
+   "s": 0.1658
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 3,
+   "s": 1.1325
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.0041
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.74
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 3,
+   "s": 0.1698
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.1236
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.1201
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.1179
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 3,
+   "s": 0.019
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 3,
+   "s": 3.349
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.1208
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 3.4305
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.6455
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.2505
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 3,
+   "s": 0.1628
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.1284
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.1216
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.1206
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 3,
+   "s": 0.0227
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.6329
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.0039
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.2419
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 3,
+   "s": 0.1703
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 3,
+   "s": 3.3818
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.1019
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 3.2856
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 3,
+   "s": 0.6254
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 3,
+   "s": 0.0038
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 3,
+   "s": 0.1904
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 3,
+   "s": 0.1645
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 4,
+   "s": 3.4238
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.111
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 3.3756
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.1229
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.1197
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.1212
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 4,
+   "s": 0.0182
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 4,
+   "s": 4.0618
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.1013
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 3.9355
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 4,
+   "s": 1.1108
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.004
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.7323
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 4,
+   "s": 0.1599
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.1045
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.0991
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.1015
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 4,
+   "s": 0.0203
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.6351
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.0037
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.2389
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 4,
+   "s": 0.1687
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.6097
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.0038
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.1859
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 4,
+   "s": 0.1662
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.6191
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.0039
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.209
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 4,
+   "s": 0.1639
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.1276
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.122
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.1272
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 4,
+   "s": 0.0228
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 4,
+   "s": 3.4586
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.1254
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 3.4139
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.1048
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.1025
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.1
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 4,
+   "s": 0.0165
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.2699
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.269
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.2703
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 4,
+   "s": 0.0207
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.6288
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.0039
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.2245
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 4,
+   "s": 0.1682
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 4,
+   "s": 3.5483
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.1033
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 3.4148
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.0755
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.0735
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.0697
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 4,
+   "s": 0.0182
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 4,
+   "s": 0.6463
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 0.2466
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 4,
+   "s": 0.1595
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 4,
+   "s": 3.328
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.1044
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 3.3008
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 4,
+   "s": 3.4063
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 4,
+   "s": 0.1188
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 4,
+   "s": 3.3411
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 5,
+   "s": 1.1061
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.004
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.7387
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 5,
+   "s": 0.1616
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.0787
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.0733
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.0703
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 5,
+   "s": 0.0187
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.664
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.0039
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.2383
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 5,
+   "s": 0.1698
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.1061
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1071
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.0999
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 5,
+   "s": 0.0155
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.124
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1193
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.1177
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 5,
+   "s": 0.0209
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.0952
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.095
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.0941
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 5,
+   "s": 0.0192
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 5,
+   "s": 3.4166
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1045
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 3.4939
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 5,
+   "s": 3.3529
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1088
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 3.3725
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 5,
+   "s": 3.2865
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1136
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 3.35
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 5,
+   "s": 3.2663
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1019
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 3.2363
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 5,
+   "s": 3.4345
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1267
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 3.3996
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.6495
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.2494
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 5,
+   "s": 0.1712
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.625
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.0037
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.1873
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 5,
+   "s": 0.1626
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.1241
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1189
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.1191
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 5,
+   "s": 0.0191
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.6211
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.0038
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.2131
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 5,
+   "s": 0.1599
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 5,
+   "s": 4.0217
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.1449
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 3.932
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.6304
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.0038
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.2125
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 5,
+   "s": 0.1625
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 5,
+   "s": 0.2777
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 5,
+   "s": 0.2695
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 5,
+   "s": 0.2735
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 5,
+   "s": 0.0211
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.0711
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.0708
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.0704
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 6,
+   "s": 0.0174
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.6197
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.0038
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.1879
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 6,
+   "s": 0.1619
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 6,
+   "s": 3.3172
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.1227
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 3.2575
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 6,
+   "s": 3.4148
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.1165
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 3.3686
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 6,
+   "s": 3.3875
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.0988
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 3.4229
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 6,
+   "s": 3.9375
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.1168
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 3.936
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.616
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.0037
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.215
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 6,
+   "s": 0.165
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.283
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.2706
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.2692
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 6,
+   "s": 0.021
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.6186
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.0037
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.2091
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 6,
+   "s": 0.1609
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.1235
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.1231
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.1187
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 6,
+   "s": 0.0179
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 6,
+   "s": 3.4735
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.1192
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 3.3945
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.6283
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.0043
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.2659
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 6,
+   "s": 0.1688
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.1043
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.1018
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.0996
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 6,
+   "s": 0.0164
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.098
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.0968
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.0957
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 6,
+   "s": 0.0185
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.6482
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.2502
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 6,
+   "s": 0.1657
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 6,
+   "s": 1.1229
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.004
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.7366
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 6,
+   "s": 0.1669
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 6,
+   "s": 0.1281
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.1242
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 0.12
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 6,
+   "s": 0.0219
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 6,
+   "s": 3.3546
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 6,
+   "s": 0.106
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 6,
+   "s": 3.3345
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.0774
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.0708
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.0701
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 7,
+   "s": 0.0183
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.0972
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.0967
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.0947
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 7,
+   "s": 0.0199
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.1159
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.1145
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.1173
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 7,
+   "s": 0.0172
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.6465
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.254
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 7,
+   "s": 0.169
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.6264
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.004
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.2405
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 7,
+   "s": 0.1698
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 7,
+   "s": 1.111
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.0039
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.7427
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 7,
+   "s": 0.1615
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.2742
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.2712
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.2694
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 7,
+   "s": 0.0205
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 7,
+   "s": 3.4242
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.112
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 3.3522
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.6198
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.0038
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.2086
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 7,
+   "s": 0.165
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 7,
+   "s": 3.2901
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.1216
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 3.3379
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 7,
+   "s": 3.3994
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.1127
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 3.3979
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 7,
+   "s": 3.955
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.1325
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 3.9456
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 7,
+   "s": 3.4391
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.1037
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 3.4175
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.6261
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.0038
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.1878
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 7,
+   "s": 0.1667
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.1277
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.1222
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.1222
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 7,
+   "s": 0.0218
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 7,
+   "s": 3.3272
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.111
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 3.3656
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.1068
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.1
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.0992
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 7,
+   "s": 0.0163
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 7,
+   "s": 0.6349
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 7,
+   "s": 0.0038
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 7,
+   "s": 0.2267
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 7,
+   "s": 0.1654
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.0808
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.0716
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.0736
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 8,
+   "s": 0.0173
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.2692
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.2725
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.2692
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 8,
+   "s": 0.0199
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 8,
+   "s": 3.3889
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.1133
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 3.3948
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.6268
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.0038
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.1863
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 8,
+   "s": 0.1655
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.1082
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.0989
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.0995
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 8,
+   "s": 0.0173
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.6202
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.0042
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.2195
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 8,
+   "s": 0.1664
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 8,
+   "s": 3.3475
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.104
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 3.281
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 8,
+   "s": 3.4487
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.1032
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 3.3769
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.1225
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.1201
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.1173
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 8,
+   "s": 0.0176
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 8,
+   "s": 3.3752
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.1354
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 3.352
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.1266
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.1218
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.1219
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 8,
+   "s": 0.0227
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 8,
+   "s": 4.0677
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.1235
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 4.0047
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.6369
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.004
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.2112
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 8,
+   "s": 0.1592
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.6401
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.0038
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.2533
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 8,
+   "s": 0.1696
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 8,
+   "s": 3.4857
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.1118
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 3.4107
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.1031
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.0983
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.0972
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 8,
+   "s": 0.02
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 8,
+   "s": 1.1252
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.0039
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.7443
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 8,
+   "s": 0.1663
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 8,
+   "s": 0.6271
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 8,
+   "s": 0.0038
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 8,
+   "s": 0.239
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 8,
+   "s": 0.1692
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.6488
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.0037
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.2179
+  },
+  {
+   "algo": "chacha20",
+   "lang": "blood",
+   "kind": "check",
+   "round": 9,
+   "s": 0.1693
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 9,
+   "s": 4.0408
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.1121
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 3.9373
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.1046
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.0989
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.1
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rust",
+   "kind": "check",
+   "round": 9,
+   "s": 0.0213
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.0988
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.0999
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.1045
+  },
+  {
+   "algo": "sieve",
+   "lang": "rust",
+   "kind": "check",
+   "round": 9,
+   "s": 0.0163
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.1162
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.123
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.1184
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rust",
+   "kind": "check",
+   "round": 9,
+   "s": 0.018
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 9,
+   "s": 3.3162
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.1033
+  },
+  {
+   "algo": "sieve",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 3.3701
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.6271
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.0038
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.2143
+  },
+  {
+   "algo": "sieve",
+   "lang": "blood",
+   "kind": "check",
+   "round": 9,
+   "s": 0.1673
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.6506
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.0041
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.2593
+  },
+  {
+   "algo": "nbody",
+   "lang": "blood",
+   "kind": "check",
+   "round": 9,
+   "s": 0.1692
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 9,
+   "s": 3.3311
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.1133
+  },
+  {
+   "algo": "base64",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 3.3976
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.2742
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.2736
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.272
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "rust",
+   "kind": "check",
+   "round": 9,
+   "s": 0.0225
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.1245
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.1221
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.127
+  },
+  {
+   "algo": "nbody",
+   "lang": "rust",
+   "kind": "check",
+   "round": 9,
+   "s": 0.0229
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 9,
+   "s": 3.4393
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.1166
+  },
+  {
+   "algo": "chacha20",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 3.3539
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.6508
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.0044
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.1881
+  },
+  {
+   "algo": "base64",
+   "lang": "blood",
+   "kind": "check",
+   "round": 9,
+   "s": 0.1624
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 9,
+   "s": 3.4797
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.1154
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 3.5166
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.0767
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.0725
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.0714
+  },
+  {
+   "algo": "base64",
+   "lang": "rust",
+   "kind": "check",
+   "round": 9,
+   "s": 0.0182
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 9,
+   "s": 1.1132
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.004
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.7355
+  },
+  {
+   "algo": "k-nucleotide",
+   "lang": "blood",
+   "kind": "check",
+   "round": 9,
+   "s": 0.1699
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "clean",
+   "round": 9,
+   "s": 0.6314
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.0038
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 0.2421
+  },
+  {
+   "algo": "binary-trees",
+   "lang": "blood",
+   "kind": "check",
+   "round": 9,
+   "s": 0.1685
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "clean",
+   "round": 9,
+   "s": 3.4864
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "noop",
+   "round": 9,
+   "s": 0.1041
+  },
+  {
+   "algo": "nbody",
+   "lang": "rattle",
+   "kind": "rebuild",
+   "round": 9,
+   "s": 3.3682
+  }
+ ]
+}

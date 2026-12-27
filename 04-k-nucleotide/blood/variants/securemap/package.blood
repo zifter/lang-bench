@@ -1,0 +1,1 @@
+Package { name: "app", entry: "app.main", caps: [.Env, .Fs, .Random, .Stdio] }

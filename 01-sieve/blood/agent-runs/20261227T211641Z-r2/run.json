@@ -1,0 +1,3 @@
+{"run_id": "20261227T211641Z-r2", "algo": "01-sieve", "lang": "blood", "repeat": 2, "agent": "claude", "model": "claude-opus-5-5", "effort": "medium",
+ "claude_code": "2.1.353 (Claude Code)", "workspace": "/home/agent/runs/sieve-blood-20261227T211641Z-r2", "allowed_tools": "Read(./**) Edit(./**) Write(./**) Glob Grep Bash(./check.sh) Bash(./check.sh *) Read(/opt/lang-bench/blood/src/**) ", "timeout_min": 90, "exit_status": 0, "load_avg": [0.25, 0.11],
+ "started": 1798406202.433421696, "ended": 1798406312.212622762}

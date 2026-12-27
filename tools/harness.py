@@ -8,7 +8,7 @@
     tools/harness.py summary [RUN_DIR]                   # Markdown table
 
 ALGO is a folder like 01-sieve (or just "sieve"). IMPL is a language id from langs.json (cpp, rust, go, python,
-rattle) or <lang>-<variant> for <algo>/<lang>/variants/<variant>/. A program gets the input file as its only
+rattle, blood) or <lang>-<variant> for <algo>/<lang>/variants/<variant>/. A program gets the input file as its only
 argument, writes the answer to stdout and "time_ns=<n>" to stderr: the time of the algorithm itself, measured by
 the program around the algorithm call only (no reading, parsing, formatting or writing).
 """
@@ -661,7 +661,7 @@ def export(args):
             src = impl_src(a, impl)
             files = {}
             for f in sorted(src.rglob("*")):
-                if f.is_file() and f.suffix in (".rt", ".rs", ".cpp", ".go", ".py", ".antt") and "__pycache__" not in f.parts:
+                if f.is_file() and f.suffix in (".rt", ".rs", ".cpp", ".go", ".py", ".antt", ".blood") and "__pycache__" not in f.parts:
                     files[str(f.relative_to(src))] = f.read_text()
             main = LANGS[lang]["source"]
             files = {main: files.pop(main), **files}

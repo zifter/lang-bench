@@ -1,0 +1,24 @@
+  public n10                      wrong output
+      expected 4 bytes: b'4 7\n'
+      got      4 bytes: b'0 0\n'
+  public n100                     wrong output
+      expected 6 bytes: b'25 97\n'
+      got      4 bytes: b'0 0\n'
+  public n1000000                 wrong output
+      expected 13 bytes: b'78498 999983\n'
+      got      4 bytes: b'0 0\n'
+  public n2                       wrong output
+      expected 4 bytes: b'1 2\n'
+      got      4 bytes: b'0 0\n'
+  public n3                       wrong output
+      expected 4 bytes: b'2 3\n'
+      got      4 bytes: b'0 0\n'
+  public n7919                    wrong output
+      expected 10 bytes: b'1000 7919\n'
+      got      4 bytes: b'0 0\n'
+  hidden hidden0                  wrong output
+  hidden hidden1                  wrong output
+  hidden hidden2                  wrong output
+  hidden hidden3                  wrong output
+  hidden hidden4                  wrong output
+RESULT: 0/11 passed

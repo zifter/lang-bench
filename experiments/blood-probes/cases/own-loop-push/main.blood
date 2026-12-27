@@ -1,0 +1,13 @@
+/// Ours: a Vec grows while a loop walks views of its elements. Want: refused by the checker.
+namespace app
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let v: Vec<str> = ["the first string, which is longer than the inline limit", "second"]
+    let n: u64 = 0
+    for s in v.view_of() {
+        if n < 1000 { v.push("another string that is longer than the inline limit") }
+        n += s.len()
+    }
+    std.sys.Stdio.eprintln("$n")
+    0
+}

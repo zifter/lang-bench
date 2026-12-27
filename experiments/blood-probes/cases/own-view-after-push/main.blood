@@ -1,0 +1,12 @@
+/// Ours: a view of an element used after the Vec grew. Want: refused by the checker (`live_view`).
+namespace app
+
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    let v: Vec<str> = ["a string that is longer than the inline limit"]
+    let first = v[0]
+    for _ in 0..1000 {
+        v.push("another string that is longer than the inline limit")
+    }
+    std.sys.Stdio.eprintln(first)
+    0
+}

@@ -1,0 +1,114 @@
+/// ChaCha20 (RFC 8439): encrypt a message. A benchmark, not production crypto: use a vetted library for that.
+namespace app
+
+// BEGIN ALGORITHM
+/// Encrypt (or decrypt) data in place with ChaCha20 (RFC 8439, section 2.4): the keystream blocks for
+/// counter, counter + 1, ... XORed into the data. The key is 32 bytes, the nonce 12.
+fn xor_stream(key: [u8], counter: u32, nonce: [u8], mut data: [u8]) {
+    let k0 = std.bytes.load_u32_le(key, 0)
+    let k1 = std.bytes.load_u32_le(key, 4)
+    let k2 = std.bytes.load_u32_le(key, 8)
+    let k3 = std.bytes.load_u32_le(key, 12)
+    let k4 = std.bytes.load_u32_le(key, 16)
+    let k5 = std.bytes.load_u32_le(key, 20)
+    let k6 = std.bytes.load_u32_le(key, 24)
+    let k7 = std.bytes.load_u32_le(key, 28)
+    let n0 = std.bytes.load_u32_le(nonce, 0)
+    let n1 = std.bytes.load_u32_le(nonce, 4)
+    let n2 = std.bytes.load_u32_le(nonce, 8)
+
+    let block: [u8; 64] = [0; 64]
+    let ctr: u32 = counter
+    let pos: u64 = 0
+    let n = data.len()
+    while pos < n {
+        let x0: u32 = 0x61707865
+        let x1: u32 = 0x3320646e
+        let x2: u32 = 0x79622d32
+        let x3: u32 = 0x6b206574
+        let x4 = k0
+        let x5 = k1
+        let x6 = k2
+        let x7 = k3
+        let x8 = k4
+        let x9 = k5
+        let x10 = k6
+        let x11 = k7
+        let x12 = ctr
+        let x13 = n0
+        let x14 = n1
+        let x15 = n2
+        for _ in 0..10 {
+            quarter_round(mut x0, mut x4, mut x8, mut x12)
+            quarter_round(mut x1, mut x5, mut x9, mut x13)
+            quarter_round(mut x2, mut x6, mut x10, mut x14)
+            quarter_round(mut x3, mut x7, mut x11, mut x15)
+            quarter_round(mut x0, mut x5, mut x10, mut x15)
+            quarter_round(mut x1, mut x6, mut x11, mut x12)
+            quarter_round(mut x2, mut x7, mut x8, mut x13)
+            quarter_round(mut x3, mut x4, mut x9, mut x14)
+        }
+        store_word(mut block, 0, x0.wrapping_add(0x61707865))
+        store_word(mut block, 4, x1.wrapping_add(0x3320646e))
+        store_word(mut block, 8, x2.wrapping_add(0x79622d32))
+        store_word(mut block, 12, x3.wrapping_add(0x6b206574))
+        store_word(mut block, 16, x4.wrapping_add(k0))
+        store_word(mut block, 20, x5.wrapping_add(k1))
+        store_word(mut block, 24, x6.wrapping_add(k2))
+        store_word(mut block, 28, x7.wrapping_add(k3))
+        store_word(mut block, 32, x8.wrapping_add(k4))
+        store_word(mut block, 36, x9.wrapping_add(k5))
+        store_word(mut block, 40, x10.wrapping_add(k6))
+        store_word(mut block, 44, x11.wrapping_add(k7))
+        store_word(mut block, 48, x12.wrapping_add(ctr))
+        store_word(mut block, 52, x13.wrapping_add(n0))
+        store_word(mut block, 56, x14.wrapping_add(n1))
+        store_word(mut block, 60, x15.wrapping_add(n2))
+
+        let take = std.num.min(n - pos, 64)
+        for i in 0..take {
+            data[pos + i] = data[pos + i] ^ block[i]
+        }
+        pos += take
+        // The block counter is 32 bits wide (RFC 8439 section 2.3); it wraps like other implementations.
+        ctr = ctr.wrapping_add(1)
+    }
+}
+
+/// The ChaCha quarter round (RFC 8439, section 2.1).
+@inline(always)
+@overflow(wrap)
+fn quarter_round(mut a: u32, mut b: u32, mut c: u32, mut d: u32) {
+    a += b
+    d = (d ^ a).rotate_left(16)
+    c += d
+    b = (b ^ c).rotate_left(12)
+    a += b
+    d = (d ^ a).rotate_left(8)
+    c += d
+    b = (b ^ c).rotate_left(7)
+}
+
+@inline(always)
+fn store_word(mut out: [u8; 64], at: u64, w: u32) {
+    out[at] = w.to_u8()
+    out[at + 1] = (w >> 8).to_u8()
+    out[at + 2] = (w >> 16).to_u8()
+    out[at + 3] = (w >> 24).to_u8()
+}
+// END ALGORITHM
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let input = std.sys.Fs.read(std.os.args()[0])?
+    let header = input.view_of()[..48].to_vec()
+    let counter = std.bytes.load_u32_le(header, 44)
+    let data = input.view_of()[48..].to_vec()
+
+    let start = std.perf.now_ns()
+    xor_stream(header.view_of()[..32], counter, header.view_of()[32..44], mut data)
+    let elapsed = std.perf.now_ns() - start
+
+    std.sys.Stdio.write_out(data)?
+    std.sys.Stdio.eprintln("time_ns=$elapsed")
+    0
+}
